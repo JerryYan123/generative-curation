@@ -1,0 +1,22 @@
+# sec5_pretraining artifacts; schema and conventions in the root registry.yaml.
+artifacts:
+  - id: fig:main-results
+    kind: figure
+    title: Olmix-51 BPB against tokens trained, by model size, 5 arms
+    section: sec5_pretraining
+    paper_file: img/olmixexact_olmix51_bpb_by_size_5arm.pdf
+    entry: sections/sec5_pretraining/figures.py:main_results
+    expect: byte
+    render: {dpr: 1, creation_date: "D:20261101234215-07'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: olmixexact_olmix51_bpb_by_size_5arm.pdf
+        md5: "ef1a638a435419f89a546ce318856e95"
+        reference: references/img/olmixexact_olmix51_bpb_by_size_5arm.pdf
+      - file: olmixexact_olmix51_bpb_by_size_5arm.png
+        md5: "9477fa1ba6828fd36c89f5cc3c849a54"
+    tier1:
+      what: re-evaluate the plotted checkpoints with olmo_bpb (exact on the same TPU type)
+      compute: about 16 min per checkpoint on a v4-8
+    tier2:
+      what: retrain the 5 arms (25 cells each) and their mixture swarms; statistical
+      compute: about 2e22 FLOPs

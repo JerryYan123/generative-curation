@@ -44,6 +44,19 @@ claims:
     evidence: 91.65 / 7.33
 """
 
+SECTION_PART = """\
+artifacts:
+  - id: fig:cascade
+    kind: figure
+    title: Another figure
+    section: sec4_gc_cascade
+    entry: sections/sec4_gc_cascade/figures.py:cascade
+    expect: byte
+    render: {dpr: 1, creation_date: "D:20260925000321-07'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - {file: cascade.pdf, md5: "3711db7f2f2f6fba5eb80b8b83a12a9b", reference: references/img/cascade.pdf}
+"""
+
 
 def _write(directory: Path, text: str, name: str) -> Path:
     path = directory / name
@@ -135,3 +148,24 @@ def test_repository_registry_and_claims_agree_on_the_paper(repo_root):
     registry = load_registry(repo_root / "registry.yaml")
     claims = load_claims(repo_root / "claims.yaml")
     assert claims.paper == registry.paper
+
+
+def _write_section_part(root: Path, section: str) -> None:
+    directory = root / "sections" / section
+    directory.mkdir(parents=True)
+    _write(directory, SECTION_PART, "registry.yaml")
+
+
+def test_merges_section_files_after_the_root_entries(tmp_path):
+    root = _write(tmp_path, REGISTRY, "registry.yaml")
+    _write_section_part(tmp_path, "sec4_gc_cascade")
+    registry = load_registry(root)
+    assert [a.id for a in registry.artifacts] == ["fig:single_spec", "fig:cascade"]
+    assert registry.select(section="sec4_gc_cascade") == (registry.get("fig:cascade"),)
+
+
+def test_rejects_an_entry_filed_under_another_section(tmp_path):
+    root = _write(tmp_path, REGISTRY, "registry.yaml")
+    _write_section_part(tmp_path, "sec6_analyses")
+    with pytest.raises(RegistryError, match="filed under sections/sec6_analyses/"):
+        load_registry(root)

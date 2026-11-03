@@ -3,7 +3,9 @@
 
 """Schema and loader for ``registry.yaml`` (figures, tables, text artifacts) and ``claims.yaml`` (claims).
 
-Paths inside either file are relative to the directory that holds it. Artifacts are keyed by their LaTeX
+Each section keeps its own entries in ``sections/<section>/registry.yaml`` and ``sections/<section>/claims.yaml``;
+the root files hold the ``paper`` block and are merged with the section files in paper order. Every path in any
+of these files is relative to the root file's directory. Artifacts are keyed by their LaTeX
 label (``fig:cascade``), never by number, because revisions renumber figures, tables and appendices. The
 ``paper`` block names the paper version and the export snapshot the reference hashes come from: re-pinning
 to a newer export changes ``paper`` and the ``md5`` of each changed output, nothing else. Loading is strict,
@@ -11,11 +13,11 @@ so an unknown key or value is an error and this module stays the single definiti
 """
 
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 import yaml
 
@@ -23,6 +25,7 @@ from generative_curation.verify.values import Rounding
 
 REGISTRY_FILE = "registry.yaml"
 CLAIMS_FILE = "claims.yaml"
+SECTIONS_DIR = "sections"
 SECTIONS = (
     "sec1_intro",
     "sec3_gc_llm",
@@ -236,21 +239,40 @@ def find_registry(start: Path) -> Path:
 
 
 def load_registry(path: Path) -> Registry:
-    raw = _load_yaml(path)
-    top = _fields(raw, str(path), required=("paper", "artifacts"))
-    artifacts = tuple(
-        _artifact(item, f"{path}: artifacts[{i}]") for i, item in enumerate(_list(top["artifacts"], str(path)))
-    )
+    """The root ``registry.yaml`` merged with every ``sections/<section>/registry.yaml``."""
+    top = _fields(_load_yaml(path), str(path), required=("paper", "artifacts"))
+    artifacts = _merged(path, top["artifacts"], "artifacts", _artifact)
     _unique((a.id for a in artifacts), str(path))
     return Registry(root=path.parent, paper=_paper(top["paper"], f"{path}: paper"), artifacts=artifacts)
 
 
 def load_claims(path: Path) -> ClaimSet:
-    raw = _load_yaml(path)
-    top = _fields(raw, str(path), required=("paper", "claims"))
-    claims = tuple(_claim(item, f"{path}: claims[{i}]") for i, item in enumerate(_list(top["claims"], str(path))))
+    """The root ``claims.yaml`` merged with every ``sections/<section>/claims.yaml``."""
+    top = _fields(_load_yaml(path), str(path), required=("paper", "claims"))
+    claims = _merged(path, top["claims"], "claims", _claim)
     _unique((c.id for c in claims), str(path))
     return ClaimSet(root=path.parent, paper=_paper(top["paper"], f"{path}: paper"), claims=claims)
+
+
+class _Sectioned(Protocol):
+    section: str
+
+
+def _merged[T: _Sectioned](path: Path, root_items: Any, key: str, parse: Callable[[Any, str], T]) -> tuple[T, ...]:
+    """Entries of the root file, then of each section's file of the same name, in ``SECTIONS`` order."""
+    merged = [parse(item, f"{path}: {key}[{i}]") for i, item in enumerate(_list(root_items, str(path)))]
+    for section in SECTIONS:
+        part = path.parent / SECTIONS_DIR / section / path.name
+        if not part.is_file():
+            continue
+        raw = _fields(_load_yaml(part), str(part), required=(key,))
+        for i, item in enumerate(_list(raw[key], str(part))):
+            where = f"{part}: {key}[{i}]"
+            entry = parse(item, where)
+            if entry.section != section:
+                raise RegistryError(f"{where}: section {entry.section!r} is filed under sections/{section}/")
+            merged.append(entry)
+    return tuple(merged)
 
 
 def _load_yaml(path: Path) -> Any:

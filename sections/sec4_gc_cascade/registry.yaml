@@ -1,0 +1,23 @@
+# sec4_gc_cascade artifacts; schema and conventions in the root registry.yaml.
+artifacts:
+  - id: fig:cascade
+    kind: figure
+    title: Keep/filter agreement F1 against relative throughput
+    section: sec4_gc_cascade
+    paper_file: img/gc_cascade_f1_vs_throughput_pipeline.pdf
+    entry: sections/sec4_gc_cascade/figures.py:cascade
+    expect: byte
+    render: {dpr: 1, creation_date: "D:20260925000321-07'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: gc_cascade_f1_vs_throughput_pipeline.pdf
+        md5: "3711db7f2f2f6fba5eb80b8b83a12a9b"
+        reference: references/img/gc_cascade_f1_vs_throughput_pipeline.pdf
+      - file: gc_cascade_f1_vs_throughput_pipeline.png
+        md5: "e35806aaaacd58fa9d65aaf41678a5c1"
+        reference: references/img/png/gc_cascade_f1_vs_throughput_pipeline.png
+    tier1:
+      what: rebuild planner_series.json from the 118 MB planner matrix (gen_data.js with engine.js, B=2; byte-identical)
+      compute: 4.4 min CPU, 0.6 GB
+    tier2:
+      what: re-score the 100k-page sample with the 22 encoders and 5 fastText models (exact on the same TPU type); retraining them is statistical
+      compute: TPU minutes per model to re-score; about 1,988 v6e and 572 v4 chip-hours to retrain

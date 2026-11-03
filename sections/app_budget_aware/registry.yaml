@@ -1,0 +1,23 @@
+# app_budget_aware artifacts; schema and conventions in the root registry.yaml.
+artifacts:
+  - id: fig:scaling_pool_results
+    kind: figure
+    title: 157M models on 100 WARCs, five curation strategies
+    section: app_budget_aware
+    paper_file: img/warc_scaling__N100_d512__uncheatable_macro_loss_shaded_cropped.pdf
+    entry: sections/app_budget_aware/figures.py:scaling_pool_results
+    expect: byte
+    render: {dpr: 2, creation_date: "D:20260526023310-07'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: warc_scaling__N100_d512__uncheatable_macro_loss_shaded.pdf
+        md5: "16f45aaba6c3f215359028438a70a690"
+        reference: references/img/warc_scaling__N100_d512__uncheatable_macro_loss_shaded_cropped.pdf
+      - file: warc_scaling__N100_d512__uncheatable_macro_loss_shaded.png
+        md5: "1f99e89d332b39aa8edf55d9a58f56d9"
+        reference: references/img/png/warc_scaling__N100_d512__uncheatable_macro_loss_shaded.png
+    tier1:
+      what: rebuild the 38 run summaries from GCS (timeCreated <= 2026-05-26T09:33:10Z, plus the HQ 3e19 final eval from eval_metrics.jsonl)
+      compute: seconds; 38 small GCS reads
+    tier2:
+      what: retrain the 38 157M runs; statistical (their tokenized 100-WARC caches are not backed up)
+      compute: 2.3e20 FLOPs
