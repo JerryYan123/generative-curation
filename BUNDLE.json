@@ -1,0 +1,36 @@
+{
+  "bundle_version": "2026-11-03.1",
+  "paper_revision": "Nov-3 revision: Overleaf export snapshot 2026-11-03T12:47-08:00 (56 files)",
+  "source_aliases": {
+    "nov3-export": "Overleaf export of the Nov-3 revision (snapshot 2026-11-03T12:47-08:00)",
+    "small-rephraser": "small-rephraser repository (private origin)",
+    "marin": "Marin fork; as-run tag lpv11-8m-as-run = d3ebceb6bc (refs/marin/* in this repository)",
+    "chatnoir-resiliparse": "extractor fork (as-run build 850891b)",
+    "downloads": "author's local working files (private backup)"
+  },
+  "layer2": {
+    "kind": "gcs",
+    "manifest": "private, maintainer-only",
+    "rows": 87
+  },
+  "manifests": {
+    "references/MANIFEST.tsv": "6c70d51d288f76d5d900d51be67a8595ed947dd2ca3585f6b2baf600ff77ec14",
+    "sections/app_domain_cpt/cache/MANIFEST.tsv": "b5a2d00ae2b7f35c1851dee580f0c5492cbbdb3c2bbeb911a6f4849cf7554ae0",
+    "sections/app_budget_aware/cache/MANIFEST.tsv": "824f2ed25a07d996437b7b225c8ccf6084f82a873f1aed2fb7f0294273de74f2",
+    "sections/sec1_intro/cache/MANIFEST.tsv": "1f62b5daffea91d0a6f784beb1c28e38b604d4a97a21ab4f495c3cc9769974db",
+    "sections/sec3_gc_llm/cache/MANIFEST.tsv": "b69ba8b1940e3a46ad5d1fd94053b855e7f44644ac5b2cc4e5bc06f255c69ed5",
+    "sections/sec4_gc_cascade/cache/MANIFEST.tsv": "875e870f1814a33bbae72a9dc3a79d3b94bec06567e11e3b92a68f8aaecc6767",
+    "sections/sec5_pretraining/cache/MANIFEST.tsv": "029709c844862eff222c98acda124fd6db6f1ff570f5a29b146ce96b00b0861b",
+    "sections/sec6_analyses/cache/MANIFEST.tsv": "81168319d5b675dd725ac2f43258c8a04633a133ad47e6fcca85147aace66175"
+  },
+  "deferred_labels": [
+    "fig:headline-figure",
+    "fig:domain-comparison-1b",
+    "tab:extraction-main",
+    "tab:srs-grid",
+    "tab:hallucination-1k",
+    "fig:fx-curves",
+    "tab:fx-design",
+    "tab:fx-contrasts"
+  ]
+}

@@ -1,0 +1,21 @@
+% \section{Background: Conventional Data Curation Pipelines}
+% \label{sec:background}
+
+% % Generative Curation joins a collection of prior work on data curation pipelines from open web crawls.  Perhaps the most well-known among these are Google's C4 \citep{10.5555/3455716.3455856}, EleutherAI's Pile-CC \citep{gao2020pile800gbdatasetdiverse}, Falcon's RefinedWeb \citep{penedo2023the}, HuggingFace's FineWeb \citep{penedo2024the} and FineWeb-Edu \citep{lozhkov2024fineweb-edu}, AI2's Dolma-CC \citep{dolma}, DataComp-LM (DCLM) \citep{li2024datacomplm}, NVIDIA's Nemotron-CC \citep{su-etal-2025-nemotron} among several others \citep{Gokaslan2019OpenWeb, OrtizSuarezSagotRomary2019, wenzek-etal-2020-ccnet}.
+
+% Modern pretraining datasets are built by composing a sequence of independent stages over web archives, each carrying its own assumptions and parameters. We use DCLM~\citep{li2024datacomplm} as the representative example throughout this paper.
+
+% DCLM starts from Common Crawl WARC files (Web ARChive, ISO~28500). A single monthly release contains roughly 60{,}000 WARC files, each holding the raw HTML and metadata for $\sim$50{,}000 or more pages. The pipeline applies, in order:
+
+% \begin{enumerate}
+%   \item \textbf{URL filtering} drops pages from a hand-curated blocklist of low-quality sources.
+%   \item \textbf{Text extraction} converts HTML to plain text using Resiliparse~\citep{bevendorff:2018:resiliparse}, a rule-based tool.
+%   \item \textbf{Language ID} removes pages that do not meet a threshold for classification as English text.
+%   \item \textbf{Heuristic filters} drop documents based on surface statistics such as page length, mean word length, repetition rate, ellipsis count, etc.
+%   \item \textbf{Deduplication} removes near-duplicate documents with a Bloom filter over content hashes.
+%   \item \textbf{Quality classification} filters documents on a classifier trained to distinguish OpenHermes-2.5 \citep{OpenHermes2.5} and r/ExplainLikeImFive from random web text.
+% \end{enumerate}
+
+% % This staged design has two costs. First, early decisions cannot be revisited: a page whose boilerplate makes it look noisy is dropped before any later stage can recognize the high-quality code example wrapped inside. Second, the pipeline's intent is captured in no single artifact, but spread across URL lists, regex rules, heuristic constants, deduplication parameters, and a model checkpoint.
+
+% Recent work~\citep{maini-etal-2024-rephrasing, su-etal-2025-nemotron} has shown that adding an LLM-driven \emph{rewriting stage} on top of such a pipeline improves downstream performance. We take a structurally different position: a single LLM transformation can replace the pipeline entirely.

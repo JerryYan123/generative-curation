@@ -1,0 +1,49 @@
+\section{Data Mixing Details}
+\label{appendix:mixing}
+
+\paragraph{Domains.} Each corpus is partitioned into $24 \times 5 = 120$
+cells, crossing the 24 WebOrganizer topics \citep{wettig2025organizewebconstructingdomains} with five bins of the calibrated quality score of \citet{held2026_marin_data_pipeline_overview} (cut at $0.2, 0.4, 0.6, 0.8$). Each cell is a mixing domain, and every pipeline is mixed independently over its own cells.
+
+\paragraph{Proxy swarm.} For each corpus we train $K = 363$ proxy models,
+one per candidate mixture. Mixtures are drawn from a Dirichlet centered on
+the corpus's natural token distribution with concentration log-spaced in
+$[1, 20]$, and weights below $0.01$ are clipped to zero. $K = 3(m+1)$
+satisfies Olmix's recommended over-determination for $m = 120$ domains, and
+we hold $K$ fixed across corpora so that proxy compute does not confound the
+comparison. Each proxy is the 157M model from our ladder trained at
+$3 \times 10^{18}$ FLOPs ($\approx 4.3$B tokens).
+
+\paragraph{Objective.} Every proxy is evaluated on the 51-task Olmix suite
+of bits-per-byte scores over QA, code, and math benchmarks, including the
+four MMLU categories \citep{hendrycks2021measuringmassivemultitasklanguage}, the seven Minerva MATH
+subjects \citep{lewkowycz2022solving}, HumanEval \citep{chen2021codex}, and
+MBPP \citep{austin2021programsynthesislargelanguage} in 17 languages.\footnote{OLMix reports 52
+metrics; we drop the \texttt{basic\_skills} parent aggregate, which
+duplicates its six subskill entries in the flat mean.} For the
+domain-targeted mixtures, every proxy is instead scored on all 57 MMLU
+subjects 5-shot, and the objective is the mean choice log-probability over
+the target category's subjects (18 STEM, 13 Humanities, 12 Social Science).
+This contrastive signal scores the distractors along with the gold answer
+and remains informative at 157M, where accuracy sits at chance.
+
+\paragraph{Fit and solve.} For every task $i$ we fit a log-linear law
+$\hat{f}_i(\mathbf{p}) = c_i + \exp(\mathbf{t}_i^{\top}\mathbf{p})$ from
+mixture $\mathbf{p}$ to score, and solve
+\begin{equation*}
+\min_{\mathbf{x} \in \Delta^{m}} \;
+\frac{1}{n}\sum_{i=1}^{n} \exp(\mathbf{t}_i^{\top}\mathbf{x})
+\;+\; \lambda\, \mathrm{KL}(\mathbf{x} \,\|\, \mathbf{p}_{\text{nat}})
+\quad \text{s.t.} \quad x_j \le k N_j / R,
+\end{equation*}
+where $N_j$ is the token count of cell $j$, $R$ the target training budget,
+and $k$ the maximum number of epochs any cell may be repeated. Cells that no
+swarm mixture sampled (29 of 120 for Generative Curation, 38 for the Cascade,
+holding $<1\%$ of tokens) have no identifiable coefficient and are held at
+their natural share. We solve once per corpus and reuse the mixture at every
+point on the compute ladder.
+
+\paragraph{Settings.} The general mixture uses $\lambda = 0.01$, $R = 30$B
+tokens, and $k = 20$. The domain-targeted mixtures use $\lambda = 0.05$ and
+$R = 100$B tokens with $k = 20$ unchanged; since the per-cell cap is
+$k N_j / R$, the larger $R$ tightens it by a further $3.3\times$ on top of the
+stronger KL penalty.

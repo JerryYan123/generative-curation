@@ -1,0 +1,5 @@
+metric,value
+total_docs,3800
+num_filtered,1661
+num_kept,2139
+token_[NO_USEFUL_CONTENT],1661

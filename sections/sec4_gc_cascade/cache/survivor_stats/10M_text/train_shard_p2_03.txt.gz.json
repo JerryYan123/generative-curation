@@ -1,0 +1,10 @@
+{
+  "shard": "train_shard_p2_03.txt.gz",
+  "docs": 258190,
+  "empty": 2049,
+  "crashed_indices": [],
+  "mean_html_chars": 52712.22028351214,
+  "mean_text_chars": 3846.482032611643,
+  "elapsed": 339.690212859,
+  "docs_per_second": 760.0748865472041
+}

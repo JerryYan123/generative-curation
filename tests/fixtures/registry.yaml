@@ -1,0 +1,65 @@
+# The 3-figure render harness: registry entries with the same schema as the root registry.yaml, pointing
+# at small fixtures in this directory. `gencur --registry tests/fixtures/registry.yaml verify` must PASS.
+# One as-paper PNG twin ships with its reference file, to exercise the PNG path where Pillow's zlib build
+# differs from the paper machine's (bytes then differ while pixels do not).
+paper:
+  version: nov3
+  snapshot: "20261103T1247"
+artifacts:
+  - id: fig:cascade
+    kind: figure
+    title: Keep/filter agreement F1 against relative throughput
+    section: sec4_gc_cascade
+    paper_file: img/gc_cascade_f1_vs_throughput_pipeline.pdf
+    entry: cascade/figure.py:render
+    expect: byte
+    render: {dpr: 1, creation_date: "D:20260925000321-07'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: gc_cascade_f1_vs_throughput_pipeline.pdf
+        md5: "3711db7f2f2f6fba5eb80b8b83a12a9b"
+        reference: cascade/reference/gc_cascade_f1_vs_throughput_pipeline.pdf
+    inputs: [cascade/planner_series.json]
+    vendored:
+      - path: cascade/vendored/gc_cascade_f1_vs_throughput.py
+        sha256: "5bacbfa49b9e71ba69fc84d2d54544f321c82cd4d4da2c2efda48f388647cc07"
+        origin: as-paper script gc_cascade_f1_vs_throughput.py (2026-09-25 00:03 PDT), never committed upstream
+  - id: fig:main-results
+    kind: figure
+    title: Olmix-51 BPB against tokens trained, by model size, 5 arms
+    section: sec5_pretraining
+    paper_file: img/olmixexact_olmix51_bpb_by_size_5arm.pdf
+    entry: main_results/figure.py:render
+    expect: byte
+    render: {dpr: 1, creation_date: "D:20261101234215-07'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: olmixexact_olmix51_bpb_by_size_5arm.pdf
+        md5: "ef1a638a435419f89a546ce318856e95"
+        reference: main_results/reference/olmixexact_olmix51_bpb_by_size_5arm.pdf
+    inputs: [main_results/records.json]
+    vendored:
+      - path: main_results/vendored/plot_olmixexact_bpb_by_size.py
+        sha256: "6f80d002326d928c457eec364a7960becb9c3c0abb3c173a31671587d5595720"
+        origin: Marin working tree experiments/scaling_law_sweeps/plot_olmixexact_bpb_by_size.py of 2026-11-01 23:41 PST (uncommitted)
+  - id: fig:scaling_pool_results
+    kind: figure
+    title: 157M models on 100 WARCs, five curation strategies
+    section: app_budget_aware
+    paper_file: img/warc_scaling__N100_d512__uncheatable_macro_loss_shaded_cropped.pdf
+    entry: scaling_pool_results/figure.py:render
+    expect: byte
+    render: {dpr: 2, creation_date: "D:20260526023310-07'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: warc_scaling__N100_d512__uncheatable_macro_loss_shaded.pdf
+        md5: "16f45aaba6c3f215359028438a70a690"
+        reference: scaling_pool_results/reference/warc_scaling__N100_d512__uncheatable_macro_loss_shaded_cropped.pdf
+      - file: warc_scaling__N100_d512__uncheatable_macro_loss_shaded.png
+        md5: "1f99e89d332b39aa8edf55d9a58f56d9"
+        reference: scaling_pool_results/reference/warc_scaling__N100_d512__uncheatable_macro_loss_shaded.png
+    inputs: [scaling_pool_results/summaries]
+    vendored:
+      - path: scaling_pool_results/vendored/plot_warc_scaling_method_comparison.py
+        sha256: "e9a628e2edf19beead808ef8cf6f13beba31c646195152817868cef3d3e3a6b9"
+        origin: Marin 84077cbfd2 experiments/scaling_law_sweeps/plot_warc_scaling_method_comparison.py
+      - path: scaling_pool_results/vendored/plot_curation_isoflop_lines_74_230.py
+        sha256: "49c5c8fa751326166d315c04f3b2c0c607ae8c2ab607cb36cdd7ee5b5cd057ed"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/plot_curation_isoflop.py, lines 74-230

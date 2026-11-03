@@ -1,0 +1,16 @@
+{
+  "shard": "train_shard_p3_03.txt.gz",
+  "lines": 246422,
+  "label_mismatch": 0,
+  "empty_placeholders": 1981,
+  "mean_html_chars": 52636.89596708086,
+  "mean_text_chars": 3825.7216725779354,
+  "char_reduction_pct": 92.73186307382079,
+  "token_sample": 200,
+  "html_mean_tokens": 25307.48,
+  "html_median_tokens": 15130,
+  "html_frac_over_8192": 0.74,
+  "text_mean_tokens": 1479.505,
+  "text_median_tokens": 666,
+  "text_frac_over_8192": 0.04
+}

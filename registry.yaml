@@ -1,0 +1,81 @@
+# Every figure, table and text artifact of the paper, and how it reproduces.
+#
+# Schema: src/generative_curation/registry.py. Paths are relative to this file. Artifacts are keyed by their
+# LaTeX label, never by number (revisions renumber). `paper` pins the paper version and the export snapshot
+# that every output md5 comes from; re-pinning to a newer export changes `paper` and the md5 of each changed
+# output, nothing else.
+#
+#   expect   byte | stream | values | copy | recorded
+#   entry    path/to/module.py:function, called with an output directory; it writes `outputs` and may
+#            return the values of `printed` cells
+#   render   the paper machine's drawing environment (device-pixel ratio, PDF dates exactly as the paper's
+#            file prints them, crop, fonts)
+#   outputs  each file the entry writes, with the md5 of the paper's file and that file in references/
+#   inputs   cache files or directories, each covered by a MANIFEST.tsv row
+#   vendored as-paper files shipped byte for byte, with their sha256 and origin
+paper:
+  version: nov3
+  snapshot: "20261103T1247"
+artifacts:
+  - id: fig:cascade
+    kind: figure
+    title: Keep/filter agreement F1 against relative throughput
+    section: sec4_gc_cascade
+    paper_file: img/gc_cascade_f1_vs_throughput_pipeline.pdf
+    entry: sections/sec4_gc_cascade/figures.py:cascade
+    expect: byte
+    render: {dpr: 1, creation_date: "D:20260925000321-07'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: gc_cascade_f1_vs_throughput_pipeline.pdf
+        md5: "3711db7f2f2f6fba5eb80b8b83a12a9b"
+        reference: references/img/gc_cascade_f1_vs_throughput_pipeline.pdf
+      - file: gc_cascade_f1_vs_throughput_pipeline.png
+        md5: "e35806aaaacd58fa9d65aaf41678a5c1"
+        reference: references/img/png/gc_cascade_f1_vs_throughput_pipeline.png
+    tier1:
+      what: rebuild planner_series.json from the 118 MB planner matrix (gen_data.js with engine.js, B=2; byte-identical)
+      compute: 4.4 min CPU, 0.6 GB
+    tier2:
+      what: re-score the 100k-page sample with the 22 encoders and 5 fastText models (exact on the same TPU type); retraining them is statistical
+      compute: TPU minutes per model to re-score; about 1,988 v6e and 572 v4 chip-hours to retrain
+  - id: fig:main-results
+    kind: figure
+    title: Olmix-51 BPB against tokens trained, by model size, 5 arms
+    section: sec5_pretraining
+    paper_file: img/olmixexact_olmix51_bpb_by_size_5arm.pdf
+    entry: sections/sec5_pretraining/figures.py:main_results
+    expect: byte
+    render: {dpr: 1, creation_date: "D:20261101234215-07'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: olmixexact_olmix51_bpb_by_size_5arm.pdf
+        md5: "ef1a638a435419f89a546ce318856e95"
+        reference: references/img/olmixexact_olmix51_bpb_by_size_5arm.pdf
+      - file: olmixexact_olmix51_bpb_by_size_5arm.png
+        md5: "9477fa1ba6828fd36c89f5cc3c849a54"
+    tier1:
+      what: re-evaluate the plotted checkpoints with olmo_bpb (exact on the same TPU type)
+      compute: about 16 min per checkpoint on a v4-8
+    tier2:
+      what: retrain the 5 arms (25 cells each) and their mixture swarms; statistical
+      compute: about 2e22 FLOPs
+  - id: fig:scaling_pool_results
+    kind: figure
+    title: 157M models on 100 WARCs, five curation strategies
+    section: app_budget_aware
+    paper_file: img/warc_scaling__N100_d512__uncheatable_macro_loss_shaded_cropped.pdf
+    entry: sections/app_budget_aware/figures.py:scaling_pool_results
+    expect: byte
+    render: {dpr: 2, creation_date: "D:20260526023310-07'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: warc_scaling__N100_d512__uncheatable_macro_loss_shaded.pdf
+        md5: "16f45aaba6c3f215359028438a70a690"
+        reference: references/img/warc_scaling__N100_d512__uncheatable_macro_loss_shaded_cropped.pdf
+      - file: warc_scaling__N100_d512__uncheatable_macro_loss_shaded.png
+        md5: "1f99e89d332b39aa8edf55d9a58f56d9"
+        reference: references/img/png/warc_scaling__N100_d512__uncheatable_macro_loss_shaded.png
+    tier1:
+      what: rebuild the 38 run summaries from GCS (timeCreated <= 2026-05-26T09:33:10Z, plus the HQ 3e19 final eval from eval_metrics.jsonl)
+      compute: seconds; 38 small GCS reads
+    tier2:
+      what: retrain the 38 157M runs; statistical (their tokenized 100-WARC caches are not backed up)
+      compute: 2.3e20 FLOPs

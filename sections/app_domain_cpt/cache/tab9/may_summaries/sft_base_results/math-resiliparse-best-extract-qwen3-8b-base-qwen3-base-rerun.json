@@ -1,0 +1,28 @@
+{
+  "run_name": "math-resiliparse-best-extract-qwen3-8b-base-qwen3-base-rerun",
+  "domain": "math",
+  "branch": "resiliparse",
+  "config_name": "best-extract",
+  "model_size": "8b",
+  "model_variant": "Qwen3-8b-Base",
+  "hf_model_name": "Qwen/Qwen3-8B-Base",
+  "cache_rel_path": "tokenized/math_resili_top3_qwen3-0.6b-base_sft-9a966b",
+  "cache_tokenizer": "Qwen/Qwen3-0.6B-Base",
+  "region": "us-east5",
+  "output_path": "gs://marin-us-east5/checkpoints/sft-base/math-resiliparse-best-extract-qwen3-8b-base-qwen3-base-rerun",
+  "hyperparameters": {
+    "learning_rate": 2e-06,
+    "batch_size": 32,
+    "weight_decay": 0.05,
+    "warmup": 0.0,
+    "decay": 0.97,
+    "lr_schedule": "cosine",
+    "max_grad_norm": 1.0,
+    "seq_len": 4096
+  },
+  "tokens": {
+    "total_tokens": 489992660,
+    "num_train_steps": 3739
+  },
+  "completed_at": "2026-05-05T23:24:58.344845Z"
+}

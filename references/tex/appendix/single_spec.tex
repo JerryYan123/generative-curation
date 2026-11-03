@@ -1,0 +1,37 @@
+\section{An Example of Single-Spec Curation}
+\label{appendix:single_spec}
+
+Before settling on the two-spec design of Section~\ref{subsec:scaffolding}, we built a
+\textbf{Single-Spec} system and ran it over the same 10,364-WARC DCLM-400M-1x pool. A
+single Qwen3-8B call, with reasoning, reads a page's raw HTML and either discards it or
+emits training text. We include the resulting corpus, Single-Spec (High Quality), as an
+example of single-spec curation next to our two-spec systems. It is not a controlled
+ablation. Besides the change in structure, it uses a different and much stricter spec:
+the page must be in English, contain roughly 300 or more words of prose, and meet a high
+bar for educational value, with a target of keeping about one page in ten. Our final
+filter spec is permissive by design (Section~\ref{subsec:spec_selection}).
+
+\paragraph{Context length.} A Single-Spec call must fit the raw HTML, the reasoning trace,
+and the extracted text within the model's 32,768-token context, with 6,144 tokens
+reserved for output. Pages whose raw HTML was too long to fit were dropped before reaching
+the model, and so were never judged. The two-spec design avoids this limit: the filter
+reads a plain-text rendering of the page, which is far more compact than HTML, and
+extraction runs on 18k-token chunks, so pages of any length can be kept.
+
+\paragraph{Results.} Figure~\ref{fig:single_spec} shows Olmix eval bpb for Single-Spec
+(High Quality), GC-LLM, and GC-Cascade, using the same data-mixing procedure as
+Figure~\ref{fig:main-results}. At small and moderate token budgets, Single-Spec (High
+Quality) performs on par with GC-Cascade and reaches lower bpb than GC-LLM at every model scale.
+It yields 21.3B tokens, against 111.3B for GC-LLM and 91.7B for GC-Cascade. At the
+largest budgets, its bpb flattens or rises as training repeats its data, while GC-Cascade
+continues to improve.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{img/olmixexact_olmix51_bpb_by_size_singlespec.pdf}
+  \caption{Olmix eval bpb on data mixes tuned for Olmix evals, for an example single-spec
+  corpus, Single-Spec (High Quality), and our two-spec systems, GC-LLM and GC-Cascade. All
+  data from the DCLM-400M-1x pool. Single-Spec (High Quality) also uses a much stricter
+  spec, so this is not a controlled comparison of the two designs.}
+  \label{fig:single_spec}
+\end{figure}

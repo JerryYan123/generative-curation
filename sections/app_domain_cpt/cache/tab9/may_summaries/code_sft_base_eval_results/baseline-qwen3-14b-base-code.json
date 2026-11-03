@@ -1,0 +1,19 @@
+{
+  "domain": "code",
+  "model_name": "baseline-qwen3-14b-base-code",
+  "model_path": "Qwen/Qwen3-14B-Base",
+  "model_rel_path": "Qwen/Qwen3-14B-Base",
+  "region": "us-east5",
+  "output_path": "gs://marin-us-east5/eval_baselines/baseline-qwen3-14b-base-code/lm_eval_harness",
+  "evals": [
+    "humaneval_0shot",
+    "mbpp_0shot",
+    "mbpp_3shot"
+  ],
+  "apply_chat_template": false,
+  "engine_kwargs": {
+    "max_model_len": 8192,
+    "max_gen_toks": 512
+  },
+  "completed_at": "2026-05-07T16:49:01.534372Z"
+}

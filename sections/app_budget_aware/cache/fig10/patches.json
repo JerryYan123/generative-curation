@@ -1,0 +1,11 @@
+{
+ "patches": [
+  {
+   "file": "fig10/summaries_asof_2026-05-26T093310Z/curation-high_quality_100-expWARC_natural-3e+19-d512-L6-B256.json",
+   "field": "eval.eval/uncheatable_eval/macro_loss",
+   "value": 5.274115085601807,
+   "evidence": "gs://marin-us-east5/checkpoints/isoflop-curation/curation-high_quality_100-expWARC_natural-3e+19-d512-L6-B256/checkpoints/eval_metrics.jsonl, row step=41054",
+   "why": "the GCS summary generation was written 2026-05-26T09:35:14Z, after the render, with a stale W&B eval block"
+  }
+ ]
+}

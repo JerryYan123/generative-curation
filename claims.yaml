@@ -1,0 +1,17 @@
+# Every number the paper's text reports, and how it reproduces.
+#
+# Schema: src/generative_curation/registry.py (Claim). Paths are relative to this file; `paper` must equal
+# registry.yaml's. Each claim:
+#
+#   kind     EX exact from cache | AR arithmetic on an artifact | CF config constant | ST count |
+#            VI visual predicate | CI cited | DV derivable or recorded | UK unknown origin
+#   expect   values (an entry computes every non-recorded printed value) | recorded (all carried as data)
+#   entry    path/to/module.py:function, no arguments, returns {key: value}
+#   printed  {key, text, rule} with rule half_even | half_up | floor | ceil | trunc | double (+ via: N),
+#            or {key, text, recorded: <evidence>} for a value carried as data
+#
+# Statuses: PASS, RECORDED, DIFF.
+paper:
+  version: nov3
+  snapshot: "20261103T1247"
+claims: []

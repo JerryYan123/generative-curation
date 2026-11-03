@@ -1,0 +1,25 @@
+{
+  "run_name": "medical-extraction-lr7e-6_bs64-qwen3-0.6b-base-rerun",
+  "branch": "extraction",
+  "config_name": "lr7e-6_bs64",
+  "model_variant": "Qwen3-0.6B-Base",
+  "hf_model_name": "Qwen/Qwen3-0.6B-Base",
+  "cache_rel_path": "tokenized/medical_extract-v2_qwen3-0.6b_sft-e74e0d",
+  "region": "us-east5",
+  "output_path": "gs://marin-us-east5/checkpoints/medical-sft-base/medical-extraction-lr7e-6_bs64-qwen3-0.6b-base-rerun",
+  "hyperparameters": {
+    "learning_rate": 7e-06,
+    "batch_size": 64,
+    "weight_decay": 0.01,
+    "warmup": 0.03,
+    "decay": 0.97,
+    "lr_schedule": "cosine",
+    "max_grad_norm": 1.0,
+    "seq_len": 4096
+  },
+  "tokens": {
+    "total_tokens": 560487283,
+    "num_train_steps": 2139
+  },
+  "completed_at": "2026-05-05T19:31:55.661792Z"
+}

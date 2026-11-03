@@ -1,0 +1,991 @@
+{
+  "version": "v3",
+  "cache_path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1",
+  "cluster_view": 24,
+  "bucket_edges": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "split": "train",
+  "buckets": [
+    {
+      "cluster_id": 0,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=0/quality=0/sub=0/train",
+      "total_elements": 13921,
+      "total_tokens": 1108994,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 0,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=0/quality=1/sub=0/train",
+      "total_elements": 92454,
+      "total_tokens": 21867157,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 0,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=0/quality=2/sub=0/train",
+      "total_elements": 161393,
+      "total_tokens": 146436933,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 0,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=0/quality=3/sub=0/train",
+      "total_elements": 5167,
+      "total_tokens": 5390428,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 0,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=0/quality=4/sub=0/train",
+      "total_elements": 4,
+      "total_tokens": 73,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 1,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=1/quality=0/sub=0/train",
+      "total_elements": 14391,
+      "total_tokens": 1051775,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 1,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=1/quality=1/sub=0/train",
+      "total_elements": 127250,
+      "total_tokens": 22318342,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 1,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=1/quality=2/sub=0/train",
+      "total_elements": 257616,
+      "total_tokens": 126616282,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 1,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=1/quality=3/sub=0/train",
+      "total_elements": 54407,
+      "total_tokens": 42476667,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 1,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=1/quality=4/sub=0/train",
+      "total_elements": 28,
+      "total_tokens": 6835,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 2,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=2/quality=0/sub=0/train",
+      "total_elements": 10185,
+      "total_tokens": 670049,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 2,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=2/quality=1/sub=0/train",
+      "total_elements": 96797,
+      "total_tokens": 16330815,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 2,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=2/quality=2/sub=0/train",
+      "total_elements": 275413,
+      "total_tokens": 146621670,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 2,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=2/quality=3/sub=0/train",
+      "total_elements": 81260,
+      "total_tokens": 60196929,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 2,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=2/quality=4/sub=0/train",
+      "total_elements": 1344,
+      "total_tokens": 798891,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 3,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=3/quality=0/sub=0/train",
+      "total_elements": 4738,
+      "total_tokens": 244709,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 3,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=3/quality=1/sub=0/train",
+      "total_elements": 52034,
+      "total_tokens": 7802751,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 3,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=3/quality=2/sub=0/train",
+      "total_elements": 309570,
+      "total_tokens": 157549663,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 3,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=3/quality=3/sub=0/train",
+      "total_elements": 123250,
+      "total_tokens": 118337309,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 3,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=3/quality=4/sub=0/train",
+      "total_elements": 70,
+      "total_tokens": 35534,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 4,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=4/quality=0/sub=0/train",
+      "total_elements": 35643,
+      "total_tokens": 2181674,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 4,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=4/quality=1/sub=0/train",
+      "total_elements": 351424,
+      "total_tokens": 68349180,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 4,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=4/quality=2/sub=0/train",
+      "total_elements": 1018407,
+      "total_tokens": 591740799,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 4,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=4/quality=3/sub=0/train",
+      "total_elements": 94999,
+      "total_tokens": 78566937,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 4,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=4/quality=4/sub=0/train",
+      "total_elements": 128,
+      "total_tokens": 117514,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 5,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=5/quality=0/sub=0/train",
+      "total_elements": 10943,
+      "total_tokens": 718428,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 5,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=5/quality=1/sub=0/train",
+      "total_elements": 97831,
+      "total_tokens": 17165556,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 5,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=5/quality=2/sub=0/train",
+      "total_elements": 258522,
+      "total_tokens": 156947663,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 5,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=5/quality=3/sub=0/train",
+      "total_elements": 31356,
+      "total_tokens": 30746915,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 5,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=5/quality=4/sub=0/train",
+      "total_elements": 263,
+      "total_tokens": 1132042,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 6,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=6/quality=0/sub=0/train",
+      "total_elements": 32804,
+      "total_tokens": 2182332,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 6,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=6/quality=1/sub=0/train",
+      "total_elements": 286469,
+      "total_tokens": 50404441,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 6,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=6/quality=2/sub=0/train",
+      "total_elements": 795685,
+      "total_tokens": 494520810,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 6,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=6/quality=3/sub=0/train",
+      "total_elements": 111424,
+      "total_tokens": 95606687,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 6,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=6/quality=4/sub=0/train",
+      "total_elements": 35,
+      "total_tokens": 5541,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 7,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=7/quality=0/sub=0/train",
+      "total_elements": 27615,
+      "total_tokens": 2191054,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 7,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=7/quality=1/sub=0/train",
+      "total_elements": 213374,
+      "total_tokens": 56448506,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 7,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=7/quality=2/sub=0/train",
+      "total_elements": 464110,
+      "total_tokens": 376221910,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 7,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=7/quality=3/sub=0/train",
+      "total_elements": 26836,
+      "total_tokens": 23291277,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 7,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=7/quality=4/sub=0/train",
+      "total_elements": 16,
+      "total_tokens": 4130,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 8,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=8/quality=0/sub=0/train",
+      "total_elements": 18389,
+      "total_tokens": 1276002,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 8,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=8/quality=1/sub=0/train",
+      "total_elements": 179600,
+      "total_tokens": 30795422,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 8,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=8/quality=2/sub=0/train",
+      "total_elements": 295166,
+      "total_tokens": 162620278,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 8,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=8/quality=3/sub=0/train",
+      "total_elements": 15509,
+      "total_tokens": 11782988,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 8,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=8/quality=4/sub=0/train",
+      "total_elements": 4,
+      "total_tokens": 1185,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 9,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=9/quality=0/sub=0/train",
+      "total_elements": 27606,
+      "total_tokens": 1779525,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 9,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=9/quality=1/sub=0/train",
+      "total_elements": 253514,
+      "total_tokens": 63643887,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 9,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=9/quality=2/sub=0/train",
+      "total_elements": 784872,
+      "total_tokens": 528356916,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 9,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=9/quality=3/sub=0/train",
+      "total_elements": 157668,
+      "total_tokens": 138226832,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 9,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=9/quality=4/sub=0/train",
+      "total_elements": 293,
+      "total_tokens": 205398,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 10,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=10/quality=0/sub=0/train",
+      "total_elements": 11803,
+      "total_tokens": 769448,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 10,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=10/quality=1/sub=0/train",
+      "total_elements": 115699,
+      "total_tokens": 18445794,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 10,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=10/quality=2/sub=0/train",
+      "total_elements": 332298,
+      "total_tokens": 195897103,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 10,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=10/quality=3/sub=0/train",
+      "total_elements": 43879,
+      "total_tokens": 34054961,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 10,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=10/quality=4/sub=0/train",
+      "total_elements": 24,
+      "total_tokens": 12869,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 11,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=11/quality=0/sub=0/train",
+      "total_elements": 17843,
+      "total_tokens": 1285805,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 11,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=11/quality=1/sub=0/train",
+      "total_elements": 142818,
+      "total_tokens": 32729885,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 11,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=11/quality=2/sub=0/train",
+      "total_elements": 368267,
+      "total_tokens": 305183518,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 11,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=11/quality=3/sub=0/train",
+      "total_elements": 25788,
+      "total_tokens": 23258657,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 11,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=11/quality=4/sub=0/train",
+      "total_elements": 4,
+      "total_tokens": 1217,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 12,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=12/quality=0/sub=0/train",
+      "total_elements": 18703,
+      "total_tokens": 1108868,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 12,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=12/quality=1/sub=0/train",
+      "total_elements": 182432,
+      "total_tokens": 35369782,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 12,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=12/quality=2/sub=0/train",
+      "total_elements": 900485,
+      "total_tokens": 532403169,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 12,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=12/quality=3/sub=0/train",
+      "total_elements": 403689,
+      "total_tokens": 324643724,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 12,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=12/quality=4/sub=0/train",
+      "total_elements": 7500,
+      "total_tokens": 9105340,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 13,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=13/quality=0/sub=0/train",
+      "total_elements": 3428,
+      "total_tokens": 178086,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 13,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=13/quality=1/sub=0/train",
+      "total_elements": 34627,
+      "total_tokens": 4493399,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 13,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=13/quality=2/sub=0/train",
+      "total_elements": 233597,
+      "total_tokens": 105120333,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 13,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=13/quality=3/sub=0/train",
+      "total_elements": 180320,
+      "total_tokens": 160940566,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 13,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=13/quality=4/sub=0/train",
+      "total_elements": 77,
+      "total_tokens": 38640,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 14,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=14/quality=0/sub=0/train",
+      "total_elements": 31481,
+      "total_tokens": 2089192,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 14,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=14/quality=1/sub=0/train",
+      "total_elements": 315701,
+      "total_tokens": 55966932,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 14,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=14/quality=2/sub=0/train",
+      "total_elements": 803686,
+      "total_tokens": 501804055,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 14,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=14/quality=3/sub=0/train",
+      "total_elements": 67379,
+      "total_tokens": 50532268,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 14,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=14/quality=4/sub=0/train",
+      "total_elements": 19,
+      "total_tokens": 3764,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 15,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=15/quality=0/sub=0/train",
+      "total_elements": 5217,
+      "total_tokens": 273885,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 15,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=15/quality=1/sub=0/train",
+      "total_elements": 52724,
+      "total_tokens": 7183410,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 15,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=15/quality=2/sub=0/train",
+      "total_elements": 230840,
+      "total_tokens": 106341929,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 15,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=15/quality=3/sub=0/train",
+      "total_elements": 95809,
+      "total_tokens": 77640750,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 15,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=15/quality=4/sub=0/train",
+      "total_elements": 358,
+      "total_tokens": 607931,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 16,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=16/quality=0/sub=0/train",
+      "total_elements": 10093,
+      "total_tokens": 647848,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 16,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=16/quality=1/sub=0/train",
+      "total_elements": 95864,
+      "total_tokens": 17012638,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 16,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=16/quality=2/sub=0/train",
+      "total_elements": 403026,
+      "total_tokens": 331165021,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 16,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=16/quality=3/sub=0/train",
+      "total_elements": 88167,
+      "total_tokens": 88872899,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 16,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=16/quality=4/sub=0/train",
+      "total_elements": 63,
+      "total_tokens": 32007,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 17,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=17/quality=0/sub=0/train",
+      "total_elements": 8850,
+      "total_tokens": 453871,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 17,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=17/quality=1/sub=0/train",
+      "total_elements": 84785,
+      "total_tokens": 12086363,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 17,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=17/quality=2/sub=0/train",
+      "total_elements": 557843,
+      "total_tokens": 384948793,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 17,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=17/quality=3/sub=0/train",
+      "total_elements": 232840,
+      "total_tokens": 227209956,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 17,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=17/quality=4/sub=0/train",
+      "total_elements": 76,
+      "total_tokens": 28273,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 18,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=18/quality=0/sub=0/train",
+      "total_elements": 8876,
+      "total_tokens": 593122,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 18,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=18/quality=1/sub=0/train",
+      "total_elements": 87794,
+      "total_tokens": 17466951,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 18,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=18/quality=2/sub=0/train",
+      "total_elements": 358665,
+      "total_tokens": 307486404,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 18,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=18/quality=3/sub=0/train",
+      "total_elements": 76502,
+      "total_tokens": 84353313,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 18,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=18/quality=4/sub=0/train",
+      "total_elements": 18,
+      "total_tokens": 5061,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 19,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=19/quality=0/sub=0/train",
+      "total_elements": 8419,
+      "total_tokens": 398202,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 19,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=19/quality=1/sub=0/train",
+      "total_elements": 67672,
+      "total_tokens": 9223882,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 19,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=19/quality=2/sub=0/train",
+      "total_elements": 478381,
+      "total_tokens": 203688300,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 19,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=19/quality=3/sub=0/train",
+      "total_elements": 533987,
+      "total_tokens": 455386673,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 19,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=19/quality=4/sub=0/train",
+      "total_elements": 28263,
+      "total_tokens": 53294305,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 20,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=20/quality=0/sub=0/train",
+      "total_elements": 21829,
+      "total_tokens": 1482413,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 20,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=20/quality=1/sub=0/train",
+      "total_elements": 163525,
+      "total_tokens": 35115222,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 20,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=20/quality=2/sub=0/train",
+      "total_elements": 328001,
+      "total_tokens": 214571272,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 20,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=20/quality=3/sub=0/train",
+      "total_elements": 18402,
+      "total_tokens": 13936212,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 20,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=20/quality=4/sub=0/train",
+      "total_elements": 59,
+      "total_tokens": 19116,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 21,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=21/quality=0/sub=0/train",
+      "total_elements": 21256,
+      "total_tokens": 1326465,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 21,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=21/quality=1/sub=0/train",
+      "total_elements": 201052,
+      "total_tokens": 35030034,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 21,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=21/quality=2/sub=0/train",
+      "total_elements": 678435,
+      "total_tokens": 445163875,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 21,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=21/quality=3/sub=0/train",
+      "total_elements": 94947,
+      "total_tokens": 77020453,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 21,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=21/quality=4/sub=0/train",
+      "total_elements": 42,
+      "total_tokens": 27224,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 22,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=22/quality=0/sub=0/train",
+      "total_elements": 12272,
+      "total_tokens": 793202,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 22,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=22/quality=1/sub=0/train",
+      "total_elements": 112873,
+      "total_tokens": 18378665,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 22,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=22/quality=2/sub=0/train",
+      "total_elements": 339452,
+      "total_tokens": 182995782,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 22,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=22/quality=3/sub=0/train",
+      "total_elements": 78308,
+      "total_tokens": 61703445,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 22,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=22/quality=4/sub=0/train",
+      "total_elements": 121,
+      "total_tokens": 198230,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 23,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=23/quality=0/sub=0/train",
+      "total_elements": 11096,
+      "total_tokens": 674549,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 23,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=23/quality=1/sub=0/train",
+      "total_elements": 117524,
+      "total_tokens": 19296515,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 23,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=23/quality=2/sub=0/train",
+      "total_elements": 470208,
+      "total_tokens": 324300940,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 23,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=23/quality=3/sub=0/train",
+      "total_elements": 60277,
+      "total_tokens": 53119555,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 23,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/nemotron_full_10k_gridv1/cluster=23/quality=4/sub=0/train",
+      "total_elements": 11,
+      "total_tokens": 925,
+      "n_shards": 1
+    }
+  ],
+  "source_names": [
+    "nemotron_full_10k"
+  ],
+  "tokenizer": "marin-community/marin-tokenizer",
+  "counters": {
+    "zephyr/stage/stage0-Map → Scatter/item_count": 17758166,
+    "zephyr/stage/stage0-Map → Scatter/bytes_processed": 3267502544,
+    "datakit_store/records_in": 17758166,
+    "datakit_store/contaminated_dropped": 0,
+    "datakit_store/dedup_noncanonical_dropped": 0,
+    "datakit_store/records_out": 17758166,
+    "datakit_store/tokens_out": 10130086891,
+    "datakit_store/reduce_rows": 17758166,
+    "datakit_store/reduce_tokens": 10130086891,
+    "zephyr/stage/stage1-Reduce/item_count": 120,
+    "zephyr/stage/stage1-Reduce/bytes_processed": 6720
+  }
+}

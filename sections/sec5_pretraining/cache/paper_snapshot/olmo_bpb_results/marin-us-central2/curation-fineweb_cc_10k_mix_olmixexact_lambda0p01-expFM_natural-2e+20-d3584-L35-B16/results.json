@@ -1,0 +1,311 @@
+{
+  "run_name": "curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d3584-L35-B16",
+  "checkpoint": "gs://marin-us-central2/checkpoints/isoflop-curation/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d3584-L35-B16/hf/step-52697",
+  "max_length": 2048,
+  "limit": null,
+  "tasks": {
+    "codex_humaneval/gold_bpb_0shot": {
+      "bpb": 1.6719639643680406,
+      "bpb_no_leading_space": 1.6920077871081858,
+      "n_docs": 164
+    },
+    "codex_humaneval/gold_bpb_3shot": {
+      "bpb": 1.4586146966460256,
+      "bpb_no_leading_space": 1.474778724817633,
+      "n_docs": 164
+    },
+    "codex_mbpp/gold_bpb_0shot": {
+      "bpb": 2.426260738724451,
+      "bpb_no_leading_space": 2.445496053224935,
+      "n_docs": 500
+    },
+    "codex_mbpp/gold_bpb_3shot": {
+      "bpb": 1.579543310039969,
+      "bpb_no_leading_space": 1.591626036247825,
+      "n_docs": 500
+    },
+    "mt_mbpp_python/gold_bpb_3shot": {
+      "bpb": 2.2440316263427316,
+      "bpb_no_leading_space": 2.2612048178924327,
+      "n_docs": 500
+    },
+    "mt_mbpp_java/gold_bpb_3shot": {
+      "bpb": 1.5370977256872362,
+      "bpb_no_leading_space": 1.5424759673984083,
+      "n_docs": 500
+    },
+    "mt_mbpp_javascript/gold_bpb_3shot": {
+      "bpb": 1.7266700953221672,
+      "bpb_no_leading_space": 1.738749382370969,
+      "n_docs": 500
+    },
+    "mt_mbpp_typescript/gold_bpb_3shot": {
+      "bpb": 1.7561055821601852,
+      "bpb_no_leading_space": 1.766044532217908,
+      "n_docs": 500
+    },
+    "mt_mbpp_cpp/gold_bpb_3shot": {
+      "bpb": 1.6240222357781025,
+      "bpb_no_leading_space": 1.6317018937875343,
+      "n_docs": 500
+    },
+    "mt_mbpp_c/gold_bpb_3shot": {
+      "bpb": 1.6409345434307852,
+      "bpb_no_leading_space": 1.647996162649332,
+      "n_docs": 500
+    },
+    "mt_mbpp_csharp/gold_bpb_3shot": {
+      "bpb": 1.5321822566463992,
+      "bpb_no_leading_space": 1.5378816551266463,
+      "n_docs": 500
+    },
+    "mt_mbpp_go/gold_bpb_3shot": {
+      "bpb": 2.08750195510537,
+      "bpb_no_leading_space": 2.098147536400877,
+      "n_docs": 500
+    },
+    "mt_mbpp_rust/gold_bpb_3shot": {
+      "bpb": 2.20663074825509,
+      "bpb_no_leading_space": 2.22039272556756,
+      "n_docs": 500
+    },
+    "mt_mbpp_ruby/gold_bpb_3shot": {
+      "bpb": 1.9393724241947523,
+      "bpb_no_leading_space": 1.9601080033708662,
+      "n_docs": 500
+    },
+    "mt_mbpp_php/gold_bpb_3shot": {
+      "bpb": 1.7485158392391487,
+      "bpb_no_leading_space": 1.7583498571614284,
+      "n_docs": 500
+    },
+    "mt_mbpp_r/gold_bpb_3shot": {
+      "bpb": 1.846013162888955,
+      "bpb_no_leading_space": 1.8604193137318548,
+      "n_docs": 500
+    },
+    "mt_mbpp_bash/gold_bpb_3shot": {
+      "bpb": 2.0965792945323485,
+      "bpb_no_leading_space": 2.10778761531677,
+      "n_docs": 500
+    },
+    "mt_mbpp_scala/gold_bpb_3shot": {
+      "bpb": 1.935945803065361,
+      "bpb_no_leading_space": 1.9504939904210048,
+      "n_docs": 500
+    },
+    "mt_mbpp_swift/gold_bpb_3shot": {
+      "bpb": 1.9048092135840882,
+      "bpb_no_leading_space": 1.9161437918319506,
+      "n_docs": 500
+    },
+    "mt_mbpp_haskell/gold_bpb_3shot": {
+      "bpb": 1.5347758431774368,
+      "bpb_no_leading_space": 1.5459074953152874,
+      "n_docs": 500
+    },
+    "mt_mbpp_matlab/gold_bpb_3shot": {
+      "bpb": 1.7398700622232364,
+      "bpb_no_leading_space": 1.7521234185264627,
+      "n_docs": 500
+    },
+    "gsm8k/gold_bpb_5shot": {
+      "bpb": 0.7859987714554713,
+      "bpb_no_leading_space": 0.7897711809481327,
+      "n_docs": 1319
+    },
+    "minerva_math_500/gold_bpb_0shot": {
+      "bpb": 1.7007747079402031,
+      "bpb_no_leading_space": 1.7067255995607296,
+      "n_docs": 500
+    },
+    "minerva_math_algebra/gold_bpb_0shot": {
+      "bpb": 1.7686813043122247,
+      "bpb_no_leading_space": 1.7772701261449675,
+      "n_docs": 1187
+    },
+    "minerva_math_counting_and_probability/gold_bpb_0shot": {
+      "bpb": 1.491777911247111,
+      "bpb_no_leading_space": 1.4977253802582375,
+      "n_docs": 474
+    },
+    "minerva_math_geometry/gold_bpb_0shot": {
+      "bpb": 1.6122913365629818,
+      "bpb_no_leading_space": 1.6159576363340713,
+      "n_docs": 479
+    },
+    "minerva_math_intermediate_algebra/gold_bpb_0shot": {
+      "bpb": 1.8649405331054467,
+      "bpb_no_leading_space": 1.8699901862821033,
+      "n_docs": 903
+    },
+    "minerva_math_number_theory/gold_bpb_0shot": {
+      "bpb": 1.5523211974135356,
+      "bpb_no_leading_space": 1.557888590411574,
+      "n_docs": 540
+    },
+    "minerva_math_prealgebra/gold_bpb_0shot": {
+      "bpb": 1.5162654475724788,
+      "bpb_no_leading_space": 1.5234075611302196,
+      "n_docs": 871
+    },
+    "minerva_math_precalculus/gold_bpb_0shot": {
+      "bpb": 1.9669508000629874,
+      "bpb_no_leading_space": 1.9719340299432924,
+      "n_docs": 546
+    },
+    "coqa/bpb_0shot": {
+      "bpb": 0.7727061940113042,
+      "bpb_no_leading_space": 0.9359989066793267,
+      "n_docs": 7983
+    },
+    "drop/bpb_5shot": {
+      "bpb": 4.918759862578316,
+      "bpb_no_leading_space": 5.5349455475549085,
+      "n_docs": 1000
+    },
+    "jeopardy/bpb_5shot": {
+      "bpb": 1.2155455355981728,
+      "bpb_no_leading_space": 1.3795301945170853,
+      "n_docs": 2116
+    },
+    "lambada/bpb_0shot": {
+      "bpb": 0.6293703072521307,
+      "bpb_no_leading_space": 0.7623206693468002,
+      "n_docs": 5153
+    },
+    "naturalqs_open/bpb_5shot": {
+      "bpb": 1.4997370806494674,
+      "bpb_no_leading_space": 1.697145427122176,
+      "n_docs": 1000
+    },
+    "squad/bpb_5shot": {
+      "bpb": 0.5395519025771812,
+      "bpb_no_leading_space": 0.6137598418406955,
+      "n_docs": 1000
+    },
+    "arc_challenge/rc_5shot": {
+      "bpb": 1.3065048022107664,
+      "bpb_no_leading_space": 1.4023189310822872,
+      "n_docs": 598
+    },
+    "arc_easy/rc_5shot": {
+      "bpb": 1.3135602852839596,
+      "bpb_no_leading_space": 1.4375133735900272,
+      "n_docs": 1140
+    },
+    "csqa/rc_5shot": {
+      "bpb": 1.8661234727790317,
+      "bpb_no_leading_space": 2.1251030938096167,
+      "n_docs": 2442
+    },
+    "hellaswag/rc_5shot": {
+      "bpb": 1.0249647217020845,
+      "bpb_no_leading_space": 1.0372229877931507,
+      "n_docs": 2000
+    },
+    "winogrande/rc_5shot": {
+      "bpb": 1.3334320469887857,
+      "bpb_no_leading_space": 1.5804522229817852,
+      "n_docs": 1267
+    },
+    "socialiqa/rc_5shot": {
+      "bpb": 1.5766230789854272,
+      "bpb_no_leading_space": 1.70999816429827,
+      "n_docs": 2000
+    },
+    "piqa/rc_5shot": {
+      "bpb": 1.2653974414132008,
+      "bpb_no_leading_space": 1.2970603005694732,
+      "n_docs": 2000
+    },
+    "sciq/rc_5shot": {
+      "bpb": 1.5442121523869297,
+      "bpb_no_leading_space": 1.7450490172741127,
+      "n_docs": 2000
+    },
+    "qasper_yesno/rc_5shot": {
+      "bpb": 0.8062950633996793,
+      "bpb_no_leading_space": 1.1350869279847435,
+      "n_docs": 638
+    },
+    "basic_skills_arithmetic/rc_5shot": {
+      "bpb": 3.4654300285626123,
+      "bpb_no_leading_space": 5.541833774691255,
+      "n_docs": 2094
+    },
+    "basic_skills_coding/rc_5shot": {
+      "bpb": 2.314941872523127,
+      "bpb_no_leading_space": 2.579266047827129,
+      "n_docs": 2024
+    },
+    "basic_skills_common_knowledge/rc_5shot": {
+      "bpb": 1.7242545898913941,
+      "bpb_no_leading_space": 2.0666436318020014,
+      "n_docs": 2074
+    },
+    "basic_skills_logical_reasoning/rc_5shot": {
+      "bpb": 1.002766580073133,
+      "bpb_no_leading_space": 1.036572149329317,
+      "n_docs": 2236
+    },
+    "basic_skills_pattern/rc_5shot": {
+      "bpb": 2.5884804260250505,
+      "bpb_no_leading_space": 4.111208125454962,
+      "n_docs": 1068
+    },
+    "basic_skills_string_operations/rc_5shot": {
+      "bpb": 3.045189932366223,
+      "bpb_no_leading_space": 4.189005194753322,
+      "n_docs": 2438
+    },
+    "lab_bench_dbqa/rc_3shot": {
+      "bpb": 4.957360339987798,
+      "bpb_no_leading_space": 5.828034816710951,
+      "n_docs": 1040
+    },
+    "lab_bench_protocolqa/rc_3shot": {
+      "bpb": 1.56714975736804,
+      "bpb_no_leading_space": 1.5994436760558215,
+      "n_docs": 216
+    },
+    "medmcqa/rc_5shot": {
+      "bpb": 1.8929449335793487,
+      "bpb_no_leading_space": 2.1153442115577494,
+      "n_docs": 8366
+    },
+    "medqa_en/rc_5shot": {
+      "bpb": 1.0679785164758344,
+      "bpb_no_leading_space": 1.1551111048796647,
+      "n_docs": 1273
+    },
+    "sciriff_yesno/rc_5shot": {
+      "bpb": 0.7869030359421769,
+      "bpb_no_leading_space": 1.1033828350158168,
+      "n_docs": 3164
+    },
+    "mmlu_humanities/rc_5shot": {
+      "bpb": 0.851650399958422,
+      "bpb_no_leading_space": 0.8985383741967305,
+      "n_docs": 4705
+    },
+    "mmlu_other/rc_5shot": {
+      "bpb": 1.1953772449791558,
+      "bpb_no_leading_space": 1.3299253326187397,
+      "n_docs": 3242
+    },
+    "mmlu_social_sciences/rc_5shot": {
+      "bpb": 1.035171201144505,
+      "bpb_no_leading_space": 1.1080217049552052,
+      "n_docs": 3077
+    },
+    "mmlu_stem/rc_5shot": {
+      "bpb": 1.62207629548237,
+      "bpb_no_leading_space": 2.009103294756998,
+      "n_docs": 3018
+    }
+  },
+  "averages": {
+    "macro_bpb": 1.7204650372209989
+  }
+}

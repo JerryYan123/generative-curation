@@ -1,0 +1,41 @@
+{
+  "config": {
+    "representation": "body_strip",
+    "train_warcs": 80,
+    "train_sample": "stratified",
+    "sample_seed": 0,
+    "neg_per_pos": 3.5,
+    "max_chars": null,
+    "min_count": 500,
+    "fixed_config": true,
+    "epoch": 5,
+    "lr": 0.1,
+    "dim": 100,
+    "word_ngrams": 2,
+    "loss": "softmax",
+    "source": "train-from-prep",
+    "prep_root": "gs://marin-us-central2/classifiers/useful_fasttext_lpv11/full_prep_body_strip"
+  },
+  "tuned_hyperparameters": {
+    "lr": 0.1,
+    "dim": 100,
+    "ws": 5,
+    "epoch": 5,
+    "minCount": 500,
+    "minCountLabel": 0,
+    "neg": 5,
+    "wordNgrams": 2,
+    "bucket": 2000000,
+    "minn": 0,
+    "maxn": 0,
+    "t": 0.0001,
+    "loss": "loss_name.softmax"
+  },
+  "split_counts": {
+    "train": {
+      "useful": 879525,
+      "no_useful": 2475214
+    }
+  },
+  "n_missing_shards": 0
+}

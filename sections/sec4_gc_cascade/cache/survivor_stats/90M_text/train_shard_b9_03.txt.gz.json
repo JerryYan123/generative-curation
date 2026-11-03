@@ -1,0 +1,11 @@
+{
+  "shard": "train_shard_b9_03.txt.gz",
+  "docs": 883388,
+  "empty": 6611,
+  "frameset_prefiltered": 53,
+  "crashed_indices": [],
+  "mean_html_chars": 51790.604641448605,
+  "mean_text_chars": 3832.261995861388,
+  "elapsed": 1409.4875793550018,
+  "docs_per_second": 626.7440827000752
+}

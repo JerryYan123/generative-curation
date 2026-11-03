@@ -1,0 +1,23 @@
+{
+ "plan": {
+  "experiment_tag": "expWARC_natural",
+  "method_name": "low_quality_100",
+  "hidden_dim": 512,
+  "budget_flops": 1e+19,
+  "batch_size": 64,
+  "run_name": "curation-low_quality_100-expWARC_natural-1e+19-d512-L6-B64"
+ },
+ "eval": {
+  "eval/uncheatable_eval/macro_loss": 3.81976580619812
+ },
+ "tokens": {
+  "tokens_trained": 14349762560,
+  "effective_epochs": 8.580879909693493
+ },
+ "method": {
+  "d_obs_tokens": 1672294999
+ },
+ "model": {
+  "total_trainable_params": 156506624
+ }
+}

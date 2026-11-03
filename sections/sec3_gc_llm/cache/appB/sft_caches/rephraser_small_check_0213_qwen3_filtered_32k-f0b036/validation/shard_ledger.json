@@ -1,0 +1,1 @@
+{"total_num_rows": 100, "shard_rows": {"part-00000": 100}, "is_finished": true, "finished_shards": ["part-00000"], "field_counts": {}, "metadata": {"preprocessor_metadata": null}}

@@ -1,0 +1,81 @@
+\section{AdamH Hyperparameter Configuration}
+\label{appendix:adamh}
+
+All pretraining runs in Section~\ref{sec:results} use the \emph{AdamH} optimizer
+and the closed-form hyperparameter recipe from the Delphi scaling suite
+\citep{held2026_delphi}. Rather than tune hyperparameters per run, every setting is
+extrapolated from a single calibrated reference point along the scaling laws in
+Table~\ref{tab:adamh-formulas}. This lets us train every model$\times$budget
+cell with no per-cell tuning while keeping the comparison across curation
+methods fair.
+
+\paragraph{The optimizer.}
+AdamH \citep{wen2025hyperball} is a norm-preserving variant of Adam. For every linear weight matrix $W$
+it replaces standard weight decay with a projection that holds the Frobenius
+norm $\lVert W\rVert$ fixed at its initialization value: after each Adam step the
+matrix is rescaled back to its original norm. Consequently AdamH has \emph{no}
+weight-decay term; its learning rate $\eta$ plays the role of
+$\sqrt{\eta_{\text{Adam}}\cdot\lambda}$ (the peak LR $\times$ weight decay) in a
+conventional AdamW setup. All other parameters (embeddings, normalization gains,
+and biases) are excluded from the projection and updated by ordinary Adam with a
+separate learning rate $\eta_{\text{Adam}}$. The recipe therefore carries
+\emph{two} learning rates that scale by different laws.
+
+\paragraph{Reference point.}
+The anchor is the empirically optimal AdamH configuration for a $\sim$130M Qwen3
+model on a Nemotron mixture: batch $B_0{=}64$, tokens $D_0{=}2.5\!\times\!10^{9}$,
+hidden size $512$, sequence length $4096$, with
+$\eta_0{=}6.30\!\times\!10^{-3}$, $\eta_{\text{Adam},0}{=}6.56\!\times\!10^{-4}$,
+$\epsilon_0{=}1.85\!\times\!10^{-8}$, and $\beta_{2,0}{=}0.9999$.
+
+\paragraph{Deriving a run.}
+Each model is fixed by its hidden size $d \in \{512, 1536, 2432\}$, which sets
+the remaining architecture: $d/128$ attention heads, $d_{\text{ff}}{=}4d$, and
+$L{=}\mathrm{round}\big(d/(55 + 4\log_2 d)\big)$ layers. Given a FLOP budget $C$,
+the token count is $D = C/(3F)$, where $F$ is the model's forward FLOPs per token
+including attention (i.e.\ $6ND$ with attention counted). We choose the batch
+size to land near a fixed $S{=}2^{16}$ training steps, rounding \emph{up} to the
+nearest power of two: $B=\lceil D/(S\cdot L_{\text{seq}})\rceil_{2}$. All remaining
+hyperparameters then follow from $B$ and $D$ by the laws in
+Table~\ref{tab:adamh-formulas}. If a law would leave its range (a learning rate
+at or above $10^{-2}$, or $\beta_2$ at its floor of $0.9$), the batch is halved and
+steps extended until all values are in range. When $D$ is too small for even
+$B{=}8$ to reach $S$ steps (the smallest budget or two for each model), we hold
+$B{=}8$ and train for fewer steps.
+
+\paragraph{Independence from the training data.}
+The recipe is a function of model size and FLOP budget \emph{only}; the dataset
+enters nowhere in the optimizer. At a fixed model and budget, every curated
+corpus and mixture therefore trains with \emph{identical} optimizer settings, and
+any difference in loss is attributable to the data rather than to
+hyperparameters.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Hyperparameter & Scaling law & Ref.\ value \\
+\midrule
+Learning rate $\eta$
+  & $\eta_0\,\sqrt{B/B_0}\,(D_0/D)^{0.3}$ & $6.30\!\times\!10^{-3}$ \\
+Adam LR $\eta_{\text{Adam}}$
+  & $\eta_{\text{Adam},0}\,\sqrt{r/r_0}$ & $6.56\!\times\!10^{-4}$ \\
+Epsilon $\epsilon$
+  & $\epsilon_0\,\sqrt{r_0/r}$ & $1.85\!\times\!10^{-8}$ \\
+$\beta_2$
+  & $\mathrm{clip}\!\big(\beta_{2,0}^{\,B/B_0},\,0.9,\,0.9999\big)$ & $0.9999$ \\
+$\beta_1$ & fixed & $0.9$ \\
+Batch $B$ & $\lceil D/(S\,L_{\text{seq}})\rceil_2$, $S{=}2^{16}$ & $64$ \\
+\midrule
+Grad clip & fixed & $0.1$ \\
+LR schedule & \multicolumn{2}{l}{10\% linear warmup, constant, linear decay to 0 over the final 20\%} \\
+$z$-loss & fixed & $1\!\times\!10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\caption{AdamH hyperparameter recipe. $B$/$D$ are the run's batch size and token
+count; $B_0$/$D_0$ the reference values; $r/r_0=(B\,D_0)/(B_0\,D)$. Learning
+rates are capped at $10^{-2}$. The bottom block lists settings that are not
+scaled; both learning rates follow the same schedule.}
+\label{tab:adamh-formulas}
+\end{table}

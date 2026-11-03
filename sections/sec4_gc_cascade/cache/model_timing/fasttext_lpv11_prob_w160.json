@@ -1,0 +1,8 @@
+{
+  "col": "fasttext_lpv11_prob_w160",
+  "model_url": "gs://marin-us-east5/classifiers/useful_fasttext_lpv11/body_strip_scale_w160_strat_prep_mc500/model.bin",
+  "docs": 99996,
+  "seconds": 276.483,
+  "docs_per_sec_per_core": 361.7,
+  "note": "single CPU core, excludes parquet I/O"
+}

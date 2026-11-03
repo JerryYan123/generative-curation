@@ -1,0 +1,9 @@
+{
+  "col": "fasttext_lpv11_text_prob_w640",
+  "model_url": "gs://marin-us-central2/classifiers/useful_fasttext_lpv11/resiliparse_scale_w640_sub0p22_strat_prep_mc500_TEXT/model.bin",
+  "input": "text",
+  "docs": 99996,
+  "seconds": 20.51,
+  "docs_per_sec_per_core": 4875.5,
+  "note": "single CPU core, excludes parquet I/O"
+}

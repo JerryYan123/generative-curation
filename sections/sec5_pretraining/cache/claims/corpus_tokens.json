@@ -1,0 +1,37 @@
+{
+ "source": "marin@lpv11-8m-as-run:experiments/scaling_law_sweeps/curation_plan.py::_D_OBS_DEFAULTS (Llama-3 tokens)",
+ "corpora": {
+  "dclm": {
+   "cache_hash": "dclm_400m_1x_10k_dclm-3df0ba",
+   "tokens": 7331583927
+  },
+  "nemotron_full": {
+   "cache_hash": "dclm_400m_1x_10k_nemotron_full-3dcb75",
+   "tokens": 10130086896
+  },
+  "fineweb_cc": {
+   "cache_hash": "fineweb_cc_10364warcs-ddfeda",
+   "tokens": 28004233781
+  },
+  "fineweb_edu": {
+   "cache_hash": "dclm_400m_1x_10k_fineweb_edu-0a3143",
+   "tokens": 2346934380
+  },
+  "resiliparse": {
+   "cache_hash": "resiliparse_decon_10364warcs-beaaf5",
+   "tokens": 339971302028
+  },
+  "lpv11": {
+   "cache_hash": "llm_pipeline_v1_1_decon_10364warcs-gridonly",
+   "tokens": 111324334812
+  },
+  "lpv11_fastpipe_v2": {
+   "cache_hash": "lpv11_fastpipe_v2_decon_10364warcs-41e20bf",
+   "tokens": 91653647234
+  },
+  "high_quality": {
+   "cache_hash": "high_quality_decon_10364warcs-6451c8",
+   "tokens": 21296896949
+  }
+ }
+}

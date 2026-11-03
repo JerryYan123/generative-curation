@@ -1,0 +1,24 @@
+{
+  "domain": "math",
+  "model_name": "baseline-qwen3-8b-base-math",
+  "model_path": "Qwen/Qwen3-8B-Base",
+  "model_rel_path": "Qwen/Qwen3-8B-Base",
+  "region": "us-east5",
+  "output_path": "gs://marin-us-east5/eval_baselines/baseline-qwen3-8b-base-math/lm_eval_harness",
+  "evals": [
+    "hendrycks_math_algebra_0shot",
+    "hendrycks_math_counting_and_prob_0shot",
+    "hendrycks_math_geometry_0shot",
+    "hendrycks_math_intermediate_algebra_0shot",
+    "hendrycks_math_num_theory_0shot",
+    "hendrycks_math_prealgebra_0shot",
+    "hendrycks_math_precalc_0shot",
+    "gsm8k_cot_0shot"
+  ],
+  "apply_chat_template": false,
+  "engine_kwargs": {
+    "max_model_len": 8192,
+    "max_gen_toks": 512
+  },
+  "completed_at": "2026-05-06T04:12:34.977939Z"
+}

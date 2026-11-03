@@ -1,0 +1,23 @@
+# Claims for the render harness: one computed from the Fig 3 fixture and one carried as data.
+paper:
+  version: nov3
+  snapshot: "20261103T1247"
+claims:
+  - id: C25
+    text: Our final cascade achieves an F1 of 0.871 with 921x the throughput.
+    section: sec4_gc_cascade
+    kind: EX
+    expect: values
+    entry: cascade/claims.py:c25
+    printed:
+      - {key: f1, text: "0.871", rule: half_even}
+      - {key: speedup, text: "921", rule: half_even}
+    evidence: planner_series.json anchors; the speedup is the LLM curator's accelerator-seconds over the cascade's, end to end
+  - id: C06
+    text: a projected 20T tokens
+    section: sec4_gc_cascade
+    kind: DV
+    expect: recorded
+    printed:
+      - {key: tokens_t, text: "20", recorded: a judgment over a 17.7-23.5T power-law bracket}
+    evidence: no generator; the Figure 1 constant PROJECTED_TOKENS is 20e12

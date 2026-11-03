@@ -1,0 +1,36 @@
+{
+  "filters": [
+    {
+      "stageId": "fasttext_lpv11_text_w640",
+      "enabled": true,
+      "mode": "recall",
+      "threshold": 0.5,
+      "recall": 0.97
+    },
+    {
+      "stageId": "text_pooled_90M",
+      "enabled": true,
+      "mode": "recall",
+      "threshold": 0.5,
+      "recall": 0.94
+    },
+    {
+      "stageId": "text_ettin68_10M",
+      "enabled": true,
+      "mode": "recall",
+      "threshold": 0.5,
+      "recall": 0.95
+    }
+  ],
+  "targetId": "lpv11",
+  "extractor": {
+    "stageId": "extract_resiliparse_rs"
+  },
+  "capacity": {
+    "nChips": 1000,
+    "nCores": 5000,
+    "docsPerWarc": 40000,
+    "nWarcs": 7925398,
+    "tokEfficiency": 1
+  }
+}

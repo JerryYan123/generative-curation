@@ -1,0 +1,2 @@
+path	bytes	sha256	source_uri	gcs_generation	gcs_time_created	wandb_run_id	wandb_created_at	local_mtime	git_state	asof	tool	tool_commit	used_by
+assets/Figure2_v2.pdf	1904656	eddcdecf5a912addc5ef00fa7121a0b49600a21f66fdb6c80b953260dcfd28e6	small-rephraser:Figure2_v2.pdf					2026-09-15T05:10:11Z	untracked		Keynote export of Figure2_v2.key		fig:curation-examples

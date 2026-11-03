@@ -1,0 +1,28 @@
+{
+  "run_name": "code-extraction-lr5e-6_bs64-qwen3-8b-base-qwen3-base-rerun",
+  "domain": "code",
+  "branch": "extraction",
+  "config_name": "lr5e-6_bs64",
+  "model_size": "8b",
+  "model_variant": "Qwen3-8b-Base",
+  "hf_model_name": "Qwen/Qwen3-8B-Base",
+  "cache_rel_path": "tokenized/code_extract-commented_qwen3-0.6b-base_sft-e52621",
+  "cache_tokenizer": "Qwen/Qwen3-0.6B-Base",
+  "region": "us-east5",
+  "output_path": "gs://marin-us-east5/checkpoints/sft-base/code-extraction-lr5e-6_bs64-qwen3-8b-base-qwen3-base-rerun",
+  "hyperparameters": {
+    "learning_rate": 5e-06,
+    "batch_size": 64,
+    "weight_decay": 0.01,
+    "warmup": 0.03,
+    "decay": 0.97,
+    "lr_schedule": "cosine",
+    "max_grad_norm": 1.0,
+    "seq_len": 4096
+  },
+  "tokens": {
+    "total_tokens": 260823103,
+    "num_train_steps": 995
+  },
+  "completed_at": "2026-05-06T03:01:59.978269Z"
+}

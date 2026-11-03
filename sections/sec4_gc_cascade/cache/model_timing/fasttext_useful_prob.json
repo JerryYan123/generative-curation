@@ -1,0 +1,8 @@
+{
+  "col": "fasttext_useful_prob",
+  "model_url": "gs://marin-us-central2/classifiers/useful_fasttext/body_strip_scale_w80_strat_prep_mc500/model.bin",
+  "docs": 99996,
+  "seconds": 277.184,
+  "docs_per_sec_per_core": 360.8,
+  "note": "single CPU core, excludes parquet I/O"
+}

@@ -1,0 +1,13 @@
+{
+  "shard": "train_shard_p2_04.txt.gz",
+  "docs": 258779,
+  "empty": 2019,
+  "frameset_prefiltered": 21,
+  "crashed_indices": [
+    150917
+  ],
+  "mean_html_chars": 52742.622739866834,
+  "mean_text_chars": 3831.5261439297624,
+  "elapsed": 301.901983616,
+  "docs_per_second": 857.162304468825
+}

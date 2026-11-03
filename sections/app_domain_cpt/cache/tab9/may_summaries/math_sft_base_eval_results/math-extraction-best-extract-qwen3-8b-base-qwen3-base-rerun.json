@@ -1,0 +1,24 @@
+{
+  "domain": "math",
+  "model_name": "math-extraction-best-extract-qwen3-8b-base-qwen3-base-rerun",
+  "model_path": "gs://marin-us-east5/checkpoints/sft-base/math-extraction-best-extract-qwen3-8b-base-qwen3-base-rerun/hf/step-1932",
+  "model_rel_path": "checkpoints/sft-base/math-extraction-best-extract-qwen3-8b-base-qwen3-base-rerun/hf/step-1932",
+  "region": "us-east5",
+  "output_path": "gs://marin-us-east5/checkpoints/sft-base/math-extraction-best-extract-qwen3-8b-base-qwen3-base-rerun/hf/step-1932/eval/lm_eval_harness",
+  "evals": [
+    "minerva_math_algebra_4shot",
+    "minerva_math_counting_and_prob_4shot",
+    "minerva_math_geometry_4shot",
+    "minerva_math_intermediate_algebra_4shot",
+    "minerva_math_num_theory_4shot",
+    "minerva_math_prealgebra_4shot",
+    "minerva_math_precalc_4shot",
+    "gsm8k_platinum_cot_8shot"
+  ],
+  "apply_chat_template": false,
+  "engine_kwargs": {
+    "max_model_len": 8192,
+    "max_gen_toks": 512
+  },
+  "completed_at": "2026-05-05T10:26:38.509513Z"
+}

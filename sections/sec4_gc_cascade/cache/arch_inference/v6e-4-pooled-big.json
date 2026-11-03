@@ -1,0 +1,155 @@
+{
+  "device_kind": "TPU v6 lite",
+  "num_devices": 4,
+  "batch_per_device": 8,
+  "warmup": 3,
+  "iters": 10,
+  "smoke": false,
+  "gate_arch": "mb-base",
+  "archs": [
+    {
+      "arch": "pooled_transformer",
+      "params": 25890048,
+      "deployment_ctx": 8192,
+      "windows_per_doc": 1.0,
+      "headline_ctx": 8192,
+      "effective_docs_per_sec_per_chip": 4020.05,
+      "vs_gate": 182.07,
+      "gate": "PASS",
+      "cells": [
+        {
+          "ctx": 1024,
+          "backend": "vanilla",
+          "total_batch": 32,
+          "params": 25890048,
+          "ms_per_forward": 1.72,
+          "seqs_per_sec": 18571.3,
+          "seqs_per_sec_per_chip": 4642.81
+        },
+        {
+          "ctx": 2048,
+          "backend": "vanilla",
+          "total_batch": 32,
+          "params": 25898240,
+          "ms_per_forward": 1.76,
+          "seqs_per_sec": 18172.8,
+          "seqs_per_sec_per_chip": 4543.21
+        },
+        {
+          "ctx": 4096,
+          "backend": "vanilla",
+          "total_batch": 32,
+          "params": 25914624,
+          "ms_per_forward": 1.86,
+          "seqs_per_sec": 17214.9,
+          "seqs_per_sec_per_chip": 4303.72
+        },
+        {
+          "ctx": 8192,
+          "backend": "splash",
+          "total_batch": 32,
+          "params": 25947392,
+          "ms_per_forward": 1.99,
+          "seqs_per_sec": 16080.2,
+          "seqs_per_sec_per_chip": 4020.05
+        }
+      ]
+    },
+    {
+      "arch": "pooled_big",
+      "params": 62729088,
+      "deployment_ctx": 8192,
+      "windows_per_doc": 1.0,
+      "headline_ctx": 8192,
+      "effective_docs_per_sec_per_chip": 3441.45,
+      "vs_gate": 155.86,
+      "gate": "PASS",
+      "cells": [
+        {
+          "ctx": 1024,
+          "backend": "vanilla",
+          "total_batch": 32,
+          "params": 62729088,
+          "ms_per_forward": 1.96,
+          "seqs_per_sec": 16290.8,
+          "seqs_per_sec_per_chip": 4072.71
+        },
+        {
+          "ctx": 2048,
+          "backend": "vanilla",
+          "total_batch": 32,
+          "params": 62741376,
+          "ms_per_forward": 1.99,
+          "seqs_per_sec": 16045.2,
+          "seqs_per_sec_per_chip": 4011.29
+        },
+        {
+          "ctx": 4096,
+          "backend": "vanilla",
+          "total_batch": 32,
+          "params": 62765952,
+          "ms_per_forward": 2.17,
+          "seqs_per_sec": 14741.1,
+          "seqs_per_sec_per_chip": 3685.28
+        },
+        {
+          "ctx": 8192,
+          "backend": "splash",
+          "total_batch": 32,
+          "params": 62815104,
+          "ms_per_forward": 2.32,
+          "seqs_per_sec": 13765.8,
+          "seqs_per_sec_per_chip": 3441.45
+        }
+      ]
+    },
+    {
+      "arch": "mb-base",
+      "params": 149606400,
+      "deployment_ctx": 8192,
+      "windows_per_doc": 1.0,
+      "headline_ctx": 8192,
+      "effective_docs_per_sec_per_chip": 22.08,
+      "vs_gate": 1.0,
+      "gate": "GATE",
+      "cells": [
+        {
+          "ctx": 1024,
+          "backend": "vanilla",
+          "total_batch": 32,
+          "params": 149606400,
+          "ms_per_forward": 36.51,
+          "seqs_per_sec": 876.6,
+          "seqs_per_sec_per_chip": 219.14
+        },
+        {
+          "ctx": 2048,
+          "backend": "vanilla",
+          "total_batch": 32,
+          "params": 149606400,
+          "ms_per_forward": 83.64,
+          "seqs_per_sec": 382.6,
+          "seqs_per_sec_per_chip": 95.65
+        },
+        {
+          "ctx": 4096,
+          "backend": "vanilla",
+          "total_batch": 32,
+          "params": 149606400,
+          "ms_per_forward": 265.94,
+          "seqs_per_sec": 120.3,
+          "seqs_per_sec_per_chip": 30.08
+        },
+        {
+          "ctx": 8192,
+          "backend": "splash",
+          "total_batch": 32,
+          "params": 149606400,
+          "ms_per_forward": 362.28,
+          "seqs_per_sec": 88.3,
+          "seqs_per_sec_per_chip": 22.08
+        }
+      ]
+    }
+  ]
+}

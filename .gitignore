@@ -8,3 +8,5 @@ dist/
 build/
 *.egg-info/
 .cache/
+/out/
+.DS_Store

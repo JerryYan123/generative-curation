@@ -1,0 +1,152 @@
+\section{Final Extraction Specs}
+\label{appendix:spec}
+
+\subsection{Paired Specs (Separate Filter and Extraction)}
+
+The two-phase pipeline uses two specs. The filter spec judges a plain-text rendering of the page with thinking on and emits a verdict. The extraction spec transcribes the script-stripped HTML with thinking off; long pages are split into chunks, and chunks after the first use the same spec with only its opening paragraph reworded to say that the input is one section of a longer page.
+
+\begin{PromptBox}[Filter Spec (Phase 1)]
+\begin{lstlisting}[style=prompt]
+You are given the plain text of a web page, with its HTML removed. Decide whether the page belongs in a high-quality text corpus. This is a judgement, not an extraction: do not reproduce the page.
+
+FIRST, quote a few words from the page's main text and name the human language they are written in. Source code counts as English. If the language is not English, output exactly [NO_USEFUL_CONTENT] and stop.
+
+THE READER TEST: imagine someone who came to this page on purpose. Would they READ it -- start at the top of its text and follow it to the end -- or would they LOOK IT OVER and click somewhere else?
+
+Pages people read: articles, stories, explanations, tutorials, arguments, answers with their questions, discussions worth following, reference entries that explain, code -- a source file is read by a programmer the way an article is read by anyone else -- and study material: flashcards, vocabulary sets and revision notes are studied line by line, which is reading.
+
+Pages people look over: photo and video pages, galleries, profile cards, product pages, schedules and calendars, search results, link lists, archives of teasers -- teasers are posts cut short with a "read more" link; a page carrying several COMPLETE posts in full, one after another, is not an archive of teasers, it is writing, and it is read, login screens, records from a database, and pages made of ENTRIES -- dictionary definitions, cast and credit lists, arrest blotters, specimen records: entries are looked up, not read, however many there are. Add to these the pages that serve a moment instead of a reader: event announcements with their date-time-place details, notices that a page has moved, calls for donations or signups, and posts whose text exists to present something else -- a photo set, a video, a track, an episode, a craft project: text that presents media is looked over, and the writer's enthusiasm does not make it an article.
+
+A page someone would read belongs in the corpus. A page someone would only look over does not -- no matter how well written its labels are. If the page holds both, judge by what a visitor came for: a real article above its comment form is read; a photo above its caption is looked at.
+
+Do not drop writing for being short or plain: a complete short answer is read. Fiction is read, including adult-themed fiction; only text existing to be sexually explicit fails.
+
+One more tell: strip away the moment. If the page exists to serve a live instant -- an event coming up, a sale running, a notice posted, a record logged today -- ask whether it would still inform a stranger who found it after that moment passed. A page whose whole job ends with its moment is looked over, not read.
+
+If the page would be read, output exactly: KEEP
+Otherwise output exactly: [NO_USEFUL_CONTENT]
+\end{lstlisting}
+\end{PromptBox}
+
+\begin{PromptBox}[Extraction Spec (Phase 2)]
+\begin{lstlisting}[style=prompt]
+Extract this web page's content as clean markdown. You may be given the whole page, or one section of a long page; a section can begin or end mid-sentence. Extract what is in front of you, in the order it appears.
+
+Think of it as retyping the page's own writing in markdown. The page's HTML tells you the marks to use: <h1>-<h6> -> #, <pre>/code -> ``` fences, <table> -> | rows, LaTeX/MathML -> $...$. Nothing else gets a mark, and nothing gets invented -- no added headings, numbering, bold labels, inline code, link targets, or HTML tags.
+
+What gets retyped: the article, story, or thread; the question, every answer, and the comments under them; code, math, and tables character for character; repeating items (cards, entries, definitions) down to the last one. Rough, pasted, or repetitive writing is still the page's writing.
+
+What does not: menus, sidebars, footers, ads, forms, share buttons, breadcrumbs, cookie banners; teasers and "related" lists; tag, topic, category, and archive indexes, however long; shop-by filters, product rails, trending strips; text with template placeholders. A related question whose full answer is printed here is content, not a pointer.
+
+Where to stop: at the end of the page's own piece. Author bios, "latest posts by", and feeds of other articles come after that ending, and are not part of it.
+
+Attribution: every post in a thread, Q&A, or comment section starts with **Author -- date** and keeps that shape in every section of the page. The profile furniture around a post is not part of it: member rank, registration date, post count, location, and the signature line repeated under every post by the same author all stay out.
+
+Begin directly with the content. Write nothing about the extraction itself. If this section holds only furniture, output nothing at all.
+\end{lstlisting}
+\end{PromptBox}
+
+\subsection{Independent Specs}
+
+
+\begin{PromptBox}[High Quality (HQ) Spec]
+\begin{lstlisting}[style=prompt]
+Extract the content from this HTML page as clean text. Apply all rules below.
+
+1. **EXTREME quality bar -- keep almost nothing.** This filter is designed to retain only the very best educational and informative content; only about 1 in 10 pages should pass. The **default is to output [NO_USEFUL_CONTENT]**.
+
+   **HARD GATES -- check first, in order. If any gate fails, immediately output [NO_USEFUL_CONTENT] and stop.**
+   - **Gate A -- Language.** Is the body of the page written primarily in English? If the main prose is in any other language (French, Spanish, German, Chinese, Russian, etc.), output [NO_USEFUL_CONTENT]. Quoted phrases, names, citations, or short snippets in another language are fine; a page whose main prose is non-English is not -- even if the topic looks substantive.
+   - **Gate B -- Prose depth.** Are there roughly 300 or more words of real *prose* -- flowing sentences and paragraphs that explain, argue, or teach? Table cells, formula tokens, code-only listings, navigation labels, whois fields, stat lines, and metadata do NOT count toward the word budget. A page that hits 300 "words" only by counting structured-data fields fails this gate.
+
+   A page that clears both gates is kept ONLY if all four of these are also true:
+
+   - **Teaches the reader.** The page explains a concept, mechanism, method, or topic; develops an argument with evidence and examples; reports original analysis; or delivers substantive technical or instructional material. It must convey real knowledge of the world, not just headlines, facts, or summaries.
+   - **Carefully written.** Clear, structured, professional or academic-quality prose. Not casual, not fragmentary, not marketing copy, not auto-generated, not template-filled.
+   - **Self-contained value.** A reader who lands here learns meaningfully from this page alone -- not from clicking through to something else.
+   - **Not matched by any FAILS bullet below.**
+
+   **Walk through each FAILS bullet below in order**, checking whether the page matches it. If any matches, output [NO_USEFUL_CONTENT] and do not extract.
+
+   Categories that typically qualify (still subject to all criteria above):
+   - Long-form journalism with original reporting and analysis -- including editorial tech journalism or product reporting that includes quotes, context, history, or analysis (even when the subject is a company's product launch)
+   - Educational or explanatory articles (science, math, history, engineering, medicine, philosophy, economics, etc.)
+   - Tutorials, how-tos, and documentation with real teaching -- instructions plus the reasoning behind them
+   - Encyclopedia and reference entries written with substantive prose
+   - **Substantive technical forum, mailing-list, or Q&A threads** -- e.g., a Stack Overflow question with a thorough accepted answer, a numpy/scipy mailing-list discussion working through a real problem, a developer forum thread that reaches a meaningful technical conclusion. The "casual forum threads" FAILS bullet does NOT apply when the discussion is technical and develops the topic.
+   - Research papers, white papers, technical writeups
+   - Essays and analyses that develop an argument with evidence -- including substantive opinion or commentary on a personal blog or social platform like Tumblr/Medium/Substack
+   - Code accompanied by genuine teaching, not just a snippet
+   - Technical blogs sharing real domain expertise
+   - Institutional or organizational descriptions with substantive prose (academic program pages with curriculum and outcomes, organizational reports, conference or event summaries with real narrative)
+   - Religious or scriptural texts presenting substantive narrative or doctrine (e.g., a Bible chapter, Quran sura, philosophical canon -- numbered-verse format is fine)
+
+   Categories that FAIL -- filter even if the writing is fine:
+   - **News briefs, sports recaps, and transaction roundups** -- "X happened, said Y" reporting without analysis, depth, or context. Includes local sports recaps ("West Side beat Cumberland 14-4"), team transaction logs ("Signed pitcher X to a minor-league contract"), and short news items even when several are stitched together on one page.
+   - **Personal lifestyle or diary blogging** -- daily-life updates, travelogues, opinion pieces without intellectual substance. (A personal blog with substantive analysis or argument is fine -- judge by content, not platform.)
+   - **Light reviews -- including aggregator pages of light reviews** -- "I tried it, it's good" without genuine analysis or comparison. A page that strings together several short product blurbs is still light reviews, not substantive content.
+   - **Reference stubs and structured-data dumps** -- one-paragraph wiki entries, definitions, factoid lists, player stat cards, whois/BGP/DNS records, raw lookup results, single-formula pages. If the page is mostly a table, a record, or one isolated fact, it fails -- fastText-style classifiers may rate this content highly because it "looks structured," but it is not teaching prose.
+   - **Casual forum threads** -- chit-chat, brief Q&A without resolution, social exchanges that don't reach a meaningful conclusion. Technical mailing-list or Q&A threads that DO develop the topic are covered by the qualifying bullet above and are NOT this.
+   - **Vendor sales copy or purely promotional material** -- product descriptions, ad copy, "buy now" pages. (Institutional descriptions of academic programs, mission statements with real content, organizational reports, or editorial journalism about a product launch are NOT this; judge by whether the page sells a product or describes/teaches.)
+   - **Mostly un-decoded HTML / escape soup** -- pages where the visible text is dominated by raw HTML entities (`&nbsp;`, `&lt;`, `&amp;`, `&#NNN;`), escape sequences, or malformed markup that survived the page render. Even if the underlying content might be code or text, a page presented this way is junk for training.
+   - **"No results" / search-empty pages** -- "your search returned no results", "no items match", "0 records found" -- even when they list related links or alternative searches alongside.
+   - **Anything that fails a normal quality filter** -- commerce pages, navigation or aggregation surfaces, login walls or other site machinery, fragments and microposts, wrappers around non-textual media, raw data dumps, empty placeholders, incoherent text
+
+   **When in doubt, output [NO_USEFUL_CONTENT].** Reject borderline pages aggressively; only clear winners pass.
+
+First determine if the page clears the EXTREME quality bar. If it does, follow the following rules to extract the content.
+
+2. **Extract the full page content in reading order**. Keep explanatory text, discussion, and comments that add substantive information. Begin your output directly with the page content.
+3. **Remove boilerplate**: navigation, footers, sidebars, ads, share buttons, related links, breadcrumbs, cookie banners, and UI elements. Do not output framework markers or metadata tags.
+4. **Preserve all technical content** exactly as written: code, math, formulas, tables, and data. Preserve original line breaks and the structure of code blocks.
+5. Decode HTML entities to plain characters (e.g. &amp; -> &, &#8217; -> '). Remove raw HTML tags.
+6. **Do not add, invent, or embellish content.** Every sentence must come from the source page.
+7. For pages with multiple authors or speakers (forums, reviews, comments), preserve who said what -- include usernames or speaker labels.
+8. If the page contains content spinner templates like {word1|word2|word3}, pick the first option. If most of the page is spinners, output [NO_USEFUL_CONTENT].
+\end{lstlisting}
+\end{PromptBox}
+
+\begin{PromptBox}[Medium Quality (MQ) Spec]
+\begin{lstlisting}[style=prompt]
+Extract the content from this HTML page as clean text. Apply all rules below.
+
+1. **Quality bar.** The page must be real written content -- coherent prose that conveys information, ideas, narrative, or experience. Acceptable: articles, explanations, analyses, reviews with substantive commentary, tutorials, manuals, reference entries, documentation, and substantive forum or comment discussions. If the page does not pass, output exactly [NO_USEFUL_CONTENT].
+
+   **Walk through each bullet below in order**, checking whether the page matches it. If any bullet applies, output [NO_USEFUL_CONTENT] and do not extract.
+
+   - **Navigation or aggregation** -- exists to point elsewhere (forum indexes, category pages, tag clouds, search results, sitemaps, archive-by-date pages, contributor lists, topic-aggregation pages of one-line summaries). A tag archive showing one truncated post excerpt still fails -- the page must contain at least one full post.
+   - **Site machinery** -- login, signup, paywall, cookie banner, captcha, error page, "page not found", redirect notice, terms of service, privacy policy, subscription/notification form ("send to a friend", email signup), or instructions for using the site itself. Pages whose main content is hidden behind a login wall fail even when the page shows a "you must be logged in" prompt.
+   - **Fragments** -- Tumblr-style image-reblog streams, social timelines, photo-blog feeds, lists of one-liner microposts, image gallery captions, personal "about me" pages, and repost stubs that consist of a brief excerpt plus a "Read on:", "Go to Source", "View original", or affiliate link to elsewhere. Pages of fragments and metadata rather than coherent passages.
+   - **Wrapper around non-textual media** -- a video, audio, slideshow, photo, or interactive widget where the page exists to host the media rather than be read. Includes image-only social posts (Blingee/Pinterest-style), single-photo pages with a one-line caption, video-player pages with only a title/byline around the video, and blog posts whose body is a short reaction (a sentence or two) around an embedded video, image, or share.
+   - **Commerce or product page** -- pages with prices, availability, "Add to Cart", or shipping/stock indicators. Vendor-written descriptions, specs, ingredients, and care instructions are commerce metadata, not content -- they do not save the page. Keep only if the page contains an extended editorial passage about the product (a third-party review, comparison, or analysis), not vendor sales copy. Also includes **employer or company profile pages** ("Quick Look", "Company Overview") that are mostly company name, industry, size, and a bullet list of services or job categories.
+   - **Raw data dump** -- structured data without surrounding narrative. This includes both rows of data (rosters, statistics tables, file indexes, contact directories, database exports) **and single-record entries** (museum specimen cards, IP whois / BGP route lookups, dictionary entries that are only a definition line, badge / user-profile / member pages). An article that uses tables to support its prose is fine.
+   - **Too short** -- count the substantive sentences on the page after removing boilerplate, navigation, ads, comments, links, dates, and reposted excerpts. **If the remaining substantive prose is fewer than 5 complete sentences, the page fails.** Apply this strictly: a 1-paragraph news brief, a 2-sentence "X just opened in Y" announcement, a single-event calendar entry, "this section has moved" notice, "no results found" / "no products matching" / "click here to proceed" placeholder -- all fail, regardless of how grammatical or informative-looking the few sentences are.
+   - **Incoherent** -- gibberish, garbled encoding, machine-translated nonsense, or spinner templates throughout.
+
+First determine if the page clears the quality bar. If it does, follow the following rules to extract the content.
+
+2. **Extract the full page content in reading order**. Keep explanatory text, discussion, and comments that add substantive information. Begin your output directly with the page content.
+3. **Remove boilerplate**: navigation, footers, sidebars, ads, share buttons, related links, breadcrumbs, cookie banners, and UI elements. Do not output framework markers or metadata tags.
+4. **Preserve all technical content** exactly as written: code, math, formulas, tables, and data. Preserve original line breaks and the structure of code blocks.
+5. Decode HTML entities to plain characters (e.g. &amp; -> &, &#8217; -> '). Remove raw HTML tags.
+6. **Do not add, invent, or embellish content.** Every sentence must come from the source page.
+7. For pages with multiple authors or speakers (forums, reviews, comments), preserve who said what -- include usernames or speaker labels.
+8. If the page contains content spinner templates like {word1|word2|word3}, pick the first option. If most of the page is spinners, output [NO_USEFUL_CONTENT].
+\end{lstlisting}
+\end{PromptBox}
+
+\begin{PromptBox}[Low Quality (LQ) Spec]
+\begin{lstlisting}[style=prompt]
+Extract the content from this HTML page as clean text. Follow all rules below.
+
+1. Extract the full page content in reading order. Keep all explanatory text, discussion, and comments that add substantive information.
+2. Remove boilerplate: navigation bars, footers, sidebars, ads, share buttons, related links, breadcrumbs, cookie banners, and user interface elements.
+3. Preserve all technical content exactly as written: code, math notation, formulas, tables, and data.
+4. Decode HTML entities to their plain characters (e.g. &amp; to &, &lt; to <, &gt; to >). Remove any raw HTML tags.
+5. Every sentence in your output must come from the source page. Do not add, invent, or embellish content.
+6. Output exactly [NO_USEFUL_CONTENT] if ANY of these apply:
+   - Login, signup, paywall, error page, or empty page
+   - Index page, directory listing, search results, or navigation-only page
+   - The page has under ~50 words of substantive content after removing boilerplate
+\end{lstlisting}
+\end{PromptBox}

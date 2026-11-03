@@ -1,0 +1,983 @@
+{
+  "version": "v3",
+  "cache_path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1",
+  "cluster_view": 24,
+  "bucket_edges": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "split": "train",
+  "buckets": [
+    {
+      "cluster_id": 0,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=0/quality=0/sub=0/train",
+      "total_elements": 16751,
+      "total_tokens": 1634726,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 0,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=0/quality=1/sub=0/train",
+      "total_elements": 120940,
+      "total_tokens": 32911144,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 0,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=0/quality=2/sub=0/train",
+      "total_elements": 225514,
+      "total_tokens": 266389830,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 0,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=0/quality=3/sub=0/train",
+      "total_elements": 6361,
+      "total_tokens": 9407974,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 1,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=1/quality=0/sub=0/train",
+      "total_elements": 53203,
+      "total_tokens": 4888076,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 1,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=1/quality=1/sub=0/train",
+      "total_elements": 429600,
+      "total_tokens": 75143839,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 1,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=1/quality=2/sub=0/train",
+      "total_elements": 691634,
+      "total_tokens": 377756583,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 1,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=1/quality=3/sub=0/train",
+      "total_elements": 195925,
+      "total_tokens": 178337519,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 1,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=1/quality=4/sub=0/train",
+      "total_elements": 114,
+      "total_tokens": 68505,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 2,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=2/quality=0/sub=0/train",
+      "total_elements": 16502,
+      "total_tokens": 1517426,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 2,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=2/quality=1/sub=0/train",
+      "total_elements": 225878,
+      "total_tokens": 42953605,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 2,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=2/quality=2/sub=0/train",
+      "total_elements": 473350,
+      "total_tokens": 308326138,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 2,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=2/quality=3/sub=0/train",
+      "total_elements": 70784,
+      "total_tokens": 67331199,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 2,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=2/quality=4/sub=0/train",
+      "total_elements": 435,
+      "total_tokens": 260977,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 3,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=3/quality=0/sub=0/train",
+      "total_elements": 5668,
+      "total_tokens": 490306,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 3,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=3/quality=1/sub=0/train",
+      "total_elements": 120090,
+      "total_tokens": 19296407,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 3,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=3/quality=2/sub=0/train",
+      "total_elements": 853576,
+      "total_tokens": 501504324,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 3,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=3/quality=3/sub=0/train",
+      "total_elements": 564441,
+      "total_tokens": 620974964,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 3,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=3/quality=4/sub=0/train",
+      "total_elements": 505,
+      "total_tokens": 335678,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 4,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=4/quality=0/sub=0/train",
+      "total_elements": 47863,
+      "total_tokens": 4352365,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 4,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=4/quality=1/sub=0/train",
+      "total_elements": 546890,
+      "total_tokens": 109552374,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 4,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=4/quality=2/sub=0/train",
+      "total_elements": 1710473,
+      "total_tokens": 1209026769,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 4,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=4/quality=3/sub=0/train",
+      "total_elements": 280636,
+      "total_tokens": 256637919,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 4,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=4/quality=4/sub=0/train",
+      "total_elements": 187,
+      "total_tokens": 109790,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 5,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=5/quality=0/sub=0/train",
+      "total_elements": 18751,
+      "total_tokens": 1768963,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 5,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=5/quality=1/sub=0/train",
+      "total_elements": 236523,
+      "total_tokens": 45192345,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 5,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=5/quality=2/sub=0/train",
+      "total_elements": 664883,
+      "total_tokens": 461033749,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 5,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=5/quality=3/sub=0/train",
+      "total_elements": 90079,
+      "total_tokens": 83582192,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 5,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=5/quality=4/sub=0/train",
+      "total_elements": 113,
+      "total_tokens": 178223,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 6,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=6/quality=0/sub=0/train",
+      "total_elements": 77499,
+      "total_tokens": 7139731,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 6,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=6/quality=1/sub=0/train",
+      "total_elements": 760928,
+      "total_tokens": 138154606,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 6,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=6/quality=2/sub=0/train",
+      "total_elements": 2146698,
+      "total_tokens": 1545095466,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 6,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=6/quality=3/sub=0/train",
+      "total_elements": 486912,
+      "total_tokens": 476084864,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 6,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=6/quality=4/sub=0/train",
+      "total_elements": 55,
+      "total_tokens": 25287,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 7,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=7/quality=0/sub=0/train",
+      "total_elements": 74291,
+      "total_tokens": 7121393,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 7,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=7/quality=1/sub=0/train",
+      "total_elements": 542268,
+      "total_tokens": 129018227,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 7,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=7/quality=2/sub=0/train",
+      "total_elements": 1120128,
+      "total_tokens": 916219322,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 7,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=7/quality=3/sub=0/train",
+      "total_elements": 80904,
+      "total_tokens": 74581156,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 7,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=7/quality=4/sub=0/train",
+      "total_elements": 9,
+      "total_tokens": 4683,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 8,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=8/quality=0/sub=0/train",
+      "total_elements": 54127,
+      "total_tokens": 4947302,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 8,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=8/quality=1/sub=0/train",
+      "total_elements": 583943,
+      "total_tokens": 98070581,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 8,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=8/quality=2/sub=0/train",
+      "total_elements": 763134,
+      "total_tokens": 431376293,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 8,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=8/quality=3/sub=0/train",
+      "total_elements": 50467,
+      "total_tokens": 39925665,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 8,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=8/quality=4/sub=0/train",
+      "total_elements": 5,
+      "total_tokens": 2497,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 9,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=9/quality=0/sub=0/train",
+      "total_elements": 57865,
+      "total_tokens": 5350708,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 9,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=9/quality=1/sub=0/train",
+      "total_elements": 604037,
+      "total_tokens": 161017681,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 9,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=9/quality=2/sub=0/train",
+      "total_elements": 2146330,
+      "total_tokens": 1668121500,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 9,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=9/quality=3/sub=0/train",
+      "total_elements": 606885,
+      "total_tokens": 574772696,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 9,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=9/quality=4/sub=0/train",
+      "total_elements": 592,
+      "total_tokens": 362735,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 10,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=10/quality=0/sub=0/train",
+      "total_elements": 30959,
+      "total_tokens": 2757950,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 10,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=10/quality=1/sub=0/train",
+      "total_elements": 363163,
+      "total_tokens": 59923599,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 10,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=10/quality=2/sub=0/train",
+      "total_elements": 1092073,
+      "total_tokens": 680784107,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 10,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=10/quality=3/sub=0/train",
+      "total_elements": 173542,
+      "total_tokens": 146349843,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 10,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=10/quality=4/sub=0/train",
+      "total_elements": 21,
+      "total_tokens": 9391,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 11,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=11/quality=0/sub=0/train",
+      "total_elements": 39705,
+      "total_tokens": 3776345,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 11,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=11/quality=1/sub=0/train",
+      "total_elements": 332641,
+      "total_tokens": 74921398,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 11,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=11/quality=2/sub=0/train",
+      "total_elements": 706523,
+      "total_tokens": 650278767,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 11,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=11/quality=3/sub=0/train",
+      "total_elements": 49020,
+      "total_tokens": 57018803,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 11,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=11/quality=4/sub=0/train",
+      "total_elements": 3,
+      "total_tokens": 6325,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 12,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=12/quality=0/sub=0/train",
+      "total_elements": 27308,
+      "total_tokens": 2535878,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 12,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=12/quality=1/sub=0/train",
+      "total_elements": 357482,
+      "total_tokens": 70639611,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 12,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=12/quality=2/sub=0/train",
+      "total_elements": 1563246,
+      "total_tokens": 1221051917,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 12,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=12/quality=3/sub=0/train",
+      "total_elements": 722709,
+      "total_tokens": 844645411,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 12,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=12/quality=4/sub=0/train",
+      "total_elements": 11573,
+      "total_tokens": 10198269,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 13,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=13/quality=0/sub=0/train",
+      "total_elements": 4953,
+      "total_tokens": 427495,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 13,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=13/quality=1/sub=0/train",
+      "total_elements": 79492,
+      "total_tokens": 11205649,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 13,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=13/quality=2/sub=0/train",
+      "total_elements": 324814,
+      "total_tokens": 270670936,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 13,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=13/quality=3/sub=0/train",
+      "total_elements": 278542,
+      "total_tokens": 417551904,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 13,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=13/quality=4/sub=0/train",
+      "total_elements": 126,
+      "total_tokens": 94094,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 14,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=14/quality=0/sub=0/train",
+      "total_elements": 84767,
+      "total_tokens": 7746622,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 14,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=14/quality=1/sub=0/train",
+      "total_elements": 961350,
+      "total_tokens": 170927220,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 14,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=14/quality=2/sub=0/train",
+      "total_elements": 1795000,
+      "total_tokens": 1171696311,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 14,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=14/quality=3/sub=0/train",
+      "total_elements": 142366,
+      "total_tokens": 120077646,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 14,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=14/quality=4/sub=0/train",
+      "total_elements": 15,
+      "total_tokens": 8474,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 15,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=15/quality=0/sub=0/train",
+      "total_elements": 8553,
+      "total_tokens": 749920,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 15,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=15/quality=1/sub=0/train",
+      "total_elements": 153456,
+      "total_tokens": 22704831,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 15,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=15/quality=2/sub=0/train",
+      "total_elements": 599581,
+      "total_tokens": 331406232,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 15,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=15/quality=3/sub=0/train",
+      "total_elements": 268407,
+      "total_tokens": 237209153,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 15,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=15/quality=4/sub=0/train",
+      "total_elements": 542,
+      "total_tokens": 534119,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 16,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=16/quality=0/sub=0/train",
+      "total_elements": 22081,
+      "total_tokens": 1941653,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 16,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=16/quality=1/sub=0/train",
+      "total_elements": 223477,
+      "total_tokens": 40897218,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 16,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=16/quality=2/sub=0/train",
+      "total_elements": 816647,
+      "total_tokens": 843406551,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 16,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=16/quality=3/sub=0/train",
+      "total_elements": 199836,
+      "total_tokens": 302878100,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 16,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=16/quality=4/sub=0/train",
+      "total_elements": 94,
+      "total_tokens": 68564,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 17,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=17/quality=0/sub=0/train",
+      "total_elements": 10829,
+      "total_tokens": 929822,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 17,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=17/quality=1/sub=0/train",
+      "total_elements": 167399,
+      "total_tokens": 26448560,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 17,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=17/quality=2/sub=0/train",
+      "total_elements": 1250534,
+      "total_tokens": 1011664584,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 17,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=17/quality=3/sub=0/train",
+      "total_elements": 1004740,
+      "total_tokens": 1086724585,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 17,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=17/quality=4/sub=0/train",
+      "total_elements": 424,
+      "total_tokens": 238734,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 18,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=18/quality=0/sub=0/train",
+      "total_elements": 19182,
+      "total_tokens": 1746404,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 18,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=18/quality=1/sub=0/train",
+      "total_elements": 224206,
+      "total_tokens": 43428216,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 18,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=18/quality=2/sub=0/train",
+      "total_elements": 870834,
+      "total_tokens": 887352662,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 18,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=18/quality=3/sub=0/train",
+      "total_elements": 218284,
+      "total_tokens": 358091818,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 18,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=18/quality=4/sub=0/train",
+      "total_elements": 31,
+      "total_tokens": 16898,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 19,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=19/quality=0/sub=0/train",
+      "total_elements": 6455,
+      "total_tokens": 551070,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 19,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=19/quality=1/sub=0/train",
+      "total_elements": 113567,
+      "total_tokens": 16434941,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 19,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=19/quality=2/sub=0/train",
+      "total_elements": 620320,
+      "total_tokens": 420439274,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 19,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=19/quality=3/sub=0/train",
+      "total_elements": 703470,
+      "total_tokens": 882593135,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 19,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=19/quality=4/sub=0/train",
+      "total_elements": 26712,
+      "total_tokens": 29913180,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 20,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=20/quality=0/sub=0/train",
+      "total_elements": 44047,
+      "total_tokens": 4082421,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 20,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=20/quality=1/sub=0/train",
+      "total_elements": 398943,
+      "total_tokens": 87541657,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 20,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=20/quality=2/sub=0/train",
+      "total_elements": 801189,
+      "total_tokens": 595413022,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 20,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=20/quality=3/sub=0/train",
+      "total_elements": 46506,
+      "total_tokens": 40003884,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 20,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=20/quality=4/sub=0/train",
+      "total_elements": 29,
+      "total_tokens": 20156,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 21,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=21/quality=0/sub=0/train",
+      "total_elements": 57385,
+      "total_tokens": 5287424,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 21,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=21/quality=1/sub=0/train",
+      "total_elements": 606285,
+      "total_tokens": 107709872,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 21,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=21/quality=2/sub=0/train",
+      "total_elements": 2172129,
+      "total_tokens": 1585040958,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 21,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=21/quality=3/sub=0/train",
+      "total_elements": 473226,
+      "total_tokens": 427765007,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 21,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=21/quality=4/sub=0/train",
+      "total_elements": 77,
+      "total_tokens": 39385,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 22,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=22/quality=0/sub=0/train",
+      "total_elements": 24096,
+      "total_tokens": 2203044,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 22,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=22/quality=1/sub=0/train",
+      "total_elements": 283711,
+      "total_tokens": 48941872,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 22,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=22/quality=2/sub=0/train",
+      "total_elements": 792574,
+      "total_tokens": 469853588,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 22,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=22/quality=3/sub=0/train",
+      "total_elements": 279896,
+      "total_tokens": 243328307,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 22,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=22/quality=4/sub=0/train",
+      "total_elements": 184,
+      "total_tokens": 195715,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 23,
+      "quality_bucket": 0,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=23/quality=0/sub=0/train",
+      "total_elements": 21289,
+      "total_tokens": 1902722,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 23,
+      "quality_bucket": 1,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=23/quality=1/sub=0/train",
+      "total_elements": 270760,
+      "total_tokens": 46312669,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 23,
+      "quality_bucket": 2,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=23/quality=2/sub=0/train",
+      "total_elements": 946910,
+      "total_tokens": 696109738,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 23,
+      "quality_bucket": 3,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=23/quality=3/sub=0/train",
+      "total_elements": 144082,
+      "total_tokens": 140373744,
+      "n_shards": 1
+    },
+    {
+      "cluster_id": 23,
+      "quality_bucket": 4,
+      "path": "gs://marin-us-central1/datakit/store/fineweb_cc_10k_gridv1/cluster=23/quality=4/sub=0/train",
+      "total_elements": 13,
+      "total_tokens": 6417,
+      "n_shards": 1
+    }
+  ],
+  "source_names": [
+    "fineweb_cc_10k"
+  ],
+  "tokenizer": "marin-community/marin-tokenizer",
+  "counters": {
+    "datakit_store/records_in": 41859131,
+    "datakit_store/contaminated_dropped": 0,
+    "datakit_store/dedup_noncanonical_dropped": 0,
+    "datakit_store/records_out": 41859131,
+    "datakit_store/tokens_out": 28004162093,
+    "zephyr/stage/stage0-Map → Scatter/item_count": 41859131,
+    "zephyr/stage/stage0-Map → Scatter/bytes_processed": 7702080104,
+    "datakit_store/reduce_rows": 41859131,
+    "datakit_store/reduce_tokens": 28004162093,
+    "zephyr/stage/stage1-Reduce/item_count": 119,
+    "zephyr/stage/stage1-Reduce/bytes_processed": 6664
+  }
+}

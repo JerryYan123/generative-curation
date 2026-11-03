@@ -1,0 +1,17 @@
+{
+  "n_docs": 99996,
+  "a": "clf_text_resiliparse_rs = norm(extract(body_strip_lower_ws(html)))  [as trained]",
+  "b": "clf_text_resiliparse_rs_fromraw = norm(extract(raw_html))  [one-extraction deployment]",
+  "exact_match_rate": 0.6140545621824873,
+  "both_empty": 1283,
+  "only_trained_input_empty": 224,
+  "only_deployment_input_empty": 360,
+  "char_similarity_mean": 0.9231787911465902,
+  "char_similarity_p10": 0.7443095295993084,
+  "char_similarity_p50": 1.0,
+  "frac_similarity_below_0.9": 0.1711932572204269,
+  "frac_similarity_below_0.5": 0.053913871526546656,
+  "len_ratio_b_over_a_mean": 6.366611128764233,
+  "len_ratio_p10": 0.8712413436462888,
+  "len_ratio_p90": 1.0009346502013963
+}

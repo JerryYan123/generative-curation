@@ -1,0 +1,23 @@
+{
+  "model_name": "baseline-qwen3-0.6b-base",
+  "model_path": "Qwen/Qwen3-0.6B-Base",
+  "model_rel_path": "Qwen/Qwen3-0.6B-Base",
+  "region": "europe-west4",
+  "output_path": "gs://marin-eu-west4/eval_baselines/baseline-qwen3-0.6b-base/lm_eval_harness",
+  "evals": [
+    "mmlu_anatomy_gen_5shot",
+    "mmlu_clinical_knowledge_gen_5shot",
+    "mmlu_college_medicine_gen_5shot",
+    "mmlu_medical_genetics_gen_5shot",
+    "mmlu_professional_medicine_gen_5shot",
+    "mmlu_college_biology_gen_5shot",
+    "mmlu_high_school_biology_gen_5shot",
+    "mediqa_qa2019_lite_0shot"
+  ],
+  "apply_chat_template": false,
+  "engine_kwargs": {
+    "max_model_len": 8192,
+    "max_gen_toks": 512
+  },
+  "completed_at": "2026-05-04T11:26:37.882777Z"
+}

@@ -1,0 +1,22 @@
+\section{Converting Generative Curation into a Cascade (GC-Cascade)}
+\label{sec:distillation}
+
+Running Qwen3-8B even in just the single-spec setting would cost $1.78\times10^{26}$ FLOPs on the full Common Crawl.  We distill this into an efficient model cascade that completes it in $5.3\times 10^{21}$ FLOPs, while maintaining our simplicity over existing data curation pipelines.  First, we distill the \emph{extractor} into a rule-based program that reproduces the spec's output on the pages the spec keeps. Then we distill the \emph{filter} into a cascade of classifiers that reproduce the spec's keep/drop decisions.
+
+\textbf{Distillation Data.}  We run the two-spec system (\S\ref{sec:method}) over the 10,364 WARC files of DCLM 400M-1x pool \citep{li2024datacomplm}.  This produces extraction/filtering decisions on $\sim$400 million pages, which we sample to train our models.  We randomly select 200 WARC files, at least one from every crawl snapshot from 2013 to 2022, for evaluation.
+
+\textbf{Distilling the Extractor.} We set aside 12,000 documents: 10k/1k/1k for train/dev/test. We start from Resiliparse~\citep{bevendorff:2018:resiliparse}, a library for HTML-to-text extraction, and use Claude Fable 5 to port its extractor from Cython to Rust. First, we ensure the Rust port outputs identical text to Cython on the training data.  Then we set Fable to optimize the extractor in an agent-driven research loop.  Each cycle, the agent categorizes failures, forms a hypothesis to test, edits the extractor, re-scores the 1,000 dev pages, and benchmarks extraction efficiency.  After 179 cycles, the agent introduced Markdown formatting, comment forum parsing, and a feature-based classifier for deleting HTML blocks, bringing ROUGE-5 F1 agreement with Qwen3-8B from 0.625 to 0.729.
+
+\begin{wrapfigure}{R}{0.52\textwidth}
+  \centering
+  \vspace{-12pt}
+  \includegraphics[width=\linewidth]{img/gc_cascade_f1_vs_throughput_pipeline.pdf}
+  \vspace{-24pt}
+  \caption{Relative Throughput and Agreement of our classifiers versus the full GC-LLM Qwen 8B system.  We build our cascade by taking a Pareto-dominant config from each model family and tuning thresholds so they work together.  Our final cascade achieves an F1 of 0.871 with $921 \times$ the throughput.}
+  \vspace{-8pt}
+  \label{fig:cascade}
+\end{wrapfigure}
+
+\textbf{Distilling the Filter.} We selected five pretrained encoders and three transformers trained from scratch and trained on 1M documents to inform our architecture selection (Appendix~\ref{app:cascade-sweep}). Of these eight models, we selected the two on the Pareto frontier of throughput and accuracy to scale to more data: Ettin-68M~\citep{weller2026seq}, a smaller ModernBERT~\citep{warner-etal-2025-smarter} variant, and a 25.9M-parameter \emph{pooled transformer} trained from scratch that compresses each 64-token window into one vector before attention, scaling down its cost in context length. We also used FastText~\citep{joulin2017bag} for efficient CPU-based classification alongside extraction. We swept the following configurations, plotted in Figure~\ref{fig:cascade}: \textbf{Input representation} (HTML or extracted text) for the selected models; \textbf{Context length} (1k, 2k, 4k, and 8k tokens) for the ModernBERT family; \textbf{Data size} (1M and 10M documents for Ettin-68M and ModernBERT-base; 1M, 10M, and 90M for the pooled transformer); and \textbf{Data diversity} (3.4--6.7M documents drawn from 80, 160, 256, or 640 WARC files) for FastText.
+
+Figure~\ref{fig:cascade} shows the sweep and selected configurations for each family.  The deployed pipeline chains the best configuration of each family and tunes the thresholds jointly.  The final GC Cascade consists of the FastText classifier trained on 640 diverse WARC files for text input, the Pooled Transformer trained on 90M pages with a context length of 8k tokens, and the 68M-parameter Ettin variant of modernBERT with a 2k-token context length.  Although pooled transformer variants Pareto-dominate FastText, we still include it because it runs on CPU, which lets us massively parallelize that segment of the pipeline across devices.  After tuning the thresholds, it reaches 0.871 F1 agreement with our GC-LLM system while achieving $921\times$ the throughput.

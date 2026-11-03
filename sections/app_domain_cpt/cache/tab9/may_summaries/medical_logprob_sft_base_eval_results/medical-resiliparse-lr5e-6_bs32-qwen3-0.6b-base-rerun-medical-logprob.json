@@ -1,0 +1,19 @@
+{
+  "backend": "levanter",
+  "domain": "medical-logprob",
+  "model_name": "medical-resiliparse-lr5e-6_bs32-qwen3-0.6b-base-rerun-medical-logprob",
+  "model_path": "gs://marin-us-east5/checkpoints/medical-sft-base/medical-resiliparse-lr5e-6_bs32-qwen3-0.6b-base-rerun/hf/step-18565",
+  "model_rel_path": "checkpoints/medical-sft-base/medical-resiliparse-lr5e-6_bs32-qwen3-0.6b-base-rerun/hf/step-18565",
+  "region": "us-east5",
+  "output_path": "gs://marin-us-east5/checkpoints/medical-sft-base/medical-resiliparse-lr5e-6_bs32-qwen3-0.6b-base-rerun/hf/step-18565/eval/lm_eval_harness_levanter",
+  "evals": [
+    "mmlu_anatomy_logprob_5shot",
+    "mmlu_clinical_knowledge_logprob_5shot",
+    "mmlu_college_medicine_logprob_5shot",
+    "mmlu_medical_genetics_logprob_5shot",
+    "mmlu_professional_medicine_logprob_5shot",
+    "mmlu_college_biology_logprob_5shot",
+    "mmlu_high_school_biology_logprob_5shot"
+  ],
+  "completed_at": "2026-05-05T06:45:12.284096Z"
+}

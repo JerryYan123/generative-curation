@@ -1,0 +1,107 @@
+{
+  "device_kind": "TPU v6 lite",
+  "num_devices": 4,
+  "batch_per_device": 8,
+  "warmup": 15,
+  "iters": 50,
+  "smoke": false,
+  "gate_arch": "mb-base",
+  "archs": [
+    {
+      "arch": "ettin68",
+      "params": 68408320,
+      "deployment_ctx": 8192,
+      "windows_per_doc": 1.0,
+      "headline_ctx": 8192,
+      "effective_docs_per_sec_per_chip": 36.4,
+      "vs_gate": 1.69,
+      "gate": "PASS",
+      "cells": [
+        {
+          "ctx": 1024,
+          "backend": "vanilla",
+          "total_batch": 32,
+          "params": 68408320,
+          "ms_per_forward": 32.74,
+          "seqs_per_sec": 977.5,
+          "seqs_per_sec_per_chip": 244.37
+        },
+        {
+          "ctx": 2048,
+          "backend": "vanilla",
+          "total_batch": 32,
+          "params": 68408320,
+          "ms_per_forward": 56.53,
+          "seqs_per_sec": 566.1,
+          "seqs_per_sec_per_chip": 141.52
+        },
+        {
+          "ctx": 4096,
+          "backend": "vanilla",
+          "total_batch": 32,
+          "params": 68408320,
+          "ms_per_forward": 165.42,
+          "seqs_per_sec": 193.5,
+          "seqs_per_sec_per_chip": 48.36
+        },
+        {
+          "ctx": 8192,
+          "backend": "splash",
+          "total_batch": 32,
+          "params": 68408320,
+          "ms_per_forward": 219.8,
+          "seqs_per_sec": 145.6,
+          "seqs_per_sec_per_chip": 36.4
+        }
+      ]
+    },
+    {
+      "arch": "mb-base",
+      "params": 149606400,
+      "deployment_ctx": 8192,
+      "windows_per_doc": 1.0,
+      "headline_ctx": 8192,
+      "effective_docs_per_sec_per_chip": 21.6,
+      "vs_gate": 1.0,
+      "gate": "GATE",
+      "cells": [
+        {
+          "ctx": 1024,
+          "backend": "vanilla",
+          "total_batch": 32,
+          "params": 149606400,
+          "ms_per_forward": 44.57,
+          "seqs_per_sec": 717.9,
+          "seqs_per_sec_per_chip": 179.49
+        },
+        {
+          "ctx": 2048,
+          "backend": "vanilla",
+          "total_batch": 32,
+          "params": 149606400,
+          "ms_per_forward": 92.19,
+          "seqs_per_sec": 347.1,
+          "seqs_per_sec_per_chip": 86.78
+        },
+        {
+          "ctx": 4096,
+          "backend": "vanilla",
+          "total_batch": 32,
+          "params": 149606400,
+          "ms_per_forward": 276.49,
+          "seqs_per_sec": 115.7,
+          "seqs_per_sec_per_chip": 28.93
+        },
+        {
+          "ctx": 8192,
+          "backend": "splash",
+          "total_batch": 32,
+          "params": 149606400,
+          "ms_per_forward": 370.42,
+          "seqs_per_sec": 86.4,
+          "seqs_per_sec_per_chip": 21.6
+        }
+      ]
+    }
+  ]
+}

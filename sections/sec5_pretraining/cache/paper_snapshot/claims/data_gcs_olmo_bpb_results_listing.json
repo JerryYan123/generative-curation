@@ -1,0 +1,3314 @@
+[
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256/results.json",
+"size": 9155,
+"md5": "o0wmd15ODIWwrrEoJsAPZA==",
+"timeCreated": "2026-09-08T05:46:26.258Z",
+"updated": "2026-09-08T05:46:26.258Z",
+"generation": "1788846386252473"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1024-L11-B2048/results.json",
+"size": 9149,
+"md5": "tfpWZL/NztSafZ1vLQsN/g==",
+"timeCreated": "2026-09-15T19:35:36.047Z",
+"updated": "2026-09-15T19:35:36.047Z",
+"generation": "1789500936039199"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256/results.json",
+"size": 9160,
+"md5": "3axFNUq9US8B5enAIoXmtQ==",
+"timeCreated": "2026-09-07T21:27:10.928Z",
+"updated": "2026-09-07T21:27:10.928Z",
+"generation": "1788816430920853"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32/results.json",
+"size": 9147,
+"md5": "2fc/ULHQtuEI3bmg07LEpw==",
+"timeCreated": "2026-09-07T21:32:10.993Z",
+"updated": "2026-09-07T21:32:10.993Z",
+"generation": "1788816730987376"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256/results.json",
+"size": 9154,
+"md5": "IoxncFCEp9IuHXv6W50q3w==",
+"timeCreated": "2026-09-09T02:48:47.575Z",
+"updated": "2026-09-09T02:48:47.575Z",
+"generation": "1788922127566988"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1024-L11-B256/results.json",
+"size": 9145,
+"md5": "lvDcYDolB+LxwFvpCLJCug==",
+"timeCreated": "2026-09-07T21:32:50.675Z",
+"updated": "2026-09-07T21:32:50.675Z",
+"generation": "1788816770670086"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256/results.json",
+"size": 9162,
+"md5": "s7M9A4oFPPJK6Hs1YzaOlw==",
+"timeCreated": "2026-09-17T07:30:41.769Z",
+"updated": "2026-09-17T07:30:41.769Z",
+"generation": "1789630241762573"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d3584-L35-B128/results.json",
+"size": 9168,
+"md5": "GBWUd6HRSrzDjtBoPrISLg==",
+"timeCreated": "2026-09-16T01:19:03.157Z",
+"updated": "2026-09-16T01:19:03.157Z",
+"generation": "1789521543138116"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8/results.json",
+"size": 9134,
+"md5": "m9hFrC3BJUqwn9Gch42HBA==",
+"timeCreated": "2026-09-08T06:02:35.990Z",
+"updated": "2026-09-08T06:02:35.990Z",
+"generation": "1788847355982474"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d1024-L11-B8/results.json",
+"size": 9143,
+"md5": "C97ErYw+LLhZa2iv+93FeQ==",
+"timeCreated": "2026-09-08T06:19:26.859Z",
+"updated": "2026-09-08T06:19:26.859Z",
+"generation": "1788848366853115"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16/results.json",
+"size": 9141,
+"md5": "TcUn8/ih63xd2FEOn6P0cw==",
+"timeCreated": "2026-09-08T06:24:40.297Z",
+"updated": "2026-09-08T06:24:40.297Z",
+"generation": "1788848680288591"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1024-L11-B32/results.json",
+"size": 9147,
+"md5": "0vCloMq0dLJwOo2z07+QwQ==",
+"timeCreated": "2026-09-09T02:49:11.930Z",
+"updated": "2026-09-09T02:49:11.930Z",
+"generation": "1788922151923409"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16/results.json",
+"size": 9158,
+"md5": "qYOc+DaCqlNsSkg6P/0OMQ==",
+"timeCreated": "2026-09-09T02:57:50.362Z",
+"updated": "2026-09-09T02:57:50.362Z",
+"generation": "1788922670354641"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8/results.json",
+"size": 9145,
+"md5": "/yAsUD0+gJ0Lie9XrxaepQ==",
+"timeCreated": "2026-09-09T03:11:27.919Z",
+"updated": "2026-09-09T03:11:27.919Z",
+"generation": "1788923487910141"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128/results.json",
+"size": 9131,
+"md5": "0/ffml4tauJ6aAMBscfH1w==",
+"timeCreated": "2026-09-09T03:06:23.297Z",
+"updated": "2026-09-09T03:06:23.297Z",
+"generation": "1788923183287091"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8/results.json",
+"size": 9126,
+"md5": "GfY7f2bWuQCo96ifyZOBnA==",
+"timeCreated": "2026-09-08T06:29:32.172Z",
+"updated": "2026-09-08T06:29:32.172Z",
+"generation": "1788848972166167"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1024-L11-B8/results.json",
+"size": 9135,
+"md5": "mCq+QNsMXIjIPeUkJWn6GQ==",
+"timeCreated": "2026-09-08T06:30:33.221Z",
+"updated": "2026-09-08T06:30:33.221Z",
+"generation": "1788849033214570"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8/results.json",
+"size": 9138,
+"md5": "b5fgljJDgDPEvCB6Wxg2/g==",
+"timeCreated": "2026-09-08T06:36:54.790Z",
+"updated": "2026-09-08T06:36:54.790Z",
+"generation": "1788849414781509"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32/results.json",
+"size": 9153,
+"md5": "nBokX00Y7WioCct6ktWvUw==",
+"timeCreated": "2026-09-08T06:41:11.724Z",
+"updated": "2026-09-08T06:41:11.724Z",
+"generation": "1788849671717687"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1024-L11-B64/results.json",
+"size": 9139,
+"md5": "6wyJhM3LxWRZxNhbAdE4NA==",
+"timeCreated": "2026-09-09T03:15:47.753Z",
+"updated": "2026-09-09T03:15:47.753Z",
+"generation": "1788923747743782"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32/results.json",
+"size": 9152,
+"md5": "I7QBcDiR2gqViyr+wwdxJg==",
+"timeCreated": "2026-09-09T03:16:57.978Z",
+"updated": "2026-09-09T03:16:57.978Z",
+"generation": "1788923817972081"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8/results.json",
+"size": 9152,
+"md5": "or8FFVpQd8i8OAuyW9CAmQ==",
+"timeCreated": "2026-09-09T03:20:55.680Z",
+"updated": "2026-09-09T03:20:55.680Z",
+"generation": "1788924055672669"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256/results.json",
+"size": 9145,
+"md5": "4/BwJbrdENxpsellBhNciQ==",
+"timeCreated": "2026-09-09T03:39:04.098Z",
+"updated": "2026-09-09T03:39:04.098Z",
+"generation": "1788925144088381"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d1024-L11-B8/results.json",
+"size": 9140,
+"md5": "t7Zxl4VtHocCUyxPVZSQ0A==",
+"timeCreated": "2026-09-08T07:33:06.896Z",
+"updated": "2026-09-08T07:33:06.896Z",
+"generation": "1788852786890544"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8/results.json",
+"size": 9142,
+"md5": "PGeaAJI12sSYU2Np0DYuOw==",
+"timeCreated": "2026-09-08T06:45:35.033Z",
+"updated": "2026-09-08T06:45:35.033Z",
+"generation": "1788849935023837"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1024-L11-B16/results.json",
+"size": 9153,
+"md5": "Y0j162rN5eq8y7Nfmse1QA==",
+"timeCreated": "2026-09-08T06:47:01.235Z",
+"updated": "2026-09-08T06:47:01.235Z",
+"generation": "1788850021230067"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8/results.json",
+"size": 9149,
+"md5": "JSFUeNhj2Xnqqo1JwAmrdQ==",
+"timeCreated": "2026-09-08T06:54:18.902Z",
+"updated": "2026-09-08T06:54:18.902Z",
+"generation": "1788850458894347"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64/results.json",
+"size": 9143,
+"md5": "tAndlPa1+jPdnEJgXhObBg==",
+"timeCreated": "2026-09-08T06:56:48.102Z",
+"updated": "2026-09-08T06:56:48.102Z",
+"generation": "1788850608095227"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64/results.json",
+"size": 9148,
+"md5": "vQVjCNy54aCGniiJa7F5EA==",
+"timeCreated": "2026-09-09T03:49:55.566Z",
+"updated": "2026-09-09T03:49:55.566Z",
+"generation": "1788925795557536"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256/results.json",
+"size": 9145,
+"md5": "cejOJIXhxUH47s/Fdi98Pw==",
+"timeCreated": "2026-09-15T22:59:43.272Z",
+"updated": "2026-09-15T22:59:43.272Z",
+"generation": "1789513183265771"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d3584-L35-B32/results.json",
+"size": 9164,
+"md5": "DG6w/0fcy6LvY//Ify1zeg==",
+"timeCreated": "2026-09-07T21:49:25.516Z",
+"updated": "2026-09-07T21:49:25.516Z",
+"generation": "1788817765509846"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1024-L11-B2048/results.json",
+"size": 9170,
+"md5": "0xI/9OyfUH1hAO6nMAXHng==",
+"timeCreated": "2026-09-12T23:42:49.956Z",
+"updated": "2026-09-12T23:42:49.956Z",
+"generation": "1789256569951187"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024/results.json",
+"size": 9177,
+"md5": "zg4rwOb7LS00uwGjaqn+aQ==",
+"timeCreated": "2026-09-17T07:31:22.756Z",
+"updated": "2026-09-17T07:31:22.756Z",
+"generation": "1789630282747507"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256/results.json",
+"size": 9168,
+"md5": "6+kzZdXSFgcH5F7XOeUk7g==",
+"timeCreated": "2026-09-13T02:28:22.498Z",
+"updated": "2026-09-13T02:28:22.498Z",
+"generation": "1789266502495010"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d3584-L35-B128/results.json",
+"size": 9168,
+"md5": "CluUvn/kDVKkcSJlPBy/7w==",
+"timeCreated": "2026-09-13T02:37:32.948Z",
+"updated": "2026-09-13T02:37:32.948Z",
+"generation": "1789267052943051"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128/results.json",
+"size": 9168,
+"md5": "3tg4pt3crM2AoVBrLFurOg==",
+"timeCreated": "2026-09-15T19:51:51.764Z",
+"updated": "2026-09-15T19:51:51.764Z",
+"generation": "1789501911755934"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64/results.json",
+"size": 9153,
+"md5": "TOwK4StjcqLgdjb92VKgkQ==",
+"timeCreated": "2026-09-16T01:49:44.228Z",
+"updated": "2026-09-16T01:49:44.228Z",
+"generation": "1789523384223233"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024/results.json",
+"size": 9157,
+"md5": "6qikWJCA7v9w7Vxcf9BzgA==",
+"timeCreated": "2026-09-12T23:42:18.766Z",
+"updated": "2026-09-12T23:42:18.766Z",
+"generation": "1789256538751411"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256/results.json",
+"size": 9156,
+"md5": "yJI1Q354vbegpR9ro3w/ww==",
+"timeCreated": "2026-11-02T00:50:37.292Z",
+"updated": "2026-11-02T00:50:37.292Z",
+"generation": "1793580637286171"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64/results.json",
+"size": 9161,
+"md5": "31tWUDNRpNhy3hqQmlo3nw==",
+"timeCreated": "2026-09-16T01:49:43.748Z",
+"updated": "2026-09-16T01:49:43.748Z",
+"generation": "1789523383742459"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048/results.json",
+"size": 9143,
+"md5": "YXflIFV9leVzkT5zJcUoyw==",
+"timeCreated": "2026-11-02T00:49:22.990Z",
+"updated": "2026-11-02T00:49:22.990Z",
+"generation": "1793580562982029"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1024-L11-B256/results.json",
+"size": 9149,
+"md5": "8aVGhKJ7uLOutChxkyobIQ==",
+"timeCreated": "2026-09-12T23:42:57.424Z",
+"updated": "2026-09-12T23:42:57.424Z",
+"generation": "1789256577418725"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64/results.json",
+"size": 9153,
+"md5": "x58HVWAJOjU0RFytDDhLfg==",
+"timeCreated": "2026-09-10T18:55:37.869Z",
+"updated": "2026-09-10T18:55:37.869Z",
+"generation": "1789066537861783"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32/results.json",
+"size": 9154,
+"md5": "eHBJ2A+OqOSPMEOljqRq0Q==",
+"timeCreated": "2026-09-17T07:39:34.970Z",
+"updated": "2026-09-17T07:39:34.970Z",
+"generation": "1789630774963427"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512/results.json",
+"size": 9148,
+"md5": "sGbCbIBHH4gYL0lvZYsxow==",
+"timeCreated": "2026-09-12T23:42:48.972Z",
+"updated": "2026-09-12T23:42:48.972Z",
+"generation": "1789256568955238"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256/results.json",
+"size": 9164,
+"md5": "y6sDM3JaunOzpQNvTUJ16A==",
+"timeCreated": "2026-09-16T04:19:48.563Z",
+"updated": "2026-09-16T04:19:48.563Z",
+"generation": "1789532388556202"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048/results.json",
+"size": 9159,
+"md5": "FbK9vLeCNLmN4wis9v2aSQ==",
+"timeCreated": "2026-09-13T02:24:50.566Z",
+"updated": "2026-09-13T02:24:50.566Z",
+"generation": "1789266290560204"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024/results.json",
+"size": 9194,
+"md5": "XMQ/YxO+9wG957T4KX8QXQ==",
+"timeCreated": "2026-09-09T03:51:56.902Z",
+"updated": "2026-09-09T03:51:56.902Z",
+"generation": "1788925916895247"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d3584-L35-B128/results.json",
+"size": 9192,
+"md5": "OChfF8CYIYixATX3r3egjg==",
+"timeCreated": "2026-09-13T02:38:43.267Z",
+"updated": "2026-09-13T02:38:43.267Z",
+"generation": "1789267123260462"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128/results.json",
+"size": 9186,
+"md5": "KWVgHm3Pbya3XLZKPxuefg==",
+"timeCreated": "2026-09-17T07:07:58.705Z",
+"updated": "2026-09-17T07:07:58.705Z",
+"generation": "1789628878696708"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64/results.json",
+"size": 9185,
+"md5": "dLbIXrr9zIFH9z+m0hIPkw==",
+"timeCreated": "2026-09-17T07:44:27.491Z",
+"updated": "2026-09-17T07:44:27.491Z",
+"generation": "1789631067483908"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d3584-L35-B16/results.json",
+"size": 9182,
+"md5": "OOQfZfSYyy/JENKcRtNLWg==",
+"timeCreated": "2026-09-16T04:29:33.402Z",
+"updated": "2026-09-16T04:29:33.402Z",
+"generation": "1789532973396617"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024/results.json",
+"size": 9176,
+"md5": "rpr6xjkuBsaihhQZa0uAoQ==",
+"timeCreated": "2026-09-17T07:38:51.685Z",
+"updated": "2026-09-17T07:38:51.685Z",
+"generation": "1789630731678787"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256/results.json",
+"size": 9177,
+"md5": "mJbxOLNFtdphfD0D8kMYIw==",
+"timeCreated": "2026-11-02T00:50:52.088Z",
+"updated": "2026-11-02T00:50:52.088Z",
+"generation": "1793580652084415"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64/results.json",
+"size": 9178,
+"md5": "fvhZjD0QjvGfieuXLa721g==",
+"timeCreated": "2026-09-17T07:44:23.505Z",
+"updated": "2026-09-17T07:44:23.505Z",
+"generation": "1789631063499054"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048/results.json",
+"size": 9173,
+"md5": "rjCnqnxFgQT9zFwIhErp3g==",
+"timeCreated": "2026-11-02T00:49:51.332Z",
+"updated": "2026-11-02T00:49:51.332Z",
+"generation": "1793580591326072"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1024-L11-B256/results.json",
+"size": 9179,
+"md5": "0PYDFP9Ixt0KxjdkAFlzjg==",
+"timeCreated": "2026-09-15T19:53:27.294Z",
+"updated": "2026-09-15T19:53:27.294Z",
+"generation": "1789502007286289"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64/results.json",
+"size": 9186,
+"md5": "NW3+i07+VAeR/5zSWyd9zQ==",
+"timeCreated": "2026-09-17T07:40:31.359Z",
+"updated": "2026-09-17T07:40:31.359Z",
+"generation": "1789630831351119"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32/results.json",
+"size": 9183,
+"md5": "MUGOsDtHYmeVjBX4A1vQvQ==",
+"timeCreated": "2026-09-17T07:44:36.517Z",
+"updated": "2026-09-17T07:44:36.517Z",
+"generation": "1789631076510487"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512/results.json",
+"size": 9178,
+"md5": "fz1gwxWrEBMzpEWyWW8y+A==",
+"timeCreated": "2026-09-15T19:55:11.272Z",
+"updated": "2026-09-15T19:55:11.272Z",
+"generation": "1789502111264269"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1024-L11-B2048/results.json",
+"size": 9182,
+"md5": "z+MKI2hfLbMrzxwmAhMCAQ==",
+"timeCreated": "2026-09-15T19:55:14.744Z",
+"updated": "2026-09-15T19:55:14.744Z",
+"generation": "1789502114735501"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024/results.json",
+"size": 9188,
+"md5": "Hg7iwpVD49nhyvVzcQqWWQ==",
+"timeCreated": "2026-09-17T07:41:16.577Z",
+"updated": "2026-09-17T07:41:16.577Z",
+"generation": "1789630876572573"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256/results.json",
+"size": 9193,
+"md5": "mZm1IdafOSRnnhwn5gR76w==",
+"timeCreated": "2026-09-17T07:12:01.170Z",
+"updated": "2026-09-17T07:12:01.170Z",
+"generation": "1789629121163652"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1024-L11-B32/results.json",
+"size": 9173,
+"md5": "dTKF7bTyyOGOBcc8ImQpzA==",
+"timeCreated": "2026-10-04T14:47:17.072Z",
+"updated": "2026-10-04T14:47:17.072Z",
+"generation": "1791125237064806"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1024-L11-B64/results.json",
+"size": 9172,
+"md5": "LT+f2l26neM5EEQwVSBNkA==",
+"timeCreated": "2026-10-06T03:22:48.563Z",
+"updated": "2026-10-06T03:22:48.563Z",
+"generation": "1791256968553205"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256/results.json",
+"size": 9162,
+"md5": "PehBrhorBlq3cT+fe1VLjw==",
+"timeCreated": "2026-10-06T00:13:44.576Z",
+"updated": "2026-10-06T00:13:44.576Z",
+"generation": "1791245624561734"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512/results.json",
+"size": 9164,
+"md5": "0/4oqVKC8VI6lrZXHrUneQ==",
+"timeCreated": "2026-10-04T12:15:38.558Z",
+"updated": "2026-10-04T12:15:38.558Z",
+"generation": "1791116138549874"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1024-L11-B2048/results.json",
+"size": 9171,
+"md5": "x2MD5QHCXnMsoLAF4t1o/g==",
+"timeCreated": "2026-10-12T01:54:35.793Z",
+"updated": "2026-10-12T01:54:35.793Z",
+"generation": "1791770075748319"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024/results.json",
+"size": 9178,
+"md5": "s4FtF7Q1aO2WJHemIQn5yQ==",
+"timeCreated": "2026-10-11T18:37:23.979Z",
+"updated": "2026-10-11T18:37:23.979Z",
+"generation": "1791743843972859"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256/results.json",
+"size": 9173,
+"md5": "XTXHg45tCoO2NlJTRKPFXw==",
+"timeCreated": "2026-10-06T15:55:58.596Z",
+"updated": "2026-10-06T15:55:58.596Z",
+"generation": "1791302158586204"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1024-L11-B2048/results.json",
+"size": 9153,
+"md5": "vwPerqiIzI8d8+pqWFzFXw==",
+"timeCreated": "2026-09-24T20:32:49.855Z",
+"updated": "2026-09-24T20:32:49.855Z",
+"generation": "1790281969834219"
+},
+{
+"region": "us-central1",
+"path": "marin-us-central1/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d3584-L35-B128/results.json",
+"size": 9168,
+"md5": "4GQ2CC96mRVxwIAHHbFOKA==",
+"timeCreated": "2026-09-16T04:59:02.504Z",
+"updated": "2026-09-16T04:59:02.504Z",
+"generation": "1789534742496653"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1024-L11-B32/results.json",
+"size": 9143,
+"md5": "KLlG2LcApNlMOqJtO9j0Ig==",
+"timeCreated": "2026-08-28T14:52:52.987Z",
+"updated": "2026-08-28T14:52:52.987Z",
+"generation": "1787928772983694"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16/results.json",
+"size": 9140,
+"md5": "1DELU9V5eES7vQKUlOd7Rw==",
+"timeCreated": "2026-08-28T11:15:10.460Z",
+"updated": "2026-08-28T11:15:10.460Z",
+"generation": "1787915710456159"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8/results.json",
+"size": 9142,
+"md5": "NvXTcn2fafT2p8sXpgX0ZA==",
+"timeCreated": "2026-08-28T22:29:45.156Z",
+"updated": "2026-08-28T22:29:45.156Z",
+"generation": "1787956185150307"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128/results.json",
+"size": 9141,
+"md5": "YdkU2ddFihZvzoG4hI3esg==",
+"timeCreated": "2026-08-28T22:45:21.198Z",
+"updated": "2026-08-28T22:45:21.198Z",
+"generation": "1787957121193516"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1024-L11-B64/results.json",
+"size": 9145,
+"md5": "H7850N6KVD9RBfERCoU3wQ==",
+"timeCreated": "2026-08-28T18:26:55.096Z",
+"updated": "2026-08-28T18:26:55.096Z",
+"generation": "1787941615089561"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8/results.json",
+"size": 9151,
+"md5": "wsGSjgbvUdeYIp7/SZ0i2Q==",
+"timeCreated": "2026-08-29T07:48:34.104Z",
+"updated": "2026-08-29T07:48:34.104Z",
+"generation": "1787989714062118"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256/results.json",
+"size": 9136,
+"md5": "leud5ohATLBXC2iq7hipag==",
+"timeCreated": "2026-08-30T13:21:00.038Z",
+"updated": "2026-08-30T13:21:00.038Z",
+"generation": "1788096060013528"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1024-L11-B16/results.json",
+"size": 9153,
+"md5": "NB6aBQrBBiL2cK9jmXbfIA==",
+"timeCreated": "2026-08-28T11:14:06.615Z",
+"updated": "2026-08-28T11:14:06.615Z",
+"generation": "1787915646611809"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8/results.json",
+"size": 9148,
+"md5": "s0oPAPGp5nTbYn+G7LHd+g==",
+"timeCreated": "2026-08-28T11:14:55.719Z",
+"updated": "2026-08-28T11:14:55.719Z",
+"generation": "1787915695715281"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1024-L11-B32/results.json",
+"size": 9169,
+"md5": "fDgGioyNLbOLAzMbFl7sNw==",
+"timeCreated": "2026-08-28T18:31:15.506Z",
+"updated": "2026-08-28T18:31:15.506Z",
+"generation": "1787941875501009"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16/results.json",
+"size": 9157,
+"md5": "tB9DwSc6Ofp4JtStTu4SCw==",
+"timeCreated": "2026-08-28T18:35:44.463Z",
+"updated": "2026-08-28T18:35:44.463Z",
+"generation": "1787942144458548"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32/results.json",
+"size": 9170,
+"md5": "D8C2BbRaydY+59hOuepWOQ==",
+"timeCreated": "2026-08-28T22:08:33.963Z",
+"updated": "2026-08-28T22:08:33.963Z",
+"generation": "1787954913958675"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8/results.json",
+"size": 9160,
+"md5": "QB8J3AZRxCRuHgTGwgwUWA==",
+"timeCreated": "2026-08-29T14:04:07.261Z",
+"updated": "2026-08-29T14:04:07.261Z",
+"generation": "1788012247254669"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256/results.json",
+"size": 9160,
+"md5": "5NOXw5JPZigc5lNlRKe/dg==",
+"timeCreated": "2026-08-30T13:25:54.385Z",
+"updated": "2026-08-30T13:25:54.385Z",
+"generation": "1788096354376961"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1024-L11-B16/results.json",
+"size": 9164,
+"md5": "jDPtRUtm+z/sMpF+wd+MsQ==",
+"timeCreated": "2026-08-28T11:14:02.690Z",
+"updated": "2026-08-28T11:14:02.690Z",
+"generation": "1787915642685205"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64/results.json",
+"size": 9152,
+"md5": "asuEdUCcueiPrA+/5vBPkQ==",
+"timeCreated": "2026-08-28T14:52:03.451Z",
+"updated": "2026-08-28T14:52:03.451Z",
+"generation": "1787928723447147"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8/results.json",
+"size": 9125,
+"md5": "c9H86/KyvvjaT2G2KopNmw==",
+"timeCreated": "2026-09-10T18:51:02.223Z",
+"updated": "2026-09-10T18:51:02.223Z",
+"generation": "1789066262209350"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d1024-L11-B8/results.json",
+"size": 9139,
+"md5": "O7fQDQjYuMOwZuTh5IIj0Q==",
+"timeCreated": "2026-09-10T18:52:05.929Z",
+"updated": "2026-09-10T18:52:05.929Z",
+"generation": "1789066325921099"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+21-d1536-L16-B1024/results.json",
+"size": 9165,
+"md5": "nqO6Q+rBCnuXopkaXyag3Q==",
+"timeCreated": "2026-11-02T01:44:08.641Z",
+"updated": "2026-11-02T01:44:08.641Z",
+"generation": "1793583848635253"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8/results.json",
+"size": 9135,
+"md5": "X+uCbVPFtUMP5/ECsoJa8A==",
+"timeCreated": "2026-09-10T18:51:01.687Z",
+"updated": "2026-09-10T18:51:01.687Z",
+"generation": "1789066261676318"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32/results.json",
+"size": 9142,
+"md5": "427MdDs9brI3sNGsSSf+7w==",
+"timeCreated": "2026-09-11T17:00:41.683Z",
+"updated": "2026-09-11T17:00:41.683Z",
+"generation": "1789146041674889"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d1024-L11-B8/results.json",
+"size": 9141,
+"md5": "9T76Q1ew50JUtnuPCbX5yQ==",
+"timeCreated": "2026-09-10T18:51:49.301Z",
+"updated": "2026-09-10T18:51:49.301Z",
+"generation": "1789066309292349"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8/results.json",
+"size": 9134,
+"md5": "Nrva/MWrOtbXxOe56vgeuw==",
+"timeCreated": "2026-09-11T17:00:48.475Z",
+"updated": "2026-09-11T17:00:48.475Z",
+"generation": "1789146048467293"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1024-L11-B32/results.json",
+"size": 9164,
+"md5": "sWCm2gZ8S6U8giI2YgDX8Q==",
+"timeCreated": "2026-08-28T18:35:16.459Z",
+"updated": "2026-08-28T18:35:16.459Z",
+"generation": "1787942116454977"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16/results.json",
+"size": 9179,
+"md5": "+J2F3Am61t4Vjlo3I63wbw==",
+"timeCreated": "2026-08-28T18:35:55.124Z",
+"updated": "2026-08-28T18:35:55.124Z",
+"generation": "1787942155121268"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8/results.json",
+"size": 9176,
+"md5": "/9pmOFTiiyZ9q5Mdpcz4Rw==",
+"timeCreated": "2026-08-28T18:38:51.549Z",
+"updated": "2026-08-28T18:38:51.549Z",
+"generation": "1787942331542019"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128/results.json",
+"size": 9170,
+"md5": "Q81qkyFFBsQn1Lj82DghsQ==",
+"timeCreated": "2026-08-28T22:46:36.457Z",
+"updated": "2026-08-28T22:46:36.457Z",
+"generation": "1787957196452261"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1024-L11-B64/results.json",
+"size": 9173,
+"md5": "4SvqJUFPDlUm5+Bt2Dw2Lw==",
+"timeCreated": "2026-08-29T08:06:10.711Z",
+"updated": "2026-08-29T08:06:10.711Z",
+"generation": "1787990770706072"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8/results.json",
+"size": 9175,
+"md5": "rbzB6wLvMKnnLb+Lt9diBw==",
+"timeCreated": "2026-08-29T14:10:27.620Z",
+"updated": "2026-08-29T14:10:27.620Z",
+"generation": "1788012627615278"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8/results.json",
+"size": 9167,
+"md5": "NJgDz4uIECqdrFl9CJABgw==",
+"timeCreated": "2026-08-28T14:53:35.819Z",
+"updated": "2026-08-28T14:53:35.819Z",
+"generation": "1787928815815410"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64/results.json",
+"size": 9170,
+"md5": "c2WMf9InIGYH2cyAoJnrfg==",
+"timeCreated": "2026-08-28T08:25:32.105Z",
+"updated": "2026-08-28T08:25:32.105Z",
+"generation": "1787905532058299"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1024-L11-B32/results.json",
+"size": 9169,
+"md5": "oyZA835VauZBbgmUgUpQPA==",
+"timeCreated": "2026-09-13T02:33:42.581Z",
+"updated": "2026-09-13T02:33:42.581Z",
+"generation": "1789266822573355"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16/results.json",
+"size": 9168,
+"md5": "LQHLPL9YL4fyMWBTh3gBuw==",
+"timeCreated": "2026-09-13T02:34:48.032Z",
+"updated": "2026-09-13T02:34:48.032Z",
+"generation": "1789266888026247"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8/results.json",
+"size": 9168,
+"md5": "HekPJx3j0RsSBAIDkvnuQw==",
+"timeCreated": "2026-09-13T02:54:48.406Z",
+"updated": "2026-09-13T02:54:48.406Z",
+"generation": "1789268088401320"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128/results.json",
+"size": 9156,
+"md5": "zijfJzFR5L2j7hbAz2t63A==",
+"timeCreated": "2026-09-17T15:10:46.193Z",
+"updated": "2026-09-17T15:10:46.193Z",
+"generation": "1789657846188614"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+21-d1536-L16-B1024/results.json",
+"size": 9177,
+"md5": "Gyg5zePSMd9hhtyzAyXwxg==",
+"timeCreated": "2026-11-02T01:44:29.279Z",
+"updated": "2026-11-02T01:44:29.279Z",
+"generation": "1793583869274310"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1024-L11-B64/results.json",
+"size": 9173,
+"md5": "n5C6Kcy8t3+/1kzIJaYiCw==",
+"timeCreated": "2026-09-15T19:53:47.388Z",
+"updated": "2026-09-15T19:53:47.388Z",
+"generation": "1789502027383248"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32/results.json",
+"size": 9173,
+"md5": "WXsIbzuwz7QVT9T3yjU9bQ==",
+"timeCreated": "2026-09-15T19:55:39.947Z",
+"updated": "2026-09-15T19:55:39.947Z",
+"generation": "1789502139942129"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256/results.json",
+"size": 9162,
+"md5": "T6c3yoOyO0lDmogllUm1Tg==",
+"timeCreated": "2026-09-15T19:53:09.753Z",
+"updated": "2026-09-15T19:53:09.753Z",
+"generation": "1789501989749207"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1024-L11-B16/results.json",
+"size": 9170,
+"md5": "Nu4xdFlR7mqWXjYC033Kqg==",
+"timeCreated": "2026-09-13T03:10:55.416Z",
+"updated": "2026-09-13T03:10:55.416Z",
+"generation": "1789269055412001"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64/results.json",
+"size": 9164,
+"md5": "gyz/oNgP/nC3O4jLNJsdXQ==",
+"timeCreated": "2026-09-13T03:28:01.395Z",
+"updated": "2026-09-13T03:28:01.395Z",
+"generation": "1789270081388985"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8/results.json",
+"size": 9168,
+"md5": "4OdrbIzsG+2w+sK/8AEVHg==",
+"timeCreated": "2026-10-02T07:38:26.284Z",
+"updated": "2026-10-02T07:38:26.284Z",
+"generation": "1790926706277863"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d1024-L11-B8/results.json",
+"size": 9190,
+"md5": "K/+0gaciTjNLaUpZabf/6A==",
+"timeCreated": "2026-10-02T07:39:28.381Z",
+"updated": "2026-10-02T07:39:28.381Z",
+"generation": "1790926768377804"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16/results.json",
+"size": 9183,
+"md5": "EBqzEUuQk1WcUwWmNzOaug==",
+"timeCreated": "2026-10-02T07:38:58.047Z",
+"updated": "2026-10-02T07:38:58.047Z",
+"generation": "1790926738042336"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1024-L11-B32/results.json",
+"size": 9192,
+"md5": "MD6hDgmfyuuBis+rXl2iVw==",
+"timeCreated": "2026-10-02T07:39:05.591Z",
+"updated": "2026-10-02T07:39:05.591Z",
+"generation": "1790926745587923"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16/results.json",
+"size": 9195,
+"md5": "0FyQUY+dxox+iEDhuO4EAA==",
+"timeCreated": "2026-10-02T07:39:39.693Z",
+"updated": "2026-10-02T07:39:39.693Z",
+"generation": "1790926779687537"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8/results.json",
+"size": 9183,
+"md5": "W3NOmWoBl0DFxODCdV8ESQ==",
+"timeCreated": "2026-10-02T07:44:41.593Z",
+"updated": "2026-10-02T07:44:41.593Z",
+"generation": "1790927081587070"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128/results.json",
+"size": 9189,
+"md5": "P0JrH/WnoTaKCEiUiLiTmg==",
+"timeCreated": "2026-10-02T07:41:02.285Z",
+"updated": "2026-10-02T07:41:02.285Z",
+"generation": "1790926862279067"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024/results.json",
+"size": 9190,
+"md5": "GG/PmKRJ5wWmeaySs0yLtg==",
+"timeCreated": "2026-10-02T07:40:51.750Z",
+"updated": "2026-10-02T07:40:51.750Z",
+"generation": "1790926851743682"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8/results.json",
+"size": 9172,
+"md5": "dx3laMoOEXyvxqn8cbIeZg==",
+"timeCreated": "2026-10-02T07:41:05.967Z",
+"updated": "2026-10-02T07:41:05.967Z",
+"generation": "1790926865962715"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1024-L11-B8/results.json",
+"size": 9198,
+"md5": "5e0TNa/2ceygP0fN0rTDLg==",
+"timeCreated": "2026-10-02T07:43:57.904Z",
+"updated": "2026-10-02T07:43:57.904Z",
+"generation": "1790927037899890"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8/results.json",
+"size": 9186,
+"md5": "tElVOHykAz3Q9RcFLvGPOA==",
+"timeCreated": "2026-10-02T07:57:15.086Z",
+"updated": "2026-10-02T07:57:15.086Z",
+"generation": "1790927835082335"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32/results.json",
+"size": 9182,
+"md5": "mRLKMNtA5sLHi023g1q9FA==",
+"timeCreated": "2026-10-02T07:55:58.202Z",
+"updated": "2026-10-02T07:55:58.202Z",
+"generation": "1790927758193904"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1024-L11-B64/results.json",
+"size": 9202,
+"md5": "1GMyK8mCq+FowbOZNoMFAA==",
+"timeCreated": "2026-10-02T07:56:39.521Z",
+"updated": "2026-10-02T07:56:39.521Z",
+"generation": "1790927799509017"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32/results.json",
+"size": 9203,
+"md5": "wwZE8VlEnsQoZxt7Fgwb/A==",
+"timeCreated": "2026-10-02T07:57:09.345Z",
+"updated": "2026-10-02T07:57:09.345Z",
+"generation": "1790927829341226"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8/results.json",
+"size": 9199,
+"md5": "XwB/dID/f1HWtuRwk94z7w==",
+"timeCreated": "2026-10-02T08:00:20.828Z",
+"updated": "2026-10-02T08:00:20.828Z",
+"generation": "1790928020821576"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256/results.json",
+"size": 9188,
+"md5": "KO10HbL7UKnK7yqWZFre1A==",
+"timeCreated": "2026-10-02T07:58:17.239Z",
+"updated": "2026-10-02T07:58:17.239Z",
+"generation": "1790927897234885"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d1024-L11-B8/results.json",
+"size": 9180,
+"md5": "D/ZPxs1IXI2fbZSI3WYyyg==",
+"timeCreated": "2026-10-02T07:59:14.212Z",
+"updated": "2026-10-02T07:59:14.212Z",
+"generation": "1790927954208351"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8/results.json",
+"size": 9184,
+"md5": "BIHYXFQv5JoXq4QklI5oWA==",
+"timeCreated": "2026-10-02T07:58:20.867Z",
+"updated": "2026-10-02T07:58:20.867Z",
+"generation": "1790927900862508"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1024-L11-B16/results.json",
+"size": 9189,
+"md5": "1geL8gedCvGsjSQzrB/wcg==",
+"timeCreated": "2026-10-02T08:01:23.172Z",
+"updated": "2026-10-02T08:01:23.172Z",
+"generation": "1790928083168423"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8/results.json",
+"size": 9196,
+"md5": "qCZ5Jvq8tjEwCt7MC1zm0w==",
+"timeCreated": "2026-10-02T08:16:41.429Z",
+"updated": "2026-10-02T08:16:41.429Z",
+"generation": "1790929001422408"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64/results.json",
+"size": 9193,
+"md5": "/XcAQtYMpYfQvMeUZMZFCA==",
+"timeCreated": "2026-10-02T08:15:36.320Z",
+"updated": "2026-10-02T08:15:36.320Z",
+"generation": "1790928936314976"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1024-L11-B256/results.json",
+"size": 9201,
+"md5": "rOy1vvvD5xQ/N8JkMW/f9A==",
+"timeCreated": "2026-10-02T08:16:58.031Z",
+"updated": "2026-10-02T08:16:58.031Z",
+"generation": "1790929018026122"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64/results.json",
+"size": 9194,
+"md5": "18olG4plBWaVy8fClbYysg==",
+"timeCreated": "2026-10-02T08:19:02.204Z",
+"updated": "2026-10-02T08:19:02.204Z",
+"generation": "1790929142196797"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32/results.json",
+"size": 9207,
+"md5": "K8almqs/Qu43z4yV2ypmbA==",
+"timeCreated": "2026-10-02T08:29:36.415Z",
+"updated": "2026-10-02T08:29:36.415Z",
+"generation": "1790929776408767"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_upstreamrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512/results.json",
+"size": 9186,
+"md5": "YZl1XiSZ4o34q6NfPx7Y+w==",
+"timeCreated": "2026-10-02T08:30:09.351Z",
+"updated": "2026-10-02T08:30:09.351Z",
+"generation": "1790929809348127"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128/results.json",
+"size": 9166,
+"md5": "qS9/dggphuae0KF0sF1P+g==",
+"timeCreated": "2026-10-07T22:43:10.040Z",
+"updated": "2026-10-07T22:43:10.040Z",
+"generation": "1791412989953536"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64/results.json",
+"size": 9164,
+"md5": "GRA/rsZOQVbLOjXPQiICVg==",
+"timeCreated": "2026-10-07T13:05:22.038Z",
+"updated": "2026-10-07T13:05:22.038Z",
+"generation": "1791378322008690"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d3584-L35-B16/results.json",
+"size": 9174,
+"md5": "guJ2q0eFfYyexIJu7XkC3g==",
+"timeCreated": "2026-10-09T09:52:41.519Z",
+"updated": "2026-10-09T09:52:41.519Z",
+"generation": "1791539561495107"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024/results.json",
+"size": 9156,
+"md5": "SjZHaSW4bLc8fuoaln5nBQ==",
+"timeCreated": "2026-10-07T13:59:34.374Z",
+"updated": "2026-10-07T13:59:34.374Z",
+"generation": "1791381574312753"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1024-L11-B8/results.json",
+"size": 9164,
+"md5": "5p2PHYlSCf9GnW6HCvoUwg==",
+"timeCreated": "2026-10-03T23:45:53.864Z",
+"updated": "2026-10-03T23:45:53.864Z",
+"generation": "1791071153855483"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32/results.json",
+"size": 9165,
+"md5": "JyrriaQJXG4WHWzUMu3t5A==",
+"timeCreated": "2026-10-04T01:45:39.750Z",
+"updated": "2026-10-04T01:45:39.750Z",
+"generation": "1791078339735558"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64/results.json",
+"size": 9171,
+"md5": "P0t8r3ocdwRb7MmuwUr5Bw==",
+"timeCreated": "2026-10-09T16:10:15.123Z",
+"updated": "2026-10-09T16:10:15.123Z",
+"generation": "1791562215094148"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64/results.json",
+"size": 9149,
+"md5": "5B2x9CdOjVcmo02ULjJ2mw==",
+"timeCreated": "2026-10-04T01:44:49.374Z",
+"updated": "2026-10-04T01:44:49.374Z",
+"generation": "1791078289358886"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1024-L11-B256/results.json",
+"size": 9171,
+"md5": "dSf3mIqA4cRlXVFHTVPJ7Q==",
+"timeCreated": "2026-10-07T10:07:28.360Z",
+"updated": "2026-10-07T10:07:28.360Z",
+"generation": "1791367648336518"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64/results.json",
+"size": 9176,
+"md5": "ncToMO/e6Vt4JXljh9TBHA==",
+"timeCreated": "2026-10-04T14:18:20.079Z",
+"updated": "2026-10-04T14:18:20.079Z",
+"generation": "1791123500060086"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32/results.json",
+"size": 9168,
+"md5": "12tIF9ufh1StbfMk2g0uLQ==",
+"timeCreated": "2026-10-08T15:32:43.278Z",
+"updated": "2026-10-08T15:32:43.278Z",
+"generation": "1791473563200521"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d3584-L35-B128/results.json",
+"size": 9174,
+"md5": "QYxouTz7CZSLeF3O1il1ig==",
+"timeCreated": "2026-10-08T16:37:07.593Z",
+"updated": "2026-10-08T16:37:07.593Z",
+"generation": "1791477427565514"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8/results.json",
+"size": 9161,
+"md5": "7aQK/4OIbvytNkU0/RKFrA==",
+"timeCreated": "2026-09-06T21:48:03.372Z",
+"updated": "2026-09-06T21:48:03.372Z",
+"generation": "1788731283366499"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8/results.json",
+"size": 9147,
+"md5": "RSN1+qJnPEvDtsavOKTPew==",
+"timeCreated": "2026-09-06T22:03:04.873Z",
+"updated": "2026-09-06T22:03:04.873Z",
+"generation": "1788732184867501"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024/results.json",
+"size": 9168,
+"md5": "KXZss8gLEM5d+1B/50z2xg==",
+"timeCreated": "2026-11-02T01:43:21.414Z",
+"updated": "2026-11-02T01:43:21.414Z",
+"generation": "1793583801405900"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256/results.json",
+"size": 9165,
+"md5": "zpcG7fCQmVePjBDoMPdgcg==",
+"timeCreated": "2026-09-16T17:07:56.089Z",
+"updated": "2026-09-16T17:07:56.089Z",
+"generation": "1789578476084387"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8/results.json",
+"size": 9134,
+"md5": "3vj2rXzG+9qsV0Fyl12XmA==",
+"timeCreated": "2026-08-28T04:06:21.517Z",
+"updated": "2026-08-28T04:06:21.517Z",
+"generation": "1787889981512188"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d1024-L11-B8/results.json",
+"size": 9147,
+"md5": "odC5eSWbDBN2oXvm8LBFog==",
+"timeCreated": "2026-08-28T07:23:22.162Z",
+"updated": "2026-08-28T07:23:22.162Z",
+"generation": "1787901802159420"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16/results.json",
+"size": 9148,
+"md5": "j/OiSOu3a3Ig3FsE4OOa/g==",
+"timeCreated": "2026-08-28T07:22:38.022Z",
+"updated": "2026-08-28T07:22:38.022Z",
+"generation": "1787901757985512"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1024-L11-B32/results.json",
+"size": 9158,
+"md5": "uphRHc1S2/i4fg2L/+RwaQ==",
+"timeCreated": "2026-08-28T14:53:17.282Z",
+"updated": "2026-08-28T14:53:17.282Z",
+"generation": "1787928797277863"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16/results.json",
+"size": 9146,
+"md5": "Jb3wFJdwCkT5/aH+iT0E7w==",
+"timeCreated": "2026-08-28T18:36:26.451Z",
+"updated": "2026-08-28T18:36:26.451Z",
+"generation": "1787942186447072"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8/results.json",
+"size": 9149,
+"md5": "0czBpBBIapJDuXuTIcFYig==",
+"timeCreated": "2026-08-28T18:47:12.082Z",
+"updated": "2026-08-28T18:47:12.082Z",
+"generation": "1787942832076806"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128/results.json",
+"size": 9155,
+"md5": "xcePDFvKTjtGS0lHzcY4DA==",
+"timeCreated": "2026-08-28T22:46:40.809Z",
+"updated": "2026-08-28T22:46:40.809Z",
+"generation": "1787957200805794"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1024-L11-B512/results.json",
+"size": 9163,
+"md5": "clCxafkT4jkIAT9YsvyYmg==",
+"timeCreated": "2026-09-13T03:26:56.272Z",
+"updated": "2026-09-13T03:26:56.272Z",
+"generation": "1789270016267994"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128/results.json",
+"size": 9152,
+"md5": "DuYY//JJ12IdbBFd8wjr+g==",
+"timeCreated": "2026-09-15T20:13:07.246Z",
+"updated": "2026-09-15T20:13:07.246Z",
+"generation": "1789503187240905"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64/results.json",
+"size": 9171,
+"md5": "xDNoSity+NgQ0NSU05g+Cw==",
+"timeCreated": "2026-09-16T17:13:11.190Z",
+"updated": "2026-09-16T17:13:11.190Z",
+"generation": "1789578791186449"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d3584-L35-B16/results.json",
+"size": 9159,
+"md5": "fpb2rK5N7lb3Oo0JCXVDLQ==",
+"timeCreated": "2026-09-16T16:50:59.297Z",
+"updated": "2026-09-16T16:50:59.297Z",
+"generation": "1789577459293191"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024/results.json",
+"size": 9153,
+"md5": "fXj82bzP4gzD1pWmy4jHQg==",
+"timeCreated": "2026-09-03T04:01:41.888Z",
+"updated": "2026-09-03T04:01:41.888Z",
+"generation": "1788408101882884"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+21-d1536-L16-B1024/results.json",
+"size": 9175,
+"md5": "1njIcjugmqPHsShS7WZbog==",
+"timeCreated": "2026-11-02T02:14:51.630Z",
+"updated": "2026-11-02T02:14:51.630Z",
+"generation": "1793585691621255"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8/results.json",
+"size": 9141,
+"md5": "RXU+UbIcVghbZySyQJXKUA==",
+"timeCreated": "2026-08-28T07:23:08.270Z",
+"updated": "2026-08-28T07:23:08.270Z",
+"generation": "1787901788266019"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1024-L11-B8/results.json",
+"size": 9162,
+"md5": "Y06cxD57q6X5Mde0Mhd7Ow==",
+"timeCreated": "2026-08-28T08:26:34.865Z",
+"updated": "2026-08-28T08:26:34.865Z",
+"generation": "1787905594860177"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8/results.json",
+"size": 9160,
+"md5": "NP3M+imUSIptyMgJ8EERWA==",
+"timeCreated": "2026-08-28T07:23:56.338Z",
+"updated": "2026-08-28T07:23:56.338Z",
+"generation": "1787901836334477"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32/results.json",
+"size": 9157,
+"md5": "+DLniEa6038pCsqDJ91GKg==",
+"timeCreated": "2026-08-28T08:25:35.871Z",
+"updated": "2026-08-28T08:25:35.871Z",
+"generation": "1787905535867223"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1024-L11-B64/results.json",
+"size": 9157,
+"md5": "p+AbHG6cllNf0+PwtWjiXA==",
+"timeCreated": "2026-08-28T22:47:23.459Z",
+"updated": "2026-08-28T22:47:23.459Z",
+"generation": "1787957243454133"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32/results.json",
+"size": 9154,
+"md5": "Lh2mwn1KUKGZmG4fR+QveA==",
+"timeCreated": "2026-08-29T08:12:10.155Z",
+"updated": "2026-08-29T08:12:10.155Z",
+"generation": "1787991130147773"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8/results.json",
+"size": 9157,
+"md5": "gC+bWpeLbfn3bUw7jdKopw==",
+"timeCreated": "2026-08-29T08:27:14.024Z",
+"updated": "2026-08-29T08:27:14.024Z",
+"generation": "1787992034018321"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256/results.json",
+"size": 9157,
+"md5": "8XO0mYDXTRIEWny9H9EQeg==",
+"timeCreated": "2026-08-29T21:51:57.312Z",
+"updated": "2026-08-29T21:51:57.312Z",
+"generation": "1788040317306828"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1024-L11-B512/results.json",
+"size": 9168,
+"md5": "8AMCpKStX+Mc3ZM0m73dMQ==",
+"timeCreated": "2026-09-15T20:11:14.437Z",
+"updated": "2026-09-15T20:11:14.437Z",
+"generation": "1789503074433018"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256/results.json",
+"size": 9164,
+"md5": "xQJHd5zY3O1boPrhtmBOEA==",
+"timeCreated": "2026-11-02T01:43:01.941Z",
+"updated": "2026-11-02T01:43:01.941Z",
+"generation": "1793583781933563"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64/results.json",
+"size": 9168,
+"md5": "WiPkhGix3lkYmdnefxASow==",
+"timeCreated": "2026-09-16T16:43:15.583Z",
+"updated": "2026-09-16T16:43:15.583Z",
+"generation": "1789576995576747"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048/results.json",
+"size": 9160,
+"md5": "HZbfwYqpxMr6QZsiWmFO0Q==",
+"timeCreated": "2026-09-13T03:42:44.141Z",
+"updated": "2026-09-13T03:42:44.141Z",
+"generation": "1789270964135292"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d1024-L11-B8/results.json",
+"size": 9146,
+"md5": "lZNPokDVornaieuEjTv8LQ==",
+"timeCreated": "2026-08-28T07:23:19.647Z",
+"updated": "2026-08-28T07:23:19.647Z",
+"generation": "1787901799643897"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8/results.json",
+"size": 9140,
+"md5": "TLfYre+Rdmau6ROR0Ws5GA==",
+"timeCreated": "2026-08-28T07:22:50.802Z",
+"updated": "2026-08-28T07:22:50.802Z",
+"generation": "1787901770799459"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1024-L11-B16/results.json",
+"size": 9154,
+"md5": "pgozQB65uEGW+BuPcGZ14w==",
+"timeCreated": "2026-08-28T11:14:07.269Z",
+"updated": "2026-08-28T11:14:07.269Z",
+"generation": "1787915647263046"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8/results.json",
+"size": 9152,
+"md5": "Bc2AIDs3oBlby+xmk0yPsg==",
+"timeCreated": "2026-08-28T11:14:49.604Z",
+"updated": "2026-08-28T11:14:49.604Z",
+"generation": "1787915689599634"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64/results.json",
+"size": 9154,
+"md5": "hnRKz8nmInJRd45nb5yptg==",
+"timeCreated": "2026-08-28T15:06:36.764Z",
+"updated": "2026-08-28T15:06:36.764Z",
+"generation": "1787929596757377"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1024-L11-B256/results.json",
+"size": 9166,
+"md5": "VxRCBOao8bJWFi2+4lq3Ig==",
+"timeCreated": "2026-09-13T03:46:07.996Z",
+"updated": "2026-09-13T03:46:07.996Z",
+"generation": "1789271167990882"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64/results.json",
+"size": 9164,
+"md5": "apkRKYbgxOExpx12VduDwg==",
+"timeCreated": "2026-09-08T07:35:15.886Z",
+"updated": "2026-09-08T07:35:15.886Z",
+"generation": "1788852915881181"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32/results.json",
+"size": 9158,
+"md5": "s9PHfE/tA6wWEUPp/tkK/Q==",
+"timeCreated": "2026-09-13T04:02:45.471Z",
+"updated": "2026-09-13T04:02:45.471Z",
+"generation": "1789272165465033"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512/results.json",
+"size": 9151,
+"md5": "8DCdpPlAxxd9IIUtC8sSPA==",
+"timeCreated": "2026-09-13T04:19:03.850Z",
+"updated": "2026-09-13T04:19:03.850Z",
+"generation": "1789273143843932"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024/results.json",
+"size": 9184,
+"md5": "7BBlR/xc464hegywrUsxMw==",
+"timeCreated": "2026-09-23T21:12:07.701Z",
+"updated": "2026-09-23T21:12:07.701Z",
+"generation": "1790197927652009"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256/results.json",
+"size": 9172,
+"md5": "/7QCnA2H62nIdzRPinsRfQ==",
+"timeCreated": "2026-09-20T07:03:22.726Z",
+"updated": "2026-09-20T07:03:22.726Z",
+"generation": "1789887802702610"
+},
+{
+"region": "us-east5",
+"path": "marin-us-east5/metadata/olmo_bpb_results/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d3584-L35-B128/results.json",
+"size": 9178,
+"md5": "Rvrsg7O7ekFISru9ZLxbrA==",
+"timeCreated": "2026-09-16T16:51:11.502Z",
+"updated": "2026-09-16T16:51:11.502Z",
+"generation": "1789577471498069"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8/results.json",
+"size": 9136,
+"md5": "losHsClNtUTQa1MkMWzuXA==",
+"timeCreated": "2026-08-28T01:12:30.787Z",
+"updated": "2026-08-28T01:12:30.787Z",
+"generation": "1787879550783407"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d1024-L11-B8/results.json",
+"size": 9136,
+"md5": "3gtT5FFuJmdegYLn8pZeow==",
+"timeCreated": "2026-08-28T01:21:19.066Z",
+"updated": "2026-08-28T01:21:19.066Z",
+"generation": "1787880079060605"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16/results.json",
+"size": 9140,
+"md5": "uqjzND1Aogs5KpiE0EPFAQ==",
+"timeCreated": "2026-08-28T01:12:13.629Z",
+"updated": "2026-08-28T01:12:13.629Z",
+"generation": "1787879533623671"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1024-L11-B512/results.json",
+"size": 9157,
+"md5": "fhj0/7GvDw+PV2s+f7ar4Q==",
+"timeCreated": "2026-09-03T04:06:30.344Z",
+"updated": "2026-09-03T04:06:30.344Z",
+"generation": "1788408390338345"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128/results.json",
+"size": 9160,
+"md5": "OasW3pIm4Qrp0fxBw9dIlA==",
+"timeCreated": "2026-08-30T16:11:35.468Z",
+"updated": "2026-08-30T16:11:35.468Z",
+"generation": "1788106295462743"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64/results.json",
+"size": 9160,
+"md5": "E2n9WFd4B87GdwWoyYduKQ==",
+"timeCreated": "2026-08-29T20:15:52.838Z",
+"updated": "2026-08-29T20:15:52.838Z",
+"generation": "1788034552834496"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d3584-L35-B16/results.json",
+"size": 9157,
+"md5": "BssnnwUHJDZQy+RgJu7eLQ==",
+"timeCreated": "2026-08-30T01:59:30.664Z",
+"updated": "2026-08-30T01:59:30.664Z",
+"generation": "1788055170660860"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024/results.json",
+"size": 9153,
+"md5": "0unKN/j63IF3XzABAO8y+A==",
+"timeCreated": "2026-08-30T20:14:18.970Z",
+"updated": "2026-08-30T20:14:18.970Z",
+"generation": "1788120858965366"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8/results.json",
+"size": 9134,
+"md5": "f+FWAbxhXzcVxxtI9W44Jw==",
+"timeCreated": "2026-08-28T01:11:59.410Z",
+"updated": "2026-08-28T01:11:59.410Z",
+"generation": "1787879519406743"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1024-L11-B8/results.json",
+"size": 9137,
+"md5": "02so/MoF4RhJH6oJ215FoQ==",
+"timeCreated": "2026-08-28T03:45:04.886Z",
+"updated": "2026-08-28T03:45:04.886Z",
+"generation": "1787888704881042"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8/results.json",
+"size": 9147,
+"md5": "wMmJO7SLcH9la6b1HdoSEA==",
+"timeCreated": "2026-08-28T03:46:35.128Z",
+"updated": "2026-08-28T03:46:35.128Z",
+"generation": "1787888795123653"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32/results.json",
+"size": 9145,
+"md5": "ZuG6p6CrceiEqnvzl2e+2w==",
+"timeCreated": "2026-08-28T01:29:20.485Z",
+"updated": "2026-08-28T01:29:20.485Z",
+"generation": "1787880560478333"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32/results.json",
+"size": 9154,
+"md5": "veioOLzWfqrFyk+j/ksPNA==",
+"timeCreated": "2026-08-29T12:28:52.598Z",
+"updated": "2026-08-29T12:28:52.598Z",
+"generation": "1788006532594851"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64/results.json",
+"size": 9152,
+"md5": "SnVm/vi/E0DlZDSxN8GLGg==",
+"timeCreated": "2026-08-30T20:23:01.371Z",
+"updated": "2026-08-30T20:23:01.371Z",
+"generation": "1788121381367309"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d3584-L35-B32/results.json",
+"size": 9155,
+"md5": "ygx15/qkeaLvmLrPixPcgQ==",
+"timeCreated": "2026-09-06T22:05:27.848Z",
+"updated": "2026-09-06T22:05:27.848Z",
+"generation": "1788732327842288"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048/results.json",
+"size": 9155,
+"md5": "hgXVcpUZqUgHij6TyfzDQA==",
+"timeCreated": "2026-09-03T04:04:48.627Z",
+"updated": "2026-09-03T04:04:48.627Z",
+"generation": "1788408288617873"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d1024-L11-B8/results.json",
+"size": 9141,
+"md5": "Mx0W3afinRn9WQ+ZFrXwdw==",
+"timeCreated": "2026-08-28T01:50:00.272Z",
+"updated": "2026-08-28T01:50:00.272Z",
+"generation": "1787881800268878"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8/results.json",
+"size": 9141,
+"md5": "MKvaGNT7L3FaQIQYDiqRIQ==",
+"timeCreated": "2026-08-28T01:11:53.208Z",
+"updated": "2026-08-28T01:11:53.208Z",
+"generation": "1787879513202317"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64/results.json",
+"size": 9149,
+"md5": "WYAjDAKlTEHDGgS3k35HPg==",
+"timeCreated": "2026-08-28T11:29:44.295Z",
+"updated": "2026-08-28T11:29:44.295Z",
+"generation": "1787916584288405"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1024-L11-B256/results.json",
+"size": 9156,
+"md5": "H2nmOH1iSIBLYzZMQOoplA==",
+"timeCreated": "2026-08-29T07:23:04.370Z",
+"updated": "2026-08-29T07:23:04.370Z",
+"generation": "1787988184366513"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64/results.json",
+"size": 9157,
+"md5": "RiN75EakFahJCftER6Pgdg==",
+"timeCreated": "2026-08-29T20:20:47.847Z",
+"updated": "2026-08-29T20:20:47.847Z",
+"generation": "1788034847843523"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32/results.json",
+"size": 9150,
+"md5": "RVGzflCy1W0+9m/mNGgYFg==",
+"timeCreated": "2026-09-06T21:53:11.695Z",
+"updated": "2026-09-06T21:53:11.695Z",
+"generation": "1788731591691450"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512/results.json",
+"size": 9145,
+"md5": "Rc22+Vdw2J5DPiPuHCPIuw==",
+"timeCreated": "2026-08-31T08:45:02.517Z",
+"updated": "2026-08-31T08:45:02.517Z",
+"generation": "1788165902512906"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024/results.json",
+"size": 9145,
+"md5": "SHTKm/PUxdSApIkvTsEvpg==",
+"timeCreated": "2026-11-02T02:51:33.212Z",
+"updated": "2026-11-02T02:51:33.212Z",
+"generation": "1793587893207479"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d3584-L35-B128/results.json",
+"size": 9165,
+"md5": "bM4YtJQ6yjN+nfmJe3MeXQ==",
+"timeCreated": "2026-09-06T22:09:40.516Z",
+"updated": "2026-09-06T22:09:40.516Z",
+"generation": "1788732580511213"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8/results.json",
+"size": 9136,
+"md5": "1K6MVzC59s8DGM07+akwBg==",
+"timeCreated": "2026-09-07T05:22:12.644Z",
+"updated": "2026-09-07T05:22:12.644Z",
+"generation": "1788758532633839"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d1024-L11-B8/results.json",
+"size": 9151,
+"md5": "p2CHV+Uh1SOXQSYdyJ8g8A==",
+"timeCreated": "2026-09-07T05:23:03.687Z",
+"updated": "2026-09-07T05:23:03.687Z",
+"generation": "1788758583682892"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16/results.json",
+"size": 9144,
+"md5": "er/ZBlw4KoII3Ew0nz4nMQ==",
+"timeCreated": "2026-09-07T05:24:11.535Z",
+"updated": "2026-09-07T05:24:11.535Z",
+"generation": "1788758651531289"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1024-L11-B32/results.json",
+"size": 9152,
+"md5": "T4alRwY+rPRbCtp7XHPivg==",
+"timeCreated": "2026-09-08T18:48:45.527Z",
+"updated": "2026-09-08T18:48:45.527Z",
+"generation": "1788893325523381"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16/results.json",
+"size": 9152,
+"md5": "YRzvfoFCW+cfWRyOFVpShQ==",
+"timeCreated": "2026-09-08T18:50:33.519Z",
+"updated": "2026-09-08T18:50:33.519Z",
+"generation": "1788893433516583"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8/results.json",
+"size": 9145,
+"md5": "SrYhowIbLdwLJVP7ONDkeg==",
+"timeCreated": "2026-09-08T19:15:02.486Z",
+"updated": "2026-09-08T19:15:02.486Z",
+"generation": "1788894902481020"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128/results.json",
+"size": 9136,
+"md5": "JZWK7/8qfw4y03Nfs+7vRw==",
+"timeCreated": "2026-09-08T18:47:55.297Z",
+"updated": "2026-09-08T18:47:55.297Z",
+"generation": "1788893275290162"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128/results.json",
+"size": 9149,
+"md5": "ieMRs1dMshUYgc/B+KMiVg==",
+"timeCreated": "2026-09-09T22:05:52.920Z",
+"updated": "2026-09-09T22:05:52.920Z",
+"generation": "1788991552915572"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64/results.json",
+"size": 9155,
+"md5": "hg7StX1Fm+wnl/K3vUnfOA==",
+"timeCreated": "2026-09-09T12:43:05.055Z",
+"updated": "2026-09-09T12:43:05.055Z",
+"generation": "1788957785050829"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d3584-L35-B16/results.json",
+"size": 9152,
+"md5": "PBphyoBTE26mMpVI2Cwj9A==",
+"timeCreated": "2026-09-11T13:19:47.496Z",
+"updated": "2026-09-11T13:19:47.496Z",
+"generation": "1789132787490064"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024/results.json",
+"size": 9140,
+"md5": "Cv36vi3AX8teQ+CWxVFwDw==",
+"timeCreated": "2026-09-10T12:31:33.609Z",
+"updated": "2026-09-10T12:31:33.609Z",
+"generation": "1789043493602638"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8/results.json",
+"size": 9140,
+"md5": "MScv1Mki0huHSUadx25W+g==",
+"timeCreated": "2026-09-07T05:24:37.614Z",
+"updated": "2026-09-07T05:24:37.614Z",
+"generation": "1788758677610435"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1024-L11-B8/results.json",
+"size": 9138,
+"md5": "qNWmtCWh3Z01x4stJxvzGw==",
+"timeCreated": "2026-09-07T05:39:40.764Z",
+"updated": "2026-09-07T05:39:40.764Z",
+"generation": "1788759580760687"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8/results.json",
+"size": 9136,
+"md5": "Yzw0uA+/f5XEWB6CHCT+dg==",
+"timeCreated": "2026-09-07T05:28:10.417Z",
+"updated": "2026-09-07T05:28:10.417Z",
+"generation": "1788758890410374"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32/results.json",
+"size": 9140,
+"md5": "cAPqOKXzygFA7jYeb8j74w==",
+"timeCreated": "2026-09-07T05:25:10.793Z",
+"updated": "2026-09-07T05:25:10.793Z",
+"generation": "1788758710789304"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1024-L11-B64/results.json",
+"size": 9148,
+"md5": "2VACCqtQycKABIBAvvBCvA==",
+"timeCreated": "2026-09-08T19:07:21.853Z",
+"updated": "2026-09-08T19:07:21.853Z",
+"generation": "1788894441849225"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8/results.json",
+"size": 9156,
+"md5": "7qfdWxYYPIoirxRjUCykCA==",
+"timeCreated": "2026-09-08T19:18:43.124Z",
+"updated": "2026-09-08T19:18:43.124Z",
+"generation": "1788895123120001"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64/results.json",
+"size": 9153,
+"md5": "sLuOiQtFTeHa0UQclceptg==",
+"timeCreated": "2026-09-10T10:02:52.789Z",
+"updated": "2026-09-10T10:02:52.789Z",
+"generation": "1789034572785820"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d1024-L11-B8/results.json",
+"size": 9143,
+"md5": "Va1xKB4myns2vpd5WnAh9w==",
+"timeCreated": "2026-09-07T05:28:05.705Z",
+"updated": "2026-09-07T05:28:05.705Z",
+"generation": "1788758885701437"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8/results.json",
+"size": 9131,
+"md5": "mWiqlqDRD7TmNsSRufKqFA==",
+"timeCreated": "2026-09-07T05:27:54.589Z",
+"updated": "2026-09-07T05:27:54.589Z",
+"generation": "1788758874586105"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1024-L11-B16/results.json",
+"size": 9150,
+"md5": "EbOxjR+mySSvXxxJiAIKmg==",
+"timeCreated": "2026-09-07T09:41:15.310Z",
+"updated": "2026-09-07T09:41:15.310Z",
+"generation": "1788774075305213"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8/results.json",
+"size": 9136,
+"md5": "H5LAvBXEE3iZooYoFoq+ZQ==",
+"timeCreated": "2026-09-07T09:43:04.211Z",
+"updated": "2026-09-07T09:43:04.211Z",
+"generation": "1788774184207054"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64/results.json",
+"size": 9139,
+"md5": "1bKq5mGpVOO1E6zYskxI4w==",
+"timeCreated": "2026-09-07T09:45:32.249Z",
+"updated": "2026-09-07T09:45:32.249Z",
+"generation": "1788774332246033"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64/results.json",
+"size": 9148,
+"md5": "sbZi4Y351qlxls3z1u4oOg==",
+"timeCreated": "2026-09-09T12:37:31.099Z",
+"updated": "2026-09-09T12:37:31.099Z",
+"generation": "1788957451094016"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32/results.json",
+"size": 9152,
+"md5": "XU8q2oFNB605Sy38v0C0IQ==",
+"timeCreated": "2026-09-08T18:56:47.328Z",
+"updated": "2026-09-08T18:56:47.328Z",
+"generation": "1788893807322568"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_cc_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512/results.json",
+"size": 9129,
+"md5": "wZ8vNPpJvNqaX9Ssj41teQ==",
+"timeCreated": "2026-09-10T10:06:08.781Z",
+"updated": "2026-09-10T10:06:08.781Z",
+"generation": "1789034768777170"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128/results.json",
+"size": 9147,
+"md5": "go2kcKCd+bKTe+Ch87eH9g==",
+"timeCreated": "2026-09-10T09:56:36.501Z",
+"updated": "2026-09-10T09:56:36.501Z",
+"generation": "1789034196496657"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64/results.json",
+"size": 9158,
+"md5": "ECE3o8qQQZCPlFElT4BH6A==",
+"timeCreated": "2026-09-10T10:02:34.688Z",
+"updated": "2026-09-10T10:02:34.688Z",
+"generation": "1789034554684780"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024/results.json",
+"size": 9118,
+"md5": "9HrvK+QqZdAcqeXnmWe5nQ==",
+"timeCreated": "2026-09-12T04:06:49.466Z",
+"updated": "2026-09-12T04:06:49.466Z",
+"generation": "1789186009460151"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64/results.json",
+"size": 9155,
+"md5": "lHLjWEM5t7iK6zoNQbk5gA==",
+"timeCreated": "2026-09-11T13:02:27.747Z",
+"updated": "2026-09-11T13:02:27.747Z",
+"generation": "1789131747742368"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1024-L11-B256/results.json",
+"size": 9148,
+"md5": "aRYounyuNHg+uHzTOtQfoA==",
+"timeCreated": "2026-09-09T21:45:47.156Z",
+"updated": "2026-09-09T21:45:47.156Z",
+"generation": "1788990347151931"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32/results.json",
+"size": 9150,
+"md5": "NRgrEnJN9HrgAeRO50EX2A==",
+"timeCreated": "2026-09-09T12:43:04.559Z",
+"updated": "2026-09-09T12:43:04.559Z",
+"generation": "1788957784555411"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-fineweb_edu_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512/results.json",
+"size": 9128,
+"md5": "LibEKT2a2pmZcxwPJRBV5g==",
+"timeCreated": "2026-09-10T17:51:16.369Z",
+"updated": "2026-09-10T17:51:16.369Z",
+"generation": "1789062676364665"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8/results.json",
+"size": 9139,
+"md5": "oBSEouIqH4OkbT9m+CnZ4w==",
+"timeCreated": "2026-08-28T01:40:53.729Z",
+"updated": "2026-08-28T01:40:53.729Z",
+"generation": "1787881253724030"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d1024-L11-B8/results.json",
+"size": 9150,
+"md5": "dIJjRZU8dEcirbeEcc4CAw==",
+"timeCreated": "2026-08-28T01:32:41.192Z",
+"updated": "2026-08-28T01:32:41.192Z",
+"generation": "1787880761185431"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16/results.json",
+"size": 9151,
+"md5": "3a83800SVDcJpJgMGQolLA==",
+"timeCreated": "2026-08-28T03:44:08.181Z",
+"updated": "2026-08-28T03:44:08.181Z",
+"generation": "1787888648176886"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8/results.json",
+"size": 9166,
+"md5": "GzshzD5zyHJGgkY/MdAqog==",
+"timeCreated": "2026-08-28T18:44:40.699Z",
+"updated": "2026-08-28T18:44:40.699Z",
+"generation": "1787942680692997"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128/results.json",
+"size": 9153,
+"md5": "uJ1keazbEfxy+3aqZZadsg==",
+"timeCreated": "2026-08-28T18:36:48.040Z",
+"updated": "2026-08-28T18:36:48.040Z",
+"generation": "1787942208032751"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1024-L11-B512/results.json",
+"size": 9170,
+"md5": "QtqXm9BOgXwDLxEsTTFfMA==",
+"timeCreated": "2026-09-09T12:35:53.985Z",
+"updated": "2026-09-09T12:35:53.985Z",
+"generation": "1788957353981712"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128/results.json",
+"size": 9171,
+"md5": "jD2Q6qoSo1h9L6TgexCQ4A==",
+"timeCreated": "2026-08-30T01:28:49.501Z",
+"updated": "2026-08-30T01:28:49.501Z",
+"generation": "1788053329496104"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64/results.json",
+"size": 9171,
+"md5": "7jJvVXvu23oxCpPcbD9LAg==",
+"timeCreated": "2026-08-30T02:59:49.091Z",
+"updated": "2026-08-30T02:59:49.091Z",
+"generation": "1788058789085838"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d3584-L35-B16/results.json",
+"size": 9181,
+"md5": "EntnyllRJdvdRIYvyFUXTw==",
+"timeCreated": "2026-08-30T16:57:49.500Z",
+"updated": "2026-08-30T16:57:49.500Z",
+"generation": "1788109069494765"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024/results.json",
+"size": 9163,
+"md5": "0QgE2GHSLDh23eI60PI1vA==",
+"timeCreated": "2026-08-30T20:14:40.848Z",
+"updated": "2026-08-30T20:14:40.848Z",
+"generation": "1788120880843649"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8/results.json",
+"size": 9159,
+"md5": "rrLnLcoYdO9PLPgG90KgwQ==",
+"timeCreated": "2026-08-28T01:31:51.053Z",
+"updated": "2026-08-28T01:31:51.053Z",
+"generation": "1787880711048991"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1024-L11-B8/results.json",
+"size": 9167,
+"md5": "leDQ4wj+UL+fw5QalVsdkg==",
+"timeCreated": "2026-08-28T03:44:35.081Z",
+"updated": "2026-08-28T03:44:35.081Z",
+"generation": "1787888675078452"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8/results.json",
+"size": 9151,
+"md5": "515yMsBBv5Z0KuszZuxwMg==",
+"timeCreated": "2026-08-28T03:46:45.236Z",
+"updated": "2026-08-28T03:46:45.236Z",
+"generation": "1787888805229619"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32/results.json",
+"size": 9159,
+"md5": "3PUEh2tQFSd4RmzaSzjF/A==",
+"timeCreated": "2026-08-28T03:43:35.171Z",
+"updated": "2026-08-28T03:43:35.171Z",
+"generation": "1787888615163339"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1024-L11-B64/results.json",
+"size": 9171,
+"md5": "0rjE6zzHe8UbPLtx0Oilew==",
+"timeCreated": "2026-08-29T12:27:13.344Z",
+"updated": "2026-08-29T12:27:13.344Z",
+"generation": "1788006433339391"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256/results.json",
+"size": 9178,
+"md5": "G7/iF3ATF/ondM8/IJOg3Q==",
+"timeCreated": "2026-09-06T21:46:59.058Z",
+"updated": "2026-09-06T21:46:59.058Z",
+"generation": "1788731219053113"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64/results.json",
+"size": 9175,
+"md5": "nGNzD3EeOWB3ga5OExqdQA==",
+"timeCreated": "2026-08-31T10:00:22.501Z",
+"updated": "2026-08-31T10:00:22.501Z",
+"generation": "1788170422479818"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048/results.json",
+"size": 9160,
+"md5": "lvo3tUAYQerJVQfHqnu9QQ==",
+"timeCreated": "2026-09-03T04:05:02.807Z",
+"updated": "2026-09-03T04:05:02.807Z",
+"generation": "1788408302801500"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d1024-L11-B8/results.json",
+"size": 9164,
+"md5": "w1UQiFUk+CRgqk/51r37iw==",
+"timeCreated": "2026-08-28T01:43:20.807Z",
+"updated": "2026-08-28T01:43:20.807Z",
+"generation": "1787881400802519"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8/results.json",
+"size": 9146,
+"md5": "P19ZDpqfms0499Oo6FXGeg==",
+"timeCreated": "2026-08-28T01:41:55.623Z",
+"updated": "2026-08-28T01:41:55.623Z",
+"generation": "1787881315616284"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8/results.json",
+"size": 9162,
+"md5": "fBldJg9208gJGs5Mpvy5fQ==",
+"timeCreated": "2026-08-28T08:34:30.088Z",
+"updated": "2026-08-28T08:34:30.088Z",
+"generation": "1787906070082658"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1024-L11-B256/results.json",
+"size": 9168,
+"md5": "g/yh6DAq/Fwa1HLIa80FOQ==",
+"timeCreated": "2026-08-29T07:23:09.704Z",
+"updated": "2026-08-29T07:23:09.704Z",
+"generation": "1787988189700734"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64/results.json",
+"size": 9171,
+"md5": "mFbKP6LwuXDFpxXHSROkeg==",
+"timeCreated": "2026-08-30T20:36:26.675Z",
+"updated": "2026-08-30T20:36:26.675Z",
+"generation": "1788122186669430"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32/results.json",
+"size": 9166,
+"md5": "JV6+5foaQchYANtZPYJiGA==",
+"timeCreated": "2026-08-29T12:53:21.365Z",
+"updated": "2026-08-29T12:53:21.365Z",
+"generation": "1788008001359959"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512/results.json",
+"size": 9158,
+"md5": "0JGjSZuw0/wN70ubsdqUBQ==",
+"timeCreated": "2026-08-31T08:59:36.067Z",
+"updated": "2026-08-31T08:59:36.067Z",
+"generation": "1788166776062072"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024/results.json",
+"size": 9170,
+"md5": "NUrypDGxsfSOqfd4itMKmA==",
+"timeCreated": "2026-09-23T10:19:47.722Z",
+"updated": "2026-09-23T10:19:47.722Z",
+"generation": "1790158787718318"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8/results.json",
+"size": 9158,
+"md5": "9VPZATQ7KVMOgiY8uv3Ysg==",
+"timeCreated": "2026-08-28T01:42:24.609Z",
+"updated": "2026-08-28T01:42:24.609Z",
+"generation": "1787881344605715"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d1024-L11-B8/results.json",
+"size": 9160,
+"md5": "nkahVvZouSsOvbqB7wRfUA==",
+"timeCreated": "2026-08-28T01:45:09.179Z",
+"updated": "2026-08-28T01:45:09.179Z",
+"generation": "1787881509174971"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16/results.json",
+"size": 9167,
+"md5": "Mkm5SztYQcwHcP0TU6LDhg==",
+"timeCreated": "2026-08-28T01:45:14.337Z",
+"updated": "2026-08-28T01:45:14.337Z",
+"generation": "1787881514333555"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1024-L11-B512/results.json",
+"size": 9186,
+"md5": "jlxJ+Y+jHlX661s8Lk5bzw==",
+"timeCreated": "2026-09-09T21:55:31.866Z",
+"updated": "2026-09-09T21:55:31.866Z",
+"generation": "1788990931860366"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128/results.json",
+"size": 9175,
+"md5": "IrWjjifaLHcYkqeaHSLIOA==",
+"timeCreated": "2026-08-30T01:54:49.803Z",
+"updated": "2026-08-30T01:54:49.803Z",
+"generation": "1788054889798379"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64/results.json",
+"size": 9193,
+"md5": "TZN6g1E13KtEnBYEqXxqug==",
+"timeCreated": "2026-08-29T20:26:40.684Z",
+"updated": "2026-08-29T20:26:40.684Z",
+"generation": "1788035200679508"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d3584-L35-B16/results.json",
+"size": 9182,
+"md5": "0RnjBXt+NNRf/zjrcQrEyw==",
+"timeCreated": "2026-08-31T09:36:16.325Z",
+"updated": "2026-08-31T09:36:16.325Z",
+"generation": "1788168976320355"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024/results.json",
+"size": 9185,
+"md5": "7N+klaADpc6ks/YpsCkSyw==",
+"timeCreated": "2026-08-31T10:19:43.016Z",
+"updated": "2026-08-31T10:19:43.016Z",
+"generation": "1788171583011747"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8/results.json",
+"size": 9155,
+"md5": "7vzDlVD8UZz0YvEDnPuIhg==",
+"timeCreated": "2026-08-28T01:51:57.522Z",
+"updated": "2026-08-28T01:51:57.522Z",
+"generation": "1787881917517724"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1024-L11-B8/results.json",
+"size": 9175,
+"md5": "Wr3mjKNg0pf/OgHb6UGrCw==",
+"timeCreated": "2026-08-28T07:06:53.173Z",
+"updated": "2026-08-28T07:06:53.173Z",
+"generation": "1787900813167522"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8/results.json",
+"size": 9170,
+"md5": "96+8FyDScFBuTWb+MqlZKg==",
+"timeCreated": "2026-08-28T03:46:51.243Z",
+"updated": "2026-08-28T03:46:51.243Z",
+"generation": "1787888811237218"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32/results.json",
+"size": 9173,
+"md5": "eqn67j5nLZXIQX36WBdh0w==",
+"timeCreated": "2026-08-28T03:44:03.144Z",
+"updated": "2026-08-28T03:44:03.144Z",
+"generation": "1787888643139741"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32/results.json",
+"size": 9175,
+"md5": "Glu7y+2HNjj5PpuwaxHFtA==",
+"timeCreated": "2026-08-29T07:35:08.234Z",
+"updated": "2026-08-29T07:35:08.234Z",
+"generation": "1787988908230602"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256/results.json",
+"size": 9160,
+"md5": "IvBM+UBlAS9UsAF26FZQ3w==",
+"timeCreated": "2026-08-30T02:30:52.168Z",
+"updated": "2026-08-30T02:30:52.168Z",
+"generation": "1788057052164655"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256/results.json",
+"size": 9192,
+"md5": "5cjKycV6YD9KtVTKj6mJMA==",
+"timeCreated": "2026-09-06T21:47:15.244Z",
+"updated": "2026-09-06T21:47:15.244Z",
+"generation": "1788731235240794"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64/results.json",
+"size": 9182,
+"md5": "Manyoa7t6/yWmKg93xWVRA==",
+"timeCreated": "2026-08-30T16:50:18.724Z",
+"updated": "2026-08-30T16:50:18.724Z",
+"generation": "1788108618719004"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d3584-L35-B32/results.json",
+"size": 9187,
+"md5": "Ngi1a9YT7XMCOt01Z8uJow==",
+"timeCreated": "2026-09-10T18:25:22.990Z",
+"updated": "2026-09-10T18:25:22.990Z",
+"generation": "1789064722987460"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d1024-L11-B8/results.json",
+"size": 9154,
+"md5": "fZ/l6cikdZBNxVhZVvNLtg==",
+"timeCreated": "2026-08-28T01:53:13.932Z",
+"updated": "2026-08-28T01:53:13.932Z",
+"generation": "1787881993927409"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8/results.json",
+"size": 9163,
+"md5": "QmHZBz+6xAmmKBUOaQk6aA==",
+"timeCreated": "2026-08-28T02:00:39.798Z",
+"updated": "2026-08-28T02:00:39.798Z",
+"generation": "1787882439792006"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1024-L11-B16/results.json",
+"size": 9183,
+"md5": "iC9Kc65/HRHuVWRaqtotkA==",
+"timeCreated": "2026-08-28T08:37:51.149Z",
+"updated": "2026-08-28T08:37:51.149Z",
+"generation": "1787906271143728"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1024-L11-B256/results.json",
+"size": 9190,
+"md5": "o3sUHMDVd1snwAs3/kXyHg==",
+"timeCreated": "2026-08-29T07:33:18.501Z",
+"updated": "2026-08-29T07:33:18.501Z",
+"generation": "1787988798495718"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64/results.json",
+"size": 9179,
+"md5": "pRGoYc7Ydk+QyusMsu9Epg==",
+"timeCreated": "2026-08-29T20:20:22.811Z",
+"updated": "2026-08-29T20:20:22.811Z",
+"generation": "1788034822804871"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32/results.json",
+"size": 9180,
+"md5": "14SHPC8zAtiLJtHCuBx3yA==",
+"timeCreated": "2026-08-29T07:41:02.946Z",
+"updated": "2026-08-29T07:41:02.946Z",
+"generation": "1787989262942671"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512/results.json",
+"size": 9164,
+"md5": "xq2O/Jz/nkLYg/zNKsqC5A==",
+"timeCreated": "2026-08-30T20:33:40.581Z",
+"updated": "2026-08-30T20:33:40.581Z",
+"generation": "1788122020576789"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v1_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256/results.json",
+"size": 9188,
+"md5": "+KJswSI1uxJ5yHKPDu07gQ==",
+"timeCreated": "2026-09-07T05:36:57.214Z",
+"updated": "2026-09-07T05:36:57.214Z",
+"generation": "1788759417210563"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8/results.json",
+"size": 9143,
+"md5": "qoYRci84kn27DpgPMJDhMg==",
+"timeCreated": "2026-09-06T21:44:17.342Z",
+"updated": "2026-09-06T21:44:17.342Z",
+"generation": "1788731057339006"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d1024-L11-B8/results.json",
+"size": 9146,
+"md5": "7420ZrwE3TknFyViMD4rTg==",
+"timeCreated": "2026-09-06T21:45:08.954Z",
+"updated": "2026-09-06T21:45:08.954Z",
+"generation": "1788731108950057"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16/results.json",
+"size": 9147,
+"md5": "CPc12WtCFr/veOgjlqsWgQ==",
+"timeCreated": "2026-09-06T21:43:48.916Z",
+"updated": "2026-09-06T21:43:48.916Z",
+"generation": "1788731028912196"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1024-L11-B32/results.json",
+"size": 9162,
+"md5": "IQ00UrKdfedveTHd9QYzCg==",
+"timeCreated": "2026-09-07T05:41:49.973Z",
+"updated": "2026-09-07T05:41:49.973Z",
+"generation": "1788759709968640"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16/results.json",
+"size": 9159,
+"md5": "6L4rpiLH2vOH/OiUt1ylOA==",
+"timeCreated": "2026-09-07T05:35:11.140Z",
+"updated": "2026-09-07T05:35:11.140Z",
+"generation": "1788759311130265"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8/results.json",
+"size": 9161,
+"md5": "VzhLHzrgbUaQCW5BZT3oJg==",
+"timeCreated": "2026-09-07T05:57:02.723Z",
+"updated": "2026-09-07T05:57:02.723Z",
+"generation": "1788760622716866"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128/results.json",
+"size": 9154,
+"md5": "ulp0skF1tp7j+rti9LMX8g==",
+"timeCreated": "2026-09-07T05:32:44.281Z",
+"updated": "2026-09-07T05:32:44.281Z",
+"generation": "1788759164277889"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128/results.json",
+"size": 9170,
+"md5": "crKdnF0r6FG0ns5lpw/EFg==",
+"timeCreated": "2026-09-09T12:43:54.299Z",
+"updated": "2026-09-09T12:43:54.299Z",
+"generation": "1788957834295767"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64/results.json",
+"size": 9171,
+"md5": "W0vItShJWuWRnsmsFI1yCw==",
+"timeCreated": "2026-09-08T23:54:02.637Z",
+"updated": "2026-09-08T23:54:02.637Z",
+"generation": "1788911642633190"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d3584-L35-B16/results.json",
+"size": 9168,
+"md5": "vz6YfahFlrosx+QY2YTV2g==",
+"timeCreated": "2026-09-10T13:00:48.718Z",
+"updated": "2026-09-10T13:00:48.718Z",
+"generation": "1789045248713670"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024/results.json",
+"size": 9162,
+"md5": "03wLeGoLblmafQDHeObDrQ==",
+"timeCreated": "2026-09-10T09:53:35.976Z",
+"updated": "2026-09-10T09:53:35.976Z",
+"generation": "1789034015970977"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1024-L11-B8/results.json",
+"size": 9149,
+"md5": "LWdIqf1NeyDcP2f4YlkhiQ==",
+"timeCreated": "2026-09-06T21:47:39.462Z",
+"updated": "2026-09-06T21:47:39.462Z",
+"generation": "1788731259458258"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8/results.json",
+"size": 9149,
+"md5": "X7OkzLDOZ4ibjyqvXrEtqA==",
+"timeCreated": "2026-09-06T21:51:20.978Z",
+"updated": "2026-09-06T21:51:20.978Z",
+"generation": "1788731480973839"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32/results.json",
+"size": 9165,
+"md5": "L8c6u4He/5DsgAdnuHLWew==",
+"timeCreated": "2026-09-06T21:47:52.691Z",
+"updated": "2026-09-06T21:47:52.691Z",
+"generation": "1788731272687207"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1024-L11-B64/results.json",
+"size": 9169,
+"md5": "ojDg/IOq9rj01plk+g8iWg==",
+"timeCreated": "2026-09-07T09:46:47.278Z",
+"updated": "2026-09-07T09:46:47.278Z",
+"generation": "1788774407274922"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32/results.json",
+"size": 9170,
+"md5": "08+IqjhITPqMt3gWjaprKQ==",
+"timeCreated": "2026-09-07T05:35:41.264Z",
+"updated": "2026-09-07T05:35:41.264Z",
+"generation": "1788759341260581"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8/results.json",
+"size": 9165,
+"md5": "km2ZGet4Ih+c9YrtyeY48w==",
+"timeCreated": "2026-09-07T09:54:17.403Z",
+"updated": "2026-09-07T09:54:17.403Z",
+"generation": "1788774857390145"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256/results.json",
+"size": 9159,
+"md5": "WuiCxTwhlfx44sIWFSMgLQ==",
+"timeCreated": "2026-09-08T18:48:00.393Z",
+"updated": "2026-09-08T18:48:00.393Z",
+"generation": "1788893280387992"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256/results.json",
+"size": 9171,
+"md5": "t5ESdgVqdiXbwRyRisn+vg==",
+"timeCreated": "2026-11-02T02:26:06.562Z",
+"updated": "2026-11-02T02:26:06.562Z",
+"generation": "1793586366556544"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64/results.json",
+"size": 9176,
+"md5": "HOVKftEuGRLiwB4FhuMEaA==",
+"timeCreated": "2026-09-10T10:02:35.401Z",
+"updated": "2026-09-10T10:02:35.401Z",
+"generation": "1789034555397218"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048/results.json",
+"size": 9159,
+"md5": "XVPxwhrtp7CXY7p50oUxEQ==",
+"timeCreated": "2026-11-02T01:53:12.905Z",
+"updated": "2026-11-02T01:53:12.905Z",
+"generation": "1793584392899921"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d1024-L11-B8/results.json",
+"size": 9149,
+"md5": "3Dtk8rArQlQyKO2dDqiuVA==",
+"timeCreated": "2026-09-06T21:49:43.832Z",
+"updated": "2026-09-06T21:49:43.832Z",
+"generation": "1788731383828115"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1024-L11-B16/results.json",
+"size": 9164,
+"md5": "DlrfAnzyhiR8rDgfKlPaiw==",
+"timeCreated": "2026-09-06T21:50:57.082Z",
+"updated": "2026-09-06T21:50:57.082Z",
+"generation": "1788731457078465"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8/results.json",
+"size": 9168,
+"md5": "OXi0wvjdlPz4Kehv9GTs0A==",
+"timeCreated": "2026-09-06T21:53:26.337Z",
+"updated": "2026-09-06T21:53:26.337Z",
+"generation": "1788731606334087"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64/results.json",
+"size": 9157,
+"md5": "frfP1Z5O1fEuNVgj9eDOlw==",
+"timeCreated": "2026-09-06T21:53:25.987Z",
+"updated": "2026-09-06T21:53:25.987Z",
+"generation": "1788731605982637"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1024-L11-B256/results.json",
+"size": 9174,
+"md5": "lvskZaZZ+cegbIK2KKofPA==",
+"timeCreated": "2026-09-08T18:48:58.737Z",
+"updated": "2026-09-08T18:48:58.737Z",
+"generation": "1788893338733608"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64/results.json",
+"size": 9168,
+"md5": "MApVFbYTo2i0ZT0SGhGoCQ==",
+"timeCreated": "2026-09-08T23:14:17.489Z",
+"updated": "2026-09-08T23:14:17.489Z",
+"generation": "1788909257485830"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32/results.json",
+"size": 9168,
+"md5": "MvZBpNRSxeyuciVVpO0RaA==",
+"timeCreated": "2026-09-08T23:45:43.755Z",
+"updated": "2026-09-08T23:45:43.755Z",
+"generation": "1788911143750618"
+},
+{
+"region": "us-central2",
+"path": "marin-us-central2/metadata/olmo_bpb_results/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512/results.json",
+"size": 9154,
+"md5": "9dvxW8YlvUiL6yxIc5TB2A==",
+"timeCreated": "2026-09-09T22:04:41.780Z",
+"updated": "2026-09-09T22:04:41.780Z",
+"generation": "1788991481775168"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16/results.json",
+"size": 9136,
+"md5": "TcWfhwquAQCfHWzUAMOcRQ==",
+"timeCreated": "2026-09-11T05:52:08.966Z",
+"updated": "2026-09-11T05:52:08.966Z",
+"generation": "1789105928961101"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1024-L11-B32/results.json",
+"size": 9135,
+"md5": "URGF9KYB074x8DYv2xh0nQ==",
+"timeCreated": "2026-09-12T06:07:39.624Z",
+"updated": "2026-09-12T06:07:39.624Z",
+"generation": "1789193259614867"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16/results.json",
+"size": 9146,
+"md5": "syX6+mU/2yVgw+Vml/ZaMQ==",
+"timeCreated": "2026-09-12T06:08:20.349Z",
+"updated": "2026-09-12T06:08:20.349Z",
+"generation": "1789193300335403"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8/results.json",
+"size": 9138,
+"md5": "zTw/y7mfxE7LyTVBW01hEw==",
+"timeCreated": "2026-09-11T12:49:59.719Z",
+"updated": "2026-09-11T12:49:59.719Z",
+"generation": "1789130999714005"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128/results.json",
+"size": 9139,
+"md5": "dTJoKUjtegcluu3JlpuF1A==",
+"timeCreated": "2026-09-12T06:11:02.936Z",
+"updated": "2026-09-12T06:11:02.936Z",
+"generation": "1789193462920766"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1024-L11-B8/results.json",
+"size": 9141,
+"md5": "fKsnjhnkVYI31SYulu7mSw==",
+"timeCreated": "2026-09-10T12:14:15.792Z",
+"updated": "2026-09-10T12:14:15.792Z",
+"generation": "1789042455786621"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8/results.json",
+"size": 9138,
+"md5": "hC06oulvGQXB4J5R/Qoitw==",
+"timeCreated": "2026-09-10T12:14:55.444Z",
+"updated": "2026-09-10T12:14:55.444Z",
+"generation": "1789042495439992"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1024-L11-B64/results.json",
+"size": 9147,
+"md5": "CaVf4ZXVhs3I2Ir6J+l3uQ==",
+"timeCreated": "2026-09-12T12:34:56.332Z",
+"updated": "2026-09-12T12:34:56.332Z",
+"generation": "1789216496325529"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32/results.json",
+"size": 9146,
+"md5": "rNHi/0ASeDzSrhpAtWvyJw==",
+"timeCreated": "2026-09-12T06:12:30.448Z",
+"updated": "2026-09-12T06:12:30.448Z",
+"generation": "1789193550444278"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8/results.json",
+"size": 9146,
+"md5": "mrok1xlnv9QQFiu9vYFyLQ==",
+"timeCreated": "2026-09-12T06:15:40.591Z",
+"updated": "2026-09-12T06:15:40.591Z",
+"generation": "1789193740585075"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256/results.json",
+"size": 9144,
+"md5": "FWzny/OCyOqf1EK2YepgQw==",
+"timeCreated": "2026-09-12T16:10:07.047Z",
+"updated": "2026-09-12T16:10:07.047Z",
+"generation": "1789229407038632"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1024-L11-B16/results.json",
+"size": 9140,
+"md5": "ylH8R5vQGZlX19Rr5hg/gQ==",
+"timeCreated": "2026-09-11T05:52:52.890Z",
+"updated": "2026-09-11T05:52:52.890Z",
+"generation": "1789105972883003"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8/results.json",
+"size": 9137,
+"md5": "RrXYzvNW7Ai1nOPQHdHyrw==",
+"timeCreated": "2026-09-11T12:46:57.091Z",
+"updated": "2026-09-11T12:46:57.091Z",
+"generation": "1789130817084587"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64/results.json",
+"size": 9149,
+"md5": "aV0wZBLNdCon/ZmwOfdcww==",
+"timeCreated": "2026-09-11T12:45:12.704Z",
+"updated": "2026-09-11T12:45:12.704Z",
+"generation": "1789130712695688"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8/results.json",
+"size": 9141,
+"md5": "aWMW3W307/rdghH8BAoEtQ==",
+"timeCreated": "2026-09-12T12:36:24.025Z",
+"updated": "2026-09-12T12:36:24.025Z",
+"generation": "1789216584020698"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d1024-L11-B8/results.json",
+"size": 9163,
+"md5": "1fSDOBDGLowOOW6R+n65oQ==",
+"timeCreated": "2026-09-12T16:11:14.349Z",
+"updated": "2026-09-12T16:11:14.349Z",
+"generation": "1789229474334534"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16/results.json",
+"size": 9165,
+"md5": "TS9KOcaDZlLJvM6GACM5ZQ==",
+"timeCreated": "2026-09-12T17:39:51.159Z",
+"updated": "2026-09-12T17:39:51.159Z",
+"generation": "1789234791138127"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8/results.json",
+"size": 9152,
+"md5": "YRydq5UFEGpXXmkCD8EnPg==",
+"timeCreated": "2026-09-12T12:36:20.138Z",
+"updated": "2026-09-12T12:36:20.138Z",
+"generation": "1789216580133005"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1024-L11-B8/results.json",
+"size": 9163,
+"md5": "+zL413j6ehGZ+GEXcQxVfQ==",
+"timeCreated": "2026-09-12T17:41:24.402Z",
+"updated": "2026-09-12T17:41:24.402Z",
+"generation": "1789234884395497"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8/results.json",
+"size": 9153,
+"md5": "dr/Njll4/PcI+srdrsQoHA==",
+"timeCreated": "2026-09-12T17:57:23.268Z",
+"updated": "2026-09-12T17:57:23.268Z",
+"generation": "1789235843262059"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32/results.json",
+"size": 9163,
+"md5": "C7hnpht38BNOJpm34A2UbA==",
+"timeCreated": "2026-09-12T17:58:05.096Z",
+"updated": "2026-09-12T17:58:05.096Z",
+"generation": "1789235885088173"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8/results.json",
+"size": 9176,
+"md5": "3YPx5wTpsjPczSQuq1ftwQ==",
+"timeCreated": "2026-09-17T06:32:06.116Z",
+"updated": "2026-09-17T06:32:06.116Z",
+"generation": "1789626726107854"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d1024-L11-B8/results.json",
+"size": 9161,
+"md5": "xgjft8ShJSW+vWquX692Xg==",
+"timeCreated": "2026-09-12T18:06:05.461Z",
+"updated": "2026-09-12T18:06:05.461Z",
+"generation": "1789236365457703"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8/results.json",
+"size": 9162,
+"md5": "IUQtxSMc9/oS8WN8PDRbaA==",
+"timeCreated": "2026-09-12T18:05:43.343Z",
+"updated": "2026-09-12T18:05:43.343Z",
+"generation": "1789236343335909"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8/results.json",
+"size": 9162,
+"md5": "4ipyGAbyNFWX+vy3Dtquog==",
+"timeCreated": "2026-09-12T21:14:58.522Z",
+"updated": "2026-09-12T21:14:58.522Z",
+"generation": "1789247698512872"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8/results.json",
+"size": 9142,
+"md5": "6PcrHeLz6I212QBroDygGQ==",
+"timeCreated": "2026-10-03T23:46:39.067Z",
+"updated": "2026-10-03T23:46:39.067Z",
+"generation": "1791071199060602"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d1024-L11-B8/results.json",
+"size": 9158,
+"md5": "WV41GkbWrib23Ha80HfdDw==",
+"timeCreated": "2026-10-04T01:27:05.539Z",
+"updated": "2026-10-04T01:27:05.539Z",
+"generation": "1791077225533542"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16/results.json",
+"size": 9146,
+"md5": "Dc39iMeZsdYKvlHOAdZ+/Q==",
+"timeCreated": "2026-10-04T01:47:58.595Z",
+"updated": "2026-10-04T01:47:58.595Z",
+"generation": "1791078478589360"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16/results.json",
+"size": 9152,
+"md5": "7fso69gNJEaKDL8xeKWeDA==",
+"timeCreated": "2026-10-04T03:32:54.815Z",
+"updated": "2026-10-04T03:32:54.815Z",
+"generation": "1791084774809212"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8/results.json",
+"size": 9152,
+"md5": "jT72FyZRuf1ZupA3qZB6jw==",
+"timeCreated": "2026-10-04T12:49:21.668Z",
+"updated": "2026-10-04T12:49:21.668Z",
+"generation": "1791118161641715"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128/results.json",
+"size": 9150,
+"md5": "JdeiSLGTBMBfvVYRerabmA==",
+"timeCreated": "2026-10-05T02:15:37.884Z",
+"updated": "2026-10-05T02:15:37.884Z",
+"generation": "1791166537874111"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8/results.json",
+"size": 9152,
+"md5": "21VhV/in3G5iWiChxAV0yg==",
+"timeCreated": "2026-10-03T23:46:29.335Z",
+"updated": "2026-10-03T23:46:29.335Z",
+"generation": "1791071189329724"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8/results.json",
+"size": 9165,
+"md5": "SoDHhaawtkRPTkocUEgJyg==",
+"timeCreated": "2026-10-03T23:47:56.532Z",
+"updated": "2026-10-03T23:47:56.532Z",
+"generation": "1791071276525741"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32/results.json",
+"size": 9142,
+"md5": "jKIz8+ea40PoIL6Y9JyJ2g==",
+"timeCreated": "2026-10-04T01:35:23.248Z",
+"updated": "2026-10-04T01:35:23.248Z",
+"generation": "1791077723239399"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8/results.json",
+"size": 9160,
+"md5": "8TlYeQf6zivWDVjvN0oOEA==",
+"timeCreated": "2026-10-04T14:33:07.529Z",
+"updated": "2026-10-04T14:33:07.529Z",
+"generation": "1791124387507959"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d1024-L11-B8/results.json",
+"size": 9143,
+"md5": "yE+yZkksWqWbkLgkWrlflA==",
+"timeCreated": "2026-10-03T23:47:15.149Z",
+"updated": "2026-10-03T23:47:15.149Z",
+"generation": "1791071235144833"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8/results.json",
+"size": 9145,
+"md5": "xTQRi4qlQh499BcKQpsAEw==",
+"timeCreated": "2026-10-04T01:52:41.707Z",
+"updated": "2026-10-04T01:52:41.707Z",
+"generation": "1791078761692150"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1024-L11-B16/results.json",
+"size": 9160,
+"md5": "Xfxjy+gWQJYyaqtnfba2JA==",
+"timeCreated": "2026-10-04T01:55:01.072Z",
+"updated": "2026-10-04T01:55:01.072Z",
+"generation": "1791078901056071"
+},
+{
+"region": "us-east1",
+"path": "marin-us-east1/metadata/olmo_bpb_results/curation-lpv11_forkrs_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8/results.json",
+"size": 9167,
+"md5": "np+yGuLS9UmOeEqpME4lwQ==",
+"timeCreated": "2026-10-04T01:57:24.025Z",
+"updated": "2026-10-04T01:57:24.025Z",
+"generation": "1791079044015472"
+}
+]

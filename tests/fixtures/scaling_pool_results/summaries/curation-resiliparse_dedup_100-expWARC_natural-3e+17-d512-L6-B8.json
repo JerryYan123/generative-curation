@@ -1,0 +1,23 @@
+{
+ "plan": {
+  "experiment_tag": "expWARC_natural",
+  "method_name": "resiliparse_dedup_100",
+  "hidden_dim": 512,
+  "budget_flops": 3e+17,
+  "batch_size": 8,
+  "run_name": "curation-resiliparse_dedup_100-expWARC_natural-3e+17-d512-L6-B8"
+ },
+ "eval": {
+  "eval/uncheatable_eval/macro_loss": 4.498169898986816
+ },
+ "tokens": {
+  "tokens_trained": 430505984,
+  "effective_epochs": 0.10891235176503199
+ },
+ "method": {
+  "d_obs_tokens": 3952774658
+ },
+ "model": {
+  "total_trainable_params": 156506624
+ }
+}

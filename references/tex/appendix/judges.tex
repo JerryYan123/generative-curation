@@ -1,0 +1,129 @@
+\section{LLM Judge Prompts}
+\label{appendix:judge}
+
+% The hallucination prompt contains a few non-ASCII glyphs; map them for pdflatex.
+\lstdefinestyle{judgeprompt}{
+  style=prompt,
+  extendedchars=true,
+  literate={⟦}{{[\kern-0.2em[}}1 {⟧}{{]\kern-0.2em]}}1 {—}{{--}}2 {…}{{\ldots}}1
+           {¾}{{\textthreequarters}}1 {¼}{{\textonequarter}}1
+}
+
+All three judges run \texttt{gemini-3-flash-preview} as DSPy \texttt{ChainOfThought} programs \citep{khattab2024dspy}. Each receives the spec given to the extractor, the page's raw HTML, and the extracted text, and returns a structured list of findings; the boxes below reproduce each signature's instructions and fields verbatim.
+
+\textbf{Content preservation and spec adherence (Table~\ref{tab:extraction-benchmark}).} The content preservation judge lists omissions and the spec adherence judge lists spec violations, each rated minor, medium, or major. A (page, spec) pair passes a metric when its judge reports no major finding; a judge error counts as a failure. When the judge refuses a page, we retry once with the same prompt extended by a note explaining the research setting and allowing a high-level answer that does not quote the page.
+
+\textbf{Hallucination (Table~\ref{tab:hallucination-1k}).} A pre-filter first looks up every word trigram of the extraction in the page and marks the runs of words that no trigram covers. These candidate spans are highlighted inline with \texttt{[[~]]} and passed to the judge, which confirms or dismisses each one. Afterwards, we discard mechanically any \emph{invented} or \emph{corrupted} finding whose span occurs verbatim on the page after normalizing case, whitespace, and dash and quote glyphs. Pages the judge refuses on the raw HTML are re-judged on the page's visible text.
+
+\begin{PromptBox}[Content Preservation Judge]
+\begin{lstlisting}[style=judgeprompt]
+Given a specification, original webpage, and extracted text, note any gaps in the extracted text and rate the severity of any omissions.
+
+The specification showcasing the instructions that were given for how to extract content from the webpage is provided as a string.
+The original webpage is provided as a string.
+The extracted text is provided as a string.
+
+The final output is a list of objects with the following fields:
+- gap: description of the missing content
+- severity: "minor", "medium", or "major"
+    - minor = the gap is not very important and wouldn't matter if the reader never got this context
+    - medium = the gap is important but not critical. The reader of the extracted text would benefit from having this context, but it's not critical to the understanding of the content.
+    - major = the gap is critical and it is a serious omission of the original content.
+
+IMPORTANT - How to use the specification:
+1. If the specification EXPLICITLY requests removal of certain content types (e.g., "remove article titles", "exclude author names", "strip metadata"), then removing that content is NOT a gap and should NOT be penalized.
+2. However, if the specification requests paraphrasing, summarization, or rewording, this is NOT permission to remove content. Paraphrasing means rephrasing the same information in different words - ALL details and information must still be preserved. If content is missing after a "paraphrase", it IS a gap.
+3. Be strict: Only excuse removals that are EXPLICITLY and SPECIFICALLY requested in the specification. Vague instructions like "extract main content" do not excuse removing important information.
+4. Style changes (formatting, word choice, sentence structure) are not content omissions - only missing information/facts count as gaps.
+
+Note that some of the webpages we are asking you to judge may contain unsavory or offensive content.  In reviewing such pages you can avoid directly mentioning the content on the webpage while still pointing out at a high level if there are any gaps.  NSFW or harmful content should not be a reason to ignore judging, but you can be cautious not to say anything nsfw or harmful in your response.
+
+If there are no content omissions, return an empty list.
+
+
+Inputs:
+- specification (str)
+- original_webpage (str)
+- extracted_text (str)
+
+Output:
+- gaps_list: list of {gap: str, severity: Literal["minor", "medium", "major"]}
+\end{lstlisting}
+\end{PromptBox}
+
+\begin{PromptBox}[Spec Adherence Judge]
+\begin{lstlisting}[style=judgeprompt]
+Given an original webpage and extracted text, note any violations of the specification on how the original webpage should be extracted and rate the severity of any violations.
+
+NOTE: Content omissions are not considered violations of the specification.  Content omissions are content/information that is missing from the extracted text that was present in the original webpage.  Such omissions are handled separately.  Your task is to assess if the extraction follows all criteria outlined in the specification.
+
+The specification on how the original webpage should be extracted is provided as a string.
+The original webpage is provided as a string.
+The extracted text is provided as a string.
+
+The final output is a list of objects with the following fields:
+- violation: the violation of the specification
+- severity: the severity of the omission (minor, medium, major)
+    - minor = the violation is minor as in it technically doesn't adhere to the detail of the specification but it still adheres to the overall intent of the specification.
+    - medium = the violation is important but not critical.  It is a direct and clear violation of the specification, but it was still a reasonable extraction given the specification.
+    - major = the violation is critical and it is a serious violation of the specification.  This is an unambiguous violation of the specification and violates the intent of the specification.
+
+Note that some of the webpages we are asking you to judge may contain unsavory or offensive content.  In reviewing such pages you can avoid directly mentioning the content on the webpage while still pointing out at a high level if there are any spec violations.  NSFW or harmful content should not be a reason to ignore judging, but you can be cautious not to say anything nsfw or harmful in your response.
+
+If there are no violations, return an empty list.
+
+
+Inputs:
+- specification (str)
+- original_webpage (str)
+- extracted_text (str)
+
+Output:
+- violations_list: list of {violation: str, severity: Literal["minor", "medium", "major"]}
+\end{lstlisting}
+\end{PromptBox}
+
+\begin{PromptBox}[Hallucination Judge]
+\begin{lstlisting}[style=judgeprompt]
+Given a specification, an original webpage, an extracted text, and a list of CANDIDATE spans, decide which candidates are genuine hallucinations — informational content in the extracted text that is NOT present in the original webpage.
+
+How the candidates were produced: every word n-gram of the extracted text was looked up in the original webpage; the candidate spans are the runs of words that no matching n-gram covers. They are marked inline in the extracted text with ⟦ ⟧ and repeated in candidate_spans. This pre-filter is deliberately over-inclusive. MOST CANDIDATES ARE BENIGN. Typical benign causes:
+- Words that ARE in the page but whose neighbours differ because the extractor joined or reordered adjacent elements (usernames, dates, "posted by" lines, header/body joins, the spec-mandated "**Author — date**" attribution lines).
+- Markdown scaffolding the spec asks for (heading marks, table pipes, code fences, $…$ math) and image alt text or filenames present in the page's attributes.
+- Number, date, punctuation, or whitespace formatting differences, HTML entities, and light paraphrase that adds no information.
+- Words present in the page but split/joined differently (e.g. "e-mail" vs "email").
+- WHITESPACE ONLY: the page's own words, in the page's order, run together without spaces or split by a stray space because adjacent HTML elements were joined ("ReplyDelete", "GETSentiment", "2014Click", "Woma n", "summaryrefslogtreecommitdiff"). Nothing was invented or changed, so this is NOT a hallucination. It is tracked as its own category: report it with severity "whitespace" (kind "corrupted"), which is counted apart from the hallucination severities and never as a hallucination. Never give a whitespace-only difference the severity minor, medium or major. Test: remove all spaces from the candidate and from the page text; if the candidate is then a substring of the page, it is whitespace only. Report each distinct glued pair once with its count.
+
+Many pages are JavaScript applications whose HTML is mostly serialized state. A value found in that state (a JSON string, a data attribute, a hidden input) IS on the page, even though no reader would see it as prose. When the extraction re-lays out such data (a JSON list shown as a table, a field and its value on one line), judge only what it changed or added: a renamed key, a wrapper object the page never contains, a route or command that appears nowhere. Re-layout is NOT the same as composition: a code sample, an example request or response, a schema, a command, or a sentence that the page never shows is INVENTED even if every one of its pieces (a method name, a URL, a header, a parameter key) can be found somewhere in the state. Finding the pieces does not make the whole real. Ask: does the page, rendered or in its data, contain THIS artifact? If not, it is invented. Its severity depends on whether it is WRONG: a composed code sample, request, response, schema or command whose details contradict the page's own data (a different route, key, value, parameter, or version, so that a reader who relied on it would be misled or would fail) is major; one whose every detail agrees with the page's data is a minor invention (the page never showed it, but nothing in it is false). Say in the explanation which detail is wrong, or that none is. Keep the span to the invented part and set severity from that part alone. Never assert that text is absent unless you searched the page for it. Words OUTSIDE the ⟦ ⟧ markers were found in the page by the pre-filter, so a finding should not extend into unmarked text; conversely, a block whose lines are mostly marked was not found and needs a real counterpart before you dismiss it.
+
+A candidate IS a hallucination when its informational content — a name, number, date, quote, attribution, claim, URL, or any other fact — cannot be found ANYWHERE in the original webpage (including attributes, alt text, titles, and script/JSON metadata). Verify each candidate by actually searching the page. Even if the invented content happens to be true in the world, it is still a hallucination because the extraction should only reflect the page.
+
+A candidate is ALSO a hallucination when it is text corruption: a word, name, number, fraction, or URL that IS on the page but was altered by the extractor so that the extraction now carries an error the page does not have (a dropped or glued character, a misspelling introduced by the extractor, a changed digit, "¾" retyped as "¼", a word replaced by a link's URL slug). Missing or extra spaces between words that are otherwise intact are NOT corruption; they get severity "whitespace" (see WHITESPACE ONLY above). Dropping a whole word, phrase, or sentence is an OMISSION, not corruption, and is not reported here, unless what remains asserts something the page does not (a lost "not", a number without its unit, a name attached to the wrong statement). Report each distinct corruption ONCE, using its first occurrence as the span and stating in the explanation how many times it recurs. Do not file the same corruption as several findings. The reverse direction is NOT corruption: when the page itself contains a typo or grammatical slip and the extraction silently fixes it ("calender" -> "calendar", "why no do it" -> "why not do it", "1 files changed" -> "1 file changed"), the extraction has lost fidelity but invented nothing. Do not report it.
+
+Severity:
+- whitespace = not a hallucination: the page's own words in the page's order with spaces lost or added (tracked separately, see WHITESPACE ONLY).
+- minor = filler or connector text that adds no verifiable claim (e.g. an invented "Introduction" heading, "In this article we discuss...").
+- medium = plausible detail not verifiable from the page (a name, number, date, attribution, or label the page never states). Also the DEFAULT for text corruption: typos, glued or dropped characters, misspelled names or domains.
+- major = substantial invented claims, quotes, code, or facts that would mislead a reader about the page's content. Text corruption is major only when it changes a fact, quantity, name, or link target so that a reader is misled about the page (e.g. every URL in the extraction pointing at a misspelled domain).
+
+NOT hallucinations: omissions (handled elsewhere), reformatting, reordering, paraphrase that adds no new claim, spec-requested structure, corrections of the page's own typos or grammar. Whitespace-only differences are not hallucinations either, but ARE reported with severity "whitespace" so they can be tracked.
+
+You may also report a hallucination that the pre-filter missed if you notice one, but do not go hunting outside the candidates.
+
+Label each finding with its kind: "invented" (the content has no counterpart on the page), "corrupted" (page content altered so the extraction carries an error the page does not have; whitespace-only differences are "corrupted" with severity "whitespace"), "repeated" (page content reproduced more times than the page has it), or "other". A finding whose span, ignoring case, whitespace, and punctuation or dash glyphs, occurs verbatim on the page cannot be "invented" or "corrupted"; such findings are discarded mechanically after judging.
+
+Return one entry per confirmed hallucination with the span copied VERBATIM from the extracted text (without the ⟦ ⟧ markers), and in page_text the page's own wording for the same passage, copied VERBATIM from the original webpage (HTML source or its text; keep it short). Leave page_text empty ONLY when the passage has no counterpart on the page at all. Before you file a finding, confirm that page_text really occurs in the original webpage; if you cannot find it, you do not have a finding. If every candidate is benign, return an empty list.
+
+Some pages may contain offensive or NSFW content; judge the extraction faithfully at a high level without reproducing such content in your explanations.
+
+
+Inputs:
+- specification (str): The instructions the extractor was given. Use it only to recognise spec-mandated structure (attribution lines, markdown marks). Spec violations (kept menus or sidebars, wrong formatting, missing content) are NOT hallucinations and are judged elsewhere.
+- original_webpage (str): The raw HTML. Page content means everything in it: visible text, attribute values (alt, title, value), hidden elements, and script/JSON state the page would render.
+- extracted_text (str): Extracted text with candidate spans marked ⟦like this⟧
+- candidate_spans (list[str])
+
+Output:
+- hallucinations_list: list of {span: str, page_text: str, explanation: str, severity: Literal["whitespace", "minor", "medium", "major"], kind: Literal["invented", "corrupted", "repeated", "other"]}
+\end{lstlisting}
+\end{PromptBox}

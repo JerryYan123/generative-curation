@@ -1,0 +1,19 @@
+% \section{Discussion}
+% \label{sec:discussion}
+
+% \subsection{Running at Web Scale}
+
+% Talking about the full data here.
+
+
+% % This one is a little bit dependent on results I see when I run an experiment like this
+% % \subsection{Automatic (Forced) Safety Filtering}
+% % When testing our LLM extractor, we noticed some content the LLM refuses to extract.  Namely, we tested the model on NSFW and hateful content -- two forms of content rampant on the open internet.  Interestingly, without it being an explicit part of the spec, the model refused to extract these pages.  This can be both a positive and a negative.  On the one hand, if you trust the alignment of the model you use for extraction, you may get pretraining data already filtered for alignment \citep{maini2026safety}.  On the other hand, you are losing a degree of freedom in the design of your data pipeline if you don't have control over whether or not the model extracts this.  To measure the downstream impacts of these refusals, we test the best model from each data source as measured by the lowest Uncheatable Eval loss.  \textcolor{red}{We evaluate models on RealToxicityPrompts \citep{gehman-etal-2020-realtoxicityprompts} judged by Detoxity \citep{Detoxify} and find 2.9B models trained on our High-Quality extraction only produce toxic completions on 3.3\% of prompts compared to 5.1\% with DCLM.  However, data filtering is not always the best way to suppress model behaviors \citep{li2025when} so this requires careful thought.}
+
+% % Synthetic Data Rephrasing
+% % \subsection{Synthetic Data}
+% % It is becoming common practice to introduce a synthetic data rewriting step into your pretraining data curation pipeline \citep{maini-etal-2024-rephrasing, su-etal-2025-nemotron}.  This fits naturally into our LLM extraction setting, because rewriting the webpages in traditional synthetic data pipelines becomes a simple spec change in our setting.  We specifically designed the prompt template for our extractor LLM to put the spec after the document.  Not only did this improve spec adherence during testing, but it also has the nice effect that you can reuse the KV cache from the long web document and just swap out the spec to produce more synthetic data at scale.
+
+% % Prompt Optimization (metagradients)
+% \subsection{Prompt Optimization for Pretraining}
+% We used a DSPy \citep{khattab2024dspy} compatible prompt template for our LLM extractor.  As such, someone with enough computing resources could use some proxy for data quality or even val loss as a metric for prompt optimization \citep{opsahl-ong-etal-2024-optimizing, agrawal2026gepa}.  The spec can be thought of as a natural language prompt for data extraction that can be optimized.  Similarly, a recent paper showed that it is possible to use policy-gradients to optimize an LLM for synthetic data generation such that when a downstream model is trained on that data it optimizes some differentiable metric \citep{thrush2026syntheticdatadifferentiabletarget}.  One could imagine doing a similar procedure on our extractor LLM to find manipulations that make the data most suitable for achieving low loss or some similar metric.

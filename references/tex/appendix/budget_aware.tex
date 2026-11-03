@@ -1,0 +1,95 @@
+\section{Budget-Aware Generative Curation}
+\label{appendix:budget_aware}
+
+\citet{10656415} show that data filtering should be compute-budget aware: training with a larger compute budget benefits from less aggressive filtering. \citet{mohri2026bitterlessondatafiltering} extend this insight to LLMs and argue that at $10^{30}$ FLOPs it will be possible to drop data filtering altogether. Nemotron-CC argues that DCLM filters too aggressively and proposes relaxed filters \citep{su-etal-2025-nemotron}. Finally, \citet{rathi2026shapingcapabilitiestokenleveldata} argue for filtering at the token level rather than the document level, to preserve as much content as possible.
+
+GC-LLM offers a single mechanism that covers each of these recommendations: by changing only the instructions in the spec, we can make curation less (or more) aggressive, down to deciding which parts of a page to keep. In this appendix we ask whether choosing the spec according to the compute budget keeps GC-LLM on the Pareto frontier as the budget grows.
+
+\subsection{Setup}
+
+\paragraph{Specs.} We write three specs that apply progressively weaker quality filters. \textbf{High Quality (HQ)} sets an extreme quality bar and keeps only pages that ``teach the reader'' with at least $\sim$300 words of carefully written prose. \textbf{Medium Quality (MQ)} keeps coherent prose that conveys information, ideas, narrative, or experience, and drops pages with fewer than five substantive sentences. \textbf{Low Quality (LQ)} is a minimal filter that removes only boilerplate, site machinery (login, error, and index pages), and pages with under $\sim$50 words of content. These specs predate the final spec in Appendix~\ref{appendix:spec}. Each is a single spec that both filters and extracts in one call, and all three are run with our Qwen3-8B distill (\S\ref{sec:method}). The full specs are in Appendix~\ref{appendix:spec}.
+
+\paragraph{Data.} We extract subsets of $\{100, 500, 1\mathrm{k}, 2\mathrm{k}, 3\mathrm{k}\}$ WARC files from the DCLM 400M-1x pool with each spec, and apply the same exact and fuzzy deduplication as in Section~\ref{sec:results}. Unlike Section~\ref{sec:results}, we train on each corpus as extracted, without Olmix re-weighting, and epoch whenever a budget requires more tokens than the corpus contains.
+
+\paragraph{Training.} We follow the procedure of Section~\ref{sec:results}, using the AdamH hyperparameters derived for the Delphi suite \citep{held2026_delphi} at each model size and compute budget, but additionally vary the size of the source pool. Starting from the 3,000-WARC pool, we scale the pool down to $\{2000, 1000, 500, 100\}$ WARCs and choose model sizes that keep the ratio of model size to pool size roughly fixed. The hyperparameter recipe depends only on model size and compute budget, so runs with the same model size and budget use identical optimizer settings at every pool size, and differences in loss are attributable to the data. We evaluate every run by macro-averaged loss on the same Uncheatable Eval split as Section~\ref{sec:results} \citep{uncheatable_eval}.
+
+\subsection{Results}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.5\linewidth]{img/warc_scaling__N100_d512__uncheatable_macro_loss_shaded_cropped.pdf}
+  \caption{Uncheatable Eval macro loss for a 157M-parameter model trained on data curated from 100 WARC files with five curation strategies (unique tokens in the legend). Dashed vertical lines mark one epoch of each corpus, and shading marks the best strategy. HQ is best up to 1.6B tokens, MQ up to about 4.6B tokens, and LQ up to about 6.6B tokens, after which Resiliparse overtakes at the largest token budgets.}
+  \label{fig:scaling_pool_results}
+\end{figure}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{img/fig_quality_tier_winner_regions_compact.pdf}
+  \caption{Predicted best spec as a function of parameter count and compute budget, from our modified version of the \citet{sedova2026scalinglawsmixturepretraining} scaling law (Appendix~\ref{appendix:budget_fit}). Pink (LQ), yellow (MQ), and green (HQ) regions mark where the fit prefers that spec in more than 95\% of 100 bootstrap resamples. Orange (LQ/MQ) and lime (MQ/HQ) mark regions where the resamples do not confidently separate the two adjacent specs. Dotted lines mark the transitions under the point-estimate fit. Points are configurations we trained, colored by the spec with the lowest observed loss. Along the Chinchilla-optimal line (orange), HQ remains the best of the three specs up to 10T parameters.}
+  \label{fig:winner_regions}
+\end{figure*}
+
+Figure~\ref{fig:scaling_pool_results} shows a sweep of token budgets for a 157M-parameter model trained on data from 100 WARC files with five curation strategies: the three specs, DCLM, and Resiliparse. GC-LLM is best up to $\sim$6.6B tokens: the HQ spec wins below 1.6B tokens, MQ wins until about 4.6B tokens, and LQ wins until 6.6B tokens, beyond which unfiltered Resiliparse text is best. 6.6B tokens is roughly twice the Chinchilla compute-optimal budget for this model size ($20 \times 157\mathrm{M} \approx 3.1$B tokens). This example uses a small, fixed pool, which raises the question of how the choice of spec behaves at the scale of the full Common Crawl.
+
+To answer this, Figure~\ref{fig:winner_regions} shows the spec predicted to be best for a given parameter count and compute budget, according to the scaling law fit in Appendix~\ref{appendix:budget_fit}. At the Chinchilla compute-optimal ratio of 20 tokens per parameter, the point-estimate fit prefers the HQ spec through 10T parameters, and HQ is preferred in more than 95\% of bootstrap resamples through 10B parameters. When training well beyond compute-optimal, however, the fit predicts regimes in which a less aggressive spec is the better choice.
+
+\subsection{Scaling Law Fit}
+\label{appendix:budget_fit}
+
+This section gives the full form of the modified scaling law behind Figure~\ref{fig:winner_regions} and details how we fit it. We fit the law to all runs across the three specs (LQ, MQ, HQ) and the WARC scales $\{100, 500, 1\mathrm{k}, 2\mathrm{k}, 3\mathrm{k}\}$, varying model size $N$ and tokens trained $D$ ($299$ runs in total). The fitted quantity is Uncheatable Eval macro loss.
+
+\paragraph{The loss model.}
+We build on the size-dependent, data-constrained scaling law of \citet{sedova2026scalinglawsmixturepretraining}, which itself extends \citet{muennighoff2025scalingdataconstrainedlanguagemodels}. It predicts loss from three quantities---model size $N$, total tokens trained $D$, and the number of \emph{unique} tokens $U$---as
+\begin{equation}
+  L(N, D, U) = E + C\,N^{-\beta} + B\,N^{\delta}\,D_{\mathrm{eff}}(D, U)^{-\alpha}.
+  \label{eq:full-law}
+\end{equation}
+Here $E$ is the irreducible loss, the term $C\,N^{-\beta}$ captures the gain from more parameters, and the term $B\,N^{\delta}\,D_{\mathrm{eff}}^{-\alpha}$ captures the gain from data, where $D_{\mathrm{eff}}$ is the \emph{effective} number of tokens: the raw count discounted for repetition. The exponent $\delta$, the contribution of \citet{sedova2026scalinglawsmixturepretraining} over \citet{muennighoff2025scalingdataconstrainedlanguagemodels}, couples the value of data to model size, encoding that larger models exhaust a fixed corpus faster and then become data-bottlenecked. The behavior of the law therefore hinges on the form of $D_{\mathrm{eff}}$.
+
+\paragraph{Effective data and over-epoching.}
+Writing $\varepsilon = D/U$ for the number of epochs over the unique corpus, prior work models effective data as a monotonically increasing, saturating function of repetition,
+\begin{equation}
+  D_{\mathrm{eff}}^{\,\mathrm{sat}}(D, U) = U\,R_D\!\left(1 - e^{-\varepsilon / R_D}\right),
+  \label{eq:deff-sat}
+\end{equation}
+which approaches a finite ceiling as $\varepsilon$ grows: each additional epoch helps less than the last, but never hurts. The horizon $R_D$ sets how quickly returns flatten. Empirically, however, past a corpus-dependent number of epochs, loss does not merely plateau but \emph{rises} as the model overfits a small, heavily repeated corpus (e.g., DCLM and Nemotron in Figure~\ref{fig:main-results}, and Figure~\ref{fig:scaling_pool_results}). No monotone $D_{\mathrm{eff}}$ such as \eqref{eq:deff-sat} can express this upturn.
+
+\paragraph{Adding a data-decay term.}
+We therefore multiply the saturating term by a decaying factor, so that effective data peaks and then declines with excess repetition:
+\begin{equation}
+  D_{\mathrm{eff}}(D, U) =
+    \underbrace{U\,R_D\!\left(1 - e^{-\varepsilon / R_D}\right)}_{\text{saturation}}
+    \times
+    \underbrace{e^{-\varepsilon / R_{\mathrm{decay}}}}_{\text{over-epoching}}.
+  \label{eq:deff}
+\end{equation}
+The first factor is the saturation of \eqref{eq:deff-sat}. The second is our addition: it discounts effective data once repetition becomes excessive, governed by an \emph{independent} scale $R_{\mathrm{decay}}$ that sets when over-epoching begins. The two scales must be decoupled, since a single parameter cannot set both where the curve flattens and where it bends upward. Substituting \eqref{eq:deff} into \eqref{eq:full-law} gives our complete model. Because $D_{\mathrm{eff}}$ now decreases for $\varepsilon \gg R_{\mathrm{decay}}$, the data term $B\,N^{\delta} D_{\mathrm{eff}}^{-\alpha}$ turns upward at high epoch counts, reproducing the observed over-epoching degradation while recovering the saturating behavior of prior work in the low-repetition regime.
+
+\paragraph{Fitting.}
+We fit \eqref{eq:full-law} jointly across the three specs. The irreducible loss $E$, the parameter-scaling constants $(C, \beta)$, and the two repetition scales $(R_D, R_{\mathrm{decay}})$ are shared across specs, while the data-term parameters $(B, \delta, \alpha)$ are fit per spec, for a total of $5 + 3{\times}3 = 14$ free parameters. We minimize the Huber loss between predicted and observed log-loss over all $299$ runs, using basin-hopping with $100$ random restarts of an L-BFGS-B inner optimizer to escape poor local minima. We fit on all runs, including those past the loss minimum: the over-epoching upturn is exactly the signal that identifies $R_{\mathrm{decay}}$, so clipping it would remove the information the new term is meant to capture. Table~\ref{tab:scaling-fit-params} reports the fitted parameters. The fit attains an aggregate RMSE of $0.085$ in loss units, with per-spec $R^2 \ge 0.98$.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    & \textbf{LQ} & \textbf{MQ} & \textbf{HQ} \\
+    \midrule
+    \multicolumn{4}{l}{\emph{Shared}} \\
+    $E$            & \multicolumn{3}{c}{$1.810$} \\
+    $C$            & \multicolumn{3}{c}{$1156.9$} \\
+    $\beta$        & \multicolumn{3}{c}{$0.349$} \\
+    $R_D$          & \multicolumn{3}{c}{$1.468$} \\
+    $R_{\mathrm{decay}}$ & \multicolumn{3}{c}{$67.96$} \\
+    \midrule
+    \multicolumn{4}{l}{\emph{Per spec}} \\
+    $B$            & $52.5$  & $67.4$  & $82.8$  \\
+    $\delta$       & $0.185$ & $0.187$ & $0.198$ \\
+    $\alpha$       & $0.378$ & $0.398$ & $0.425$ \\
+    \midrule
+    $R^2$          & $0.994$ & $0.992$ & $0.983$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Fitted parameters of the modified scaling law \eqref{eq:full-law}. $(E, C, \beta, R_D, R_{\mathrm{decay}})$ are shared across specs; $(B, \delta, \alpha)$ are fit per spec. Aggregate RMSE $= 0.085$ across $299$ runs.}
+  \label{tab:scaling-fit-params}
+\end{table}

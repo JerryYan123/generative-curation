@@ -1,0 +1,21 @@
+{
+  "subset_id": "truncation_safe_5817acaf",
+  "trial": "trial0",
+  "definer_configs": [
+    "qwen3-8b-sft-small-final_predict_preproc-body_spec-as-input"
+  ],
+  "definer_diagnostics": {
+    "qwen3-8b-sft-small-final_predict_preproc-body_spec-as-input": {
+      "n_results": 550,
+      "n_truncated": 270
+    }
+  },
+  "subset_size": 280,
+  "total_pairs": 550,
+  "removed_count": 270,
+  "metric_definitions": {
+    "cp": "fraction of subset pairs with no major content_preservation issue (num_major==0 and error==False)",
+    "sa": "fraction of subset pairs with no major spec_adherence issue",
+    "missing_handling": "pairs missing from this config count as failures unless coverage==0 (then cp/sa are blank)"
+  }
+}

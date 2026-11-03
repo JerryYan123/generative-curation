@@ -1,0 +1,19 @@
+{
+  "domain": "code",
+  "model_name": "code-resiliparse-lr2e-6_bs64-qwen3-8b-base-qwen3-base-rerun",
+  "model_path": "gs://marin-us-east5/checkpoints/sft-base/code-resiliparse-lr2e-6_bs64-qwen3-8b-base-qwen3-base-rerun/hf/step-3023",
+  "model_rel_path": "checkpoints/sft-base/code-resiliparse-lr2e-6_bs64-qwen3-8b-base-qwen3-base-rerun/hf/step-3023",
+  "region": "us-east5",
+  "output_path": "gs://marin-us-east5/checkpoints/sft-base/code-resiliparse-lr2e-6_bs64-qwen3-8b-base-qwen3-base-rerun/hf/step-3023/eval/lm_eval_harness",
+  "evals": [
+    "humaneval_0shot",
+    "mbpp_0shot",
+    "mbpp_3shot"
+  ],
+  "apply_chat_template": false,
+  "engine_kwargs": {
+    "max_model_len": 8192,
+    "max_gen_toks": 512
+  },
+  "completed_at": "2026-05-05T01:25:34.827951Z"
+}

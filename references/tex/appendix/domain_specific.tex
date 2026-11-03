@@ -1,0 +1,33 @@
+\section{Better Domain-Specific Data with GC-LLM}
+\label{appendix:specialized_models}
+
+In Section~\ref{sec:results} we used GC-LLM to control \emph{which} web content entered the training corpus. Here we use the same tool to control the \emph{format} of that content once it has been selected. As a case study, we continue pretraining Qwen3 base models on URL pools drawn from math, coding, and medical domains, and compare data curated by GC-LLM against data extracted by Resiliparse. We show that applying a small amount of LLM filtering and rephrasing, rather than training on Resiliparse plain text, leads to significant improvements.
+
+\paragraph{Experimental setting.} For each domain we hold the input source URLs constant and vary only the curation step. Resiliparse converts HTML to plain text. GC-LLM, using our Qwen3-8B distill (\S\ref{sec:method}), takes the same HTML and a single domain-specific spec that asks it to reformat content into a question/reasoning/answer structure where applicable (mostly forum sites). The pools differ in size and character: code draws from 47 hosts spanning Q\&A communities, language and framework documentation, and tutorial sites; math is restricted to three Q\&A forums drawn from sources flagged by Nemotron-CC-Math~\citep{mahabadi2026nemotronccmath} as rich in mathematical content; medical draws from 13 sources, comprising six Q\&A forums, six clinical-reference sites, and PubMed/NCBI for biomedical literature. The spec content is in Appendix~\ref{appendix:spec}.
+
+\paragraph{Evaluation.} For each domain we define a validation set (for hyperparameter selection) and a test set (the headline metric in Table~\ref{tab:domain_specific}). For math we use Minerva Math 4-shot~\citep{lewkowycz2022solving} as the test set and GSM8K Platinum 8-shot CoT~\citep{vendrow2025largelanguagemodelbenchmarks} for validation. For code we use HumanEval 0-shot pass@1~\citep{chen2021codex} as the test set and Mostly Basic Python Puzzles (MBPP) 3-shot pass@1~\citep{austin2021programsynthesislargelanguage} for validation. For medicine we use 5-shot MMLU~\citep{hendrycks2021measuringmassivemultitasklanguage} scored by log-likelihood, since the task is multiple choice rather than generative. We use \texttt{mmlu\_college\_medicine} for validation and \texttt{mmlu\_clinical\_knowledge} for test.
+
+\paragraph{Training.} We continue pretraining Qwen3 base models at 0.6B, 8B, and 14B. Each model trains for one epoch over the curated corpus, so Resiliparse runs take more optimizer steps (Resiliparse yields 2--4$\times$ more tokens than GC-LLM). For each (model, domain, curation method) cell we sweep learning rate and batch size, with weight decay and warmup tuned for the largest sweeps. At 8B and 14B we run a fresh sweep on code and transfer three configurations to math and medical rather than sweeping per domain. We hold the cosine schedule, maximum sequence length of 4096, and single epoch fixed for all runs, and report the test score of the cell with the highest validation accuracy.
+
+\begin{table*}[t]
+\centering
+\setlength\tabcolsep{5pt}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ll | rr | ccc | ccc | ccc}
+\toprule
+\rowcolor[gray]{0.9} & & \multicolumn{2}{c|}{\textbf{Tokens}} & \multicolumn{3}{c|}{\textbf{Qwen3-0.6B-Base}} & \multicolumn{3}{c|}{\textbf{Qwen3-8B-Base}} & \multicolumn{3}{c}{\textbf{Qwen3-14B-Base}} \\
+\rowcolor[gray]{0.9} \textbf{Domain} & \textbf{Benchmark} & \multicolumn{1}{c}{\textbf{G}} & \multicolumn{1}{c|}{\textbf{R}} & \textbf{Base} & \textbf{$\Delta$\,G}\,$\uparrow$ & \textbf{$\Delta$\,R}\,$\uparrow$ & \textbf{Base} & \textbf{$\Delta$\,G}\,$\uparrow$ & \textbf{$\Delta$\,R}\,$\uparrow$ & \textbf{Base} & \textbf{$\Delta$\,G}\,$\uparrow$ & \textbf{$\Delta$\,R}\,$\uparrow$ \\
+\midrule
+Code     & HumanEval     & 260M & 793M  & 30.5 & \textbf{+3.0} & +0.6          & 64.6 & \textbf{+3.7} & -7.9          & 54.3 & \textbf{+23.1} & +15.2 \\
+Math     & Minerva Math  & 253M & 490M  & 26.7 & \textbf{+3.1} & -3.8          & 49.4 & \textbf{+3.2} & +0.8          & 53.6 & \textbf{+7.8}  & +1.2 \\
+Medical  & MMLU Clinical & 560M & 2.43B & 62.3 & -0.4          & -0.4          & 80.4 & \textbf{+0.8} & +0.4          & 83.0 & \textbf{+1.1}  & +0.4 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Continued pretraining of Qwen3 base models, by curation method and scale. GC-LLM (G) matches or beats Resiliparse (R) in every (scale, domain) cell despite training on 2--4$\times$ fewer tokens. $\Delta$ values are gains over base.}
+\label{tab:domain_specific}
+\vspace{-12pt}
+\end{table*}
+
+\paragraph{Results.} In every (scale, domain) cell, GC-LLM data improves over base by more than Resiliparse data (Table~\ref{tab:domain_specific}). The one exception is 0.6B medical, where both sources slightly decrease performance. At 14B the gap between GC-LLM and Resiliparse reaches 7.9 points on HumanEval and 6.6 on Minerva Math. The 14B HumanEval gain comes with a caveat: Qwen3-14B-Base wraps its outputs in markdown code fences that lm-evaluation-harness does not strip, breaking pass@1 grading. Re-grading the baseline samples with the fences stripped lifts pass@1 from 54.3 to 71.3, so $\sim$17 points of the raw +23.1 reflect format hygiene and only $\sim$6 reflect genuine capability improvement. The artifact does not appear at 0.6B or 8B, where base models rarely emit fences. These results show that GC-LLM delivers real gains for domain-specific data curation.

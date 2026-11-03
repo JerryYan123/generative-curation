@@ -1,0 +1,28 @@
+{
+  "run_name": "code-resiliparse-lr5e-5_bs64-qwen3-8b-base-qwen3-base-rerun",
+  "domain": "code",
+  "branch": "resiliparse",
+  "config_name": "lr5e-5_bs64",
+  "model_size": "8b",
+  "model_variant": "Qwen3-8b-Base",
+  "hf_model_name": "Qwen/Qwen3-8B-Base",
+  "cache_rel_path": "tokenized/code_resiliparse_qwen3-0.6b-base_sft-c73439",
+  "cache_tokenizer": "Qwen/Qwen3-0.6B-Base",
+  "region": "us-east5",
+  "output_path": "gs://marin-us-east5/checkpoints/sft-base/code-resiliparse-lr5e-5_bs64-qwen3-8b-base-qwen3-base-rerun",
+  "hyperparameters": {
+    "learning_rate": 5e-05,
+    "batch_size": 64,
+    "weight_decay": 0.01,
+    "warmup": 0.03,
+    "decay": 0.97,
+    "lr_schedule": "cosine",
+    "max_grad_norm": 1.0,
+    "seq_len": 4096
+  },
+  "tokens": {
+    "total_tokens": 792469881,
+    "num_train_steps": 3024
+  },
+  "completed_at": "2026-05-05T19:46:04.795683Z"
+}

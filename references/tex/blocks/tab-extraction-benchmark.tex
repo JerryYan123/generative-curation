@@ -1,0 +1,35 @@
+\begin{wraptable}[19]{r}{0.5\columnwidth}
+% \vspace{-42pt}
+\vspace{-12pt}
+\centering
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l c | cc}
+\toprule
+\rowcolor[gray]{0.9} & \multicolumn{1}{c|}{\textbf{Article extr.}} & \multicolumn{2}{c}{\textbf{Custom benchmark}} \\
+\rowcolor[gray]{0.9} Method & Token F1 $\uparrow$ & Cont. pres. $\uparrow$ & Spec adh. $\uparrow$ \\
+\midrule
+\rowcolor[gray]{0.85} \multicolumn{4}{l}{\textbf{Existing Extractors}}\\
+Trafilatura       & \textbf{0.940} {\tiny $\pm$ 0.01} & 0.320 {\tiny $\pm$ 0.06} & --- \\
+Resiliparse       & 0.868 {\tiny $\pm$ 0.01}          & \textbf{0.960} {\tiny $\pm$ 0.03} & --- \\
+\midrule
+\rowcolor[gray]{0.85} \multicolumn{4}{l}{\textbf{LLMs ($<$ 20B)}}\\
+Qwen3-0.6B        & 0.485 {\tiny $\pm$ 0.03}          & 0.129 {\tiny $\pm$ 0.02} & 0.136 {\tiny $\pm$ 0.02} \\
+Qwen3-0.6B (Ours) & 0.904 {\tiny $\pm$ 0.01}          & 0.575 {\tiny $\pm$ 0.03} & 0.561 {\tiny $\pm$ 0.03} \\
+Qwen3-1.7B        & 0.820 {\tiny $\pm$ 0.02}          & 0.386 {\tiny $\pm$ 0.03} & 0.361 {\tiny $\pm$ 0.03} \\
+Qwen3-1.7B (Ours) & 0.921 {\tiny $\pm$ 0.01}          & 0.761 {\tiny $\pm$ 0.03} & 0.675 {\tiny $\pm$ 0.03} \\
+Qwen3-8B          & 0.907 {\tiny $\pm$ 0.01}          & 0.825 {\tiny $\pm$ 0.02} & 0.800 {\tiny $\pm$ 0.02} \\
+Qwen3-8B (Ours)   & \textbf{0.930} {\tiny $\pm$ 0.01} & \textbf{0.900} {\tiny $\pm$ 0.02} & \textbf{0.900} {\tiny $\pm$ 0.02} \\
+\midrule
+\rowcolor[gray]{0.85} \multicolumn{4}{l}{\textbf{LLMs ($\geq$ 20B)}}\\
+GPT-OSS-20B       & 0.908 {\tiny $\pm$ 0.01}          & 0.871 {\tiny $\pm$ 0.02} & 0.836 {\tiny $\pm$ 0.02} \\
+GPT-OSS-120B      & 0.942 {\tiny $\pm$ 0.01}          & 0.950 {\tiny $\pm$ 0.01} & 0.904 {\tiny $\pm$ 0.02} \\
+GPT-5.1           & 0.957 {\tiny $\pm$ 0.01}          & 0.961 {\tiny $\pm$ 0.01} & 0.957 {\tiny $\pm$ 0.01} \\
+Kimi-K2.5-1T      & \textbf{0.969} {\tiny $\pm$ 0.00} & \textbf{0.964} {\tiny $\pm$ 0.01} & \textbf{0.993} {\tiny $\pm$ 0.00} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Token F1, Content Preservationm \& Spec Adherence pass rates extraction benchmarks. Distilled Qwen3-8B (Ours) leads in its class and approaches the GPT-OSS-120B teacher on all metrics. $\pm$ 1000-sample bootstrap stdev.}
+\label{tab:extraction-benchmark}
+\end{wraptable}

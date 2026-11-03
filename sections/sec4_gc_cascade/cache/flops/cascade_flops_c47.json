@@ -1,0 +1,17 @@
+{
+ "source": "github.com/marin-community/marin/issues/2351#issuecomment-5537304395 (2026-09-04), 'More principled FLOP estimation'",
+ "warcs_cc": 7925398,
+ "extracted_docs_per_warc": 38560,
+ "p_fasttext_pass": 0.5815,
+ "p_band": 0.3456,
+ "cost_per_doc_padded": {
+  "fasttext": 200000.0,
+  "pooled": 570000000.0,
+  "ettin68": 85000000000.0
+ },
+ "cost_per_doc_actual": {
+  "fasttext": 200000.0,
+  "pooled": 410000000.0,
+  "ettin68": 65000000000.0
+ }
+}

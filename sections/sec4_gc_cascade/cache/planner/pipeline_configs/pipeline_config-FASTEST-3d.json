@@ -1,0 +1,31 @@
+{
+  "filters": [
+    {
+      "stageId": "text_pooled_90M",
+      "enabled": true,
+      "mode": "band",
+      "hi": 0.839,
+      "lo": 0.184,
+      "threshold": 0.184,
+      "recall": 0.97
+    },
+    {
+      "stageId": "text_ettin68_10M_c1024",
+      "enabled": true,
+      "mode": "threshold",
+      "threshold": 0.381,
+      "recall": 0.97
+    }
+  ],
+  "targetId": "lpv11",
+  "extractor": {
+    "stageId": "extract_resiliparse_rs"
+  },
+  "capacity": {
+    "nChips": 1000,
+    "nCores": 5000,
+    "docsPerWarc": 40000,
+    "nWarcs": 7925398,
+    "tokEfficiency": 1
+  }
+}

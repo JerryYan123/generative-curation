@@ -1,0 +1,156 @@
+{
+ "sizes": {
+  "high_quality": 596615,
+  "dclm": 173306,
+  "fineweb_edu": 67651,
+  "llm_pipeline_v1_1": 2732970,
+  "lpv11_fastpipe_v2": 2866975,
+  "fineweb_cc": 1210996,
+  "nemotron_full": 301058
+ },
+ "containment": {
+  "dclm in llm_pipeline_v1_1": {
+   "intersection": 153022,
+   "base_size": 173306,
+   "pct": 88.29584665274139
+  },
+  "fineweb_edu in llm_pipeline_v1_1": {
+   "intersection": 60768,
+   "base_size": 67651,
+   "pct": 89.82572319699635
+  },
+  "fineweb_cc in llm_pipeline_v1_1": {
+   "intersection": 883272,
+   "base_size": 1210996,
+   "pct": 72.93764801865572
+  },
+  "nemotron_full in llm_pipeline_v1_1": {
+   "intersection": 187910,
+   "base_size": 301058,
+   "pct": 62.41654432036352
+  },
+  "high_quality in llm_pipeline_v1_1": {
+   "intersection": 524794,
+   "base_size": 596615,
+   "pct": 87.96191849014859
+  },
+  "dclm in lpv11_fastpipe_v2": {
+   "intersection": 158465,
+   "base_size": 173306,
+   "pct": 91.43653422270435
+  },
+  "fineweb_edu in lpv11_fastpipe_v2": {
+   "intersection": 62944,
+   "base_size": 67651,
+   "pct": 93.04223145260232
+  },
+  "fineweb_cc in lpv11_fastpipe_v2": {
+   "intersection": 922700,
+   "base_size": 1210996,
+   "pct": 76.19348040786262
+  },
+  "nemotron_full in lpv11_fastpipe_v2": {
+   "intersection": 197851,
+   "base_size": 301058,
+   "pct": 65.7185658577417
+  },
+  "high_quality in lpv11_fastpipe_v2": {
+   "intersection": 541096,
+   "base_size": 596615,
+   "pct": 90.69433386689909
+  }
+ },
+ "stats": {
+  "dclm": {
+   "dataset": "dclm",
+   "collection": "small",
+   "region": "us-central2",
+   "doc_count": 173366,
+   "url_present": 173366,
+   "url_match_rate": 1.0,
+   "text_only_tier": false,
+   "keys_only": false,
+   "shard_count": 100,
+   "subset_field": null,
+   "out_dir": "gs://marin-us-central2/url_index/small/dclm"
+  },
+  "fineweb_edu": {
+   "dataset": "fineweb_edu",
+   "collection": "small",
+   "region": "us-central2",
+   "doc_count": 67673,
+   "url_present": 67673,
+   "url_match_rate": 1.0,
+   "text_only_tier": false,
+   "keys_only": false,
+   "shard_count": 1469,
+   "subset_field": "file_path",
+   "out_dir": "gs://marin-us-central2/url_index/small/fineweb_edu"
+  },
+  "llm_pipeline_v1_1": {
+   "dataset": "llm_pipeline_v1_1",
+   "collection": "small",
+   "region": "us-central1",
+   "text_only_tier": false,
+   "keys_only": false,
+   "shard_count": 96,
+   "subset_field": null,
+   "out_dir": "gs://marin-us-central1/url_index/small/llm_pipeline_v1_1",
+   "doc_count": 2733327,
+   "url_present": 2733327,
+   "url_match_rate": 1.0
+  },
+  "lpv11_fastpipe_v2": {
+   "dataset": "lpv11_fastpipe_v2",
+   "collection": "small",
+   "region": "us-east5",
+   "text_only_tier": false,
+   "keys_only": false,
+   "shard_count": 300,
+   "subset_field": null,
+   "out_dir": "gs://marin-us-east5/url_index/small/lpv11_fastpipe_v2",
+   "doc_count": 2869323,
+   "url_present": 2869322,
+   "url_match_rate": 1.0
+  },
+  "fineweb_cc": {
+   "dataset": "fineweb_cc",
+   "collection": "small",
+   "region": "us-central2",
+   "text_only_tier": false,
+   "keys_only": true,
+   "shard_count": 21531,
+   "subset_field": "file_path",
+   "out_dir": "gs://marin-us-central2/url_index/small/fineweb_cc",
+   "doc_count": 1211468,
+   "url_present": 1211468,
+   "url_match_rate": 1.0
+  },
+  "nemotron_full": {
+   "dataset": "nemotron_full",
+   "collection": "small",
+   "region": "us-central2",
+   "doc_count": 568805,
+   "url_present": 568805,
+   "url_match_rate": 1.0,
+   "text_only_tier": false,
+   "keys_only": false,
+   "shard_count": 24390,
+   "subset_field": null,
+   "out_dir": "gs://marin-us-central2/url_index/small/nemotron_full"
+  },
+  "high_quality": {
+   "dataset": "high_quality",
+   "collection": "small",
+   "region": "us-central1",
+   "doc_count": 596657,
+   "url_present": 596657,
+   "url_match_rate": 1.0,
+   "text_only_tier": true,
+   "keys_only": false,
+   "shard_count": 512,
+   "subset_field": null,
+   "out_dir": "gs://marin-us-central1/url_index/small/high_quality"
+  }
+ }
+}
