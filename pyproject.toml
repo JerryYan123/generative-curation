@@ -28,15 +28,19 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Placeholders for the later tiers; each workstream fills its own.
-t1-cpu = ["jieba==0.42.1", "rouge-score==0.1.2"]
+# Tier 1 CPU recomputes (sections/<s>/recompute.py): ROUGE scoring, the Claim 41 URL join.
+t1-cpu = ["jieba==0.42.1", "rouge-score==0.1.2", "duckdb==1.5.0"]
+# Tier 1 token counts of the distillation data (C50).
+t1-tokens = ["transformers==5.12.1", "tokenizers==0.22.2", "huggingface-hub==1.21.0", "pyarrow==23.0.1", "jinja2==3.1.6"]
+# Tier 2 judge runs (App A judges).
 judges = ["dspy==3.1.0", "litellm==1.80.16", "pydantic", "python-dotenv"]
-gcs = ["fsspec==2026.1.0", "gcsfs==2026.1.0"]
-cascade = []
-tpu = []
+# GCS reads of Tier 1 inputs (Tab 11 re-collect, C16 sidecars).
+gcs = ["fsspec==2026.1.0", "gcsfs==2026.1.0", "google-cloud-storage==3.8.0"]
 
 [dependency-groups]
 dev = ["pytest==9.0.3", "ruff>=0.6"]
+# Maintainers only: tools/snapshot rebuilds the cache from the live GCS buckets and W&B.
+snapshot = ["google-cloud-storage==3.8.0", "google-crc32c==1.8.0", "wandb==0.26.0"]
 
 [project.scripts]
 gencur = "generative_curation.cli:main"
