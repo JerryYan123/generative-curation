@@ -55,6 +55,7 @@ artifacts:
         origin: Marin 84077cbfd2 experiments/scaling_law_sweeps/plot_quality_winner_regions__optionB_trust_blend__V3_2026_05_25.py (= d3ebceb6bc); its fit_w1_cached is replaced by the frozen fit
     tier1:
       what: refit the law from the 299-row gold CSV (basin-hopping seed 0, 100 restarts) and redraw; bit-equal to the frozen fit on the paper's platform (macOS arm64, numpy 2.3.5, scipy 1.17.0, pandas 2.2.2), while Linux x86_64 lands in another basin of equal RMSE (pandas' default CSV parser and floating-point paths differ). The B=100 bootstrap (75 restarts, seeds 0-99) reads the 298-row warc_scaling_streamlined__FROZEN.csv (layer 2, L2-040); on macOS arm64 its seeds reproduce the frozen resamples bit for bit
+      command: "python sections/app_budget_aware/recompute.py refit --fit-helpers DIR"
       compute: about 4 min CPU for the refit; about 5 CPU-hours for the bootstrap
     tier2:
       what: retrain the 299 runs (100 to 3,000-WARC pools, three specs); statistical (their tokenized caches, about 764 GB, are not backed up)
@@ -93,6 +94,7 @@ artifacts:
       - {key: runs, text: "299", rule: half_even}
     tier1:
       what: refit from the gold CSV; bit-equal to the frozen parameters on macOS arm64 (another basin of equal RMSE on Linux x86_64, as fig:winner_regions)
+      command: "python sections/app_budget_aware/recompute.py refit --fit-helpers DIR"
       compute: about 4 min CPU
     tier2:
       what: as fig:winner_regions

@@ -40,9 +40,9 @@ artifacts:
       - {key: resiliparse.code, text: "0.933", rule: double, via: 4}
       - {key: resiliparse.math, text: "0.823", rule: double, via: 4}
       - {key: resiliparse.table, text: "0.895", rule: double, via: 4}
-      - {key: mineru_html.wmb_f1, text: "0.900", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); MinerU-HTML's per-page WebMainBench outputs exist only on the SC cluster; its run summary (tab2/sep19_assembled/mineru_html_sc_results_7809.md) gives 0.8997, 0.9000 with the emulated fallback"}
-      - {key: mineru_html.wmb_p, text: "0.893", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); MinerU-HTML's per-page WebMainBench outputs and P/R exist only on the SC cluster"}
-      - {key: mineru_html.wmb_r, text: "0.945", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); MinerU-HTML's per-page WebMainBench outputs and P/R exist only on the SC cluster"}
+      - {key: mineru_html.wmb_f1, text: "0.900", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); MinerU-HTML's per-page WebMainBench outputs exist only on another cluster; its run summary (tab2/sep19_assembled/mineru_html_sc_results_7809.md) gives 0.8997, 0.9000 with the emulated fallback"}
+      - {key: mineru_html.wmb_p, text: "0.893", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); MinerU-HTML's per-page WebMainBench outputs and P/R exist only on another cluster"}
+      - {key: mineru_html.wmb_r, text: "0.945", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); MinerU-HTML's per-page WebMainBench outputs and P/R exist only on another cluster"}
       - {key: mineru_html.dev_f1, text: "0.815", rule: double, via: 4}
       - {key: mineru_html.dev_p, text: "0.812", rule: double, via: 4}
       - {key: mineru_html.dev_r, text: "0.845", rule: double, via: 4}
@@ -173,6 +173,7 @@ artifacts:
       - {key: resiliparse.total, text: "340.0", rule: half_even}
     tier1:
       what: re-tally the topic tokens from the 7 store artifacts and the topic names (8 small GCS objects, frozen in cache/fig6/sources); exact
+      command: "pytest tests/test_token_counts_tally.py"
       compute: seconds
     tier2:
       what: re-label the 7 corpora with WebOrganizer and the as-run grid_label.py (2,000-character windows; the model revision is unpinned); statistical
@@ -216,7 +217,7 @@ artifacts:
       compute: about 1 min CPU, 0.8 GB (the bootstrap, 2,000 resamples, 7.5-22 min)
     tier2:
       what: WRAP rephrasing (3 models x 4 styles x 1,000 pages) and the spec extractions; statistical
-      compute: API and SC GPU hours
+      compute: API and external GPU hours
   - id: tab:hallucination-1k
     kind: table
     title: Share of 1,000 pages with hallucinations and spacing issues

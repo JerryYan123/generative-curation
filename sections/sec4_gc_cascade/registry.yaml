@@ -22,6 +22,7 @@ artifacts:
         origin: as-paper script gc_cascade_f1_vs_throughput.py from the author's fastpipe_tradeoff_figs folder (2026-09-25 00:03 PDT, the render time of the paper's file); never committed upstream
     tier1:
       what: rebuild planner_series.json from the 118 MB planner matrix with the planner's gen_data.js and Marin's engine.js at bootstrap B=2 (byte-identical); CPU
+      command: "python sections/sec4_gc_cascade/recompute.py planner --gen-data GEN_DATA_JS --engine third_party/marin/experiments/baseline_collection/pipeline_planner/web/engine.js --matrix MATRIX_JSON"
       compute: 4.4 min CPU, 0.6 GB peak RSS (node v23.11.0)
     tier2:
       what: rebuild the matrix from the 100k-page sample's scores (precompute_pipeline_matrix.py, CPU); re-score the sample with the 22 encoders and 5 fastText models (exact on the same TPU type) or retrain them (statistical)
@@ -40,6 +41,7 @@ artifacts:
     inputs: [sections/sec4_gc_cascade/cache/planner/planner_series.json]
     tier1:
       what: as fig:cascade (the same planner series feeds the Docs/s/chip and F1 cells)
+      command: "python sections/sec4_gc_cascade/recompute.py planner --gen-data GEN_DATA_JS --engine third_party/marin/experiments/baseline_collection/pipeline_planner/web/engine.js --matrix MATRIX_JSON"
       compute: 4.4 min CPU
     tier2:
       what: as fig:cascade; the throughputs come from the arch_inference (TPU v6e-4) and model_timing (CPU) benchmarks
@@ -60,6 +62,7 @@ artifacts:
       - sections/sec4_gc_cascade/cache/fasttext_metrics
     tier1:
       what: as fig:cascade; the FastText page and WARC-file counts are the training split counts and config of the five metrics.json files
+      command: "python sections/sec4_gc_cascade/recompute.py planner --gen-data GEN_DATA_JS --engine third_party/marin/experiments/baseline_collection/pipeline_planner/web/engine.js --matrix MATRIX_JSON"
       compute: 4.4 min CPU
     tier2:
       what: as fig:cascade, plus the five FastText trainings (CPU)

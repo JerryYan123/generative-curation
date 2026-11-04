@@ -2,7 +2,7 @@
 # One job per checkpoint; outputs go to {output}/<run>/results.json, never to metadata/olmo_bpb_results/.
 family: olmo-bpb
 tier: 1
-artifacts: ['fig:main-results', 'fig:single_spec', 'fig:headline-figure']
+artifacts: ['fig:main-results', 'fig:single_spec']
 summary: Re-evaluate each plotted checkpoint on the 60 OLMo Base-Easy bpb tasks (Olmix-51 is their subset).
 compare: 'per-task bpb against the frozen results.json (sections/sec5_pretraining/cache/paper_snapshot/olmo_bpb_results/<bucket>/<run>/results.json); exact on the same TPU type (spike: 120/120 values bit-equal on v4-8; pass --tpu v4-8 to pin it)'
 runner: iris
@@ -23,127 +23,127 @@ cells:
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8/hf/step-4378
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-2e18-d512-b16
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16/hf/step-39412
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-2e19-d1536-b16
   region: us-east5
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16/hf/step-45616
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-2e19-d2432-b8
   region: us-east5
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8/hf/step-29878
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-2e19-d512-b128
   region: us-east5
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128/hf/step-49265
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-2e20-d1536-b128
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128/hf/step-57021
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-2e20-d2432-b64
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64/hf/step-37348
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-2e20-d512-b1024
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024/hf/step-61581
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-3e17-d512-b8
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8/hf/step-13137
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-3e18-d1536-b8
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8/hf/step-15205
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-3e18-d512-b32
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32/hf/step-32843
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-3e19-d1536-b32
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32/hf/step-38013
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-3e19-d2432-b8
   region: us-east5
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8/hf/step-49798
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-3e19-d512-b256
   region: us-east5
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256/hf/step-41054
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-3e20-d1536-b256
   region: us-central1
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256/hf/step-47517
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-3e20-d2432-b64
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64/hf/step-62248
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-3e20-d512-b2048
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048/hf/step-51318
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-9e17-d512-b8
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8/hf/step-39412
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-9e18-d1536-b8
   region: us-east5
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8/hf/step-45616
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-9e18-d512-b64
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64/hf/step-49265
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-9e19-d1536-b64
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64/hf/step-57021
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-9e19-d2432-b32
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32/hf/step-37348
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-9e19-d512-b512
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512/hf/step-61581
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-9e20-d1536-b1024
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024/hf/step-35638
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: dclm-9e20-d2432-b256
   region: us-central1
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256/hf/step-46685
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: hq-1e17-d512-b8
   region: us-central2
   run: curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8
@@ -333,7 +333,7 @@ cells:
   region: us-east5
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8/hf/step-4378
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-2e18-d1024-b8
   region: us-east5
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d1024-L11-B8
@@ -343,7 +343,7 @@ cells:
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16
   checkpoint: gs://marin-us-east1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16/hf/step-39412
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-2e19-d1024-b32
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1024-L11-B32
@@ -353,42 +353,42 @@ cells:
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16
   checkpoint: gs://marin-us-east1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16/hf/step-45616
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-2e19-d2432-b8
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8
   checkpoint: gs://marin-us-east1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8/hf/step-29878
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-2e19-d512-b128
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128
   checkpoint: gs://marin-us-east1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128/hf/step-49265
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-2e20-d1536-b128
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128/hf/step-57021
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-2e20-d2432-b64
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64/hf/step-37348
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-2e20-d512-b1024
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024/hf/step-61581
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-2e21-d1536-b1024
   region: us-east5
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+21-d1536-L16-B1024
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+21-d1536-L16-B1024/hf/step-71277
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: gcllm-3e17-d512-b8
   region: us-east5
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8/hf/step-13137
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-3e18-d1024-b8
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1024-L11-B8
@@ -398,12 +398,12 @@ cells:
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8
   checkpoint: gs://marin-us-east1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8/hf/step-15205
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-3e18-d512-b32
   region: us-east5
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32/hf/step-32843
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-3e19-d1024-b64
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1024-L11-B64
@@ -413,32 +413,32 @@ cells:
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32
   checkpoint: gs://marin-us-east1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32/hf/step-38013
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-3e19-d2432-b8
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8
   checkpoint: gs://marin-us-east1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8/hf/step-49798
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-3e19-d512-b256
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256
   checkpoint: gs://marin-us-east1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256/hf/step-41054
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-3e20-d1536-b256
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256/hf/step-47517
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: gcllm-3e20-d2432-b64
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64/hf/step-62248
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-3e20-d512-b2048
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048/hf/step-51318
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: gcllm-9e17-d1024-b8
   region: us-east5
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d1024-L11-B8
@@ -448,7 +448,7 @@ cells:
   region: us-east5
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8/hf/step-39412
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-9e18-d1024-b16
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1024-L11-B16
@@ -458,12 +458,12 @@ cells:
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8
   checkpoint: gs://marin-us-east1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8/hf/step-45616
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-9e18-d512-b64
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64
   checkpoint: gs://marin-us-east1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64/hf/step-49265
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-9e19-d1024-b256
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1024-L11-B256
@@ -473,32 +473,32 @@ cells:
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64/hf/step-57021
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-9e19-d2432-b32
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32/hf/step-37348
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-9e19-d512-b512
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512/hf/step-61581
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-9e20-d1536-b1024
   region: us-central2
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024-h6f/hf/step-35638
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: gcllm-9e20-d2432-b256
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256/hf/step-46685
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-1e17-d512-b8
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8
   checkpoint: gs://marin-us-east1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8/hf/step-4378
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-2e18-d1024-b8
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d1024-L11-B8
@@ -508,7 +508,7 @@ cells:
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16
   checkpoint: gs://marin-us-east1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16/hf/step-39412
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-2e19-d1024-b32
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1024-L11-B32
@@ -518,12 +518,12 @@ cells:
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16/hf/step-45616
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-2e19-d2432-b8
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8/hf/step-29878
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-2e19-d512-b128
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128
@@ -533,12 +533,12 @@ cells:
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128/hf/step-57021
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-2e20-d2432-b64
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64/hf/step-37348
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-2e20-d3584-b16
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d3584-L35-B16
@@ -548,17 +548,17 @@ cells:
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024/hf/step-61581
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-2e21-d1536-b1024
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+21-d1536-L16-B1024
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+21-d1536-L16-B1024/hf/step-71277
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: cascade-3e17-d512-b8
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8
   checkpoint: gs://marin-us-east1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8/hf/step-13137
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-3e18-d1024-b8
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1024-L11-B8
@@ -568,12 +568,12 @@ cells:
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8
   checkpoint: gs://marin-us-east1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8/hf/step-15205
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-3e18-d512-b32
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32
   checkpoint: gs://marin-us-east1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32/hf/step-32843
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-3e19-d1024-b64
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1024-L11-B64
@@ -583,32 +583,32 @@ cells:
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32/hf/step-38013
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-3e19-d2432-b8
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8
   checkpoint: gs://marin-us-east1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8/hf/step-49798
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-3e19-d512-b256
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256/hf/step-41054
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-3e20-d1536-b256
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256/hf/step-47517
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: cascade-3e20-d2432-b64
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64/hf/step-62248
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-3e20-d512-b2048
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048/hf/step-51318
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: cascade-9e17-d1024-b8
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d1024-L11-B8
@@ -618,7 +618,7 @@ cells:
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8
   checkpoint: gs://marin-us-east1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8/hf/step-39412
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-9e18-d1024-b16
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1024-L11-B16
@@ -628,12 +628,12 @@ cells:
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8
   checkpoint: gs://marin-us-east1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8/hf/step-45616
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-9e18-d512-b64
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64/hf/step-49265
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-9e19-d1024-b256
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1024-L11-B256
@@ -643,17 +643,17 @@ cells:
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64/hf/step-57021
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-9e19-d2432-b32
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32/hf/step-37348
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-9e19-d512-b512
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512/hf/step-61581
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-9e20-d1024-b2048
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1024-L11-B2048
@@ -663,264 +663,264 @@ cells:
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024/hf/step-35638
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: cascade-9e20-d2432-b256
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256
   checkpoint: gs://marin-us-central1/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256/hf/step-46685
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:fx-curves', 'fig:main-results', 'fig:single_spec']
 - cell: nemotron-1e17-d512-b8
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8/hf/step-4378
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-2e18-d512-b16
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16/hf/step-39412
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-2e19-d1536-b16
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16/hf/step-45616
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-2e19-d2432-b8
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8/hf/step-29878
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-2e19-d512-b128
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128/hf/step-49265
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-2e20-d1536-b128
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128/hf/step-57021
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-2e20-d2432-b64
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64/hf/step-37348
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-2e20-d512-b1024
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024/hf/step-61581
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-3e17-d512-b8
   region: us-east5
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8/hf/step-13137
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-3e18-d1536-b8
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8/hf/step-15205
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-3e18-d512-b32
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32/hf/step-32843
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-3e19-d1536-b32
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32/hf/step-38013
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-3e19-d2432-b8
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8/hf/step-49798
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-3e19-d512-b256
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256/hf/step-41054
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-3e20-d1536-b256
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256/hf/step-47517
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-3e20-d2432-b64
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64/hf/step-62248
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-3e20-d512-b2048
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048/hf/step-51318
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-9e17-d512-b8
   region: us-east5
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8/hf/step-39412
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-9e18-d1536-b8
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8/hf/step-45616
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-9e18-d512-b64
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64/hf/step-49265
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-9e19-d1536-b64
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64/hf/step-57021
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-9e19-d2432-b32
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32/hf/step-37348
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-9e19-d512-b512
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512
   checkpoint: gs://marin-us-central2/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512/hf/step-61581
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-9e20-d1536-b1024
   region: us-east5
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024/hf/step-35638
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: nemotron-9e20-d2432-b256
   region: us-east5
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256/hf/step-46685
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:main-results']
 - cell: resiliparse-1e17-d512-b8
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8/hf/step-4378
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-2e18-d512-b16
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16/hf/step-39412
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-2e19-d1536-b16
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16/hf/step-45616
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-2e19-d2432-b8
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8/hf/step-29878
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-2e19-d512-b128
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128/hf/step-49265
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-2e20-d1536-b128
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128/hf/step-57021
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-2e20-d2432-b64
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64/hf/step-37348
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-2e20-d512-b1024
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024/hf/step-61581
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-2e21-d1536-b1024
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+21-d1536-L16-B1024
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+21-d1536-L16-B1024/hf/step-71277
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-3e17-d512-b8
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8/hf/step-13137
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-3e18-d1536-b8
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8/hf/step-15205
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-3e18-d512-b32
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32/hf/step-32843
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-3e19-d1536-b32
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32/hf/step-38013
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-3e19-d2432-b8
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8/hf/step-49798
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-3e19-d512-b256
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256/hf/step-41054
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-3e20-d1536-b256
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256/hf/step-47517
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-3e20-d2432-b64
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64/hf/step-62248
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-3e20-d512-b2048
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048/hf/step-51318
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-9e17-d512-b8
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8/hf/step-39412
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-9e18-d1536-b8
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8/hf/step-45616
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-9e18-d512-b64
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64/hf/step-49265
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-9e19-d1536-b64
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64/hf/step-57021
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-9e19-d2432-b32
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32/hf/step-37348
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-9e19-d512-b512
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512/hf/step-61581
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-9e20-d1536-b1024
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024-h6f/hf/step-35638
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']
 - cell: resiliparse-9e20-d2432-b256
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256
   checkpoint: gs://marin-us-east5/checkpoints/isoflop-curation/curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256/hf/step-46685
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:fx-curves', 'fig:main-results']

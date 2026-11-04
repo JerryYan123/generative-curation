@@ -41,7 +41,7 @@ artifacts:
       what: re-evaluate the plotted checkpoints with olmo_bpb (TPU) and re-dump the records (cache/scripts/dump_records.py); the eight missing Olmix evaluations would add cells
       compute: about 16 min per checkpoint on a v4-8
     tier2:
-      what: rebuild the two re-extracted corpora (refetch each document's WARC record, re-extract with upstream Resiliparse or our fork) and retrain their arms; statistical
+      what: rebuild the two re-extracted corpora (refetch each document's WARC record, re-extract with upstream Resiliparse or the fork) and retrain their arms; statistical
       compute: CPU extraction over about 160M documents; two arms of the 157M/998M/2.9B grid, about 6e21 FLOPs
   - id: tab:fx-design
     kind: table

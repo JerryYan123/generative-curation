@@ -210,7 +210,7 @@ def main() -> None:
     use: dict[str, set] = {}
     for r in records:
         if r["method"] in FIG4 and r["hidden_dim"] in DIMS:
-            use.setdefault(r["run_stem"], set()).update({"fig:main-results", "fig:headline-figure"})
+            use.setdefault(r["run_stem"], set()).add("fig:main-results")
         if r["method"] in FX and r["hidden_dim"] in DIMS:
             use.setdefault(r["run_stem"], set()).add("fig:fx-curves")
     with open(SEC5 / "cache/paper_snapshot/gcs_listing.tsv") as f:
@@ -278,7 +278,7 @@ def main() -> None:
         {
             "family": "olmo-bpb",
             "tier": 1,
-            "artifacts": ["fig:main-results", "fig:single_spec", "fig:headline-figure"],
+            "artifacts": ["fig:main-results", "fig:single_spec"],
             "summary": (
                 "Re-evaluate each plotted checkpoint on the 60 OLMo Base-Easy bpb tasks (Olmix-51 is their subset)."
             ),

@@ -7,6 +7,8 @@ name = "generative-curation"
 version = "0.1.0"
 description = "Code and cached results that reproduce the paper's figures, tables and reported numbers."
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = "==3.12.*"
 # Tier 0 (cache -> artifact) only. The versions are the environment that drew the paper's figures:
 # matplotlib 3.10.8 with its bundled FreeType 2.6.1, the libraries it draws with, fontTools (PDF font

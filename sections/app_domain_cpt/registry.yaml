@@ -52,6 +52,7 @@ artifacts:
       - {key: tokens.medical.r, text: "2.43", rule: half_even}
     tier1:
       what: re-collect the cells from GCS (the vendored builder on the live May summaries and results, then the pinned Ray-era evaluation directories); exact while no evaluation is re-run into those directories
+      command: "python sections/app_domain_cpt/recompute.py tab11-metadata"
       compute: minutes; about 320 small GCS reads (the medical results.json objects are 17 MB each, so read them in-region)
     tier2:
       what: retrain the continued-pretraining sweeps (Qwen3 0.6B/8B/14B, three domains, GC-LLM and Resiliparse corpora) and re-evaluate; the Ray-era training code is archival and not runnable without a port; statistical

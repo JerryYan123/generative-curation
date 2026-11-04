@@ -1,0 +1,179 @@
+# Reproducibility
+
+What "reproduces" means for each figure, table, text artifact and claim of the paper, the commands for each tier,
+and what each tier costs. [render-env.md](render-env.md) lists the render pins, [data.md](data.md) the cached
+inputs and [provenance.md](provenance.md) the code they ran with.
+
+## Tiers
+
+| Tier | Rebuilds | From | Runs on | Exact? |
+|---|---|---|---|---|
+| 0 | every artifact and claim | the cache in the repo (`sections/*/cache/`, `references/`) | any machine with the Tier 0 environment; no network | at each artifact's `expect` level |
+| 1 | the cached numbers | stored intermediates: predictions, judge runs, sidecars, the planner matrix, checkpoints | CPU: a laptop or an Iris CPU job. TPU: Iris | exact on CPU, exact on the same TPU type, or within a stated tolerance |
+| 2 | the intermediates | public Common Crawl WARCs, Hugging Face models, APIs | Iris TPUs; APIs and external GPUs for some rows | exact for deterministic CPU stages, statistical after any LLM, classifier or training run |
+
+The registry (`registry.yaml` and `sections/<section>/registry.yaml`) holds each artifact's Tier 1 and Tier 2
+plan as text; `gencur recompute ID --tier N --dry-run` prints it. Each section's `recompute.md` gives the exact
+commands per input.
+
+## Exactness levels
+
+Each artifact names one level (`expect` in the registry):
+
+| Level | Check |
+|---|---|
+| `byte` | the output's md5 equals the paper's file (a figure PDF or PNG, or a LaTeX block) |
+| `stream` | every decoded PDF content stream of the output occurs in the paper's file; a PNG's pixels equal the paper's. Used for the figures the paper wrapped with pdfcrop, whose wrapper carries pdfTeX's dates and `/ID` |
+| `values` | each printed value equals the computed one under the paper's rounding rule: `half_even`, `half_up`, `floor`, `ceil`, `trunc`, or `double` (rounded to an intermediate number of decimals first) |
+| `copy` | a static asset or text shipped as is, md5-checked |
+| `recorded` | the printed value is carried as data, with its evidence, because its generator or input is lost |
+
+Before rendering, every input is checked against its `MANIFEST.tsv` row (size and sha256), every vendored file
+against its pinned sha256, and every reference file against its pinned md5. Two facts about the machine can lower
+what is checked, and the result line says so:
+
+- An artifact drawn with a pinned font this machine lacks (the macOS Arial of `fig:token-counts`) is checked at
+  `values`.
+- A machine whose zlib differs from the paper machine's (Linux) compresses PDFs and PNGs differently. A `byte`
+  output then passes when its decoded content equals the reference: PDF streams, Info and `/ID`; PNG pixels and
+  text chunks.
+
+## Statuses
+
+| Status | Meaning |
+|---|---|
+| `PASS` | every check passed at the artifact's level |
+| `RECORDED` | nothing differs, and at least one printed value is carried as data |
+| `DIFF` | a check differs: a computed value prints differently from the paper's text, an output's bytes or streams differ, the render failed, or an input, vendored file or reference does not match its pin |
+
+`gencur verify` and `gencur claims` print one line per artifact or claim and one indented line per check, with the
+computed value, the printed text, the rule and the distance from the nearest rounding boundary. They exit 0 when
+everything is `PASS` or `RECORDED`, 1 on any `DIFF`, and 2 on a usage error. For bundle `2026-11-03.1`:
+
+- `gencur verify --offline`: 31 artifacts; 28 PASS, 2 RECORDED, 1 DIFF.
+- `gencur claims --offline`: 92 claims; 63 PASS, 10 RECORDED, 19 DIFF.
+
+To see what differs, run `gencur claims --section S` or `gencur verify --id ID`.
+
+## Tier 0: cache to artifact
+
+```bash
+uv sync
+uv run gencur verify --offline                       # all artifacts; --section S, --id ID, --out DIR, --report FILE
+uv run gencur claims --offline                       # all claims; or one: gencur claims C25
+uv run gencur figure fig:cascade --out out/ --check  # one artifact (also: gencur table ..., gencur text ...)
+uv run gencur list                                   # the registry
+uv run gencur env check                              # this machine against the render pins
+uv run pytest                                        # the test suite
+```
+
+`--offline` refuses every network connection while rendering. `gencur verify` writes its renders to a temporary
+directory unless `--out` is given; `gencur figure` writes to `out/<label>` by default, with `:` as `-`
+(`out/fig-cascade`).
+
+**Cost.** On a laptop CPU: `gencur verify --offline` takes about 15 s at 0.6 GB peak RSS, `gencur claims --offline`
+a few seconds, and the test suite (296 tests) about 15 s. No network, no accelerator.
+
+## Tier 1: intermediates to cache
+
+Tier 1 inputs are not in the repo. They sit in a private GCS layer (maintainers only; [data.md](data.md)), on
+GCS next to the paper's runs, or in the as-run source repositories. Each command compares what it rebuilds with
+the Tier 0 cache and writes a parity record, `.cache/recompute/results/<family>.json`, in which every check is
+`exact`, `tolerance` (with its bound and the reason for it) or `diff`.
+
+**CPU commands**, from the repo root:
+
+| Section | Commands | Extras |
+|---|---|---|
+| `sec3_gc_llm` | `python -m generative_curation.benchmarks.rescore article\|custom`; `python sections/sec3_gc_llm/recompute.py c16-sample\|c16-job\|c16-calls\|c50-job\|c50-tokens` | `gcs`, `t1-tokens` |
+| `sec4_gc_cascade` | `python sections/sec4_gc_cascade/recompute.py planner` | Node v23.11.0 |
+| `sec6_analyses` | `python -m generative_curation.metrics.extraction_scoring devset\|webmainbench`; `python -m generative_curation.metrics.srs_counts`; `python -m generative_curation.metrics.hallucination_merge`; `python sections/sec6_analyses/recompute.py tab3-bootstrap\|claim22-extract\|claim22-score\|claim22\|claim41` | `t1-cpu` |
+| `app_domain_cpt` | `python sections/app_domain_cpt/recompute.py tab11-metadata\|tab11-job\|tab11-recollect` | `gcs` |
+| `app_budget_aware` | `python sections/app_budget_aware/recompute.py refit\|bootstrap-seeds\|bootstrap-run\|bootstrap-compare\|dump-parse` | none |
+
+Install an extra with `uv sync --extra t1-cpu` (also `t1-tokens`, `gcs`), and run the commands with `uv run`.
+`claim22-extract` runs in a separate resiliparse 1.0.9 environment. The `*-job` subcommands are Iris CPU jobs
+that read GCS in the region holding the data; the subcommand after them compares the job's output locally.
+Arguments and inputs per artifact are in each section's `recompute.md`.
+
+**TPU re-evaluations** run on Iris through the bridge (below): families `olmo-bpb`, `mmlu`, `olmix-resolve`
+(a CPU re-solve of each mixture) and `fx-olmo-bpb`.
+
+**Snapshot rebuild (maintainers).** `tools/snapshot` rebuilds the GCS- and W&B-derived cache files from the live
+stores, keeping only what existed at each file's cutoff, and compares them byte for byte with the cache
+([data.md](data.md#rebuilding-the-cache-maintainers)).
+
+**Results.** Each parity record says which checks are exact, within tolerance or different. Most CPU recomputes are
+exact; the known platform and ordering effects are:
+
+- The App L refit (`fig:winner_regions`, `tab:scaling-fit-params`) is bit-equal to the frozen fit on macOS arm64
+  with numpy 2.3.5, scipy 1.17.0 and pandas 2.2.2. On Linux x86_64 the basin-hopping fit lands in another basin of
+  equal RMSE: pandas' default CSV parser and the floating-point paths differ. `dump-parse` and `--parsed` let
+  another machine use the paper machine's parsed values; the fit still moves basin.
+- The content-preservation and spec-adherence standard deviations of `tab:extraction-benchmark` agree to within
+  0.004. The analyzer iterates a set, so its bootstrap order follows Python's hash seed. The means and Token F1
+  are exact.
+- Monte-Carlo and resampled quantities carry a stated tolerance in their parity record.
+
+TPU re-evaluations are exact on the TPU type that ran the original (pass `--tpu v4-8` to pin it): a re-run
+olmo_bpb evaluation of a paper checkpoint matched 120 of 120 values bit for bit on v4-8. Another TPU type can move
+a value near a rounding boundary.
+
+**Cost.** CPU commands take seconds to about 25 min on one core and under 1.2 GB of RAM; the App L B=100
+bootstrap is about 5 CPU-hours. olmo_bpb is about 16 min per checkpoint on a v4-8 (127 checkpoints for
+`fig:main-results`, 70 for `fig:single_spec`, 118 jobs for App I). MMLU re-runs about 420 checkpoint evaluations,
+and the per-run results are about 228 MB each, so they are consolidated on Iris. GCS reads stay in-region.
+
+## Tier 2: from scratch
+
+Tier 2 regenerates corpora, retrains models and re-runs judges. It runs on Iris from the pinned as-run Marin
+(`third_party/marin`, [provenance.md](provenance.md)) through the bridge, or outside Iris for API and GPU rows.
+Only the deterministic CPU stages (rule-based filtering, Resiliparse extraction, deduplication, decontamination,
+tokenization) can reproduce exactly, and only given identical inputs; everything after an LLM, a classifier or a
+training run is statistical.
+
+| Work | Families | Scale |
+|---|---|---|
+| Pretraining grids and swarms (Section 5) | `train-grid`, `train-domain-grid`, `olmix-swarm`, `olmix-fit` | about 6.7e22 FLOPs in all: main grid about 2.9e22, domain arms about 2.3e22, swarms about 1e22 |
+| Corpora (Section 5) | `corpus-gc-llm`, `corpus-gc-cascade`, `corpus-baselines`, `corpus-dedup`, `corpus-decon`, `corpus-tokenize`, `grid-label` | GC-LLM extraction about 2.5e5 TPU chip-hours (planner estimate); WebOrganizer re-labelling about 900 v6e-4 hours |
+| Classifier cascade (Section 4) | `classifier-train`, `classifier-rescore`, `planner-matrix`, `arch-benchmark` | about 1,988 v6e and 572 v4 chip-hours to retrain; TPU minutes per model to re-score |
+| Curator distillation (Section 3) | `teacher-data`, `sft-distill` | about 1,900 v5p chip-hours of SFT, plus the teacher data (about $2,000 of API in the original run) |
+| Judges (Sections 3 and 6) | `benchmark-rejudge`, `extraction-external` | about 11,000 judge calls (about $200-300) for `tab:extraction-benchmark`; about $82 for `tab:hallucination-1k` |
+| App I corpora and arms | `fx-corpora`, `fx-train` | CPU re-extraction of about 160M documents; about 6e21 FLOPs |
+| App K continued pretraining | `domain-cpt` | about 5e21 FLOPs; archival code |
+| App L WARC-scaling grid | `train-warc-scaling` | 1.01e22 FLOPs for the 299 fit runs; 2.3e20 FLOPs for the 38 runs of `fig:scaling_pool_results` |
+| Seed spot-check | `seed-spotcheck`, `seed-spotcheck-eval` | 35 runs: DCLM, GC-LLM and GC-Cascade at 157M x {1e17, 3e17, 9e17} FLOPs, seeds 0-3, on v4-8 in us-central2; about 1.6e19 FLOPs, 130 v4 chip-hours of training plus 50 of evaluation, about 90 GB of temporary storage |
+
+The seed spot-check is designed to measure run-to-run spread on the cheapest grid cells, from which a Tier 2
+tolerance would be set. It is specified and available but has not been run; its family carries a blocker until it
+is approved. A spike reproduced one 157M
+training cell (all 61 evaluation metrics bit-equal to the paper's run), one olmo_bpb evaluation and one Olmix
+re-solve bit for bit, so the stack is deterministic given the seed, TPU type and data.
+
+API spend and paid GPU time need the maintainer's approval for each run.
+
+## The Iris bridge
+
+Each section's `configs/<family>.yaml` names an as-run entry point in `third_party/marin`, the artifacts it
+recomputes, the tier, its resources and one cell per job. `src/generative_curation/bridge/site.yaml` sets the
+cluster, the per-region buckets, the W&B project and the output root, `{bucket}/tmp/ttl=30d/gencur_repro/<family>/`;
+pass `--site FILE` to use another.
+
+```bash
+uv run gencur recompute fig:main-results --tier 1 --dry-run                  # the plan and every family's jobs
+uv run gencur recompute fig:main-results --tier 1 --family olmo-bpb --dry-run
+```
+
+The dry run prints the registry's plan and compute estimate, then each family's entry point, what its output is
+compared with, its `BLOCKER` if any, and one `iris job run` command per cell. Submitting is not wired in: without
+`--dry-run` the command exits 2. To run a family, copy its printed commands and run them from the repo root,
+with the submodule checked out ([provenance.md](provenance.md#the-submodule)) and `HF_TOKEN` and `WANDB_API_KEY`
+set. Jobs read and write in their cell's region.
+
+A family's `runner` is `iris` (it has cells), `external` (APIs, external GPUs or a laptop; nothing to submit) or
+`archival` (its code is Ray-era or lost and does not run from the pinned tree; it ships as pointers and configs).
+
+**Blockers.** A family's `blocker` field states what still stops it from running as specified: a driver that
+would write into the paper's own paths, a cell list that still needs expanding, an input that must first be staged
+in-region, or an approval. The dry run prints it above the jobs; resolve it before submitting any of them. The test
+suite checks that every family without a blocker writes only under its output root.

@@ -94,7 +94,7 @@ def test_claims_compute_or_record_their_printed_values(fixtures, capsys):
     assert "C06  RECORDED" in out
 
 
-def test_a_misprinted_claim_is_a_diff(fixtures_copy, capsys):
+def test_a_claim_printed_differently_is_a_diff(fixtures_copy, capsys):
     claims = fixtures_copy / "claims.yaml"
     claims.write_text(claims.read_text().replace('text: "0.871"', 'text: "0.872"'))
     assert main(["--registry", str(fixtures_copy / "registry.yaml"), "claims", "C25"]) == 1
