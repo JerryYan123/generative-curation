@@ -1,0 +1,27 @@
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Model & Init & Params & $L$ / $d$ & Docs/s/chip & F1 \\
+\midrule
+ModernBERT-base (reference) & pretrained & 149M & 22 / 768 & 21.5 & 0.834 \\
+Ettin-68M & pretrained & 68M & 19 / 512 & 36.4 & 0.830 \\
+Ettin-32M & pretrained & 32M & 10 / 384 & 85.1 & 0.816 \\
+Ettin-17M & pretrained & 17M & 7 / 256 & 172.3 & 0.805 \\
+Pruned ModernBERT-base & pretrained & 79M & 8 / 768 & 54.9 & 0.813 \\
+Funnel hybrid & partial & 79M & 8 / 768 & 92.9 & 0.808 \\
+Tiny-4 & scratch & 24M & 4 / 384 & 192.6 & 0.797 \\
+Tiny-2 & scratch & 14M & 2 / 256 & 516.1 & 0.777 \\
+Pooled transformer & scratch & 25.9M & 4 / 512 & 3{,}932.6 & 0.778 \\
+\midrule
+FastText (640 WARC files) & --- & --- & --- & 364 / core & 0.796 \\
+\bottomrule
+\end{tabular}
+\caption{Architecture sweep. Every model is trained on the same 1,000,000 HTML pages at 8,192
+tokens of context and scored on the 100k evaluation sample. $L$ is the number of transformer
+layers and $d$ the hidden width. Parameter counts include the 50,368-entry embedding table, which
+is why the pruned model keeps more than half of ModernBERT-base's parameters with a third of its
+layers.}
+\label{tab:arch-sweep}
+\end{table}

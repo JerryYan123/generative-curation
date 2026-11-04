@@ -15,9 +15,52 @@ artifacts:
       - file: gc_cascade_f1_vs_throughput_pipeline.png
         md5: "e35806aaaacd58fa9d65aaf41678a5c1"
         reference: references/img/png/gc_cascade_f1_vs_throughput_pipeline.png
+    inputs: [sections/sec4_gc_cascade/cache/planner/planner_series.json]
+    vendored:
+      - path: sections/sec4_gc_cascade/vendored/gc_cascade_f1_vs_throughput.py
+        sha256: "5bacbfa49b9e71ba69fc84d2d54544f321c82cd4d4da2c2efda48f388647cc07"
+        origin: as-paper script gc_cascade_f1_vs_throughput.py from the author's fastpipe_tradeoff_figs folder (2026-09-25 00:03 PDT, the render time of the paper's file); never committed upstream
     tier1:
-      what: rebuild planner_series.json from the 118 MB planner matrix (gen_data.js with engine.js, B=2; byte-identical)
-      compute: 4.4 min CPU, 0.6 GB
+      what: rebuild planner_series.json from the 118 MB planner matrix with the planner's gen_data.js and Marin's engine.js at bootstrap B=2 (byte-identical); CPU
+      compute: 4.4 min CPU, 0.6 GB peak RSS (node v23.11.0)
     tier2:
-      what: re-score the 100k-page sample with the 22 encoders and 5 fastText models (exact on the same TPU type); retraining them is statistical
-      compute: TPU minutes per model to re-score; about 1,988 v6e and 572 v4 chip-hours to retrain
+      what: rebuild the matrix from the 100k-page sample's scores (precompute_pipeline_matrix.py, CPU); re-score the sample with the 22 encoders and 5 fastText models (exact on the same TPU type) or retrain them (statistical)
+      compute: about 6 min on an Iris CPU job for the matrix; TPU minutes per model to re-score; about 1,988 v6e and 572 v4 chip-hours to retrain
+  - id: tab:arch-sweep
+    kind: table
+    title: Architecture sweep, every candidate trained on the same 1M HTML pages
+    section: sec4_gc_cascade
+    paper_file: appendix/cascade_sweep.tex
+    entry: sections/sec4_gc_cascade/tables.py:arch_sweep
+    expect: byte
+    outputs:
+      - file: tab-arch-sweep.tex
+        md5: "0f970563505f40bc146d6b6b834759a5"
+        reference: sections/sec4_gc_cascade/cache/reference/tab-arch-sweep.tex
+    inputs: [sections/sec4_gc_cascade/cache/planner/planner_series.json]
+    tier1:
+      what: as fig:cascade (the same planner series feeds the Docs/s/chip and F1 cells)
+      compute: 4.4 min CPU
+    tier2:
+      what: as fig:cascade; the throughputs come from the arch_inference (TPU v6e-4) and model_timing (CPU) benchmarks
+      compute: TPU minutes per benchmark; retraining as fig:cascade
+  - id: tab:config-sweep
+    kind: table
+    title: Every configuration of the selected models in Figure 3
+    section: sec4_gc_cascade
+    paper_file: appendix/cascade_sweep.tex
+    entry: sections/sec4_gc_cascade/tables.py:config_sweep
+    expect: byte
+    outputs:
+      - file: tab-config-sweep.tex
+        md5: "784c844990a26c03297e23015f01930e"
+        reference: sections/sec4_gc_cascade/cache/reference/tab-config-sweep.tex
+    inputs:
+      - sections/sec4_gc_cascade/cache/planner/planner_series.json
+      - sections/sec4_gc_cascade/cache/fasttext_metrics
+    tier1:
+      what: as fig:cascade; the FastText page and WARC-file counts are the training split counts and config of the five metrics.json files
+      compute: 4.4 min CPU
+    tier2:
+      what: as fig:cascade, plus the five FastText trainings (CPU)
+      compute: as fig:cascade

@@ -1,0 +1,100 @@
+{
+ "ngram": 4,
+ "bootstrap": {
+  "reps": 2000,
+  "seed": 0,
+  "unit": "warc"
+ },
+ "cells": {
+  "qwen3-8b-sft | our spec": {
+   "n": 1000,
+   "srs": 2.657,
+   "sd": 0.196
+  },
+  "upstream resiliparse | our spec": {
+   "n": 1000,
+   "srs": 3.07,
+   "sd": 0.174
+  },
+  "gpt-oss-120b | our spec": {
+   "n": 1000,
+   "srs": 2.516,
+   "sd": 0.197
+  },
+  "glm-5.3 | our spec": {
+   "n": 999,
+   "srs": 2.684,
+   "sd": 0.195
+  },
+  "resiliparse fork 0177 (ours) | our spec": {
+   "n": 1000,
+   "srs": 2.775,
+   "sd": 0.189
+  },
+  "trafilatura | our spec": {
+   "n": 997,
+   "srs": 2.434,
+   "sd": 0.199
+  },
+  "qwen3-8b-sft | WRAP Q/A": {
+   "n": 1000,
+   "srs": 8.819,
+   "sd": 0.056
+  },
+  "qwen3-8b-sft | WRAP easy": {
+   "n": 1000,
+   "srs": 7.167,
+   "sd": 0.071
+  },
+  "qwen3-8b-sft | WRAP medium": {
+   "n": 1000,
+   "srs": 6.353,
+   "sd": 0.087
+  },
+  "qwen3-8b-sft | WRAP hard": {
+   "n": 1000,
+   "srs": 4.994,
+   "sd": 0.114
+  },
+  "gpt-oss-120b | WRAP Q/A": {
+   "n": 1000,
+   "srs": 8.062,
+   "sd": 0.046
+  },
+  "gpt-oss-120b | WRAP easy": {
+   "n": 1000,
+   "srs": 4.526,
+   "sd": 0.111
+  },
+  "gpt-oss-120b | WRAP medium": {
+   "n": 1000,
+   "srs": 4.19,
+   "sd": 0.136
+  },
+  "gpt-oss-120b | WRAP hard": {
+   "n": 1000,
+   "srs": 2.697,
+   "sd": 0.186
+  },
+  "glm-5.3 | WRAP Q/A": {
+   "n": 1000,
+   "srs": 7.024,
+   "sd": 0.062
+  },
+  "glm-5.3 | WRAP easy": {
+   "n": 1000,
+   "srs": 5.551,
+   "sd": 0.088
+  },
+  "glm-5.3 | WRAP medium": {
+   "n": 1000,
+   "srs": 4.723,
+   "sd": 0.124
+  },
+  "glm-5.3 | WRAP hard": {
+   "n": 1000,
+   "srs": 4.748,
+   "sd": 0.126
+  }
+ }
+}

@@ -1,0 +1,17 @@
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Model & Init & Params & $L$ / $d$ & Docs/s/chip & F1 \\
+\midrule
+%ROWS%
+\bottomrule
+\end{tabular}
+\caption{Architecture sweep. Every model is trained on the same 1,000,000 HTML pages at 8,192
+tokens of context and scored on the 100k evaluation sample. $L$ is the number of transformer
+layers and $d$ the hidden width. Parameter counts include the 50,368-entry embedding table, which
+is why the pruned model keeps more than half of ModernBERT-base's parameters with a third of its
+layers.}
+\label{tab:arch-sweep}
+\end{table}

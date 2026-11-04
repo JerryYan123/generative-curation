@@ -1,0 +1,17 @@
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Model & Input & Pages & Context & Docs/s/chip & F1 \\
+\midrule
+%ROWS%
+\bottomrule
+\end{tabular}
+\caption{Every configuration of the selected models in Figure~\ref{fig:cascade}. ``Pages'' is the
+number of training pages (10M is 10,002,709 and 90M is 88,839,133); for FastText it is the number
+of training lines after subsampling, with the number of source WARC files in parentheses.
+``Context'' is the number of tokens the model reads at scoring time. Text-input FastText is faster
+per core because extracted text is about 14$\times$ shorter than the HTML.}
+\label{tab:config-sweep}
+\end{table}

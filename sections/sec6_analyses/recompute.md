@@ -1,0 +1,72 @@
+# Section 6: recomputing the cached inputs
+
+Tier 0 aggregates the per-page statistics in `cache/`. Tier 1 rebuilds them on a CPU from the paper's predictions,
+texts and judge runs (layer 2 rows in brackets), with the as-paper scorers in `src/generative_curation/metrics/vendored/`.
+Each Tier 1 command checks itself against the published numbers before it writes. Tier 2 regenerates those
+predictions, texts and judgments; it needs GPUs, TPUs or paid APIs and is described, not run, here.
+
+## `tab:extraction-main`
+
+**Tier 1** (exact; needs jieba 0.42.1 and rouge-score 0.1.2, whose dictionary and n-gram code fix the tokens):
+
+```
+python -m generative_curation.metrics.extraction_scoring devset \
+  --set412 final_table/set412.json --gold-md marin_devset_1934_html/gold_md \
+  --run "Trafilatura=final_table/preds/trafilatura_txt.json" ... --out devset_page_scores.json.gz
+python -m generative_curation.metrics.extraction_scoring webmainbench --gold webmainbench.jsonl \
+  --run "GLM-5.3=lpv11_glm-5.3_7809/html_dir_7809_twostage_1.jsonl.gz" ... --out webmainbench_page_scores.json.gz
+```
+
+Inputs: the devset golds and `set412` [L2-022], the predictions of all eight devset systems [L2-023, L2-025, L2-045],
+the WebMainBench golds (`opendatalab/WebMainBench`, `convert_main_content`) [L2-028] and the four LLM runs
+[L2-026, L2-045]. The `--run` labels and paths of the cached files are in their `source` fields. On one core: 7 min
+for the devset, about 25 min for WebMainBench, under 1 GB. Every page's counts are checked against the harness's
+own floats; the outputs equal the cached files.
+
+**Not recomputable here:** the WebMainBench F1/P/R of Trafilatura (2.0.0 defaults), Resiliparse (0.15.2 defaults)
+and the fork (markdown defaults) through the MinerU-HTML harness, whose runs were lost, and MinerU-HTML's P/R and
+per-page outputs, which are on the SC cluster [L2-029]. Rerunning the three rule-based extractors on WebMainBench
+is CPU work (minutes each) once the MinerU-HTML harness commit is pinned.
+
+**Tier 2:** re-extract with Qwen3-8B (TPU, about 130 v6e chip-hours for WebMainBench), GPT-OSS-120B (Together API),
+GLM-5.3 (a private router), MinerU-HTML and ReScraper (GPUs; the ReScraper rows used the authors' released code on
+an H200 for the devset and 4 A6000s for WebMainBench). Statistical.
+
+## `tab:srs-grid`
+
+**Tier 1** (exact, about 1 min, 0.8 GB):
+
+```
+python -m generative_curation.metrics.srs_counts --intersect1k lpv11_hallucination/intersect1k --out srs_cross_counts.json
+```
+
+Input: the intersect-1k sample, its extraction arms and WRAP caches [L2-030, L2-045]. Each cell must round to its
+published 3-place score. The WARC-cluster bootstrap SDs (2,000 resamples, seed 0) come from the vendored
+`srs_grid.srs_bootstrap` (7.5-22 min); the table prints none.
+
+**Tier 2:** WRAP rephrasing (3 models x 4 styles x 1,000 pages) and the spec extractions with GLM-5.3 and
+GPT-OSS-120B (APIs and SC GPUs). Statistical.
+
+## `tab:hallucination-1k`
+
+**Tier 1** (exact, seconds):
+
+```
+python -m generative_curation.metrics.hallucination_merge --runs lpv11_hallucination \
+  --sample lpv11_hallucination/intersect1k/input/sample_with_resiliparse.jsonl.gz --out page_findings.json
+```
+
+Input: the raw judge runs (dev-100, rest-900 and two retry passes per arm) [L2-031, L2-045].
+
+**Tier 2:** re-judge the seven arms with `gemini-3-flash-preview` (judge prompt v11 after the trigram pre-filter;
+about $82 for the six paper arms). Statistical, and the judge is a preview model.
+
+## `fig:token-counts`
+
+**Tier 1** (exact, seconds): re-tally the topic tokens from the seven grid-store artifacts and the topic names
+(`gs://marin-us-east5/datakit/store/<corpus>_10k_gridv1/.artifact.json`,
+`gs://marin-us-central1/metadata/grid_v1/dclm_10k/distribution.json`), frozen in `cache/fig6/sources/`.
+`tests/test_token_counts_tally.py` runs the script's own tally step over the frozen copies.
+
+**Tier 2:** re-label the seven corpora with WebOrganizer and the as-run `grid_label.py` (2,000-character windows;
+the model revision is unpinned), about 900 v6e-4 hours. Statistical.

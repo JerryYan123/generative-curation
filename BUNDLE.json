@@ -15,20 +15,17 @@
   },
   "manifests": {
     "references/MANIFEST.tsv": "6c70d51d288f76d5d900d51be67a8595ed947dd2ca3585f6b2baf600ff77ec14",
-    "sections/app_domain_cpt/cache/MANIFEST.tsv": "b5a2d00ae2b7f35c1851dee580f0c5492cbbdb3c2bbeb911a6f4849cf7554ae0",
-    "sections/app_budget_aware/cache/MANIFEST.tsv": "824f2ed25a07d996437b7b225c8ccf6084f82a873f1aed2fb7f0294273de74f2",
-    "sections/sec1_intro/cache/MANIFEST.tsv": "1f62b5daffea91d0a6f784beb1c28e38b604d4a97a21ab4f495c3cc9769974db",
+    "sections/app_domain_cpt/cache/MANIFEST.tsv": "fd3c961923b9f5232df0be2854d9d401850f3d519feefa42ac1557b515821060",
+    "sections/app_budget_aware/cache/MANIFEST.tsv": "d8833d3906ed59fe9f42a1e744bc40180c208786229e704da5938bec1f072e66",
+    "sections/sec1_intro/cache/MANIFEST.tsv": "91d9ab08ae2f7391cfb3e25b10e3eae7cbace4e4b3fc979747e8d3009fb1f616",
     "sections/sec3_gc_llm/cache/MANIFEST.tsv": "b69ba8b1940e3a46ad5d1fd94053b855e7f44644ac5b2cc4e5bc06f255c69ed5",
-    "sections/sec4_gc_cascade/cache/MANIFEST.tsv": "875e870f1814a33bbae72a9dc3a79d3b94bec06567e11e3b92a68f8aaecc6767",
-    "sections/sec5_pretraining/cache/MANIFEST.tsv": "029709c844862eff222c98acda124fd6db6f1ff570f5a29b146ce96b00b0861b",
-    "sections/sec6_analyses/cache/MANIFEST.tsv": "81168319d5b675dd725ac2f43258c8a04633a133ad47e6fcca85147aace66175"
+    "sections/sec4_gc_cascade/cache/MANIFEST.tsv": "cb0e7048801625b2ef34135f36f5165dafaf74a45ba190e02114a3fadf3fb124",
+    "sections/sec5_pretraining/cache/MANIFEST.tsv": "2811598fb5af0375e55e76443b00d2db65af3cf2461bdb4cc570b2147ca1e597",
+    "sections/sec6_analyses/cache/MANIFEST.tsv": "dfa12b9fd2032106f80492f31b67a8d2728283f1eb5c84904f70c54cf0c0aabb"
   },
   "deferred_labels": [
     "fig:headline-figure",
     "fig:domain-comparison-1b",
-    "tab:extraction-main",
-    "tab:srs-grid",
-    "tab:hallucination-1k",
     "fig:fx-curves",
     "tab:fx-design",
     "tab:fx-contrasts"

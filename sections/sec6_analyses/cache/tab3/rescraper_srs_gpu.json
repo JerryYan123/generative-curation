@@ -1,0 +1,58 @@
+{
+  "Trafilatura": {
+    "own_n": 997,
+    "own_srs": 2.434,
+    "own_sd": 0.196,
+    "paired_n": 905,
+    "paired_srs": 2.404,
+    "paired_sd": 0.202
+  },
+  "Resiliparse": {
+    "own_n": 1000,
+    "own_srs": 3.07,
+    "own_sd": 0.177,
+    "paired_n": 906,
+    "paired_srs": 3.037,
+    "paired_sd": 0.184
+  },
+  "GC Cascade": {
+    "own_n": 1000,
+    "own_srs": 2.775,
+    "own_sd": 0.191,
+    "paired_n": 906,
+    "paired_srs": 2.741,
+    "paired_sd": 0.198
+  },
+  "Qwen3-8B SFT": {
+    "own_n": 1000,
+    "own_srs": 2.657,
+    "own_sd": 0.196,
+    "paired_n": 906,
+    "paired_srs": 2.638,
+    "paired_sd": 0.203
+  },
+  "GPT-OSS-120B": {
+    "own_n": 1000,
+    "own_srs": 2.516,
+    "own_sd": 0.198,
+    "paired_n": 906,
+    "paired_srs": 2.501,
+    "paired_sd": 0.204
+  },
+  "GLM-5.3": {
+    "own_n": 999,
+    "own_srs": 2.684,
+    "own_sd": 0.191,
+    "paired_n": 905,
+    "paired_srs": 2.653,
+    "paired_sd": 0.198
+  },
+  "ReScraper (H200)": {
+    "own_n": 906,
+    "own_srs": 2.276,
+    "own_sd": 0.206,
+    "paired_n": 906,
+    "paired_srs": 2.276,
+    "paired_sd": 0.206
+  }
+}

@@ -1,0 +1,268 @@
+# sec6_analyses artifacts; schema and conventions in the root registry.yaml.
+artifacts:
+  - id: tab:extraction-main
+    kind: table
+    title: Extraction quality on WebMainBench and the devset
+    section: sec6_analyses
+    paper_file: sections/validation.tex
+    entry: sections/sec6_analyses/tables.py:extraction_main
+    expect: values
+    outputs: []
+    inputs: [sections/sec6_analyses/cache/tab2]
+    vendored:
+      - path: src/generative_curation/metrics/vendored/rouge5.py
+        sha256: "0c65796479a159f8ecbd00eb89c185e0a9ef1853b1ac5962ca577ebd98a6923c"
+        origin: small-rephraser outputs/marin_devset/final_table/rouge5.py (2026-09-18; the Dripper/MinerU-HTML harness ROUGE-N), Tier 1 scorer
+      - path: src/generative_curation/metrics/vendored/content_fidelity.py
+        sha256: "0678433d4d9008837d005d6adf43f6725da8beb077972abacc7ae79776c77524"
+        origin: small-rephraser@6770dc5 scripts/content_fidelity.py (target-content recall), Tier 1 scorer
+      - path: src/generative_curation/metrics/vendored/score_wmb_rouge5.py
+        sha256: "47be892074e6393ac52360b3530954f411cdc8754005e41b4d437e2d65ef3659"
+        origin: small-rephraser scripts/score_wmb_rouge5.py (2026-10-13; WebMainBench prediction loader), Tier 1 scorer
+    printed:
+      - {key: trafilatura.wmb_f1, text: "0.609", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); its WebMainBench run (trafilatura 2.0.0 defaults through the MinerU-HTML harness) was lost with a scratchpad"}
+      - {key: trafilatura.wmb_p, text: "0.695", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); its WebMainBench run (trafilatura 2.0.0 defaults through the MinerU-HTML harness) was lost with a scratchpad"}
+      - {key: trafilatura.wmb_r, text: "0.590", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); its WebMainBench run (trafilatura 2.0.0 defaults through the MinerU-HTML harness) was lost with a scratchpad"}
+      - {key: trafilatura.dev_f1, text: "0.753", rule: double, via: 4}
+      - {key: trafilatura.dev_p, text: "0.847", rule: double, via: 4}
+      - {key: trafilatura.dev_r, text: "0.735", rule: double, via: 4}
+      - {key: trafilatura.attr, text: "0.398", rule: double, via: 4}
+      - {key: trafilatura.code, text: "0.793", rule: double, via: 4}
+      - {key: trafilatura.math, text: "0.440", rule: double, via: 4}
+      - {key: trafilatura.table, text: "0.766", rule: double, via: 4}
+      - {key: resiliparse.wmb_f1, text: "0.628", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); its WebMainBench run (resiliparse 0.15.2 defaults through the MinerU-HTML harness) was lost with a scratchpad"}
+      - {key: resiliparse.wmb_p, text: "0.602", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); its WebMainBench run (resiliparse 0.15.2 defaults through the MinerU-HTML harness) was lost with a scratchpad"}
+      - {key: resiliparse.wmb_r, text: "0.725", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); its WebMainBench run (resiliparse 0.15.2 defaults through the MinerU-HTML harness) was lost with a scratchpad"}
+      - {key: resiliparse.dev_f1, text: "0.817", rule: double, via: 4}
+      - {key: resiliparse.dev_p, text: "0.787", rule: double, via: 4}
+      - {key: resiliparse.dev_r, text: "0.880", rule: double, via: 4}
+      - {key: resiliparse.attr, text: "0.836", rule: double, via: 4}
+      - {key: resiliparse.code, text: "0.933", rule: double, via: 4}
+      - {key: resiliparse.math, text: "0.823", rule: double, via: 4}
+      - {key: resiliparse.table, text: "0.895", rule: double, via: 4}
+      - {key: mineru_html.wmb_f1, text: "0.900", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); MinerU-HTML's per-page WebMainBench outputs exist only on the SC cluster; its run summary (tab2/sep19_assembled/mineru_html_sc_results_7809.md) gives 0.8997, 0.9000 with the emulated fallback"}
+      - {key: mineru_html.wmb_p, text: "0.893", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); MinerU-HTML's per-page WebMainBench outputs and P/R exist only on the SC cluster"}
+      - {key: mineru_html.wmb_r, text: "0.945", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); MinerU-HTML's per-page WebMainBench outputs and P/R exist only on the SC cluster"}
+      - {key: mineru_html.dev_f1, text: "0.815", rule: double, via: 4}
+      - {key: mineru_html.dev_p, text: "0.812", rule: double, via: 4}
+      - {key: mineru_html.dev_r, text: "0.845", rule: double, via: 4}
+      - {key: mineru_html.attr, text: "0.362", rule: double, via: 4}
+      - {key: mineru_html.code, text: "0.908", rule: double, via: 4}
+      - {key: mineru_html.math, text: "0.823", rule: double, via: 4}
+      - {key: mineru_html.table, text: "0.966", rule: double, via: 4}
+      - {key: rescraper.wmb_f1, text: "0.529", rule: half_even}
+      - {key: rescraper.wmb_p, text: "0.582", rule: half_even}
+      - {key: rescraper.wmb_r, text: "0.508", rule: half_even}
+      - {key: rescraper.dev_f1, text: "0.743", rule: double, via: 4}
+      - {key: rescraper.dev_p, text: "0.815", rule: double, via: 4}
+      - {key: rescraper.dev_r, text: "0.716", rule: double, via: 4}
+      - {key: rescraper.attr, text: "0.346", rule: double, via: 4}
+      - {key: rescraper.code, text: "0.787", rule: double, via: 4}
+      - {key: rescraper.math, text: "0.823", rule: double, via: 4}
+      - {key: rescraper.table, text: "0.755", rule: double, via: 4}
+      - {key: qwen3_8b.wmb_f1, text: "0.646", rule: half_even}
+      - {key: qwen3_8b.wmb_p, text: "0.614", rule: half_even}
+      - {key: qwen3_8b.wmb_r, text: "0.753", rule: half_even}
+      - {key: qwen3_8b.dev_f1, text: "0.805", rule: double, via: 4}
+      - {key: qwen3_8b.dev_p, text: "0.784", rule: double, via: 4}
+      - {key: qwen3_8b.dev_r, text: "0.845", rule: double, via: 4}
+      - {key: qwen3_8b.attr, text: "0.973", rule: double, via: 4}
+      - {key: qwen3_8b.code, text: "0.924", rule: double, via: 4}
+      - {key: qwen3_8b.math, text: "0.859", rule: double, via: 4}
+      - {key: qwen3_8b.table, text: "0.949", rule: double, via: 4}
+      - {key: gpt_oss_120b.wmb_f1, text: "0.658", rule: half_even}
+      - {key: gpt_oss_120b.wmb_p, text: "0.642", rule: half_even}
+      - {key: gpt_oss_120b.wmb_r, text: "0.726", rule: half_even}
+      - {key: gpt_oss_120b.dev_f1, text: "0.755", rule: double, via: 4}
+      - {key: gpt_oss_120b.dev_p, text: "0.753", rule: double, via: 4}
+      - {key: gpt_oss_120b.dev_r, text: "0.783", rule: double, via: 4}
+      - {key: gpt_oss_120b.attr, text: "0.908", rule: double, via: 4}
+      - {key: gpt_oss_120b.code, text: "0.845", rule: double, via: 4}
+      - {key: gpt_oss_120b.math, text: "0.855", rule: double, via: 4}
+      - {key: gpt_oss_120b.table, text: "0.864", rule: double, via: 4}
+      - {key: glm_5_3.wmb_f1, text: "0.708", rule: half_even}
+      - {key: glm_5_3.wmb_p, text: "0.693", rule: half_even}
+      - {key: glm_5_3.wmb_r, text: "0.769", rule: half_even}
+      - {key: glm_5_3.dev_f1, text: "0.895", rule: double, via: 4}
+      - {key: glm_5_3.dev_p, text: "0.887", rule: double, via: 4}
+      - {key: glm_5_3.dev_r, text: "0.917", rule: double, via: 4}
+      - {key: glm_5_3.attr, text: "0.984", rule: double, via: 4}
+      - {key: glm_5_3.code, text: "0.942", rule: double, via: 4}
+      - {key: glm_5_3.math, text: "0.900", rule: double, via: 4}
+      - {key: glm_5_3.table, text: "0.988", rule: double, via: 4}
+      - {key: fork.wmb_f1, text: "0.696", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); its WebMainBench run (fork markdown defaults through the MinerU-HTML harness) was lost with a scratchpad"}
+      - {key: fork.wmb_p, text: "0.663", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); its WebMainBench run (fork markdown defaults through the MinerU-HTML harness) was lost with a scratchpad"}
+      - {key: fork.wmb_r, text: "0.795", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); its WebMainBench run (fork markdown defaults through the MinerU-HTML harness) was lost with a scratchpad"}
+      - {key: fork.dev_f1, text: "0.828", rule: double, via: 4}
+      - {key: fork.dev_p, text: "0.797", rule: double, via: 4}
+      - {key: fork.dev_r, text: "0.889", rule: double, via: 4}
+      - {key: fork.attr, text: "0.918", rule: double, via: 4}
+      - {key: fork.code, text: "0.942", rule: double, via: 4}
+      - {key: fork.math, text: "0.823", rule: double, via: 4}
+      - {key: fork.table, text: "0.972", rule: double, via: 4}
+    tier1:
+      what: rescore every page from the predictions (devset 8 systems against the 412 markdown golds; WebMainBench 4 LLM runs against the 7,809 golds); exact, each page checked against the harness
+      command: python -m generative_curation.metrics.extraction_scoring devset|webmainbench ... (arguments in sections/sec6_analyses/recompute.md)
+      compute: CPU, about 15 min (devset) and 25 min (WebMainBench) on one core; jieba 0.42.1 + rouge-score 0.1.2
+    tier2:
+      what: re-extract the pages (Qwen3-8B on TPU, GPT-OSS-120B via Together, GLM-5.3 on a private router, MinerU-HTML and ReScraper on GPUs) and rerun the rule-based extractors (trafilatura 2.0.0, resiliparse 0.15.2, the fork) through the MinerU-HTML harness; statistical for the LLM rows
+      compute: about 130 v6e chip-hours for Qwen3-8B on WebMainBench; API and GPU hours for the rest; minutes of CPU per rule-based extractor
+  - id: fig:token-counts
+    kind: figure
+    title: WebOrganizer topic composition and size of each corpus
+    section: sec6_analyses
+    paper_file: img/topic_share_panel_sns.pdf
+    entry: sections/sec6_analyses/figures.py:token_counts
+    expect: stream
+    render: {dpr: 1, creation_date: "D:20260926034909-07'00'", crop: true, fonts: [Arial]}
+    outputs:
+      - file: topic_share_panel_sns.pdf
+        md5: "f047039e591baa7aebb4dc6d9d80465b"
+        reference: references/img/topic_share_panel_sns.pdf
+      - file: topic_share_panel_sns.png
+        md5: "21f49f12fe5cc08809408eab078fb200"
+        reference: references/img/png/topic_share_panel_sns.png
+    inputs: [sections/sec6_analyses/cache/fig6]
+    vendored:
+      - path: sections/sec6_analyses/vendored/plot_topic_share_panel.py
+        sha256: "3402ebe3a09eb9c3de21dc2cb791b9c66dbd339d88631eca7213f6b1e140d3a9"
+        origin: Marin d3ebceb6bc (tag lpv11-8m-as-run) experiments/scaling_law_sweeps/plot_topic_share_panel.py
+    printed:
+      - {key: fineweb_edu.science, text: "49", rule: half_even}
+      - {key: fineweb_edu.code, text: "4", rule: half_even}
+      - {key: fineweb_edu.humanities, text: "33", rule: half_even}
+      - {key: fineweb_edu.business, text: "7", rule: half_even}
+      - {key: fineweb_edu.leisure, text: "8", rule: half_even}
+      - {key: fineweb_edu.total, text: "2.3", rule: half_even}
+      - {key: dclm.science, text: "20", rule: half_even}
+      - {key: dclm.code, text: "8", rule: half_even}
+      - {key: dclm.humanities, text: "33", rule: half_even}
+      - {key: dclm.business, text: "9", rule: half_even}
+      - {key: dclm.leisure, text: "28", rule: half_even}
+      - {key: dclm.total, text: "7.3", rule: half_even}
+      - {key: nemotron_full.science, text: "23", rule: half_even}
+      - {key: nemotron_full.code, text: "7", rule: half_even}
+      - {key: nemotron_full.humanities, text: "22", rule: half_even}
+      - {key: nemotron_full.business, text: "12", rule: half_even}
+      - {key: nemotron_full.leisure, text: "34", rule: half_even}
+      - {key: nemotron_full.total, text: "10.1", rule: half_even}
+      - {key: fineweb_cc.science, text: "18", rule: half_even}
+      - {key: fineweb_cc.code, text: "6", rule: half_even}
+      - {key: fineweb_cc.humanities, text: "25", rule: half_even}
+      - {key: fineweb_cc.business, text: "13", rule: half_even}
+      - {key: fineweb_cc.leisure, text: "36", rule: half_even}
+      - {key: fineweb_cc.total, text: "28.0", rule: half_even}
+      - {key: lpv11_fastpipe_v2.science, text: "17", rule: half_even}
+      - {key: lpv11_fastpipe_v2.code, text: "11", rule: half_even}
+      - {key: lpv11_fastpipe_v2.humanities, text: "23", rule: half_even}
+      - {key: lpv11_fastpipe_v2.business, text: "10", rule: half_even}
+      - {key: lpv11_fastpipe_v2.leisure, text: "37", rule: half_even}
+      - {key: lpv11_fastpipe_v2.total, text: "91.7", rule: half_even}
+      - {key: lpv11.science, text: "18", rule: half_even}
+      - {key: lpv11.code, text: "12", rule: half_even}
+      - {key: lpv11.humanities, text: "22", rule: half_even}
+      - {key: lpv11.business, text: "11", rule: half_even}
+      - {key: lpv11.leisure, text: "37", rule: half_even}
+      - {key: lpv11.total, text: "111.3", rule: half_even}
+      - {key: resiliparse.science, text: "17", rule: half_even}
+      - {key: resiliparse.code, text: "11", rule: half_even}
+      - {key: resiliparse.humanities, text: "19", rule: half_even}
+      - {key: resiliparse.business, text: "13", rule: half_even}
+      - {key: resiliparse.leisure, text: "36", rule: half_even}
+      - {key: resiliparse.adult, text: "4", rule: half_even}
+      - {key: resiliparse.total, text: "340.0", rule: half_even}
+    tier1:
+      what: re-tally the topic tokens from the 7 store artifacts and the topic names (8 small GCS objects, frozen in cache/fig6/sources); exact
+      compute: seconds
+    tier2:
+      what: re-label the 7 corpora with WebOrganizer and the as-run grid_label.py (2,000-character windows; the model revision is unpinned); statistical
+      compute: about 900 v6e-4 hours
+  - id: tab:srs-grid
+    kind: table
+    title: Self-repetition score of extracted and WRAP-rephrased text on 1k pages
+    section: sec6_analyses
+    paper_file: sections/validation.tex
+    entry: sections/sec6_analyses/tables.py:srs_grid
+    expect: values
+    outputs: []
+    inputs: [sections/sec6_analyses/cache/tab3]
+    vendored:
+      - path: src/generative_curation/metrics/vendored/srs_grid.py
+        sha256: "4da312343ddead62c4d0439ce0e456446ffc52225c6289f78893def935fd4a2f"
+        origin: small-rephraser scripts/srs_grid.py (2026-09-25 02:31, untracked; builds the cells and the bootstrap), Tier 1
+      - path: src/generative_curation/metrics/vendored/wrap_compare.py
+        sha256: "76606f43d38d229436c8132e30be1eaec60ef23577efabba792a9f735b99606a"
+        origin: small-rephraser scripts/wrap_compare.py (2026-09-18, untracked; WRAP loader and SRS), Tier 1
+    printed:
+      - {key: qwen3_8b.spec, text: "2.66", rule: double, via: 3}
+      - {key: qwen3_8b.wrap_qa, text: "8.82", rule: double, via: 3}
+      - {key: qwen3_8b.wrap_easy, text: "7.17", rule: double, via: 3}
+      - {key: qwen3_8b.wrap_medium, text: "6.35", rule: double, via: 3}
+      - {key: qwen3_8b.wrap_hard, text: "4.99", rule: double, via: 3}
+      - {key: gpt_oss_120b.spec, text: "2.52", rule: double, via: 3}
+      - {key: gpt_oss_120b.wrap_qa, text: "8.06", rule: double, via: 3}
+      - {key: gpt_oss_120b.wrap_easy, text: "4.53", rule: double, via: 3}
+      - {key: gpt_oss_120b.wrap_medium, text: "4.19", rule: double, via: 3}
+      - {key: gpt_oss_120b.wrap_hard, text: "2.70", rule: double, via: 3}
+      - {key: glm_5_3.spec, text: "2.68", rule: double, via: 3}
+      - {key: glm_5_3.wrap_qa, text: "7.02", rule: double, via: 3}
+      - {key: glm_5_3.wrap_easy, text: "5.55", rule: double, via: 3}
+      - {key: glm_5_3.wrap_medium, text: "4.72", rule: double, via: 3}
+      - {key: glm_5_3.wrap_hard, text: "4.75", rule: double, via: 3}
+      - {key: rescraper.spec, text: "2.28", rule: double, via: 3}
+    tier1:
+      what: per-document cross counts from the intersect-1k texts, every cell checked against its published score; exact. The WARC-cluster bootstrap SDs (srs_grid.srs_bootstrap) are not printed in the table
+      command: python -m generative_curation.metrics.srs_counts --intersect1k INTERSECT1K_DIR --out srs_cross_counts.json
+      compute: about 1 min CPU, 0.8 GB (the bootstrap, 2,000 resamples, 7.5-22 min)
+    tier2:
+      what: WRAP rephrasing (3 models x 4 styles x 1,000 pages) and the spec extractions; statistical
+      compute: API and SC GPU hours
+  - id: tab:hallucination-1k
+    kind: table
+    title: Share of 1,000 pages with hallucinations and spacing issues
+    section: sec6_analyses
+    paper_file: sections/validation.tex
+    entry: sections/sec6_analyses/tables.py:hallucination_1k
+    expect: values
+    outputs: []
+    inputs: [sections/sec6_analyses/cache/tab4]
+    vendored:
+      - path: src/generative_curation/metrics/vendored/merge_full1k.py
+        sha256: "67238789a73f2524156991487844e20f9b9878acd16bdae5bcbee2adf3bf7b86"
+        origin: small-rephraser scripts/merge_full1k.py (2026-10-13, untracked; run merge and the manual corrections), Tier 1
+    printed:
+      - {key: trafilatura.major, text: "0.0", rule: half_even}
+      - {key: trafilatura.medium, text: "1.3", rule: half_even}
+      - {key: trafilatura.minor, text: "0.7", rule: half_even}
+      - {key: trafilatura.spacing, text: "11.5", rule: half_even}
+      - {key: resiliparse.major, text: "0.0", rule: half_even}
+      - {key: resiliparse.medium, text: "1.9", rule: half_even}
+      - {key: resiliparse.minor, text: "1.9", rule: half_even}
+      - {key: resiliparse.spacing, text: "13.6", rule: half_even}
+      - {key: gc_cascade.major, text: "0.1", rule: half_even}
+      - {key: gc_cascade.medium, text: "3.1", rule: half_even}
+      - {key: gc_cascade.minor, text: "1.7", rule: half_even}
+      - {key: gc_cascade.spacing, text: "17.8", rule: half_even}
+      - {key: qwen3_8b.major, text: "1.6", rule: half_even}
+      - {key: qwen3_8b.medium, text: "5.4", rule: half_even}
+      - {key: qwen3_8b.minor, text: "8.5", rule: half_even}
+      - {key: qwen3_8b.spacing, text: "4.0", rule: half_even}
+      - {key: gpt_oss_120b.major, text: "2.0", rule: half_even}
+      - {key: gpt_oss_120b.medium, text: "7.1", rule: half_even}
+      - {key: gpt_oss_120b.minor, text: "7.3", rule: half_even}
+      - {key: gpt_oss_120b.spacing, text: "5.4", rule: half_even}
+      - {key: glm_5_3.major, text: "0.3", rule: half_even}
+      - {key: glm_5_3.medium, text: "2.9", rule: half_even}
+      - {key: glm_5_3.minor, text: "2.2", rule: half_even}
+      - {key: glm_5_3.spacing, text: "1.9", rule: half_even}
+      - {key: rescraper.major, text: "2.4", rule: half_even}
+      - {key: rescraper.medium, text: "4.3", rule: half_even}
+      - {key: rescraper.minor, text: "3.7", rule: half_even}
+      - {key: rescraper.spacing, text: "5.2", rule: half_even}
+    tier1:
+      what: merge the raw judge runs (dev-100, rest-900 and retries per arm, plus the manual corrections) into per-page findings; exact
+      command: python -m generative_curation.metrics.hallucination_merge --runs LPV11_HALLUCINATION_DIR --sample SAMPLE.jsonl.gz --out page_findings.json
+      compute: seconds; 37 MB of judge results
+    tier2:
+      what: re-judge the 7 arms with gemini-3-flash-preview (judge prompt v11, trigram pre-filter); statistical, and the judge is a preview model
+      compute: about $82 of API calls for the six paper arms

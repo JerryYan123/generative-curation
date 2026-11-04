@@ -1,0 +1,16 @@
+{
+ "preds_file": "outputs/webmainbench/rescraper_h200/rescraper_wmb7809_preds.jsonl.gz",
+ "subset": "all",
+ "n": 7809,
+ "missing": 0,
+ "empty": 1689,
+ "f1": 0.5288342528359647,
+ "prec": 0.5815584914222122,
+ "rec": 0.5081272825693303,
+ "mean_chars": 4257.40325265719,
+ "f1_by_level": {
+  "hard": 0.44715050253354416,
+  "mid": 0.558275803633037,
+  "simple": 0.5705587428962677
+ }
+}
