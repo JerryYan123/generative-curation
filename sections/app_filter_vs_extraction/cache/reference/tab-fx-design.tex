@@ -1,0 +1,17 @@
+\begin{table}[h]
+\centering
+\setlength{\tabcolsep}{6pt}
+\footnotesize
+\begin{tabular}{l | ccc}
+\toprule
+\rowcolor[gray]{0.9} & \multicolumn{3}{c}{\textbf{Extractor}} \\
+\rowcolor[gray]{0.9} \textbf{Filter} & Upstream Resiliparse & Our fork & LLM (Qwen3-8B distill) \\
+\midrule
+None    & Resiliparse (340.0B) & ---                   & --- \\
+Cascade & \emph{New} (84.2B)   & GC-Cascade (91.7B)    & --- \\
+LLM     & ---                  & \emph{New} (94.4B)    & GC-LLM (111.3B) \\
+\bottomrule
+\end{tabular}
+\caption{The five corpora of the ablation, by filter and extractor, with training tokens. Each new corpus re-extracts the documents of the corpus to its right with a different extractor. We did not build the empty cells.}
+\label{tab:fx-design}
+\end{table}

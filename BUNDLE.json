@@ -23,11 +23,5 @@
     "sections/sec5_pretraining/cache/MANIFEST.tsv": "2811598fb5af0375e55e76443b00d2db65af3cf2461bdb4cc570b2147ca1e597",
     "sections/sec6_analyses/cache/MANIFEST.tsv": "dfa12b9fd2032106f80492f31b67a8d2728283f1eb5c84904f70c54cf0c0aabb"
   },
-  "deferred_labels": [
-    "fig:headline-figure",
-    "fig:domain-comparison-1b",
-    "fig:fx-curves",
-    "tab:fx-design",
-    "tab:fx-contrasts"
-  ]
+  "deferred_labels": []
 }

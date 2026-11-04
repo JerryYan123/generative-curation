@@ -1,4 +1,6 @@
 # sec5_pretraining artifacts; schema and conventions in the root registry.yaml.
+# Vendored Marin sources live in src/generative_curation/pretraining/vendored/<state>/ (one directory per
+# source state); the BPB plots also read four Marin modules as stand-ins parsed from the tag's files.
 artifacts:
   - id: fig:main-results
     kind: figure
@@ -14,9 +16,197 @@ artifacts:
         reference: references/img/olmixexact_olmix51_bpb_by_size_5arm.pdf
       - file: olmixexact_olmix51_bpb_by_size_5arm.png
         md5: "9477fa1ba6828fd36c89f5cc3c849a54"
+        reference: references/img/png/olmixexact_olmix51_bpb_by_size_5arm.png
+    inputs: [sections/sec5_pretraining/cache/fig_main_results_nov3/olmix51_records_2026-11-03.json]
+    vendored: &bpb_nov3
+      - path: src/generative_curation/pretraining/vendored/worktree_20261101/plot_olmixexact_bpb_by_size.py
+        sha256: "6f80d002326d928c457eec364a7960becb9c3c0abb3c173a31671587d5595720"
+        origin: Marin working tree experiments/scaling_law_sweeps/plot_olmixexact_bpb_by_size.py of 2026-11-01 23:41 PST (uncommitted; its defaults are the paper's flags)
+      - &curation_plan
+        path: src/generative_curation/pretraining/vendored/d3ebceb6bc/curation_plan.py
+        sha256: "e51b72eb0afad91057f96aeefae86408e8826f55cf34acce7428daa43e78e928"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/curation_plan.py; its _D_OBS_DEFAULTS and METHODS literals give each arm's pool size (parsed, not imported)
+      - &core_v2
+        path: src/generative_curation/pretraining/vendored/d3ebceb6bc/plot_core_v2_by_size_10k.py
+        sha256: "16dd6adb3ffbb71c2c136bb46820e35718e1569fba26ed332e05caeaca6936dd"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/plot_core_v2_by_size_10k.py; OLMIXEXACT_COMPARE_METHODS and _STEM_RE (parsed)
+      - &paper_style
+        path: src/generative_curation/pretraining/vendored/d3ebceb6bc/plot_loss_vs_tokens_by_size.py
+        sha256: "73028d2eb05befe0c53a50372b02353e372d1ff2b435a83f19ae5efe1c63f6e9"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/plot_loss_vs_tokens_by_size.py; PAPER_RCPARAMS (parsed) and crop_pdf_to_ink (executed from its source lines)
+      - &bpb_loader
+        path: src/generative_curation/pretraining/vendored/d3ebceb6bc/plot_olmo_bpb_by_size_10k.py
+        sha256: "fa0e1bb093264044f0f713ef99ecf19359beec5480bcf609718888e757976395"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/plot_olmo_bpb_by_size_10k.py; EXCLUDED_RUN_STEMS and DEFAULT_TOKENS_PREFIX (parsed); its _load_records is ported in pretraining/olmo_bpb.py
     tier1:
-      what: re-evaluate the plotted checkpoints with olmo_bpb (exact on the same TPU type)
-      compute: about 16 min per checkpoint on a v4-8
+      what: re-evaluate the plotted checkpoints with olmo_bpb (exact on the same TPU type), then re-dump the records with the as-run loader
+      compute: about 16 min per checkpoint on a v4-8 (127 checkpoints)
     tier2:
-      what: retrain the 5 arms (25 cells each) and their mixture swarms; statistical
+      what: retrain the 5 arms (25 cells each, plus the 998M 2e21 cells) and their mixture swarms; statistical
       compute: about 2e22 FLOPs
+  - id: fig:domain-comparison-1b
+    kind: figure
+    title: Best MMLU choice log-probability per target domain, 1B models
+    section: sec5_pretraining
+    paper_file: img/domain_comparison_bars_1b.pdf
+    entry: sections/sec5_pretraining/figures.py:domain_comparison_1b
+    # The paper's file is a pdfcrop wrapper: pdfTeX stamps it with the crop's wall-clock time, an /ID hashed
+    # from that time and the temporary file name, and the absolute input path, so it is checked by stream.
+    expect: stream
+    render: {dpr: 2, creation_date: "D:20261101185800-07'00'", crop: true, fonts: [DejaVu Sans]}
+    outputs:
+      - file: domain_comparison_bars_1b.pdf
+        md5: "380221867d5934744d4fd2548202f6bb"
+        reference: sections/sec5_pretraining/cache/reference/domain_comparison_bars_1b.pdf
+    inputs: [sections/sec5_pretraining/cache/mmlu/rollup_asof_2026-11-02T0256Z.csv.gz]
+    vendored: &domain_bars
+      - path: src/generative_curation/pretraining/vendored/d3ebceb6bc/plot_domain_comparison_bars.py
+        sha256: "f2b661f51c054b576b41c744ac0d720a777cefbd71c0e4ce58f0f58367a857b3"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/plot_domain_comparison_bars.py (= the working tree that drew the Nov-3 file)
+      - path: src/generative_curation/pretraining/vendored/d3ebceb6bc/make_domain_comparison_table.py
+        sha256: "ec30f00e2cb4012efd5363b55c43603cb102b676b9771a7d2cdc0de2bd2eba60"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/make_domain_comparison_table.py (ROWS, best_cells)
+      - path: src/generative_curation/pretraining/vendored/d3ebceb6bc/plot_domain_v2_mmlu.py
+        sha256: "18a4ca20c27ef9126216e485f20951b953ccf4d662a8fecfe88f7a95ce6bae87"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/plot_domain_v2_mmlu.py (rollup loader, MAX_DOMAIN_BUDGET 3e20)
+      - path: src/generative_curation/pretraining/vendored/d3ebceb6bc/mmlu_olmes.py
+        sha256: "ed13abeba6a2755fca6f14140aa56f531c5c54fdd27ba40038beff526081b563"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/olmo_bpb/mmlu_olmes.py (MMLU_CATEGORIES)
+      - *paper_style
+    tier1:
+      what: re-run MMLU 5-shot on the domain-arm checkpoints and consolidate_model_evals into the rollup (TPU, exact on the same TPU type)
+      compute: about 420 checkpoint evals for the 18 k20 + 6 k5 domain arms and FineWeb-Edu natural
+    tier2:
+      what: retrain the domain arms and the FineWeb-Edu natural runs; statistical
+      compute: about 2.7e22 FLOPs
+  - id: fig:main-results-uncheatable
+    kind: figure
+    title: Uncheatable Eval BPB against tokens trained, by model size, 5 arms
+    section: sec5_pretraining
+    paper_file: img/olmixexact_uncheatable_macro_bpb_by_size_5arm.pdf
+    # The paper prints the render of the 2026-09-25 W&B snapshot. The 2026-11-02 refresh is frozen too
+    # (cache/wandb/uncheatable_cache_2026-11-02.json) and renders the refreshed file byte for byte with
+    #   entry: sections/sec5_pretraining/figures.py:main_results_uncheatable_refreshed
+    #   render: {dpr: 1, creation_date: "D:20261102170321-07'00'", fonts: [DejaVu Sans]}
+    #   outputs[0]: {md5: "46da1ab0251661d45cf871f56057badb",
+    #                reference: sections/sec5_pretraining/cache/reference/olmixexact_uncheatable_macro_bpb_by_size_5arm_20261102.pdf}
+    #   inputs: [sections/sec5_pretraining/cache/wandb/uncheatable_cache_2026-11-02.json]
+    #   vendored: the tag's plot_olmixexact_uncheatable_by_size.py and *bpb_nov3
+    entry: sections/sec5_pretraining/figures.py:main_results_uncheatable
+    expect: byte
+    render: {dpr: 1, creation_date: "D:20260925020707-07'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: olmixexact_uncheatable_macro_bpb_by_size_5arm.pdf
+        md5: "5450069f8661508858e40bbbdac0e96c"
+        reference: references/img/olmixexact_uncheatable_macro_bpb_by_size_5arm.pdf
+    inputs: [sections/sec5_pretraining/cache/paper_snapshot/wandb/uncheatable_cache_asof_2026-09-25T082305Z.json]
+    vendored:
+      - path: src/generative_curation/pretraining/vendored/replay_20260925T0906Z/plot_olmixexact_uncheatable_by_size.py
+        sha256: "3b261515b666af4a9cc53af2ec182398b1fd47700df128845b3eb81bf46470be"
+        origin: transcript replay of experiments/scaling_law_sweeps/plot_olmixexact_uncheatable_by_size.py at the render of 2026-09-25 09:06:53Z (git d0d58e7c23 plus the recorded edits)
+      - path: src/generative_curation/pretraining/vendored/replay_20260925T0906Z/plot_olmixexact_bpb_by_size.py
+        sha256: "db48d3fac521bfef5976c2ab835612998cc549fb6a381575192ae309d6c61e92"
+        origin: transcript replay of experiments/scaling_law_sweeps/plot_olmixexact_bpb_by_size.py at the same render (the Uncheatable plot imports its display table)
+      - *curation_plan
+      - *core_v2
+      - *paper_style
+      - *bpb_loader
+    tier1:
+      what: rebuild the W&B snapshot (runs with created_at and summary _timestamp <= 2026-09-25T08:23:05Z; lpv11 9e20-d1536 pinned to run -h6f) or re-evaluate Uncheatable Eval on the final checkpoints (TPU)
+      compute: seconds of W&B metadata reads; or minutes per checkpoint on TPU
+    tier2:
+      what: as fig:main-results
+      compute: about 2e22 FLOPs
+  - id: fig:domain-comparison-157
+    kind: figure
+    title: Best MMLU choice log-probability per target domain, 157M models
+    section: sec5_pretraining
+    paper_file: img/domain_comparison_bars_157m.pdf
+    entry: sections/sec5_pretraining/figures.py:domain_comparison_157
+    # A pdfcrop wrapper, as fig:domain-comparison-1b: byte identity would need pdfTeX's clock, /ID and the
+    # author's input path; the drawing is checked stream for stream.
+    expect: stream
+    render: {dpr: 2, creation_date: "D:20260926034412-07'00'", crop: true, fonts: [DejaVu Sans]}
+    outputs:
+      - file: domain_comparison_bars_157m.pdf
+        md5: "3b2bf3daa1b6574ef746b20991ef741f"
+        reference: references/img/domain_comparison_bars_157m.pdf
+    inputs: [sections/sec5_pretraining/cache/mmlu/rollup_asof_2026-09-26T1050Z.csv.gz]
+    vendored: *domain_bars
+    tier1:
+      what: as fig:domain-comparison-1b
+      compute: as fig:domain-comparison-1b
+    tier2:
+      what: as fig:domain-comparison-1b
+      compute: as fig:domain-comparison-1b
+  - id: fig:single_spec
+    kind: figure
+    title: Single-Spec (High Quality) against GC LLM and GC Cascade, Olmix-51 BPB by model size
+    section: sec5_pretraining
+    paper_file: img/olmixexact_olmix51_bpb_by_size_singlespec.pdf
+    entry: sections/sec5_pretraining/figures.py:single_spec
+    expect: byte
+    render: {dpr: 1, creation_date: "D:20260926025954-07'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: olmixexact_olmix51_bpb_by_size_singlespec.pdf
+        md5: "cc46e79f09d0f939dd4397ef0a7d0d50"
+        reference: references/img/olmixexact_olmix51_bpb_by_size_singlespec.pdf
+      - file: olmixexact_olmix51_bpb_by_size_singlespec.png
+        md5: "176628b1bb34c96a1d558bd17f475e5c"
+        reference: sections/sec5_pretraining/cache/reference/olmixexact_olmix51_bpb_by_size_singlespec.png
+    inputs:
+      - sections/sec5_pretraining/cache/paper_snapshot/olmo_bpb_results
+      - sections/sec5_pretraining/cache/paper_snapshot/run_summaries
+    vendored:
+      - path: src/generative_curation/pretraining/vendored/inferred_20260926T1050Z/plot_olmixexact_bpb_by_size.py
+        sha256: "f08b8a40923951a07787d837b201068455bb5970885ce39b90152c439cb482f5"
+        origin: the 2026-09-25 transcript replay of plot_olmixexact_bpb_by_size.py plus the --recolor and FineWeb-label hunks of the final as-paper state (2026-09-26, inferred from the prompt history)
+      - path: src/generative_curation/pretraining/vendored/d3ebceb6bc/olmix_tasks.py
+        sha256: "10738afadd0e7cfcb8074607509fee84bf702720046a7d100f1c039426384521"
+        origin: Marin d3ebceb6bc experiments/data_mixing/olmix_tasks.py; build_olmix_exact_tasks gives the 51 task keys
+      - path: src/generative_curation/pretraining/vendored/d3ebceb6bc/olmo_bpb_tasks_set.py
+        sha256: "e0f615446fc0812806aaa4d400cd877ae3c1c4f8f0beec89b9b9e5bf970ee4c6"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/olmo_bpb/olmo_bpb_tasks_set.py (the task lists olmix_tasks builds from)
+      - *curation_plan
+      - *core_v2
+      - *paper_style
+      - *bpb_loader
+    tier1:
+      what: rebuild the snapshot (olmo_bpb results.json created <= 2026-09-26T09:59:54Z and their run summaries) or re-evaluate the 70 checkpoints with olmo_bpb (TPU)
+      compute: seconds of small GCS reads; or about 16 min per checkpoint on a v4-8
+    tier2:
+      what: as fig:main-results, plus the Single-Spec (HQ) corpus (Qwen3-8B over the 10,364 WARCs) and its arm
+      compute: the HQ arm's 25 cells and swarm, about 4e21 FLOPs, plus the corpus extraction on TPU
+  - id: tab:adamh-formulas
+    kind: table
+    title: AdamH hyperparameter recipe (reference values and fixed settings)
+    section: sec5_pretraining
+    paper_file: appendix/hyperparameters.tex
+    entry: sections/sec5_pretraining/tables.py:adamh_formulas
+    expect: values
+    outputs: []
+    vendored:
+      - path: src/generative_curation/pretraining/vendored/d3ebceb6bc/completed_adamh.py
+        sha256: "416c28bc0e9383d28c379ae4206c56b7f288e86fe6ff7002c27d7d37cdd59329"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/completed_adamh.py; the CompletedAdamHHeuristic field defaults, STEPS_PER_RUN and the token exponent of _compute_learning_rate (parsed)
+    printed:
+      - {key: lr_base, text: "6.30e-3", rule: half_even}
+      - {key: lr_token_exponent, text: "0.3", rule: half_even}
+      - {key: adam_lr_base, text: "6.56e-4", rule: half_even}
+      - {key: epsilon_base, text: "1.85e-8", rule: half_even}
+      - {key: beta2_base, text: "0.9999", rule: half_even}
+      - {key: min_beta2, text: "0.9", rule: half_even}
+      - {key: max_beta2, text: "0.9999", rule: half_even}
+      - {key: beta1, text: "0.9", rule: half_even}
+      - {key: reference_batch_size, text: "64", rule: half_even}
+      - {key: steps_per_run_log2, text: "16", rule: half_even}
+      - {key: max_grad_norm, text: "0.1", rule: half_even}
+      - {key: warmup_percent, text: "10", rule: half_even}
+      - {key: decay_percent, text: "20", rule: half_even}
+      - {key: min_lr_ratio, text: "0", rule: half_even}
+      - {key: z_loss_weight, text: "1e-7", rule: half_even}
+      - {key: max_learning_rate, text: "1e-2", rule: half_even}
+    tier1:
+      what: none (configuration constants)
+    tier2:
+      what: none (the recipe is applied by every pretraining run of fig:main-results)

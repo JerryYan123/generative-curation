@@ -56,3 +56,9 @@ def test_max_abs_diff_compares_equal_length_point_lists():
     assert max_abs_diff([1.0, 2.0], [1.0, 2.0 + 1e-9]) == pytest.approx(1e-9)
     with pytest.raises(ValueError):
         max_abs_diff([1.0], [1.0, 2.0])
+
+
+@pytest.mark.parametrize("rule", [Rounding.HALF_EVEN, Rounding.HALF_UP, Rounding.CEIL])
+def test_a_value_that_rounds_to_zero_prints_unsigned(rule):
+    # tab:fx-contrasts prints the Olmix 2.9B "Upstream -> our fork" mean, -0.000335, as 0.000.
+    assert format_value(-0.000335, parse_format("0.000"), rule) == "0.000"

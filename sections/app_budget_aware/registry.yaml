@@ -15,9 +15,121 @@ artifacts:
       - file: warc_scaling__N100_d512__uncheatable_macro_loss_shaded.png
         md5: "1f99e89d332b39aa8edf55d9a58f56d9"
         reference: references/img/png/warc_scaling__N100_d512__uncheatable_macro_loss_shaded.png
+    # The HQ 3e19 summary carries its final eval from eval_metrics.jsonl (cache/fig10/patches.json).
+    inputs: [sections/app_budget_aware/cache/fig10/summaries_asof_2026-05-26T093310Z]
+    vendored:
+      - path: src/generative_curation/scaling_law/vendored/84077cbfd2/plot_warc_scaling_method_comparison.py
+        sha256: "e9a628e2edf19beead808ef8cf6f13beba31c646195152817868cef3d3e3a6b9"
+        origin: Marin 84077cbfd2 experiments/scaling_law_sweeps/plot_warc_scaling_method_comparison.py (= d3ebceb6bc)
+      - path: src/generative_curation/scaling_law/vendored/d3ebceb6bc/plot_curation_isoflop_lines_74_230.py
+        sha256: "49c5c8fa751326166d315c04f3b2c0c607ae8c2ab607cb36cdd7ee5b5cd057ed"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/plot_curation_isoflop.py, lines 74-230 (load_summaries and the macro-loss helpers)
     tier1:
-      what: rebuild the 38 run summaries from GCS (timeCreated <= 2026-05-26T09:33:10Z, plus the HQ 3e19 final eval from eval_metrics.jsonl)
+      what: rebuild the run summaries from GCS (timeCreated <= 2026-05-26T09:33:10Z, plus the HQ 3e19 final eval from eval_metrics.jsonl)
       compute: seconds; 38 small GCS reads
     tier2:
       what: retrain the 38 157M runs; statistical (their tokenized 100-WARC caches are not backed up)
       compute: 2.3e20 FLOPs
+  - id: fig:winner_regions
+    kind: figure
+    title: Predicted best spec over parameters and compute, three pool sizes, with bootstrap trust regions
+    section: app_budget_aware
+    paper_file: img/fig_quality_tier_winner_regions_compact.pdf
+    entry: sections/app_budget_aware/figures.py:winner_regions
+    expect: byte
+    render: {dpr: 2, creation_date: "D:20260526030700-07'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: quality_winner_regions__OPTIONB_TRUST_BLEND__W100_W500_W7925398__V3_h60.pdf
+        md5: "f04143cc9b6e060235f5fd77f5c73890"
+        reference: references/img/fig_quality_tier_winner_regions_compact.pdf
+      - file: quality_winner_regions__OPTIONB_TRUST_BLEND__W100_W500_W7925398__V3_h60.png
+        md5: "245c1ca98fd8ee1ab871172cbf977f75"
+        reference: references/img/png/quality_winner_regions__OPTIONB_TRUST_BLEND__W100_W500_W7925398__V3_h60.png
+    inputs:
+      - sections/app_budget_aware/cache/fit/warc_scaling_streamlined.csv
+      - sections/app_budget_aware/cache/fit/fit_params_V3.json
+      - sections/app_budget_aware/cache/fit/optionB_bootstrap_B100.npz
+    vendored: &option_b
+      - path: src/generative_curation/scaling_law/vendored/84077cbfd2/plot_quality_winner_regions__optionB_trust_blend__V3_2026_05_25.py
+        sha256: "ce5987cecab9322695418db7e8b5a36264816dc4addfee3eeeb18f8fb56d373e"
+        origin: Marin 84077cbfd2 experiments/scaling_law_sweeps/plot_quality_winner_regions__optionB_trust_blend__V3_2026_05_25.py (= d3ebceb6bc); its fit_w1_cached is replaced by the frozen fit
+    tier1:
+      what: refit the law from the 299-row gold CSV (basin-hopping seed 0, 100 restarts; bit-equal to the frozen fit) and redraw; the B=100 bootstrap (75 restarts, seeds 0-99) is CPU but its basins are not checked across machines
+      compute: about 4 min CPU for the refit; about 5 CPU-hours for the bootstrap
+    tier2:
+      what: retrain the 299 runs (100 to 3,000-WARC pools, three specs); statistical (their tokenized caches, about 764 GB, are not backed up)
+      compute: 1.01e22 FLOPs
+  - id: tab:scaling-fit-params
+    kind: table
+    title: Fitted parameters of the modified scaling law, per-spec R² and aggregate RMSE
+    section: app_budget_aware
+    paper_file: appendix/budget_aware.tex
+    entry: sections/app_budget_aware/tables.py:scaling_fit_params
+    expect: values
+    outputs: []
+    inputs:
+      - sections/app_budget_aware/cache/fit/warc_scaling_streamlined.csv
+      - sections/app_budget_aware/cache/fit/fit_params_V3.json
+    vendored: *option_b
+    printed:
+      - {key: E, text: "1.810", rule: half_even}
+      - {key: C, text: "1156.9", rule: half_even}
+      - {key: beta, text: "0.349", rule: half_even}
+      - {key: R_D, text: "1.468", rule: half_even}
+      - {key: R_decay, text: "67.96", rule: half_even}
+      - {key: B/low_quality, text: "52.5", rule: half_even}
+      - {key: B/med_quality, text: "67.4", rule: half_even}
+      - {key: B/high_quality, text: "82.8", rule: half_even}
+      - {key: delta/low_quality, text: "0.185", rule: half_even}
+      - {key: delta/med_quality, text: "0.187", rule: half_even}
+      - {key: delta/high_quality, text: "0.198", rule: half_even}
+      - {key: alpha/low_quality, text: "0.378", rule: half_even}
+      - {key: alpha/med_quality, text: "0.398", rule: half_even}
+      - {key: alpha/high_quality, text: "0.425", rule: half_even}
+      - {key: R2/low_quality, text: "0.994", rule: half_even}
+      - {key: R2/med_quality, text: "0.992", rule: half_even}
+      - {key: R2/high_quality, text: "0.983", rule: half_even}
+      - {key: rmse, text: "0.085", rule: half_even}
+      - {key: runs, text: "299", rule: half_even}
+    tier1:
+      what: refit from the gold CSV (bit-equal to the frozen parameters)
+      compute: about 4 min CPU
+    tier2:
+      what: as fig:winner_regions
+      compute: 1.01e22 FLOPs
+  - id: eq:full-law
+    kind: text
+    title: Eq. 1, the size-dependent data-constrained loss law
+    section: app_budget_aware
+    paper_file: appendix/budget_aware.tex
+    entry: sections/app_budget_aware/text.py:full_law
+    expect: copy
+    outputs:
+      - file: eq-full-law.tex
+        md5: "9614e7f8707aab12f2a51c1b8c8b968d"
+        reference: sections/app_budget_aware/cache/reference/eq-full-law.tex
+    inputs: [sections/app_budget_aware/cache/reference/eq-full-law.tex]
+  - id: eq:deff-sat
+    kind: text
+    title: Eq. 2, saturating effective data
+    section: app_budget_aware
+    paper_file: appendix/budget_aware.tex
+    entry: sections/app_budget_aware/text.py:deff_sat
+    expect: copy
+    outputs:
+      - file: eq-deff-sat.tex
+        md5: "6e5a8bfdb0d1e278d2b4439d35a9e2c6"
+        reference: sections/app_budget_aware/cache/reference/eq-deff-sat.tex
+    inputs: [sections/app_budget_aware/cache/reference/eq-deff-sat.tex]
+  - id: eq:deff
+    kind: text
+    title: Eq. 3, effective data with the over-epoching decay (the law _predict_optionB evaluates)
+    section: app_budget_aware
+    paper_file: appendix/budget_aware.tex
+    entry: sections/app_budget_aware/text.py:deff
+    expect: copy
+    outputs:
+      - file: eq-deff.tex
+        md5: "dc70cf0bb2ece77cb897d6d2e889e7cc"
+        reference: sections/app_budget_aware/cache/reference/eq-deff.tex
+    inputs: [sections/app_budget_aware/cache/reference/eq-deff.tex]

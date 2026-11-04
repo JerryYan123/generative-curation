@@ -1,0 +1,77 @@
+# sec1_intro artifacts; schema and conventions in the root registry.yaml.
+artifacts:
+  - id: fig:headline-figure
+    kind: figure
+    title: Figure 1, data quantity against quality (Keynote composite with the matplotlib scatter panel)
+    section: sec1_intro
+    paper_file: img/Figure1-v6.pdf
+    entry: sections/sec1_intro/figures.py:headline_figure
+    # The composite ships as exported from Keynote. The scatter panel inside it re-renders byte for byte (the
+    # 2026-10-29 render that was pasted in), and its six markers are checked as values: x in billions of
+    # tokens and y the lowest Uncheatable Eval macro loss, both as drawn in that render.
+    expect: copy
+    render: {dpr: 1, creation_date: "D:20261029173638-07'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: Figure1-v6.pdf
+        md5: "780d5943c0ef8ec286a3ead92022cbb1"
+      - file: olmixexact_min_uncheatable_macro_loss_vs_corpus_6arm_linear.pdf
+        md5: "982d6a8213a1acd97710faf4a275a437"
+        reference: sections/sec1_intro/cache/reference/olmixexact_min_uncheatable_macro_loss_vs_corpus_6arm_linear.pdf
+    inputs:
+      - sections/sec1_intro/cache/assets/Figure1-v6.pdf
+      - sections/sec1_intro/cache/fig1b_panel/points_cache_uncheatable_macro_loss.json
+    vendored:
+      - path: src/generative_curation/pretraining/vendored/worktree_20261029/plot_olmixexact_min_bpb_vs_corpus.py
+        sha256: "96cecabd56f3baa9d15d081237a5f64e4f1ffccc310c6a6c943346b5207b7b2a"
+        origin: Marin working tree experiments/scaling_law_sweeps/plot_olmixexact_min_bpb_vs_corpus.py of 2026-10-29 17:24 PST (uncommitted label edits on d3ebceb6bc), which drew the panel at 17:36
+      - path: src/generative_curation/pretraining/vendored/worktree_20261101/plot_olmixexact_bpb_by_size.py
+        sha256: "6f80d002326d928c457eec364a7960becb9c3c0abb3c173a31671587d5595720"
+        origin: Marin working tree plot_olmixexact_bpb_by_size.py of 2026-11-01; the panel imports METHOD_DISPLAY and _tokens_label, identical in it and in d3ebceb6bc
+      - path: src/generative_curation/pretraining/vendored/d3ebceb6bc/plot_olmixexact_uncheatable_by_size.py
+        sha256: "f225e7d82e58b76581a3c30a070209d64d3507f1e2e57f93ca83089ae3918114"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/plot_olmixexact_uncheatable_by_size.py (imported by the panel for its W&B helpers, unused on the frozen path)
+      - path: src/generative_curation/pretraining/vendored/d3ebceb6bc/curation_plan.py
+        sha256: "e51b72eb0afad91057f96aeefae86408e8826f55cf34acce7428daa43e78e928"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/curation_plan.py; each arm's pool size, the panel's x (parsed)
+      - path: src/generative_curation/pretraining/vendored/d3ebceb6bc/plot_loss_vs_tokens_by_size.py
+        sha256: "73028d2eb05befe0c53a50372b02353e372d1ff2b435a83f19ae5efe1c63f6e9"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/plot_loss_vs_tokens_by_size.py; PAPER_RCPARAMS (parsed)
+      - path: src/generative_curation/pretraining/vendored/d3ebceb6bc/plot_core_v2_by_size_10k.py
+        sha256: "16dd6adb3ffbb71c2c136bb46820e35718e1569fba26ed332e05caeaca6936dd"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/plot_core_v2_by_size_10k.py; OLMIXEXACT_COMPARE_METHODS (parsed)
+      - path: src/generative_curation/pretraining/vendored/d3ebceb6bc/plot_olmo_bpb_by_size_10k.py
+        sha256: "fa0e1bb093264044f0f713ef99ecf19359beec5480bcf609718888e757976395"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/plot_olmo_bpb_by_size_10k.py; EXCLUDED_RUN_STEMS (parsed)
+    printed:
+      - {key: "tokens_B:dclm", text: "7.3316", rule: half_even}
+      - {key: "min_loss:dclm", text: "2.636709", rule: half_even}
+      - {key: "tokens_B:nemotron_full", text: "10.1301", rule: half_even}
+      - {key: "min_loss:nemotron_full", text: "2.913716", rule: half_even}
+      - {key: "tokens_B:fineweb_cc", text: "28.0042", rule: half_even}
+      - {key: "min_loss:fineweb_cc", text: "3.163607", rule: half_even}
+      - {key: "tokens_B:resiliparse", text: "339.9713", rule: half_even}
+      - {key: "min_loss:resiliparse", text: "2.595732", rule: half_even}
+      - {key: "tokens_B:lpv11", text: "111.3243", rule: half_even}
+      - {key: "min_loss:lpv11", text: "2.556217", rule: half_even}
+      - {key: "tokens_B:lpv11_fastpipe_v2", text: "91.6536", rule: half_even}
+      - {key: "min_loss:lpv11_fastpipe_v2", text: "2.404966", rule: half_even}
+    tier1:
+      what: rebuild the points cache from the W&B Uncheatable cache and the GCS natural-results summaries (eval/uncheatable_eval/macro_loss), then redraw the panel; the composite is assembled by hand in Keynote (small-rephraser Figure1-v6.key)
+      compute: seconds; about 420 small GCS reads
+    tier2:
+      what: as fig:main-results (the panel's points are the minima of the 6 arms' training grids)
+      compute: about 3e22 FLOPs for the 6 arms
+  - id: fig:curation-examples
+    kind: figure
+    title: Figure 2, DCLM pipeline against the spec-driven extractor on two pages
+    section: sec1_intro
+    paper_file: img/Figure2_v2.pdf
+    entry: sections/sec1_intro/figures.py:curation_examples
+    # A hand-made Keynote illustration; nothing in it is computed.
+    expect: copy
+    render: {dpr: 1, fonts: [DejaVu Sans]}
+    outputs:
+      - file: Figure2_v2.pdf
+        md5: "20d081464619926d3560278133daf6d9"
+        reference: references/img/Figure2_v2.pdf
+    inputs: [sections/sec1_intro/cache/assets/Figure2_v2.pdf]

@@ -1,0 +1,174 @@
+# app_filter_vs_extraction artifacts; schema and conventions in the root registry.yaml.
+# Inputs are the appendix's frozen records (cache/records/) and its scripts (cache/scripts/), byte copies of the
+# author's scratch folder. They are not final: eight Olmix evaluations (cascade filter + Resiliparse at
+# 3e20-d512 and 2e20/3e20/9e20 at 998M and 2.9B; LLM filter + our fork at 3e20-d512/d1536) had not landed.
+artifacts:
+  - id: fig:fx-curves
+    kind: figure
+    title: Olmix-51 BPB of the five filter-by-extractor corpora, by model size
+    section: app_filter_vs_extraction
+    paper_file: img/olmixexact_olmix51_bpb_by_size_filter_extract_ablation.pdf
+    entry: sections/app_filter_vs_extraction/figures.py:fx_curves
+    expect: byte
+    render: {dpr: 1, creation_date: "D:20261103012325-07'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: olmixexact_olmix51_bpb_by_size_filter_extract_ablation.pdf
+        md5: "1e6021ec178a5759128ff7257fe27f2f"
+        reference: sections/app_filter_vs_extraction/cache/reference/olmixexact_olmix51_bpb_by_size_filter_extract_ablation.pdf
+      - file: olmixexact_olmix51_bpb_by_size_filter_extract_ablation.png
+        md5: "58b9504fa430cfb24eef805839d056eb"
+        reference: sections/app_filter_vs_extraction/cache/reference/olmixexact_olmix51_bpb_by_size_filter_extract_ablation.png
+    inputs:
+      - sections/app_filter_vs_extraction/cache/records/olmix51_records_2026-11-03.json
+      - sections/app_filter_vs_extraction/cache/scripts/README.md
+    vendored:
+      - path: src/generative_curation/pretraining/vendored/worktree_20261101/plot_olmixexact_bpb_by_size.py
+        sha256: "6f80d002326d928c457eec364a7960becb9c3c0abb3c173a31671587d5595720"
+        origin: Marin working tree experiments/scaling_law_sweeps/plot_olmixexact_bpb_by_size.py of 2026-11-01 23:41 PST (uncommitted), run by cache/scripts/plot_from_snapshot.py with the README's flags
+      - path: src/generative_curation/pretraining/vendored/d3ebceb6bc/curation_plan.py
+        sha256: "e51b72eb0afad91057f96aeefae86408e8826f55cf34acce7428daa43e78e928"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/curation_plan.py; each arm's pool size, in the legend (parsed)
+      - path: src/generative_curation/pretraining/vendored/d3ebceb6bc/plot_core_v2_by_size_10k.py
+        sha256: "16dd6adb3ffbb71c2c136bb46820e35718e1569fba26ed332e05caeaca6936dd"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/plot_core_v2_by_size_10k.py; OLMIXEXACT_COMPARE_METHODS (parsed)
+      - path: src/generative_curation/pretraining/vendored/d3ebceb6bc/plot_loss_vs_tokens_by_size.py
+        sha256: "73028d2eb05befe0c53a50372b02353e372d1ff2b435a83f19ae5efe1c63f6e9"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/plot_loss_vs_tokens_by_size.py; PAPER_RCPARAMS (parsed)
+      - path: src/generative_curation/pretraining/vendored/d3ebceb6bc/plot_olmo_bpb_by_size_10k.py
+        sha256: "fa0e1bb093264044f0f713ef99ecf19359beec5480bcf609718888e757976395"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/plot_olmo_bpb_by_size_10k.py; EXCLUDED_RUN_STEMS (parsed)
+    tier1:
+      what: re-evaluate the plotted checkpoints with olmo_bpb (TPU) and re-dump the records (cache/scripts/dump_records.py); the eight missing Olmix evaluations would add cells
+      compute: about 16 min per checkpoint on a v4-8
+    tier2:
+      what: rebuild the two re-extracted corpora (refetch each document's WARC record, re-extract with upstream Resiliparse or our fork) and retrain their arms; statistical
+      compute: CPU extraction over about 160M documents; two arms of the 157M/998M/2.9B grid, about 6e21 FLOPs
+  - id: tab:fx-design
+    kind: table
+    title: The five corpora of the ablation by filter and extractor, with training tokens
+    section: app_filter_vs_extraction
+    paper_file: appendix/filter_vs_extraction.tex
+    entry: sections/app_filter_vs_extraction/tables.py:fx_design
+    # Static LaTeX shipped as printed; its five token counts (billions) are each arm's pool size in the plan.
+    expect: copy
+    outputs:
+      - file: tab-fx-design.tex
+        md5: "9baaf5c684ea5cfda61178bca162991b"
+        reference: sections/app_filter_vs_extraction/cache/reference/tab-fx-design.tex
+    inputs: [sections/app_filter_vs_extraction/cache/reference/tab-fx-design.tex]
+    vendored:
+      - path: src/generative_curation/pretraining/vendored/d3ebceb6bc/curation_plan.py
+        sha256: "e51b72eb0afad91057f96aeefae86408e8826f55cf34acce7428daa43e78e928"
+        origin: Marin d3ebceb6bc experiments/scaling_law_sweeps/curation_plan.py; _D_OBS_DEFAULTS (parsed)
+    printed:
+      - {key: "tokens_B:R", text: "340.0", rule: half_even}
+      - {key: "tokens_B:U", text: "84.2", rule: half_even}
+      - {key: "tokens_B:C", text: "91.7", rule: half_even}
+      - {key: "tokens_B:F", text: "94.4", rule: half_even}
+      - {key: "tokens_B:L", text: "111.3", rule: half_even}
+    tier1:
+      what: re-count the tokens from each tokenized cache's train/.stats.json (or shard ledger)
+      compute: seconds; five small GCS reads
+    tier2:
+      what: as fig:fx-curves (rebuild the two new corpora)
+      compute: as fig:fx-curves
+  - id: tab:fx-contrasts
+    kind: table
+    title: Mean BPB reduction of each change over matched cells, Olmix-51 and Uncheatable Eval
+    section: app_filter_vs_extraction
+    paper_file: appendix/filter_vs_extraction.tex
+    entry: sections/app_filter_vs_extraction/tables.py:fx_contrasts
+    # Keys are suite:row:column; rows run source -> target as in cache/scripts/analyze.py (R Resiliparse,
+    # U cascade + Resiliparse, C GC-Cascade, F LLM filter + our fork, L GC-LLM). Signs are those of the
+    # printed numbers without the leading +; "wins" and "cells" are the two counts of "All (wins)".
+    expect: values
+    outputs: []
+    inputs:
+      - sections/app_filter_vs_extraction/cache/records/olmix51_records_2026-11-03.json
+      - sections/app_filter_vs_extraction/cache/records/uncheatable_records_2026-11-02_clean.json
+    vendored:
+      - path: sections/app_filter_vs_extraction/cache/scripts/analyze.py
+        sha256: "72600a4b2c178d26f18003800bfc4fd9bdf630e153397edddc1efd819dc8528a"
+        origin: the appendix's analyze.py (marin scratch/filter_extract_ablation, 2026-11-03 01:14 PST); the generator computes its paired means at full precision
+    printed:
+      - {key: "olmix:filter:157M", text: "0.110", rule: half_even}
+      - {key: "olmix:filter:998M", text: "0.143", rule: half_even}
+      # Typed from analyze.py's 4-decimal output (0.1375); the full value 0.137494 prints 0.137 at 3 decimals.
+      - {key: "olmix:filter:2.9B", text: "0.138", rule: half_even}
+      - {key: "olmix:filter:all", text: "0.124", rule: half_even}
+      - {key: "olmix:filter:wins", text: "18", rule: half_even}
+      - {key: "olmix:filter:cells", text: "18", rule: half_even}
+      - {key: "olmix:extractor:157M", text: "-0.003", rule: half_even}
+      - {key: "olmix:extractor:998M", text: "-0.003", rule: half_even}
+      # -0.000335 rounds to zero; the paper prints the zero unsigned, Python's 3-decimal format as -0.000.
+      - {key: "olmix:extractor:2.9B", text: "0.000", rule: half_even}
+      - {key: "olmix:extractor:all", text: "-0.002", rule: half_even}
+      - {key: "olmix:extractor:wins", text: "8", rule: half_even}
+      - {key: "olmix:extractor:cells", text: "17", rule: half_even}
+      - {key: "olmix:llm_extraction:157M", text: "-0.003", rule: half_even}
+      - {key: "olmix:llm_extraction:998M", text: "0.055", rule: half_even}
+      - {key: "olmix:llm_extraction:2.9B", text: "0.080", rule: half_even}
+      - {key: "olmix:llm_extraction:all", text: "0.036", rule: half_even}
+      - {key: "olmix:llm_extraction:wins", text: "16", rule: half_even}
+      - {key: "olmix:llm_extraction:cells", text: "23", rule: half_even}
+      - {key: "olmix:llm_filter:157M", text: "0.028", rule: half_even}
+      - {key: "olmix:llm_filter:998M", text: "0.024", rule: half_even}
+      - {key: "olmix:llm_filter:2.9B", text: "0.011", rule: half_even}
+      - {key: "olmix:llm_filter:all", text: "0.022", rule: half_even}
+      - {key: "olmix:llm_filter:wins", text: "19", rule: half_even}
+      - {key: "olmix:llm_filter:cells", text: "22", rule: half_even}
+      - {key: "olmix:resiliparse_to_cascade:157M", text: "0.110", rule: half_even}
+      - {key: "olmix:resiliparse_to_cascade:998M", text: "0.109", rule: half_even}
+      - {key: "olmix:resiliparse_to_cascade:2.9B", text: "0.112", rule: half_even}
+      - {key: "olmix:resiliparse_to_cascade:all", text: "0.110", rule: half_even}
+      - {key: "olmix:resiliparse_to_cascade:wins", text: "25", rule: half_even}
+      - {key: "olmix:resiliparse_to_cascade:cells", text: "25", rule: half_even}
+      - {key: "olmix:llm_to_cascade:157M", text: "0.023", rule: half_even}
+      - {key: "olmix:llm_to_cascade:998M", text: "0.075", rule: half_even}
+      - {key: "olmix:llm_to_cascade:2.9B", text: "0.091", rule: half_even}
+      - {key: "olmix:llm_to_cascade:all", text: "0.058", rule: half_even}
+      - {key: "olmix:llm_to_cascade:wins", text: "22", rule: half_even}
+      - {key: "olmix:llm_to_cascade:cells", text: "25", rule: half_even}
+      - {key: "uncheatable:filter:157M", text: "0.094", rule: half_even}
+      - {key: "uncheatable:filter:998M", text: "0.088", rule: half_even}
+      - {key: "uncheatable:filter:2.9B", text: "0.088", rule: half_even}
+      - {key: "uncheatable:filter:all", text: "0.091", rule: half_even}
+      - {key: "uncheatable:filter:wins", text: "25", rule: half_even}
+      - {key: "uncheatable:filter:cells", text: "25", rule: half_even}
+      - {key: "uncheatable:extractor:157M", text: "-0.006", rule: half_even}
+      - {key: "uncheatable:extractor:998M", text: "-0.005", rule: half_even}
+      - {key: "uncheatable:extractor:2.9B", text: "-0.004", rule: half_even}
+      - {key: "uncheatable:extractor:all", text: "-0.005", rule: half_even}
+      - {key: "uncheatable:extractor:wins", text: "0", rule: half_even}
+      - {key: "uncheatable:extractor:cells", text: "24", rule: half_even}
+      - {key: "uncheatable:llm_extraction:157M", text: "0.020", rule: half_even}
+      - {key: "uncheatable:llm_extraction:998M", text: "0.047", rule: half_even}
+      - {key: "uncheatable:llm_extraction:2.9B", text: "0.063", rule: half_even}
+      - {key: "uncheatable:llm_extraction:all", text: "0.039", rule: half_even}
+      - {key: "uncheatable:llm_extraction:wins", text: "22", rule: half_even}
+      - {key: "uncheatable:llm_extraction:cells", text: "25", rule: half_even}
+      - {key: "uncheatable:llm_filter:157M", text: "0.012", rule: half_even}
+      - {key: "uncheatable:llm_filter:998M", text: "0.011", rule: half_even}
+      - {key: "uncheatable:llm_filter:2.9B", text: "0.010", rule: half_even}
+      - {key: "uncheatable:llm_filter:all", text: "0.011", rule: half_even}
+      - {key: "uncheatable:llm_filter:wins", text: "24", rule: half_even}
+      - {key: "uncheatable:llm_filter:cells", text: "24", rule: half_even}
+      - {key: "uncheatable:resiliparse_to_cascade:157M", text: "0.089", rule: half_even}
+      # Typed from analyze.py's 4-decimal output (0.0815); the full value 0.081452 prints 0.081 at 3 decimals.
+      - {key: "uncheatable:resiliparse_to_cascade:998M", text: "0.082", rule: half_even}
+      - {key: "uncheatable:resiliparse_to_cascade:2.9B", text: "0.084", rule: half_even}
+      - {key: "uncheatable:resiliparse_to_cascade:all", text: "0.085", rule: half_even}
+      - {key: "uncheatable:resiliparse_to_cascade:wins", text: "25", rule: half_even}
+      - {key: "uncheatable:resiliparse_to_cascade:cells", text: "25", rule: half_even}
+      - {key: "uncheatable:llm_to_cascade:157M", text: "0.033", rule: half_even}
+      - {key: "uncheatable:llm_to_cascade:998M", text: "0.054", rule: half_even}
+      - {key: "uncheatable:llm_to_cascade:2.9B", text: "0.073", rule: half_even}
+      - {key: "uncheatable:llm_to_cascade:all", text: "0.050", rule: half_even}
+      - {key: "uncheatable:llm_to_cascade:wins", text: "25", rule: half_even}
+      - {key: "uncheatable:llm_to_cascade:cells", text: "25", rule: half_even}
+    tier1:
+      what: as fig:fx-curves; rerun the generator (and cache/scripts/analyze.py) on re-dumped records
+      compute: seconds once the evaluations exist
+    tier2:
+      what: as fig:fx-curves
+      compute: as fig:fx-curves

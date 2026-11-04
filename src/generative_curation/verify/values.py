@@ -68,25 +68,28 @@ def parse_format(text: str) -> NumberFormat:
 
 
 def format_value(value: float, fmt: NumberFormat, rule: Rounding, via: int | None = None) -> str:
-    """Print ``value`` with ``fmt``'s shape under ``rule``; ``via`` is the intermediate precision of DOUBLE."""
+    """Print ``value`` with ``fmt``'s shape under ``rule``; ``via`` is the intermediate precision of DOUBLE.
+
+    A value that rounds to zero prints unsigned (``0.000``, never ``-0.000``), as LaTeX tables and the paper do.
+    """
     value = float(value)
     if (rule == Rounding.DOUBLE) != (via is not None):
         raise ValueError("`via` goes with Rounding.DOUBLE, and only with it")
     if fmt.scientific:
         if rule != Rounding.HALF_EVEN:
             raise ValueError(f"scientific notation is printed with half_even only, not {rule}")
-        mantissa, exponent = f"{value:.{fmt.decimals}e}".split("e")
+        mantissa, exponent = f"{value:z.{fmt.decimals}e}".split("e")
         return f"{mantissa}e{int(exponent)}"
     group = "," if fmt.thousands else ""
     if rule == Rounding.HALF_EVEN:
-        return f"{value:{group}.{fmt.decimals}f}"
+        return f"{value:z{group}.{fmt.decimals}f}"
     if rule == Rounding.DOUBLE:
         if via <= fmt.decimals:
             raise ValueError(f"double rounding needs via > {fmt.decimals} printed places, got {via}")
-        return f"{float(f'{value:.{via}f}'):{group}.{fmt.decimals}f}"
+        return f"{float(f'{value:.{via}f}'):z{group}.{fmt.decimals}f}"
     quantum = Decimal(1).scaleb(-fmt.decimals)
     rounded = Decimal(repr(value)).quantize(quantum, rounding=_DECIMAL_MODES[rule])
-    return f"{rounded:{group}.{fmt.decimals}f}"
+    return f"{rounded:z{group}.{fmt.decimals}f}"
 
 
 def matches(value: float, text: str, rule: Rounding, via: int | None = None) -> bool:
