@@ -1,0 +1,31 @@
+# Where Tier 1/2 recompute jobs run and write. Nothing here is a paper input; edit it for another cluster.
+#
+# Jobs are submitted from `workdir` (the pinned as-run Marin) with today's Iris CLI (`iris`), so the job bundle
+# is the pinned tree and only the submitting client is current. Every family writes under
+# `{output_root}/{family}/`, never to the paper's own paths; data is read and written in the cell's region.
+
+iris: iris --cluster=marin
+workdir: third_party/marin
+priority: interactive
+output_root: "{bucket}/tmp/ttl=30d/gencur_repro"
+wandb:
+  entity: marin-community
+  project: gencur-repro
+buckets:
+  us-central1: gs://marin-us-central1
+  us-central2: gs://marin-us-central2
+  us-east1: gs://marin-us-east1
+  us-east5: gs://marin-us-east5
+  us-west4: gs://marin-us-west4
+  europe-west4: gs://marin-eu-west4
+# Keep the job bundle under Iris's 25 MB cap without dropping files a job reads (never a blanket `\.html$`:
+# Zephyr serves its dashboard from a bundled index.html).
+excludes:
+  - "^experiments/scaling_law_sweeps/dclm_core/custom_tasks/"
+  - "^vendor/evalchemy/"
+  - "^docs/"
+  - "^mixtrends\\.html$"
+  - "^scripts/ray_multihost_vllm/"
+  - "^experiments/baseline_collection/[^/]*\\.html$"
+  - "^tests/"
+  - "^\\.agents/"

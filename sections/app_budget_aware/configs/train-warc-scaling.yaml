@@ -1,0 +1,16 @@
+family: train-warc-scaling
+tier: 2
+runner: iris
+artifacts: [fig:scaling_pool_results, fig:winner_regions, tab:scaling-fit-params]
+summary: Retrain the WARC-scaling grid (38 157M runs for fig:scaling_pool_results; 299 runs over 100 to 3,000-WARC pools for the law fit) with the as-run coordinator.
+entry: experiments/scaling_law_sweeps/launch_warc_scaling_sweep.py (children run_curation_train_standalone.py)
+compare: the 299-row gold CSV (sections/app_budget_aware/cache) after the refit; statistical (2.3e20 + 1.01e22 FLOPs)
+blocker: >-
+  The tokenized 100- to 3,000-WARC pool caches (about 764 GB) were not backed up, so each pool must be re-extracted,
+  deduped and tokenized first (corpus families); the coordinator also takes no checkpoint root, so its children need
+  the train-grid redirect (injob/train_redirected.py) before a re-run.
+command: [python, experiments/scaling_law_sweeps/launch_warc_scaling_sweep.py, --wandb-entity, '{wandb_entity}', --wandb-project, '{wandb_project}', --tracker-prefix, '{output}/region_locks/', --results-prefix, '{output}/results/', --run-suffix, gencur]
+resources: {cpu: 4, memory: 4GB, disk: 10GB, timeout: 0, preemptible: false}
+secrets: [HF_TOKEN, WANDB_API_KEY]
+cells:
+  - {cell: grid, region: us-central1}

@@ -1,0 +1,10 @@
+family: uncheatable
+tier: 1
+runner: archival
+artifacts: [fig:main-results-uncheatable]
+summary: >-
+  Uncheatable Eval was scored inside each training run (Levanter validation sets, eval/uncheatable_eval/macro_loss),
+  so there is no as-run post-hoc evaluator to rerun on a checkpoint. Tier 1 rebuilds the W&B snapshot on CPU (tools/snapshot);
+  a TPU re-score means retraining (train-grid) or a new eval_lm job that is not part of the as-run code.
+entry: W&B snapshot rebuild (runs with created_at and summary _timestamp <= 2026-09-25T08:23:05Z)
+compare: sections/sec5_pretraining/cache/paper_snapshot/wandb/uncheatable_cache_asof_2026-09-25T082305Z.json

@@ -1,0 +1,7 @@
+family: benchmark-rejudge
+tier: 2
+runner: external
+artifacts: [tab:extraction-benchmark, appendix:judge]
+summary: Re-extract the 181 Zyte pages and the 550 page-spec pairs with all 12 systems, then re-judge with gemini-3-flash-preview (dspy 3.1.0, litellm 1.80.16); about 11,000 judge calls.
+entry: small-rephraser benchmark scripts (sections/sec3_gc_llm/recompute.md); API spend needs a per-item approval
+compare: Token F1 / CP / SA against the frozen subset CSVs; statistical

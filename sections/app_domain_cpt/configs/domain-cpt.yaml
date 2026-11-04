@@ -1,0 +1,10 @@
+family: domain-cpt
+tier: 2
+runner: archival
+artifacts: [tab:domain_specific, specs:domain_specific]
+summary: >-
+  The App K continued-pretraining sweeps (Qwen3 0.6B/8B/14B; code, math, medical; GC-LLM vs Resiliparse corpora) and
+  their per-domain curator runs are Ray-era (2026-04/05) and Ray is retired: they ship as commit pointers and configs.
+  Tier 1 re-collects the stored evaluations; a re-run needs a port of the REPH training and eval launchers.
+entry: experiments/rephraser/* at 84077cbfd2 (Ray-era)
+compare: sections/app_domain_cpt/cache (May summaries, Ray-era results.json); statistical (about 5e21 FLOPs)

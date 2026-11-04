@@ -8,7 +8,7 @@
     gencur figure|table|text ID [--out DIR] [--check]
     gencur claims [ID] [--section S]
     gencur verify [--section S] [--id ID ...] [--offline] [--out DIR] [--report FILE]
-    gencur recompute ID --tier 1|2 --dry-run
+    gencur recompute ID --tier 1|2 --dry-run [--family F] [--site FILE]
 
 ``--registry`` defaults to the nearest ``registry.yaml`` at or above the working directory; ``claims.yaml``
 sits next to it. Exit status: 0 when everything is PASS or RECORDED, 1 on any DIFF, 2 on usage errors.
@@ -21,6 +21,8 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from generative_curation import harness
+from generative_curation.bridge.families import DEFAULT_SITE, load_families, load_site
+from generative_curation.bridge.jobs import describe, job_specs
 from generative_curation.registry import (
     CLAIMS_FILE,
     SECTIONS,
@@ -80,7 +82,9 @@ def _parser() -> argparse.ArgumentParser:
     recompute = commands.add_parser("recompute", help="recompute an artifact's inputs (Tier 1 or 2)")
     recompute.add_argument("id")
     recompute.add_argument("--tier", type=int, choices=TIERS, required=True)
-    recompute.add_argument("--dry-run", action="store_true", help="print what would run")
+    recompute.add_argument("--dry-run", action="store_true", help="print the Iris job specs instead of submitting")
+    recompute.add_argument("--family", help="only this recompute family (sections/*/configs/<family>.yaml)")
+    recompute.add_argument("--site", type=Path, default=DEFAULT_SITE, help="regions, buckets, W&B entity, output root")
     recompute.set_defaults(run=_recompute)
     return parser
 
@@ -184,16 +188,29 @@ def _verify(args: argparse.Namespace) -> int:
 
 
 def _recompute(args: argparse.Namespace) -> int:
-    artifact = _registry(args).get(args.id)
+    registry = _registry(args)
+    artifact = registry.get(args.id)
     plan = artifact.recompute(args.tier)
     if plan is None:
         raise SystemExit(f"{artifact.id} has no tier {args.tier} recompute in the registry")
     print(f"{artifact.id} tier {args.tier}: {plan.what}")
-    print(f"  command: {plan.command or '(not yet runnable)'}")
+    if plan.command:
+        print(f"  command: {plan.command}")
     print(f"  compute: {plan.compute or '(not estimated)'}")
+    site = load_site(args.site)
+    families = [
+        f
+        for f in load_families(registry.root)
+        if f.tier == args.tier and artifact.id in f.artifacts and args.family in (None, f.name)
+    ]
+    if not families and not plan.command:
+        print("  no recompute family names this artifact at this tier")
+    for family in families:
+        print()
+        print(describe(family, job_specs(family, site, artifact.id), site, registry.root))
     if args.dry_run:
         return 0
-    print("recompute is not implemented yet; pass --dry-run to see the plan", file=sys.stderr)
+    print("submitting is not wired in; run the printed commands from the repo root", file=sys.stderr)
     return 2
 
 

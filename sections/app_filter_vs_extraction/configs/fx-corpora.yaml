@@ -1,0 +1,11 @@
+family: fx-corpora
+tier: 2
+runner: archival
+artifacts: [fig:fx-curves, tab:fx-design, tab:fx-contrasts]
+summary: >-
+  Rebuild App I's two re-extracted corpora: refetch each kept document's WARC record and re-extract it with upstream
+  Resiliparse (cascade-filtered documents) or the atlantic-cc fork (LLM-filtered documents), about 160M documents on
+  CPU, then grid-label and fx-train. The generators live in the author's scratch (frozen in
+  sections/app_filter_vs_extraction/cache/scripts/), not in the pinned Marin tree.
+entry: sections/app_filter_vs_extraction/cache/scripts/ (as-run scratch copies)
+compare: the token counts of tab:fx-design (cache/scripts/README.md); exact for the extraction given the same WARC bytes

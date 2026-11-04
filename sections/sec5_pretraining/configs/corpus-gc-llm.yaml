@@ -1,0 +1,20 @@
+# GC-LLM (and the Single-Spec HQ) 10k corpora: the Qwen3-8B curator over the 10,364 DCLM-400M-1x WARCs.
+family: corpus-gc-llm
+tier: 2
+runner: iris
+artifacts: [fig:main-results, fig:single_spec, fig:headline-figure, fig:token-counts, tab:guardrails, appendix:spec]
+summary: >-
+  Re-extract the 10,364 WARCs with the as-run adaptive coordinator (TPU claim workers, run_extract_standalone.py,
+  model qwen3-8b-rephraser-sft-v4 step-1318), into a non-canonical --output-subdir; then corpus-dedup, corpus-decon,
+  corpus-tokenize and grid-label.
+entry: experiments/baseline_collection/launch_adaptive.py (children run_extract_standalone.py)
+compare: per-document kept/drop and token totals against the paper trees (gs://marin-us-east5/documents/baseline_llm_pipeline_v1_1_deduped/10364warcs/); statistical (vLLM sampling on TPU)
+blocker: >-
+  Planner estimate about 2.5e5 chip-hours (0.46 docs/chip/s, unbenchmarked). The coordinator writes its skip
+  registry under --output-subdir, so a fresh namespace is required; confirm the child honours it for every stage.
+command: [python, experiments/baseline_collection/launch_adaptive.py, --tpu-type, '{tpu_type}', --manifest, experiments/distill/dclm_400m_1x.txt, '*{select}', --output-subdir, '{subdir}', --max-count, '{max_count}']
+resources: {cpu: 2, memory: 2GB, disk: 5GB, timeout: 0, preemptible: false}
+secrets: [HF_TOKEN, WANDB_API_KEY]
+cells:
+  - {cell: gc-llm-10k, region: us-east5, tpu_type: v5litepod-16, select: --pipeline llm_pipeline_v1_1, subdir: tmp/ttl=30d/gencur_repro/corpus-gc-llm/llm_pipeline_v1_1, max_count: 64}
+  - {cell: single-spec-hq-10k, region: us-central1, tpu_type: v5litepod-16, select: --spec high_quality, subdir: tmp/ttl=30d/gencur_repro/corpus-gc-llm/high_quality, max_count: 64}

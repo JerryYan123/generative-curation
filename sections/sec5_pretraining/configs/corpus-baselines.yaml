@@ -1,0 +1,25 @@
+# The baseline corpora (DCLM, Nemotron-CC, FineWeb-Edu, FineWeb, Resiliparse) as filtered/extracted for the 10k grid.
+family: corpus-baselines
+tier: 2
+runner: iris
+artifacts: [fig:main-results, fig:main-results-uncheatable, fig:headline-figure, fig:domain-comparison-1b, fig:domain-comparison-157, tab:fx-design]
+summary: >-
+  Re-run the executor-era baseline pipelines over the 10,364 WARCs (DCLM filter, Nemotron-CC, FineWeb-Edu,
+  Resiliparse extraction), then corpus-dedup (Resiliparse), corpus-decon and corpus-tokenize. The raw WARC pool
+  raw/commoncrawl/dclm_400m_1x_10k-ee2365 is deleted, so the first step re-downloads it from Common Crawl.
+entry: experiments/baseline_collection/pipeline_10k{,_dclm,_fineweb_edu,_resiliparse}.py, filter_fineweb_cc.py
+compare: filtered document counts and token totals against the paper's caches (DCLM 7.33B, Nemotron 10.1B, FineWeb-Edu 2.35B, FineWeb 28.0B, Resiliparse 340.0B tokens); exact (deterministic CPU)
+blocker: >-
+  These scripts import at the tag only after the executor shim, and still fail on fork library modules that the
+  2026-08-13 sync left stale (zephyr.Dataset / zephyr_worker_ctx in filter_*.py, extract_text_from_html,
+  bff_dedup's `from fray import ResourceConfig`). They ran before that sync; reproducing them needs either a port
+  of those modules on the branch or the pre-sync fork commit dcdf12d75e with an Iris client new enough for today's
+  controller.
+command: [python, '{script}', --prefix, '{output}']
+resources: {cpu: 4, memory: 16GB, disk: 20GB, extras: [cpu, dclm], timeout: 0}
+secrets: [HF_TOKEN, WANDB_API_KEY]
+cells:
+  - {cell: nemotron, region: us-central2, script: experiments/baseline_collection/pipeline_10k.py}
+  - {cell: dclm, region: us-central2, script: experiments/baseline_collection/pipeline_10k_dclm.py}
+  - {cell: fineweb-edu, region: us-central2, script: experiments/baseline_collection/pipeline_10k_fineweb_edu.py}
+  - {cell: resiliparse, region: us-central2, script: experiments/baseline_collection/pipeline_10k_resiliparse.py}

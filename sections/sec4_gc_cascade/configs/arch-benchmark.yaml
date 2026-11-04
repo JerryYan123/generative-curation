@@ -1,0 +1,12 @@
+family: arch-benchmark
+tier: 2
+runner: iris
+artifacts: [tab:arch-sweep]
+summary: Re-measure the inference throughputs behind the Docs/s/chip cells (arch_inference on TPU v6e-4; model_timing on CPU).
+entry: experiments/baseline_collection/arch_inference_benchmark.py
+compare: sections/sec4_gc_cascade/cache/arch_inference/*.json and cache/model_timing/*.json; statistical (timings)
+command: [python, -m, experiments.baseline_collection.arch_inference_benchmark, '*{args}']
+resources: {cpu: 8, memory: 64GB, disk: 50GB, tpu: v6e-4, extras: [tpu], timeout: 7200}
+secrets: [HF_TOKEN]
+cells:
+  - {cell: v6e-4, region: us-east5, args: '--archs all --out {output}/v6e-4.json'}

@@ -1,0 +1,19 @@
+# GC-Cascade 10k corpus: the 2-phase lpv11_fastpipe_v2 run (spec 32b74664f1) over the same 10,364 WARCs.
+family: corpus-gc-cascade
+tier: 2
+runner: iris
+artifacts: [fig:main-results, fig:single_spec, fig:headline-figure, fig:token-counts]
+summary: >-
+  Phase A on CPU (resiliparse-rs 850891b extraction + fastText TEXT >= 0.0048) then the TPU phase (pooled-90M band
+  [0.079, 0.8883] and Ettin-68M@2048 >= 0.4378), with --bucket moved to a scratch root; then corpus-dedup (cc_canonical).
+entry: experiments/fast_curation/launch_cpu_a.py -> cpu_phase_a.py; experiments/fast_curation/launch_tpu.py -> tpu_phase.py
+compare: kept-document set and token total (91,653,647,234 after dedup+decon) against gs://marin-us-east5/documents/baseline_lpv11_fastpipe_v2_decon_deduped/10364warcs/; exact for phase A, exact on the same TPU type for the TPU phase
+blocker: >-
+  Both phases derive every output path from --bucket; pointing it at {output} assumes no stage writes outside it
+  (check the claim registry and kept_text paths). The deployed models load from the private atlantic-cc HF repos.
+command: [python, '{launcher}', --spec, lpv11_fastpipe_v2, --manifest, experiments/distill/dclm_400m_1x.txt, --bucket, '{output}', --region, '{region}', --num-workers, '{workers}', --priority, interactive]
+resources: {cpu: 2, memory: 4GB, disk: 5GB, timeout: 0, preemptible: false}
+secrets: [HF_TOKEN, WANDB_API_KEY]
+cells:
+  - {cell: phase-a-cpu, region: us-east5, launcher: experiments/fast_curation/launch_cpu_a.py, workers: 64}
+  - {cell: phase-tpu, region: us-east5, launcher: experiments/fast_curation/launch_tpu.py, workers: 16}

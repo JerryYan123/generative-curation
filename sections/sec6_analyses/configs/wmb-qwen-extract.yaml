@@ -1,0 +1,13 @@
+family: wmb-qwen-extract
+tier: 2
+runner: iris
+artifacts: [tab:extraction-main]
+summary: Re-extract the 7,809 WebMainBench pages with the Qwen3-8B curator on TPU (16 shards), then rescore on CPU (the Tier 1 extraction scoring).
+entry: experiments/baseline_collection/launch_wmb_tpu.py (children wmb_extract_tpu.py)
+compare: per-page ROUGE-5/F1 of the new predictions against the cached WebMainBench scores; statistical (vLLM sampling)
+blocker: needs the WebMainBench HTML shards staged in the job's region (--html-dir); the shards were rebuilt from the public dataset, not backed up
+command: [python, experiments/baseline_collection/launch_wmb_tpu.py, --html-dir, '{html_dir}', --num-shards, '16', --tag, '{cell}']
+resources: {cpu: 2, memory: 4GB, disk: 10GB, timeout: 0, preemptible: false}
+secrets: [HF_TOKEN, WANDB_API_KEY]
+cells:
+  - {cell: full7809, region: us-east5, html_dir: '{output}/html/'}

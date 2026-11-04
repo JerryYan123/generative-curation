@@ -1,0 +1,18 @@
+family: classifier-rescore
+tier: 2
+runner: iris
+artifacts: [fig:cascade, tab:arch-sweep, tab:config-sweep]
+summary: Re-score the 99,996-page sample with each of the 22 encoder checkpoints and the 5 FastText models (one job per model), then planner-matrix.
+entry: experiments/baseline_collection/score_{modernbert,pooled,fasttext}_useful.py
+compare: per-page scores against model_scores/ under gs://marin-us-east5/documents/extractor_compare/high_quality_200warc/; exact on the same TPU type (two printed F1 cells sit within 5e-5 of a rounding boundary)
+blocker: >-
+  One cell per scorer family is listed; expand to one per checkpoint from gs://marin-us-east5/checkpoints/modernbert-useful/
+  (22 runs, configs in sections/sec4_gc_cascade/cache/wandb/classifier_runs.json) before launching. The scorers'
+  output location is fixed by --input-bucket/--model; confirm they cannot overwrite model_scores/ in place.
+command: [python, '{script}', '*{args}']
+resources: {cpu: 8, memory: 64GB, disk: 50GB, tpu: v6e-4, extras: [tpu], timeout: 14400, max_retries: 2}
+secrets: [HF_TOKEN, WANDB_API_KEY]
+cells:
+  - {cell: modernbert, region: us-east5, script: experiments/baseline_collection/score_modernbert_useful.py, args: --model MODEL_CHECKPOINT}
+  - {cell: pooled, region: us-east5, script: experiments/baseline_collection/score_pooled_useful.py, args: --model MODEL_CHECKPOINT}
+  - {cell: fasttext, region: us-east5, script: experiments/baseline_collection/score_fasttext_useful.py, args: --model-url MODEL_URL, tpu: null}

@@ -1,0 +1,14 @@
+family: classifier-train
+tier: 2
+runner: iris
+artifacts: [fig:cascade, tab:arch-sweep, tab:config-sweep]
+summary: Retrain the 22 Levanter encoder classifiers (ModernBERT / pooled / Ettin variants) and the 5 FastText models from the training shards; then classifier-rescore.
+entry: experiments/baseline_collection/launch_modernbert_levanter.py (TPU); experiments/baseline_collection/fasttext_useful_classifier.py (CPU)
+compare: frozen-test F1 per model against the planner matrix; statistical (about 1,988 v6e and 572 v4 chip-hours)
+blocker: one cell per launcher is listed; the 22 run configs (W&B config of each run) are in sections/sec4_gc_cascade/cache/wandb/classifier_runs.json and still need mapping to launcher flags (--run-id, --lr, --max-seq-len, ...)
+command: [python, '{script}', '*{args}']
+resources: {cpu: 2, memory: 4GB, disk: 10GB, timeout: 0}
+secrets: [HF_TOKEN, WANDB_API_KEY]
+cells:
+  - {cell: encoders, region: us-east5, script: experiments/baseline_collection/launch_modernbert_levanter.py, args: --run-id RUN_ID --tpu-type v6e-4 --region us-east5}
+  - {cell: fasttext, region: us-central2, script: experiments/baseline_collection/fasttext_useful_classifier.py, args: pilot, cpu: 16, memory: 64GB, disk: 100GB}

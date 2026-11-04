@@ -1,0 +1,7 @@
+family: teacher-data
+tier: 2
+runner: external
+artifacts: [appendix:distillation]
+summary: Regenerate the GPT-OSS-120B teacher extractions (about $2,000 of API in the original run, or university-cluster GPUs) with small-rephraser's dev/inference orchestrator.
+entry: small-rephraser dev/inference/{orchestrator,worker}.py with config/*.yaml
+compare: spec-bench N-curve and the SFT ledgers in sections/sec3_gc_llm/cache/appB; statistical

@@ -55,8 +55,8 @@ addopts = "-ra"
 [tool.ruff]
 line-length = 120
 target-version = "py312"
-# As-paper scripts are byte copies; never reformat them.
-extend-exclude = ["**/vendored/**", "sections/*/cache/**"]
+# As-paper scripts are byte copies and third_party/marin is the pinned as-run tree; never reformat them.
+extend-exclude = ["**/vendored/**", "sections/*/cache/**", "third_party/**"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "PLC0415"]

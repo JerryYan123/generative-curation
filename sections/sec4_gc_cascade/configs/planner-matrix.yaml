@@ -1,0 +1,11 @@
+family: planner-matrix
+tier: 2
+runner: iris
+artifacts: [fig:cascade, tab:arch-sweep, tab:config-sweep]
+summary: Rebuild the 118 MB planner matrix (pipeline_matrix_100k.json) from the 100k-page sample's stored scores; then the Tier 1 node chain (gen_data.js + engine.js, B=2).
+entry: experiments/baseline_collection/pipeline_planner/precompute_pipeline_matrix.py
+compare: md5 of the matrix against layer-2 row L2-009, then planner_series.json md5 9e042e2f39cadd7f130d74383a59364c; exact (CPU)
+command: [python, experiments/baseline_collection/pipeline_planner/precompute_pipeline_matrix.py, --out-prefix, '{output}/']
+resources: {cpu: 4, memory: 16GB, disk: 20GB, extras: [cpu], timeout: 7200}
+cells:
+  - {cell: matrix-100k, region: us-east5}

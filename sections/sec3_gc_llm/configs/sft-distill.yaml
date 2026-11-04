@@ -1,0 +1,12 @@
+family: sft-distill
+tier: 2
+runner: archival
+artifacts: [appendix:distillation]
+summary: >-
+  Retrain the three Qwen3 students (0.6B, 1.7B, 8B) on the GPT-OSS-120B teacher data (as-run seed 0; 1,319 and
+  9,399 steps). The as-run configs are experiments/exp_qwen3_8b_rephraser_sft.py at bcf51c20ff and the mid SFT
+  configs at c4183f10e5, not the versions at the pinned tag; they need the executor (shimmed on the branch), the
+  fork-only marin.transform.filter_by_context_length and experiments.defaults.default_sft, which is dead at the tag.
+  Port or pin those commits before a re-run (about 1,900 v5p chip-hours).
+entry: experiments/exp_qwen3_{0_6b,1_7b,8b}_rephraser{,_mid}_sft.py at bcf51c20ff / c4183f10e5
+compare: the cache/appB SFT run metadata and ledgers (850,761,583 tokens); statistical

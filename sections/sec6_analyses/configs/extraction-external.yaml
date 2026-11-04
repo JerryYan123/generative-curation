@@ -1,0 +1,10 @@
+family: extraction-external
+tier: 2
+runner: external
+artifacts: [tab:extraction-main, tab:srs-grid, tab:hallucination-1k]
+summary: >-
+  The non-TPU rows: GPT-OSS-120B via Together, GLM-5.3 on a private router, MinerU-HTML and ReScraper on university-cluster
+  GPUs, WRAP rephrasing (3 models x 4 styles x 1,000 pages), and the gemini-3-flash-preview judge (judge prompt v11);
+  the rule-based extractors (trafilatura 2.0.0, resiliparse 0.15.2, the fork) rerun on CPU (Tier 1).
+entry: small-rephraser scripts (sections/sec6_analyses/recompute.md); API spend needs a per-item approval
+compare: the cached per-page predictions and judge findings; statistical for every LLM row

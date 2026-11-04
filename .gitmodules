@@ -1,0 +1,4 @@
+[submodule "third_party/marin"]
+	path = third_party/marin
+	url = ../generative-curation.git
+	shallow = true

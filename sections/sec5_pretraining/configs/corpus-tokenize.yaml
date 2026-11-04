@@ -1,0 +1,19 @@
+# Executor-era tokenizer steps, run through the gencur/paper-asrun executor shim (as-run versioning: the shim
+# recomputes the paper's cache names, e.g. -177776, -6451c8, -beaaf5). --prefix moves the output root.
+family: corpus-tokenize
+tier: 2
+runner: iris
+artifacts: [fig:main-results, fig:single_spec, fig:headline-figure, tab:fx-design]
+summary: Tokenize each decontaminated corpus into a Llama-3.1 Levanter cache with the as-run default_tokenize (CPU coordinator; Zephyr workers).
+entry: experiments/scaling_law_sweeps/tokenize_10k_decon.py, experiments/baseline_collection/tokenize_deduped_{extracted,resiliparse_warc_scaling}.py (executor shim); experiments/fast_curation/tokenize_lpv11.py (direct)
+compare: train/.stats.json total_tokens against the paper's caches (e.g. resiliparse 339,971,302,028; GC-Cascade 91,653,647,234); exact (deterministic CPU)
+command: [python, '{script}', '*{args}']
+resources: {cpu: 8, memory: 32GB, disk: 20GB, extras: [cpu], timeout: 0}
+env: {DECON_METHOD: '{decon_method}', MARIN_PREFIX: '{output}'}
+secrets: [HF_TOKEN, WANDB_API_KEY]
+cells:
+  - {cell: dclm-decon, region: us-central2, script: experiments/scaling_law_sweeps/tokenize_10k_decon.py, decon_method: dclm, args: '--prefix {output}'}
+  - {cell: nemotron-decon, region: us-central2, script: experiments/scaling_law_sweeps/tokenize_10k_decon.py, decon_method: nemotron, args: '--prefix {output}'}
+  - {cell: single-spec-hq-decon, region: us-central1, script: experiments/baseline_collection/tokenize_deduped_extracted.py, decon_method: '', args: '--spec high_quality_decon --n 10364 --region us-central1 --prefix {output}'}
+  - {cell: resiliparse-decon, region: us-central2, script: experiments/baseline_collection/tokenize_deduped_resiliparse_warc_scaling.py, decon_method: '', args: '--n 10364 --region us-central2 --deduped-name baseline_resiliparse_decon_deduped --dataset-name resiliparse_decon_10364warcs --prefix {output}'}
+  - {cell: gc-cascade-decon, region: us-east5, script: experiments/fast_curation/tokenize_lpv11.py, decon_method: '', args: '--input-glob gs://marin-us-east5/documents/baseline_lpv11_fastpipe_v2_decon_deduped/10364warcs/deduped/data-*.jsonl.gz --cache-path {output}/lpv11_fastpipe_v2_decon_10364warcs'}
