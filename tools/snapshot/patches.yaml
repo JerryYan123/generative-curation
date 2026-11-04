@@ -1,0 +1,22 @@
+# Explicit overrides of live objects, each with its evidence. The snapshot tool applies them after the cutoff filter,
+# re-reads the evidence and refuses a patch whose evidence no longer gives its value.
+#
+#   object        the live object the patch starts from (used whatever its timeCreated)
+#   file          the bundle file it becomes, relative to the section's cache/
+#   field         dotted path inside the JSON; the first dot separates the top-level key ("eval")
+#   value         the patched value
+#   evidence      object + row selector + key that must hold `value`
+#   why           what is wrong with the live object
+patches:
+  - family: appk_fig10
+    section: app_budget_aware
+    object: gs://marin-us-central1/metadata/data_curation_warc_scaling_results/curation-high_quality_100-expWARC_natural-3e+19-d512-L6-B256.json
+    file: fig10/summaries_asof_2026-05-26T093310Z/curation-high_quality_100-expWARC_natural-3e+19-d512-L6-B256.json
+    field: eval.eval/uncheatable_eval/macro_loss
+    value: 5.274115085601807
+    evidence:
+      object: gs://marin-us-east5/checkpoints/isoflop-curation/curation-high_quality_100-expWARC_natural-3e+19-d512-L6-B256/checkpoints/eval_metrics.jsonl
+      row: {step: 41054}
+      key: eval/uncheatable_eval/macro_loss
+      text: gs://marin-us-east5/checkpoints/isoflop-curation/curation-high_quality_100-expWARC_natural-3e+19-d512-L6-B256/checkpoints/eval_metrics.jsonl, row step=41054
+    why: the GCS summary generation was written 2026-05-26T09:35:14Z, after the render, with a stale W&B eval block
