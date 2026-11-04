@@ -30,7 +30,8 @@ dependencies = [
 [project.optional-dependencies]
 # Placeholders for the later tiers; each workstream fills its own.
 t1-cpu = ["jieba==0.42.1", "rouge-score==0.1.2"]
-judges = []
+judges = ["dspy==3.1.0", "litellm==1.80.16", "pydantic", "python-dotenv"]
+gcs = ["fsspec==2026.1.0", "gcsfs==2026.1.0"]
 cascade = []
 tpu = []
 

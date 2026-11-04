@@ -1,0 +1,34 @@
+\section{LLM Judge Prompts}
+\label{appendix:judge}
+
+% The hallucination prompt contains a few non-ASCII glyphs; map them for pdflatex.
+\lstdefinestyle{judgeprompt}{
+  style=prompt,
+  extendedchars=true,
+  literate={⟦}{{[\kern-0.2em[}}1 {⟧}{{]\kern-0.2em]}}1 {—}{{--}}2 {…}{{\ldots}}1
+           {¾}{{\textthreequarters}}1 {¼}{{\textonequarter}}1
+}
+
+All three judges run \texttt{gemini-3-flash-preview} as DSPy \texttt{ChainOfThought} programs \citep{khattab2024dspy}. Each receives the spec given to the extractor, the page's raw HTML, and the extracted text, and returns a structured list of findings; the boxes below reproduce each signature's instructions and fields verbatim.
+
+\textbf{Content preservation and spec adherence (Table~\ref{tab:extraction-benchmark}).} The content preservation judge lists omissions and the spec adherence judge lists spec violations, each rated minor, medium, or major. A (page, spec) pair passes a metric when its judge reports no major finding; a judge error counts as a failure. When the judge refuses a page, we retry once with the same prompt extended by a note explaining the research setting and allowing a high-level answer that does not quote the page.
+
+\textbf{Hallucination (Table~\ref{tab:hallucination-1k}).} A pre-filter first looks up every word trigram of the extraction in the page and marks the runs of words that no trigram covers. These candidate spans are highlighted inline with \texttt{[[~]]} and passed to the judge, which confirms or dismisses each one. Afterwards, we discard mechanically any \emph{invented} or \emph{corrupted} finding whose span occurs verbatim on the page after normalizing case, whitespace, and dash and quote glyphs. Pages the judge refuses on the raw HTML are re-judged on the page's visible text.
+
+\begin{PromptBox}[Content Preservation Judge]
+\begin{lstlisting}[style=judgeprompt]
+%%GENCUR:content_preservation%%
+\end{lstlisting}
+\end{PromptBox}
+
+\begin{PromptBox}[Spec Adherence Judge]
+\begin{lstlisting}[style=judgeprompt]
+%%GENCUR:spec_adherence%%
+\end{lstlisting}
+\end{PromptBox}
+
+\begin{PromptBox}[Hallucination Judge]
+\begin{lstlisting}[style=judgeprompt]
+%%GENCUR:hallucination%%
+\end{lstlisting}
+\end{PromptBox}

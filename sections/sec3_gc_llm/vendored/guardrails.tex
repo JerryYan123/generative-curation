@@ -1,0 +1,27 @@
+
+
+\section{Guardrails}
+\label{appendix:guardrails}
+
+Extraction fails in a small number of recognizable ways, and we add a check for each.  Before extraction, we preprocess the HTML by removing \texttt{<script>} blocks, slicing to \texttt{<body>}, and stripping styles, comments, SVG, and layout attributes, and we place chunk boundaries after block-level closing tags, never inside a \texttt{<pre>}, \texttt{<code>}, table row, or math span.   We categorize the failure modes as stemming from either the processing (script removal or chunk boundaries) or the extraction itself (repetition or dropped content).  We invoke repair actions based on each.  Our guardrails are described in Table~\ref{tab:guardrails}.
+
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.17\linewidth}p{0.46\linewidth}p{0.31\linewidth}@{}}
+\toprule
+\textbf{Check} & \textbf{Fires when} & \textbf{Action} \\
+\midrule
+View selection & The page's text lives inside its \texttt{<script>} blocks rather than its body & Extract from the script-preserving view of the page \\
+\addlinespace
+Re-extraction & The output covers much less of the chunk than the chunk's readable text, drops most of its code, or ends mid-sentence & Re-extract the chunk once at temperature 0.3, keeping it only if it is substantially longer and not itself repetitive \\
+\addlinespace
+Re-chunking & The output is both short and largely made of text that does not appear in the input, the signature of a summary rather than a transcription & Re-extract the page at half the chunk size, keeping it only if it is substantially longer \\
+\addlinespace
+Span removal & Part of the output is a repeated line, a wall of index or tag entries, machine data copied out of a script, or a feed of other articles after the page ends & Delete that span \\
+\bottomrule
+\end{tabular}
+\caption{Guardrails applied around the LLM extraction.  Each triggers a fix: adjusting the preprocessing, re-extracting the chunk, re-chunking the document, or removing spans from the extraction.}
+\label{tab:guardrails}
+\end{table*}

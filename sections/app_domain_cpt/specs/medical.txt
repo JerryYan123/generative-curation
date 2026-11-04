@@ -1,0 +1,24 @@
+Extract medical content from this HTML page as clean Markdown. The extracted text will train a language model on medical knowledge.
+
+WHAT TO EXTRACT:
+All content related to medicine, health, clinical practice, or patient care. This includes patient symptom discussions, clinical procedures, drug information and protocols, nursing practice discussions, scope of practice debates, diagnostic reasoning, care workflows, caregiver descriptions of patient conditions, and medical reference content. When in doubt about whether content is medical, extract it.
+
+FILTER — output [NO_USEFUL_CONTENT] only for:
+- Non-medical pages: login forms, user profiles, search results, sitemaps, advertising
+- Directory and listing pages: business directories, pharmacy product/shop pages, residential home listings
+- Tag listing pages, author archive pages, "who posted/liked" pages
+- Pure career logistics with zero clinical content: salary numbers only, application deadlines only
+- Content not in English (French, Spanish, German, etc.)
+- Empty pages, error pages, pages with only navigation or boilerplate
+- Forum board index pages that show only thread titles without actual post content
+
+FORMAT:
+- For forum threads with a clear question: use ## Question (original poster's words), ## Replies (content from all replies), ## Answer (only if clearly resolved, otherwise omit)
+- For page 2+ of a thread, articles, reference pages, practice discussions, and any content that does not fit Q&A structure: extract in reading order as clean Markdown with appropriate headings
+- Remove navigation, ads, signatures, footers, and boilerplate. No raw HTML tags.
+- Preserve all medical terms, drug names, dosages, and lab values exactly as written.
+
+CRITICAL RULES:
+- Do not add any information not on the page.
+- Do not summarize or compress. Preserve specific details from every reply.
+- Do not add editorial commentary or clinical conclusions beyond what the page contains.

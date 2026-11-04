@@ -1,0 +1,39 @@
+\section{Final Extraction Specs}
+\label{appendix:spec}
+
+\subsection{Paired Specs (Separate Filter and Extraction)}
+
+The two-phase pipeline uses two specs. The filter spec judges a plain-text rendering of the page with thinking on and emits a verdict. The extraction spec transcribes the script-stripped HTML with thinking off; long pages are split into chunks, and chunks after the first use the same spec with only its opening paragraph reworded to say that the input is one section of a longer page.
+
+\begin{PromptBox}[Filter Spec (Phase 1)]
+\begin{lstlisting}[style=prompt]
+%%GENCUR:filter%%
+\end{lstlisting}
+\end{PromptBox}
+
+\begin{PromptBox}[Extraction Spec (Phase 2)]
+\begin{lstlisting}[style=prompt]
+%%GENCUR:extraction%%
+\end{lstlisting}
+\end{PromptBox}
+
+\subsection{Independent Specs}
+
+
+\begin{PromptBox}[High Quality (HQ) Spec]
+\begin{lstlisting}[style=prompt]
+%%GENCUR:high_quality%%
+\end{lstlisting}
+\end{PromptBox}
+
+\begin{PromptBox}[Medium Quality (MQ) Spec]
+\begin{lstlisting}[style=prompt]
+%%GENCUR:med_quality%%
+\end{lstlisting}
+\end{PromptBox}
+
+\begin{PromptBox}[Low Quality (LQ) Spec]
+\begin{lstlisting}[style=prompt]
+%%GENCUR:low_quality%%
+\end{lstlisting}
+\end{PromptBox}

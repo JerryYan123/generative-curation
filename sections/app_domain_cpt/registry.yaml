@@ -1,0 +1,87 @@
+# app_domain_cpt artifacts; schema and conventions in the root registry.yaml.
+artifacts:
+  - id: tab:domain_specific
+    kind: table
+    title: Continued pretraining of Qwen3 base models on GC-LLM and Resiliparse data
+    section: app_domain_cpt
+    paper_file: appendix/domain_specific.tex
+    entry: sections/app_domain_cpt/tables.py:domain_specific
+    expect: values
+    outputs: []
+    inputs:
+      - sections/app_domain_cpt/cache/tab9/may_summaries
+      - sections/app_domain_cpt/cache/tab9/may_results
+      - sections/app_domain_cpt/cache/tab9/ray_era
+    vendored:
+      - path: sections/app_domain_cpt/vendored/build_domain_specific_table.py
+        sha256: "979ba9a0d10f7caf71a2cf69f73ad54585169568e45716d71c6529bedd077aa0"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/rephraser/build_domain_specific_table.py (last changed 84077cbfd2)"
+    printed:
+      - {key: code.0.6b.base, text: "30.5", rule: half_even}
+      - {key: code.0.6b.dG, text: "3.0", rule: half_even}
+      - {key: code.0.6b.dR, text: "0.6", rule: half_even}
+      - {key: code.8b.base, text: "64.6", rule: half_even}
+      - {key: code.8b.dG, text: "3.7", rule: half_even}
+      - {key: code.8b.dR, text: "-7.9", rule: half_even}
+      - {key: code.14b.base, text: "54.3", rule: half_even}
+      - {key: code.14b.dG, text: "23.1", rule: half_even}
+      - {key: code.14b.dR, text: "15.2", rule: half_even}
+      - {key: math.0.6b.base, text: "26.7", rule: half_even}
+      - {key: math.0.6b.dG, text: "3.1", rule: half_even}
+      - {key: math.0.6b.dR, text: "-3.8", rule: half_even}
+      - {key: math.8b.base, text: "49.4", rule: half_even}
+      - {key: math.8b.dG, text: "3.2", rule: half_even}
+      - {key: math.8b.dR, text: "0.8", rule: half_even}
+      - {key: math.14b.base, text: "53.6", rule: half_even}
+      - {key: math.14b.dG, text: "7.8", recorded: "the March 14B math SFT report's Avg MATH (61.36) less the base (53.6); the averaging behind 61.36 is not recoverable from the run's frozen per-task results"}
+      - {key: math.14b.dR, text: "1.2", rule: half_even}
+      - {key: medical.0.6b.base, text: "62.3", rule: half_even}
+      - {key: medical.0.6b.dG, text: "-0.4", rule: half_even}
+      - {key: medical.0.6b.dR, text: "-0.4", rule: half_even}
+      - {key: medical.8b.base, text: "80.4", rule: half_even}
+      - {key: medical.8b.dG, text: "0.8", rule: half_even}
+      - {key: medical.8b.dR, text: "0.4", rule: half_even}
+      - {key: medical.14b.base, text: "83.0", rule: half_even}
+      - {key: medical.14b.dG, text: "1.1", rule: half_even}
+      - {key: medical.14b.dR, text: "0.4", rule: half_even}
+      - {key: tokens.code.g, text: "260", rule: floor}
+      - {key: tokens.code.r, text: "793", rule: half_up}
+      - {key: tokens.math.g, text: "253", rule: half_even}
+      - {key: tokens.math.r, text: "490", rule: half_even}
+      - {key: tokens.medical.g, text: "560", rule: half_even}
+      - {key: tokens.medical.r, text: "2.43", rule: half_even}
+    tier1:
+      what: re-collect the cells from GCS (the vendored builder on the live May summaries and results, then the pinned Ray-era evaluation directories); exact while no evaluation is re-run into those directories
+      compute: minutes; about 320 small GCS reads (the medical results.json objects are 17 MB each, so read them in-region)
+    tier2:
+      what: retrain the continued-pretraining sweeps (Qwen3 0.6B/8B/14B, three domains, GC-LLM and Resiliparse corpora) and re-evaluate; the Ray-era training code is archival and not runnable without a port; statistical
+      compute: about 5e21 FLOPs
+  - id: specs:domain_specific
+    kind: text
+    title: The three domain specs of the continued-pretraining study (not printed; release text)
+    section: app_domain_cpt
+    entry: sections/app_domain_cpt/specs.py:domain_specs
+    expect: copy
+    outputs:
+      - file: code.txt
+        md5: "c92491be41f7afca854c74bbf654508b"
+      - file: math.txt
+        md5: "c788c9b4e55638decba436223c519f25"
+      - file: medical.txt
+        md5: "ec1782b8cecb8d7c1344961ea606ecb2"
+    vendored:
+      - path: sections/app_domain_cpt/vendored/code_extraction_sft_v3_base.py
+        sha256: "5f13d21d0933b709df17de8d3e27f775ff89339f664cd6beb38ece5cdea33447"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/rephraser/code_extraction_sft_v3_base.py (last changed 84077cbfd2)"
+      - path: sections/app_domain_cpt/vendored/mathhelpforum_extraction_sft_v2.py
+        sha256: "4c646deb9a94627a40f9b363b1f45c2114e904f25a545fb7e6a22367aac878e4"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/rephraser/mathhelpforum_extraction_sft_v2.py (last changed 84077cbfd2)"
+      - path: sections/app_domain_cpt/vendored/medical_extraction_sft_v2.py
+        sha256: "3da4224fb277f7febbc03f1c47d696e5d122c0a86335be0140a2cad5449c9bbc"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/rephraser/medical_extraction_sft_v2.py (last changed 84077cbfd2)"
+    tier1:
+      what: nothing to recompute; each spec is a string constant of its as-run experiment file
+      compute: none
+    tier2:
+      what: re-extract each domain's URL pool with the Qwen3-8B curator under its spec; see recompute.md
+      compute: TPU inference over the three URL pools

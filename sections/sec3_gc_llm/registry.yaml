@@ -1,0 +1,294 @@
+# sec3_gc_llm artifacts; schema and conventions in the root registry.yaml.
+artifacts:
+  - id: tab:extraction-benchmark
+    kind: table
+    title: Curator comparison on the Zyte article benchmark and the custom spec benchmark
+    section: sec3_gc_llm
+    paper_file: sections/method.tex
+    entry: sections/sec3_gc_llm/tables.py:extraction_benchmark
+    expect: byte
+    outputs:
+      - file: tab-extraction-benchmark.tex
+        md5: "fefa606f268ae805413fefe03f237f93"
+        reference: references/tex/blocks/tab-extraction-benchmark.tex
+    inputs:
+      - sections/sec3_gc_llm/cache/tab1/article_extraction/truncation_safe_1ea77f0a/subset_metrics.csv
+      - sections/sec3_gc_llm/cache/tab1/ctrl_bench/truncation_safe_5817acaf/subset_metrics.csv
+    vendored:
+      - path: src/generative_curation/benchmarks/vendored/scripts/analyze_truncation_subset_article.py
+        sha256: "5fe5b42735047bedfbe69c2729800e9108bd77793d8d27069d87b50eef2215dd"
+        origin: "small-rephraser@53d3f11 scripts/analyze_truncation_subset_article.py (unchanged at HEAD c2490d0)"
+      - path: src/generative_curation/benchmarks/vendored/scripts/analyze_truncation_subset_ctrl_bench.py
+        sha256: "f3c2cd237802fd7870b20ff78dbde255bbf516c0f0b35095da22ac854fe18cda"
+        origin: "small-rephraser@53d3f11 scripts/analyze_truncation_subset_ctrl_bench.py (unchanged at HEAD c2490d0)"
+      - path: src/generative_curation/benchmarks/vendored/scripts/benchmark_article_extraction.py
+        sha256: "edce198ad47c0a822aead46378a073fab1fb0d916d52a5e580b282d348179d1f"
+        origin: "small-rephraser@53d3f11 scripts/benchmark_article_extraction.py (unchanged at HEAD c2490d0)"
+    printed:
+      - {key: trafilatura.f1, text: "0.940", rule: half_even}
+      - {key: trafilatura.f1_std, text: "0.01", rule: half_even}
+      - {key: trafilatura.cp, text: "0.320", rule: half_even}
+      - {key: trafilatura.cp_std, text: "0.06", rule: half_even}
+      - {key: resiliparse.f1, text: "0.868", rule: half_even}
+      - {key: resiliparse.f1_std, text: "0.01", rule: half_even}
+      - {key: resiliparse.cp, text: "0.960", rule: half_even}
+      - {key: resiliparse.cp_std, text: "0.03", rule: half_even}
+      - {key: qwen3-0.6b.f1, text: "0.485", rule: half_even}
+      - {key: qwen3-0.6b.f1_std, text: "0.03", rule: half_even}
+      - {key: qwen3-0.6b.cp, text: "0.129", rule: half_even}
+      - {key: qwen3-0.6b.cp_std, text: "0.02", rule: half_even}
+      - {key: qwen3-0.6b.sa, text: "0.136", rule: half_even}
+      - {key: qwen3-0.6b.sa_std, text: "0.02", rule: half_even}
+      - {key: qwen3-0.6b-ours.f1, text: "0.904", rule: half_even}
+      - {key: qwen3-0.6b-ours.f1_std, text: "0.01", rule: half_even}
+      - {key: qwen3-0.6b-ours.cp, text: "0.575", rule: half_even}
+      - {key: qwen3-0.6b-ours.cp_std, text: "0.03", rule: half_even}
+      - {key: qwen3-0.6b-ours.sa, text: "0.561", rule: half_even}
+      - {key: qwen3-0.6b-ours.sa_std, text: "0.03", rule: half_even}
+      - {key: qwen3-1.7b.f1, text: "0.820", rule: half_even}
+      - {key: qwen3-1.7b.f1_std, text: "0.02", rule: half_even}
+      - {key: qwen3-1.7b.cp, text: "0.386", rule: half_even}
+      - {key: qwen3-1.7b.cp_std, text: "0.03", rule: half_even}
+      - {key: qwen3-1.7b.sa, text: "0.361", rule: half_even}
+      - {key: qwen3-1.7b.sa_std, text: "0.03", rule: half_even}
+      - {key: qwen3-1.7b-ours.f1, text: "0.921", rule: half_even}
+      - {key: qwen3-1.7b-ours.f1_std, text: "0.01", rule: half_even}
+      - {key: qwen3-1.7b-ours.cp, text: "0.761", rule: half_even}
+      - {key: qwen3-1.7b-ours.cp_std, text: "0.03", rule: half_even}
+      - {key: qwen3-1.7b-ours.sa, text: "0.675", rule: half_even}
+      - {key: qwen3-1.7b-ours.sa_std, text: "0.03", rule: half_even}
+      - {key: qwen3-8b.f1, text: "0.907", rule: half_even}
+      - {key: qwen3-8b.f1_std, text: "0.01", rule: half_even}
+      - {key: qwen3-8b.cp, text: "0.825", rule: half_even}
+      - {key: qwen3-8b.cp_std, text: "0.02", rule: half_even}
+      - {key: qwen3-8b.sa, text: "0.800", rule: half_even}
+      - {key: qwen3-8b.sa_std, text: "0.02", rule: half_even}
+      - {key: qwen3-8b-ours.f1, text: "0.930", rule: half_even}
+      - {key: qwen3-8b-ours.f1_std, text: "0.01", rule: half_even}
+      - {key: qwen3-8b-ours.cp, text: "0.900", rule: half_even}
+      - {key: qwen3-8b-ours.cp_std, text: "0.02", rule: half_even}
+      - {key: qwen3-8b-ours.sa, text: "0.900", rule: half_even}
+      - {key: qwen3-8b-ours.sa_std, text: "0.02", rule: half_even}
+      - {key: gpt-oss-20b.f1, text: "0.908", rule: half_even}
+      - {key: gpt-oss-20b.f1_std, text: "0.01", rule: half_even}
+      - {key: gpt-oss-20b.cp, text: "0.871", rule: half_even}
+      - {key: gpt-oss-20b.cp_std, text: "0.02", rule: half_even}
+      - {key: gpt-oss-20b.sa, text: "0.836", rule: half_even}
+      - {key: gpt-oss-20b.sa_std, text: "0.02", rule: half_even}
+      - {key: gpt-oss-120b.f1, text: "0.942", rule: half_even}
+      - {key: gpt-oss-120b.f1_std, text: "0.01", rule: half_even}
+      - {key: gpt-oss-120b.cp, text: "0.950", rule: half_even}
+      - {key: gpt-oss-120b.cp_std, text: "0.01", rule: half_even}
+      - {key: gpt-oss-120b.sa, text: "0.904", rule: half_even}
+      - {key: gpt-oss-120b.sa_std, text: "0.02", rule: half_even}
+      - {key: gpt-5.1.f1, text: "0.957", rule: half_even}
+      - {key: gpt-5.1.f1_std, text: "0.01", rule: half_even}
+      - {key: gpt-5.1.cp, text: "0.961", rule: half_even}
+      - {key: gpt-5.1.cp_std, text: "0.01", rule: half_even}
+      - {key: gpt-5.1.sa, text: "0.957", rule: half_even}
+      - {key: gpt-5.1.sa_std, text: "0.01", rule: half_even}
+      - {key: kimi-k2.5-1t.f1, text: "0.969", rule: half_even}
+      - {key: kimi-k2.5-1t.f1_std, text: "0.00", rule: half_even}
+      - {key: kimi-k2.5-1t.cp, text: "0.964", rule: half_even}
+      - {key: kimi-k2.5-1t.cp_std, text: "0.01", rule: half_even}
+      - {key: kimi-k2.5-1t.sa, text: "0.993", rule: half_even}
+      - {key: kimi-k2.5-1t.sa_std, text: "0.00", rule: half_even}
+    tier1:
+      what: re-score both subsets from the per-page results (Zyte JSONLs, custom-benchmark judge JSONs) with the vendored analyzers; Token F1 reproduces byte for byte and the CP and SA means exactly, the CP and SA standard deviations to within 0.004 (they depend on Python's hash seed)
+      command: python -m generative_curation.benchmarks.rescore article --jsonl-dir DIR --out DIR; python -m generative_curation.benchmarks.rescore custom --results-dir DIR --out DIR
+      compute: under a minute each on a laptop CPU (26 MB of JSONLs; 169 MB of judge JSONs)
+    tier2:
+      what: re-extract the 181 Zyte pages and the 550 custom page-spec pairs with all 12 systems, then re-judge with gemini-3-flash-preview; statistical, and API spend needs a per-item approval
+      compute: about 11,000 judge calls (about $200-300) plus vLLM/API extraction
+  - id: tab:guardrails
+    kind: table
+    title: Appendix C guardrails table (with its section text), checked against the as-run guard set
+    section: sec3_gc_llm
+    paper_file: appendix/guardrails.tex
+    entry: sections/sec3_gc_llm/tables.py:guardrails
+    expect: copy
+    outputs:
+      - file: guardrails.tex
+        md5: "42515c1fdbd2d12e24e2d3b738291462"
+        reference: references/tex/appendix/guardrails.tex
+    vendored:
+      - path: sections/sec3_gc_llm/vendored/guardrails.tex
+        sha256: "bec4eaeacdf83894ba0b44660a91f33cf58166f2e9531f72cfc3c374ff4bb0a6"
+        origin: "Nov-3 export appendix/guardrails.tex"
+      - path: src/generative_curation/curator/vendored/extraction_specs.py
+        sha256: "4a97e30b4bf451212135919bf03115d7152c17ca4b48ce99cb028a806050e6a8"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/extraction_specs.py"
+      - path: src/generative_curation/curator/vendored/pipelines/__init__.py
+        sha256: "6026bc6a357ca0c546cdd33ed000e6fd8ee02fb6cff84e030e30f3e15ee9040d"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/__init__.py"
+      - path: src/generative_curation/curator/vendored/pipelines/bloat_filter.py
+        sha256: "9c0e000b49b7648a903602b24c71148f8164646e6e56b86d515c25a49d06af71"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/bloat_filter.py"
+      - path: src/generative_curation/curator/vendored/pipelines/chunking.py
+        sha256: "2d7c024b5695e9177458abf38aacd4ffd260240c15e15929e95e4a90ae938554"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/chunking.py"
+      - path: src/generative_curation/curator/vendored/pipelines/code_guard.py
+        sha256: "301ee24ae2ee71ac55db857f82ad4c55ad5e4561c770ec8a21584c566a2f7d39"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/code_guard.py"
+      - path: src/generative_curation/curator/vendored/pipelines/coverage_guard.py
+        sha256: "25e0ffe8ea60475b371b08e7226105d4a35956a54d30a0656eecf5145492aba3"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/coverage_guard.py"
+      - path: src/generative_curation/curator/vendored/pipelines/loop_guard.py
+        sha256: "53459bbd49d347c3293627f8a108b4011007881b7c5ae84f3a7ad05bc1992fa9"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/loop_guard.py"
+      - path: src/generative_curation/curator/vendored/pipelines/offline_chat.py
+        sha256: "33d050c2011cd30fd5b69bae9076df1f12cdb8a8526b495b6750386f2396c4cd"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/offline_chat.py"
+      - path: src/generative_curation/curator/vendored/pipelines/one_call.py
+        sha256: "6ef18259f87d0d297ba24802981c7460edd9772040eb583f3dee642100910ded"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/one_call.py"
+      - path: src/generative_curation/curator/vendored/pipelines/pipeline_specs.py
+        sha256: "3eb110b6c4c45c58d19bcdde513a5534e22a231a582b30a8091636b68e7d4207"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/pipeline_specs.py"
+      - path: src/generative_curation/curator/vendored/pipelines/preprocessing.py
+        sha256: "9fe0ecd5676b21b6bf9b510b6ee0ea4c8dd5ea131dfa5600859fc98aaff79377"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/preprocessing.py"
+      - path: src/generative_curation/curator/vendored/pipelines/prompt.py
+        sha256: "28aac2c2b5b4eee662cf7eb537797a4abf85d0afcf18ab141d30d1c47c361c58"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/prompt.py"
+      - path: src/generative_curation/curator/vendored/pipelines/prompts/.gitattributes
+        sha256: "1a42b174d4322b08a46a2c0b7050e5d2ae9975fcd9015eeacb481e32d897c78b"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/prompts/.gitattributes"
+      - path: src/generative_curation/curator/vendored/pipelines/prompts/SHA256SUMS.txt
+        sha256: "40f5c90969e37bd47488a722e0e98224a37cef1e8c31895508659b1e6b855f3a"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/prompts/SHA256SUMS.txt"
+      - path: src/generative_curation/curator/vendored/pipelines/prompts/one_call/extract_cont.txt
+        sha256: "7f6b5cf052c7ed6420d7af66a65763ade1b6ce85ea58478bde469d89e37b68d5"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/prompts/one_call/extract_cont.txt"
+      - path: src/generative_curation/curator/vendored/pipelines/prompts/one_call/main.txt
+        sha256: "f01117ad48e39bece67fd94080c94271a35b4f92800c63ed814f300952b3ef21"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/prompts/one_call/main.txt"
+      - path: src/generative_curation/curator/vendored/pipelines/prompts/system.txt
+        sha256: "9c1e18db1925b3c8815cc0fc694a6e05a742df96f7fe044eb5d54e2af25f7533"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/prompts/system.txt"
+      - path: src/generative_curation/curator/vendored/pipelines/prompts/two_stage/extract_cont.txt
+        sha256: "7f6b5cf052c7ed6420d7af66a65763ade1b6ce85ea58478bde469d89e37b68d5"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/prompts/two_stage/extract_cont.txt"
+      - path: src/generative_curation/curator/vendored/pipelines/prompts/two_stage/extract_head.txt
+        sha256: "05426dd80ebc367e2ea7e3adc1dca54cb7a0cad2f5b032c7f6e9f38577e7fb2d"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/prompts/two_stage/extract_head.txt"
+      - path: src/generative_curation/curator/vendored/pipelines/prompts/two_stage/extreme_filter_f6_ts3.txt
+        sha256: "04cba87cbe5ca1b24ae55128e9b18af2b1fe23000b0c98b586897d6641dda1b7"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/prompts/two_stage/extreme_filter_f6_ts3.txt"
+      - path: src/generative_curation/curator/vendored/pipelines/prompts/two_stage/filter.txt
+        sha256: "882d715f4f0f4f10b7b8ebca27b2fb4b6773c3f9d7ce3427ef140baa79f223df"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/prompts/two_stage/filter.txt"
+      - path: src/generative_curation/curator/vendored/pipelines/prompts/two_stage/mdx_cont_d5.txt
+        sha256: "a9a8a72bba25c2edf8cb1dae0c13fe33358951c483059667c5d5af3a1afb96c3"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/prompts/two_stage/mdx_cont_d5.txt"
+      - path: src/generative_curation/curator/vendored/pipelines/prompts/two_stage/mdx_head_d5.txt
+        sha256: "0179f1a5cc4add3467eb489cc79beb0b2eaa0cfcef9fb263479ebc84a3d54cc0"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/prompts/two_stage/mdx_head_d5.txt"
+      - path: src/generative_curation/curator/vendored/pipelines/prompts/user.txt
+        sha256: "7c6df23a3888496a34a432873bab3d35a9af2d0a3b896d808647a80ccc22a0ae"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/prompts/user.txt"
+      - path: src/generative_curation/curator/vendored/pipelines/scheduler_base.py
+        sha256: "ce4ab16456448530e0f3ca1c5df46a9675ca49c12daac991403dd77785898205"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/scheduler_base.py"
+      - path: src/generative_curation/curator/vendored/pipelines/summarization_guard.py
+        sha256: "7d50e609419bef3d02b6a4a572c7cc2c8005e3ecc654bdaea8b0f005805eeed7"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/summarization_guard.py"
+      - path: src/generative_curation/curator/vendored/pipelines/tail_guard.py
+        sha256: "b2b2a9cdea59609f2fa0493f72b233c8b6754fae722cf09d1de86bd7c501d8e0"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/tail_guard.py"
+      - path: src/generative_curation/curator/vendored/pipelines/test_pipelines.py
+        sha256: "83ace325ac6abbf3a1de8c4e8f8086affa4d9eee192a47a85d39ba97c3b6d0e8"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/test_pipelines.py"
+      - path: src/generative_curation/curator/vendored/pipelines/token_budget.py
+        sha256: "0efeb37f2e61cee9aeceda796edaee42012686489129bf7aac8b4cb2c475e839"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/token_budget.py"
+      - path: src/generative_curation/curator/vendored/pipelines/two_stage.py
+        sha256: "220de16200e50cce30b3bfdcb2985b1207c0ef66c41329d7d6aa0dbdd640ea2e"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/two_stage.py"
+      - path: src/generative_curation/curator/vendored/pipelines/view_choice.py
+        sha256: "1549dd3687bfff199c14ba4a3b20e3a218b65f103dd9a9bc63830bb2488cf942"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/view_choice.py"
+    tier1:
+      what: nothing to recompute; the table is static text, and the render checks each row against GUARDS_V1_1 of the vendored curator
+      compute: none
+    tier2:
+      what: run the curator (llm_pipeline_v1_1, these guards on) over WARCs, as for the GC-LLM corpus
+      compute: the GC-LLM corpus build (TPU fleet); see recompute.md
+  - id: appendix:judge
+    kind: text
+    title: Appendix A judge prompts, generated from the DSPy signatures
+    section: sec3_gc_llm
+    paper_file: appendix/judges.tex
+    entry: sections/sec3_gc_llm/text.py:judges
+    expect: byte
+    outputs:
+      - file: judges.tex
+        md5: "8ac7c9154e20de5d41e76ce013c913ff"
+        reference: references/tex/appendix/judges.tex
+    vendored:
+      - path: src/generative_curation/judges/vendored/content_preservation.py
+        sha256: "ccdff76030fe052e650c400db81bb75225f932bc4792306cdfae36e68333d034"
+        origin: "small-rephraser@d013bd8 dev/evaluation/content_preservation.py (unchanged at HEAD c2490d0)"
+      - path: src/generative_curation/judges/vendored/spec_adherence.py
+        sha256: "165c4b1d21fb354c00dbcb98c95055fb7eeda4a2919d40f5c93fe940e708e6e1"
+        origin: "small-rephraser@d013bd8 dev/evaluation/spec_adherence.py (unchanged at HEAD c2490d0)"
+      - path: src/generative_curation/judges/vendored/hallucination.py
+        sha256: "06aea551fb772318de6c3959507ebdf04748bac86489f7ce8ec47d4d1abc1a2b"
+        origin: "small-rephraser working tree dev/evaluation/hallucination.py, uncommitted on c2490d0 (modified 2026-09-19 16:00 PDT); the judge of tab:hallucination-1k"
+      - path: src/generative_curation/judges/vendored/ngram_support.py
+        sha256: "9095bb10d3fa427235a9faa288539c382335db4f1918c56ee1fc065cd6658bfb"
+        origin: "small-rephraser working tree dev/evaluation/ngram_support.py, untracked (2026-09-19 15:09 PDT); the hallucination judge's candidate pre-filter"
+    tier1:
+      what: nothing to recompute; the boxes are generated from the vendored signatures
+      compute: none
+    tier2:
+      what: re-run the judges (dspy 3.1.0, litellm 1.80.16, gemini-3-flash-preview) as for tab:extraction-benchmark; API spend needs a per-item approval
+      compute: about $0.02 per judge call
+  - id: appendix:spec
+    kind: text
+    title: Appendix D final specs, generated from the curator's prompt files and single-spec rules
+    section: sec3_gc_llm
+    paper_file: appendix/specs.tex
+    entry: sections/sec3_gc_llm/text.py:specs
+    expect: byte
+    outputs:
+      - file: specs.tex
+        md5: "112a8fe005a30a3691d5f1ec57efcb4e"
+        reference: references/tex/appendix/specs.tex
+    vendored:
+      - path: src/generative_curation/curator/vendored/pipelines/prompts/two_stage/filter.txt
+        sha256: "882d715f4f0f4f10b7b8ebca27b2fb4b6773c3f9d7ce3427ef140baa79f223df"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/prompts/two_stage/filter.txt"
+      - path: src/generative_curation/curator/vendored/pipelines/prompts/two_stage/mdx_head_d5.txt
+        sha256: "0179f1a5cc4add3467eb489cc79beb0b2eaa0cfcef9fb263479ebc84a3d54cc0"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/pipelines/prompts/two_stage/mdx_head_d5.txt"
+      - path: src/generative_curation/curator/vendored/extraction_specs.py
+        sha256: "4a97e30b4bf451212135919bf03115d7152c17ca4b48ce99cb028a806050e6a8"
+        origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/extraction_specs.py"
+    tier1:
+      what: nothing to recompute; the listings are generated from the vendored prompt files
+      compute: none
+    tier2:
+      what: the specs drive the GC-LLM and single-spec corpora; see recompute.md
+      compute: the corpus builds (TPU fleet)
+  - id: appendix:distillation
+    kind: text
+    title: Appendix B distillation recipe, as printed
+    section: sec3_gc_llm
+    paper_file: appendix/distillation.tex
+    entry: sections/sec3_gc_llm/text.py:distillation
+    expect: copy
+    outputs:
+      - file: distillation.tex
+        md5: "a3e3fbdd4b687f7d9d10efa385d1f093"
+        reference: references/tex/appendix/distillation.tex
+    vendored:
+      - path: sections/sec3_gc_llm/vendored/distillation.tex
+        sha256: "469b9b08ea68a75e1382139688ec4d5ce8a94de5e6771a8a181045f47754a645"
+        origin: "Nov-3 export appendix/distillation.tex"
+    tier1:
+      what: re-derive the recipe's inputs from the frozen cache (spec pool, spec-bench N-curve, SFT run metadata and cache ledgers in cache/appB); the numbers are claims
+      compute: seconds on CPU
+    tier2:
+      what: regenerate the GPT-OSS-120B teacher data and retrain the three Qwen3 students; statistical
+      compute: about 1,900 v5p chip-hours of SFT plus the teacher generation (about $2,000 of API in the original run)

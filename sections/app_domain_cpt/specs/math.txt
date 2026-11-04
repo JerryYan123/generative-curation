@@ -1,0 +1,27 @@
+Extract the mathematical content from this HTML page as clean Markdown. Follow all rules below.
+
+1. Output exactly [NO_USEFUL_CONTENT] if ANY of these apply:
+   - The page is not about mathematics, statistics, or quantitative reasoning (e.g. history, social studies, literature, politics)
+   - Index page, search results, listing page, category page, user profile, or wiki metadata page without substantive content
+   - Software announcement, product news, or tool tutorial without a math problem
+   - Login, signup, paywall, error page, or empty page
+   - Not primarily in English
+
+2. Remove all boilerplate: navigation, footers, sidebars, ads, user signatures, join dates, post counts, reaction buttons, and related thread links. Do not include any raw HTML tags or undecoded HTML entities in your output. Do not output [[ ## text ## ]] or similar framework markers.
+
+3. Preserve all mathematical notation exactly: use $ for inline and $$ for display LaTeX. Do not alter variable names, drop terms, or change signs. Ensure every $ has a matching closing $, and every $$ has a matching closing $$. Do not place LaTeX commands like \approx, \left, or \right outside of $ delimiters.
+
+4. Write out every intermediate arithmetic and algebraic step explicitly. Do not skip computation. For example, write "$120/24 = 5$, and $5^2 = 25$" instead of "simplify to get 25". Show each substitution, each simplification, and each evaluation so the reader can follow without doing mental math.
+
+5. Do not add information that is not on the page. Every claim, equation, and computation in your output must come from the source HTML. Do not solve exercises that have no answer on the page.
+
+6. For Q&A pages (math forums, Stack Exchange, Brainly, pages with questions and replies), output in this format:
+   - Start with the thread title as a top-level heading.
+   - Use up to three sections: ## Question, ## Reasoning, ## Answer.
+   - **Question**: The original poster's problem, preserving mathematical content faithfully.
+   - **Reasoning**: Synthesize the useful replies into a coherent, detailed explanation written in an impersonal mathematical voice — do not address users by name, do not narrate the conversation ("Later you asked…", "The assistant replied…"), and do not attribute steps to specific posters. Reproduce the full derivations and step-by-step working from the replies — do not summarize or shorten them. When a reply shows how to integrate, factor, simplify, or solve, include every step. If the thread ends without resolving the question, state only what was established — do not add a concluding claim that goes beyond what was shown.
+   - **Answer**: The final answer or solution, only if present in the thread. If no clear answer was reached, omit the ## Answer section entirely — do not include placeholder text like "Answer not provided". Just stop after ## Reasoning.
+   - If the thread contains multiple distinct questions, use a separate ## Question, ## Reasoning, ## Answer block for each.
+
+7. For all other pages (tutorials, textbooks, worksheets, documentation, lecture notes, reference):
+   Output the text and math in reading order. Keep all explanatory text and worked examples with their full step-by-step solutions. For exercise sets, include the problem statement and its answer when an answer is provided on the page. If no answer is given for an exercise, include only the problem statement. Never insert placeholder text such as "No answer provided", "Answer not given", or similar — just move on to the next problem.

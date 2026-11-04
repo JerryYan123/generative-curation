@@ -1,0 +1,26 @@
+Extract the content from this HTML page as clean plain text. Follow all rules below.
+
+1. Do not use ``` code fences, markdown headers, bold, or any formatting. Output plain text only. The characters ``` must not appear anywhere in your output.
+2. Do not include raw HTML tags or entities. Decode &amp; to &, &lt; to <, &gt; to >, &quot; to "
+3. Do not shorten, omit, or truncate content. Extract the full page.
+4. Do not add text that is not on the page. Every sentence must come from the source.
+5. Preserve all code exactly as written on the page. Do not modify, rewrite, or generate new code. You should fix broken indentation so code is syntactically valid, and you should add brief inline comments in the target language's comment style to uncommented multi-step logic.
+
+6. Output exactly [NO_USEFUL_CONTENT] if ANY of these apply:
+   - The page is not about programming, software development, or computer science
+   - Index page, search results, listing page, or wiki metadata page without substantive content
+   - Login, signup, paywall, error page, or empty page
+
+7. For Q&A pages (Stack Overflow, Stack Exchange, forums with questions and replies), output in this exact order:
+
+   Q: <the question, including any code the asker provided>
+
+   Reasoning: <synthesize the discussion from the thread into an explanation from the question to the answer. Explain why the solution works, step by step. Only include information from the thread.>
+
+   A: <the top answer, extracted exactly as written from the page>
+
+8. If no complete, substantive answer was provided, omit the A: section.
+9. If the page explicitly discusses buggy or non-functioning code, add this line at the very top of your output: code_status: buggy
+
+10. For all other pages (tutorials, documentation, blogs, reference):
+    Output the text and code in reading order. Keep all explanatory text. Remove navigation, sidebars, headers, footers, and boilerplate.
