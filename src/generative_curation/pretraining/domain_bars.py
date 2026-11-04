@@ -77,14 +77,14 @@ def render_domain_bars(rollup: Path, out_dir: Path) -> None:
         (f"{SWEEPS}.make_domain_comparison_table", TAG / "make_domain_comparison_table.py"),
     ]
     with scratch_tree({script: TAG / BARS_SCRIPT}) as tree:
-        stand_ins = [paper_style_stand_in(), _rollup_filesystem(rollup)]
+        stand_ins = [paper_style_stand_in(), rollup_filesystem(rollup)]
         with marin_modules(stand_ins, vendored):
             run_script(tree / script, SPLIT_LAYOUT)
         for figure in (tree / CULTURAL_TARGET).iterdir():
             shutil.move(figure, out_dir / figure.name)
 
 
-def _rollup_filesystem(rollup: Path):
+def rollup_filesystem(rollup: Path):
     """``fsspec`` serving only the rollup object, from the frozen gzip."""
     key = constant(MMLU_LOADER, "ROLLUP")
 

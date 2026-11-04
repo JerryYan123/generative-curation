@@ -1,0 +1,233 @@
+# sec3_gc_llm claims: §3, App B (distillation) and the AI-use statement. Schema and conventions in the root
+# claims.yaml; entries in claims.py. Count cells print the count a word asserts; predicate cells print 1 (see
+# generative_curation.claims).
+claims:
+  - id: C14
+    text: >-
+      We use the article extraction benchmark from Zyte, which provides token-level ground truth for content
+      preservation across 181 pages, but cannot measure spec adherence. We also create a custom benchmark of 50 HTML
+      pages spanning seven categories (10 articles, 5 code, 5 math, 10 scientific, 5 tables, 5 long, 10 generic)
+      paired with 11 specs … for a total of 550 (page, spec) pairs. Qwen3's 32k context limits us to 124 / 181
+      article-extraction pages and 280 / 550 custom pairs.
+    section: sec3_gc_llm
+    kind: ST
+    expect: values
+    entry: sections/sec3_gc_llm/claims.py:c14
+    printed:
+      - {key: zyte_pages, text: "181", rule: half_even}
+      - {key: custom_pages, text: "50", rule: half_even}
+      - {key: categories, text: "7", rule: half_even}
+      - {key: articles, text: "10", rule: half_even}
+      - {key: code, text: "5", rule: half_even}
+      - {key: math, text: "5", rule: half_even}
+      - {key: scientific, text: "10", rule: half_even}
+      - {key: tables, text: "5", rule: half_even}
+      - {key: long, text: "5", rule: half_even}
+      - {key: generic, text: "10", rule: half_even}
+      - {key: specs, text: "11", rule: half_even}
+      - {key: pairs, text: "550", rule: half_even}
+      - {key: zyte_fit, text: "124", rule: half_even}
+      - {key: zyte_total, text: "181", rule: half_even}
+      - {key: custom_fit, text: "280", rule: half_even}
+      - {key: custom_total, text: "550", rule: half_even}
+    evidence: >-
+      The custom benchmark's committed page and spec files (article01-10, code01-05, general01-10, long01-05,
+      math01-05, science01-10, table01-05; 11 spec prompts) and the two truncation-safe subset summaries behind
+      tab:extraction-benchmark (124 of 181 Zyte pages; 280 of 550 pairs).
+  - id: C15
+    text: >-
+      Table 1 shows that distillation from GPT-OSS-120B helps at every Qwen3 scale. Our final 8B distill is
+      best-in-class below 100B parameters, even outperforming GPT-OSS-20B despite using 2.5× fewer params. Its
+      content preservation matches Resiliparse, and its article-extraction Token F1 matches trafilatura. Unlike these
+      rule-based extractors, however, it also achieves 90% spec adherence. Kimi-K2.5 leads with near-perfect spec
+      adherence, but at a high cost. … (Table 1) ± 1000-sample bootstrap stdev.
+    section: sec3_gc_llm
+    kind: AR
+    expect: values
+    entry: sections/sec3_gc_llm/claims.py:c15
+    printed:
+      - {key: distill_helps_scales, text: "3", rule: half_even}
+      - {key: best_sub_100b_metrics, text: "3", rule: half_even}
+      - {key: beats_gpt_oss_20b_metrics, text: "3", rule: half_even}
+      - {key: param_ratio, text: "2.5", rule: half_even}
+      - {key: cp_matches_resiliparse, text: "1", rule: half_even}
+      - {key: f1_matches_trafilatura, text: "1", rule: half_even}
+      - {key: spec_adherence_pct, text: "90", rule: half_even}
+      - {key: kimi_leads_spec_adherence, text: "1", rule: half_even}
+      - {key: caption_bootstrap_samples, text: "1000", rule: half_even}
+    evidence: >-
+      tab:extraction-benchmark cells from the frozen subset metrics: Qwen3-8B (Ours) F1 0.930 ± 0.008, CP 0.900 ±
+      0.018, SA 0.900 ± 0.017; Resiliparse CP 0.960 ± 0.028; Trafilatura F1 0.940 ± 0.009; "matches" tested as
+      overlapping one-SD intervals; 20B / 8B parameters; Kimi-K2.5 has the highest SA (0.993).
+  - id: C16
+    text: >-
+      First, we use Resiliparse to prove plain text to the model and the filtering spec decides whether the document
+      belongs in the corpus, (24k tokens input, 4k tokens for reasoning). … Extraction is performed without
+      reasoning, in 18k-token chunks of input HTML. … In total, a kept document takes a minimum of two calls and an
+      average of 3.05.
+    section: sec3_gc_llm
+    kind: CF
+    expect: values
+    entry: sections/sec3_gc_llm/claims.py:c16
+    printed:
+      - {key: filter_input_k, text: "24", rule: half_even}
+      - {key: filter_reasoning_k, text: "4", rule: half_even}
+      - {key: chunk_k, text: "18", rule: half_even}
+      - {key: min_calls, text: "2", rule: half_even}
+      - key: mean_calls
+        text: "3.05"
+        recorded: "the sampling script and its 499-WARC sample are lost; the run's per-batch timing sidecars remain on GCS"
+    evidence: >-
+      The as-run llm_pipeline_v1_1 budget (filter_view_tokens 24000, filter_max_tokens 4096, chunk_tokens 18000) and
+      its two LLM stages (filter spec, then the extraction head spec). The mean was measured on 2026-09-25 from the
+      run's logged calls (1 filter + 1.341 extraction chunks + 0.705 guard rerolls, 499 random WARCs).
+  - id: C17
+    text: >-
+      We sampled 1,934 HTML pages from Common Crawl spanning 2013 to 2026 … 134 pages were flagged as top-quality,
+      with the intention that they should certainly be kept. We set aside 585 pages (30 top-quality) as a held-out
+      test set
+    section: sec3_gc_llm
+    kind: ST
+    expect: values
+    entry: sections/sec3_gc_llm/claims.py:c17
+    printed:
+      - {key: pages, text: "1,934", rule: half_even}
+      - key: first_year
+        text: "2013"
+        recorded: "the pages' crawl snapshots are not in the frozen devset table"
+      - key: last_year
+        text: "2026"
+        recorded: "the pages' crawl snapshots are not in the frozen devset table"
+      - {key: top_quality, text: "134", rule: half_even}
+      - {key: test_pages, text: "585", rule: half_even}
+      - {key: test_top_quality, text: "30", rule: half_even}
+    evidence: >-
+      The devset table (1,934 pages, 134 flagged top-quality) and the 585 held-out pages of the two-spec
+      certification run (30 of them top-quality).
+  - id: C18
+    text: >-
+      On the test split, the two-spec system reaches 93.4% keep/drop accuracy with 100% of top-quality pages kept.
+    section: sec3_gc_llm
+    kind: EX
+    expect: values
+    entry: sections/sec3_gc_llm/claims.py:c18
+    printed:
+      - {key: accuracy_pct, text: "93.4", rule: half_even}
+      - {key: top_quality_kept_pct, text: "100", rule: half_even}
+    evidence: >-
+      Two-spec keep/drop decisions on the 585 held-out pages against the author's labels: 413 of the 442 pages with a
+      firm keep or drop label (0.93439); all 30 top-quality pages kept.
+  - id: C19
+    text: >-
+      We also produce gold extractions with Claude Sonnet 5, Gemini 3 Flash, and DeepSeek V4, and adjudicate
+      disagreements with Opus 4.8 on 420 pages to test extraction. Our extraction spec reaches 0.805 token F1
+      agreement with our gold extractions.
+    section: sec3_gc_llm
+    kind: AR
+    expect: values
+    entry: sections/sec3_gc_llm/claims.py:c19
+    printed:
+      - {key: gold_pages, text: "420", rule: half_even}
+      - {key: f1, text: "0.805", rule: double, via: 4}
+    evidence: >-
+      420 gold extractions in the devset table; Qwen3-8B Distill's mean ROUGE-5 F1 against the gold on the 412 scored
+      devset pages (tab:extraction-main cache), 0.80506.
+  - id: C47
+    text: The 420 cleaned extractions were manually spot checked.
+    section: sec3_gc_llm
+    kind: ST
+    expect: values
+    entry: sections/sec3_gc_llm/claims.py:c47
+    printed:
+      - {key: gold_pages, text: "420", rule: half_even}
+    evidence: Gold extractions in the devset table.
+  - id: C48
+    text: >-
+      Preliminary experiments showed that GPT-OSS-120B handles specs of up to three distinct instructions with 93.3%
+      adherence accuracy, so we train on three-instruction specs. Instructions are drawn from a pool of 40 atomic
+      instructions in four categories … The pool contains 10 cleaning, 13 filtering, 10 syntax, and 7 transform
+      instructions.
+    section: sec3_gc_llm
+    kind: EX
+    expect: values
+    entry: sections/sec3_gc_llm/claims.py:c48
+    printed:
+      - {key: adherence_pct, text: "93.3", rule: half_even}
+      - {key: training_instructions, text: "3", rule: half_even}
+      - {key: pool, text: "40", rule: half_even}
+      - {key: categories, text: "4", rule: half_even}
+      - {key: cleaning, text: "10", rule: half_even}
+      - {key: filtering, text: "13", rule: half_even}
+      - {key: syntax, text: "10", rule: half_even}
+      - {key: transform, text: "7", rule: half_even}
+    evidence: >-
+      GPT-OSS-120B spec-bench N-curve (all-pass rate 0.9330 at 3 instructions); the four instruction registries
+      (10 + 13 + 10 + 7); every training spec combines 3 instructions.
+  - id: C49
+    text: >-
+      To produce naturalistic training specs, we sample valid three-instruction combinations, slot them into a
+      template, and have GPT-OSS-120B paraphrase the result using verbalized sampling for surface diversity, yielding
+      116 unique training specs.
+    section: sec3_gc_llm
+    kind: UK
+    expect: recorded
+    printed:
+      - key: training_specs
+        text: "116"
+        recorded: "the spec_id column of the 8B training set (Hugging Face dataset rephraser_small_check_0213) is not in the frozen inputs"
+    evidence: >-
+      The frozen spec pool holds 1,000 paraphrased three-instruction specs (rephrased.csv); which of them the 8B set
+      uses is recorded only in that dataset's spec_id column.
+  - id: C50
+    text: >-
+      Using these specs, we extract 84,389 documents from Common Crawl WARC files released in 2023 or later … The
+      resulting dataset comprises 16 million reasoning tokens and 10 million extraction tokens. We fine-tune Qwen3-8B
+      for 1,318 steps using AdamW with a peak learning rate of 1×10^−5, a cosine schedule with 3% linear warmup, weight
+      decay 0.01, batch size 64, and sequence length 32,768 on a TPU v5p-16.
+    section: sec3_gc_llm
+    kind: CF
+    expect: values
+    entry: sections/sec3_gc_llm/claims.py:c50
+    printed:
+      - key: documents
+        text: "84,389"
+        recorded: "the 8B set's row count is on its dataset card, not in the frozen inputs; the run's 1,319 steps are ⌈84,389 / 64⌉"
+      - key: first_crawl_year
+        text: "2023"
+        recorded: "the 8B set's source WARC names are on its dataset card, not in the frozen inputs"
+      - key: reasoning_tokens_m
+        text: "16"
+        recorded: "no derivation located for the reasoning-token count"
+      - key: extraction_tokens_m
+        text: "10"
+        recorded: "no derivation located for the extraction-token count"
+      - {key: steps, text: "1,318", rule: half_even}
+      - {key: learning_rate, text: "1e-5", rule: half_even}
+      - {key: warmup_pct, text: "3", rule: half_even}
+      - {key: weight_decay, text: "0.01", rule: half_even}
+      - {key: batch, text: "64", rule: half_even}
+      - {key: seq_len, text: "32,768", rule: half_even}
+    evidence: >-
+      W&B config of qwen3-8b-rephraser-sft-v4-193d7b: num_train_steps 1319 (last step index 1318), lr 1e-05, cosine,
+      warmup 0.03, weight decay 0.01, batch 64, train_seq_len 32768.
+  - id: C51
+    text: >-
+      Qwen3-0.6B and Qwen3-1.7B use the same recipe with three changes: they train on a larger distillation set of
+      601,502 documents (about 7× the 8B set) for one epoch (9,399 steps), with a peak learning rate of 2×10^−5, on a
+      TPU v5p-8.
+    section: sec3_gc_llm
+    kind: CF
+    expect: values
+    entry: sections/sec3_gc_llm/claims.py:c51
+    printed:
+      - key: documents
+        text: "601,502"
+        recorded: "the larger set's row count is on its dataset card, not in the frozen inputs; the runs' 9,399 steps are ⌈601,502 / 64⌉"
+      - {key: set_ratio, text: "7", rule: half_even}
+      - {key: one_epoch_steps, text: "9,399", rule: half_even}
+      - {key: steps, text: "9,399", rule: half_even}
+      - {key: learning_rate, text: "2e-5", rule: half_even}
+    evidence: >-
+      Training caches after the 32k-token filter: 482,753 rows (0.6B / 1.7B) and 68,379 rows (8B), ratio 7.06; one
+      epoch over 482,753 rows at batch 64 is 7,544 steps; W&B configs of the 1.7B and 0.6B runs: num_train_steps
+      9399, lr 2e-05.

@@ -1,0 +1,112 @@
+# app_budget_aware claims: App L. Schema and conventions in the root claims.yaml; entries in claims.py.
+claims:
+  - id: C68
+    text: >-
+      (Figure 11) Uncheatable Eval macro loss for a 157M-parameter model trained on data curated from 100 WARC files
+      with five curation strategies … HQ is best up to 1.6B tokens, MQ up to about 4.6B tokens, and LQ up to about 6.6B
+      tokens, after which Resiliparse overtakes at the largest token budgets. … GC-LLM is best up to ∼6.6B tokens: the
+      HQ spec wins below 1.6B tokens, MQ wins until about 4.6B tokens, and LQ wins until 6.6B tokens, beyond which
+      unfiltered Resiliparse text is best. 6.6B tokens is roughly twice the Chinchilla compute-optimal budget for this
+      model size (20 × 157M ≈ 3.1B tokens).
+    section: app_budget_aware
+    kind: EX
+    expect: values
+    entry: sections/app_budget_aware/claims.py:c68
+    printed:
+      - {key: caption_params_m, text: "157", rule: half_even}
+      - {key: caption_warcs, text: "100", rule: half_even}
+      - {key: caption_strategies, text: "5", rule: half_even}
+      - {key: caption_hq_until_b, text: "1.6", rule: half_even}
+      - {key: caption_mq_until_b, text: "4.6", rule: half_even}
+      - {key: caption_lq_until_b, text: "6.6", rule: half_even}
+      - {key: caption_resiliparse_last, text: "1", rule: half_even}
+      - {key: text_gc_until_b, text: "6.6", rule: half_even}
+      - {key: text_hq_until_b, text: "1.6", rule: half_even}
+      - {key: text_mq_until_b, text: "4.6", rule: half_even}
+      - {key: text_lq_until_b, text: "6.6", rule: half_even}
+      - {key: text_resiliparse_last, text: "1", rule: half_even}
+      - {key: lq_end_over_chinchilla, text: "2", rule: half_even}
+      - {key: chinchilla_params_m, text: "157", rule: half_even}
+      - {key: chinchilla_tokens_b, text: "3.1", rule: half_even}
+    evidence: >-
+      The as-paper script's winner bands (shade_by_winner) on the frozen run summaries of fig:scaling_pool_results:
+      HQ to 1.633B, MQ to 4.614B, LQ to 6.637B tokens, then Resiliparse; 156,506,624 parameters × 20 = 3.13B; 6.637 /
+      3.13 = 2.12.
+  - id: C69
+    text: >-
+      (Figure 12) Pink (LQ), yellow (MQ), and green (HQ) regions mark where the fit prefers that spec in more than 95% of
+      100 bootstrap resamples. … Along the Chinchilla-optimal line (orange), HQ remains the best of the three specs up
+      to 10T parameters. … At the Chinchilla compute-optimal ratio of 20 tokens per parameter, the point-estimate fit
+      prefers the HQ spec through 10T parameters, and HQ is preferred in more than 95% of bootstrap resamples through
+      10B parameters.
+    section: app_budget_aware
+    kind: EX
+    expect: values
+    entry: sections/app_budget_aware/claims.py:c69
+    printed:
+      - {key: caption_trust_pct, text: "95", rule: half_even}
+      - {key: caption_resamples, text: "100", rule: half_even}
+      - {key: caption_hq_until_t, text: "10", rule: half_even}
+      - {key: text_hq_until_t, text: "10", rule: half_even}
+      - {key: text_trust_pct, text: "95", rule: half_even}
+      - {key: text_hq_trusted_through_10b, text: "1", rule: half_even}
+    evidence: >-
+      The figure's trust threshold (0.95) and the B=100 bootstrap; on the Chinchilla line (D = 20 N) of the full-CC
+      panel, the frozen fit's predictions favour HQ up to 9.56e12 parameters, and the bootstrap winners favour HQ in
+      more than 95% of resamples at every grid point up to 1e10 parameters.
+  - id: C70
+    text: >-
+      varying model size N and tokens trained D (299 runs in total). … for a total of 5 + 3×3 = 14 free parameters. We
+      minimize the Huber loss between predicted and observed log-loss over all 299 runs, using basin-hopping with 100
+      random restarts of an L-BFGS-B inner optimizer to escape poor local minima. … The fit attains an aggregate RMSE of
+      0.085 in loss units, with per-spec R^2 ≥ 0.98. … (Table 12) Aggregate RMSE = 0.085 across 299 runs.
+    section: app_budget_aware
+    kind: EX
+    expect: values
+    entry: sections/app_budget_aware/claims.py:c70
+    printed:
+      - {key: setup_runs, text: "299", rule: half_even}
+      - {key: shared_params, text: "5", rule: half_even}
+      - {key: per_spec_params, text: "3", rule: half_even}
+      - {key: specs, text: "3", rule: half_even}
+      - {key: free_params, text: "14", rule: half_even}
+      - {key: fit_runs, text: "299", rule: half_even}
+      - {key: restarts, text: "100", rule: half_even}
+      - {key: rmse, text: "0.085", rule: half_even}
+      - {key: min_r2_at_least_0p98, text: "1", rule: half_even}
+      - {key: caption_rmse, text: "0.085", rule: half_even}
+      - {key: caption_runs, text: "299", rule: half_even}
+    evidence: >-
+      The frozen V3 fit (fit cache: 299 rows, 100 restarts; shared E, C, β, R_D, R_decay; per-spec B, δ, α) and the
+      statistics tab:scaling-fit-params computes from it: RMSE 0.084991, per-spec R² 0.994 / 0.992 / 0.983.
+  - id: C71
+    text: >-
+      We write three specs that apply progressively weaker quality filters. High Quality (HQ) … keeps only pages that
+      "teach the reader" with at least ∼300 words of carefully written prose. Medium Quality (MQ) … drops pages with
+      fewer than five substantive sentences. Low Quality (LQ) … removes … pages with under ∼50 words of content. … We
+      extract subsets of {100, 500, 1k, 2k, 3k} WARC files … Starting from the 3,000-WARC pool, we scale the pool down to
+      {2000, 1000, 500, 100} WARCs … We fit the law to all runs across the three specs (LQ, MQ, HQ) and the WARC scales
+      {100, 500, 1k, 2k, 3k}
+    section: app_budget_aware
+    kind: ST
+    expect: values
+    entry: sections/app_budget_aware/claims.py:c71
+    printed:
+      - {key: specs, text: "3", rule: half_even}
+      - {key: hq_words, text: "300", rule: half_even}
+      - {key: mq_sentences, text: "5", rule: half_even}
+      - {key: lq_words, text: "50", rule: half_even}
+      - {key: subset_1, text: "100", rule: half_even}
+      - {key: subset_2, text: "500", rule: half_even}
+      - {key: subset_3, text: "1000", rule: half_even}
+      - {key: subset_4, text: "2000", rule: half_even}
+      - {key: subset_5, text: "3000", rule: half_even}
+      - {key: largest_pool, text: "3,000", rule: half_even}
+      - {key: scaled_pool_1, text: "2000", rule: half_even}
+      - {key: scaled_pool_2, text: "1000", rule: half_even}
+      - {key: scaled_pool_3, text: "500", rule: half_even}
+      - {key: scaled_pool_4, text: "100", rule: half_even}
+      - {key: fit_scales, text: "5", rule: half_even}
+    evidence: >-
+      The HQ, MQ and LQ rule texts of the vendored single-spec module ("roughly 300 or more words", "fewer than 5
+      complete sentences", "under ~50 words"); the WARC scales of the 299 fit rows.

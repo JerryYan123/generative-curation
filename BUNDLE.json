@@ -15,13 +15,14 @@
   },
   "manifests": {
     "references/MANIFEST.tsv": "6c70d51d288f76d5d900d51be67a8595ed947dd2ca3585f6b2baf600ff77ec14",
-    "sections/app_domain_cpt/cache/MANIFEST.tsv": "fd3c961923b9f5232df0be2854d9d401850f3d519feefa42ac1557b515821060",
     "sections/app_budget_aware/cache/MANIFEST.tsv": "d8833d3906ed59fe9f42a1e744bc40180c208786229e704da5938bec1f072e66",
+    "sections/app_domain_cpt/cache/MANIFEST.tsv": "fd3c961923b9f5232df0be2854d9d401850f3d519feefa42ac1557b515821060",
+    "sections/app_filter_vs_extraction/cache/MANIFEST.tsv": "a3e9b54efa0bf6d127378dd78025f3cad937c70cbcb8192d124a9a6bfa0b1495",
     "sections/sec1_intro/cache/MANIFEST.tsv": "91d9ab08ae2f7391cfb3e25b10e3eae7cbace4e4b3fc979747e8d3009fb1f616",
-    "sections/sec3_gc_llm/cache/MANIFEST.tsv": "b69ba8b1940e3a46ad5d1fd94053b855e7f44644ac5b2cc4e5bc06f255c69ed5",
-    "sections/sec4_gc_cascade/cache/MANIFEST.tsv": "cb0e7048801625b2ef34135f36f5165dafaf74a45ba190e02114a3fadf3fb124",
-    "sections/sec5_pretraining/cache/MANIFEST.tsv": "2811598fb5af0375e55e76443b00d2db65af3cf2461bdb4cc570b2147ca1e597",
-    "sections/sec6_analyses/cache/MANIFEST.tsv": "dfa12b9fd2032106f80492f31b67a8d2728283f1eb5c84904f70c54cf0c0aabb"
+    "sections/sec3_gc_llm/cache/MANIFEST.tsv": "c46685d0696d686cae409edcc2a2bb341f55d137eded1c78ba166ec210acf7ca",
+    "sections/sec4_gc_cascade/cache/MANIFEST.tsv": "ebf061bcfa5060e6021c433054aeb9f823a7c2ace6940b3027c5d2a6d6660bc5",
+    "sections/sec5_pretraining/cache/MANIFEST.tsv": "2c338b0f4d774611c6b694efda41915f376c7f92ac571b2579e9cb0d0bf17b5e",
+    "sections/sec6_analyses/cache/MANIFEST.tsv": "f0370b52dd9f3907c50ed31619ca21da023a2ecb05e92743a288d9d712dd7bc5"
   },
   "deferred_labels": []
 }

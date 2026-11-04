@@ -1,0 +1,8 @@
+GPU 0: NVIDIA RTX A6000 (UUID: GPU-242e0a19-c71c-9dba-9ebe-0978bbb4c526)
+rank 0 DONE {'too_long': 27, 'render_fail_or_empty': 1, 'tag<extract>': 773, 'tag<delete>': 377, 'tag<rewrite>': 222, 'tag<refine>': 552, 'tag< UPDATE>': 1, 'pages': 1953, 'written': 1545}
+GPU 0: NVIDIA RTX A6000 (UUID: GPU-fae818b7-b6d2-e8ec-2928-34a67bc718fd)
+rank 0 DONE {'render_fail_or_empty': 2, 'too_long': 34, 'tag<extract>': 784, 'tag<delete>': 353, 'tag<refine>': 562, 'tag<rewrite>': 215, 'tag<上海行倒苦水“老板不好当” 贝克汉姆建言青训': 1, 'tag<水果>': 1, 'pages': 1952, 'written': 1560}
+GPU 0: NVIDIA RTX A6000 (UUID: GPU-1ff325d7-f842-236a-4859-4c183e0c5bc8)
+rank 0 DONE {'no_main_html': 1, 'too_long': 35, 'tag<rewrite>': 205, 'tag<delete>': 394, 'tag<extract>': 766, 'tag<refine>': 547, 'tag<シュアットンットン語力ソートする簡単なトエ스트を作成したいですね？': 1, 'tag<国务院> 您的位置： 首页> � arrite > 发展历程': 1, 'tag<前8天黄历：': 1, 'tag<在市场上，法国名酒卡莱诗葡萄酒领域霸占中等市场份额，进口葡萄酒得以广泛招商。1926年，米玛雅伯爵CONDE DE VILLAMAR将其视为自己的继承人，建立了古堡以祖平方公里，现今拥有478家加盟店。这个酒庄的发展轨迹惊人，肇始于1926年，延续了强有力的用户群体特征，涵盖了中产阶级、白领、招商区域包括汉口、武汉市、上海，且项目年轻期达5085人。': 1, 'pages': 1951, 'written': 1520}
+GPU 0: NVIDIA RTX A6000 (UUID: GPU-866c77ee-e24d-f776-1dfc-9760e0561b7b)
+rank 0 DONE {'no_main_html': 1, 'too_long': 41, 'render_fail_or_empty': 1, 'tag<delete>': 397, 'tag<refine>': 545, 'tag<extract>': 729, 'tag<rewrite>': 237, 'tag<改写>': 1, 'pages': 1951, 'written': 1511}

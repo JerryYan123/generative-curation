@@ -1,0 +1,34 @@
+# sec1_intro claims: Atlantic-CC's size in the abstract, introduction and conclusion. Schema and conventions in
+# the root claims.yaml; entries in claims.py.
+claims:
+  - id: C06
+    text: >-
+      We use this cascade to begin constructing Atlantic-CC, a projected 20T-token dataset, and release code and
+      models to reproduce our data. … Using our cascade, we curate Atlantic-CC: a 17T token dataset.
+    section: sec1_intro
+    kind: DV
+    expect: values
+    entry: sections/sec1_intro/claims.py:c06
+    printed:
+      - key: abstract_projected_tokens_t
+        text: "20"
+        recorded: "a projection made before the run finished: a judgment over a 17.7-23.5T power-law bracket of dedup survival"
+      - {key: intro_tokens_t, text: "17", rule: half_even}
+    evidence: >-
+      Figure 1's corpus-size label for GC-Cascade (the panel script's RELEASED_TOKENS, 17e12; the finished run
+      measured 17.15T tokens over 8,582,115 WARCs).
+  - id: C46
+    text: Applied to the full Common Crawl, GC-Cascade would produce a projected 20T tokens (25% complete).
+    section: sec1_intro
+    kind: DV
+    expect: recorded
+    printed:
+      - key: projected_tokens_t
+        text: "20"
+        recorded: "a projection made before the run finished: a judgment over a 17.7-23.5T power-law bracket of dedup survival"
+      - key: complete_pct
+        text: "25"
+        recorded: "the progress measure is not stated; 2,000,987 of 7,925,398 WARCs (25.2%) were processed at the time"
+    evidence: >-
+      The projection fit power laws to the dedup survival of the 10,364-, 154,117- and 500,000-WARC runs (23.5T,
+      20.7T, about 17.7T); the finished run measured 17.15T tokens.

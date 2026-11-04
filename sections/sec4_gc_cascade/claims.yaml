@@ -1,0 +1,357 @@
+# sec4_gc_cascade claims: §4, App E, and the abstract and introduction numbers they support. Schema and
+# conventions in the root claims.yaml; entries in claims.py. Count cells print the count a word asserts;
+# predicate cells print 1 (see generative_curation.claims).
+claims:
+  - id: C03
+    text: >-
+      we distill GC-LLM into a fast cascade comprising FastText, a 26M-param transformer, and a 68M-param BERT model
+    section: sec4_gc_cascade
+    kind: EX
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c03
+    printed:
+      - {key: pooled_params_m, text: "26", rule: half_even}
+      - {key: ettin_params_m, text: "68", rule: half_even}
+    evidence: >-
+      Parameter counts in the v6e-4 inference benchmarks: pooled transformer 25,890,048; Ettin-68M 68,408,320.
+  - id: C04
+    text: GC-Cascade agrees with the LLM curator on 94.6% of filtering decisions
+    section: sec4_gc_cascade
+    kind: EX
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c04
+    printed:
+      - {key: agreement_pct, text: "94.6", rule: half_even}
+    evidence: >-
+      Keep/drop accuracy of the deployed cascade (planner anchor v2: P 0.869716, R 0.873128) against GC-LLM's
+      decisions (keep rate 0.209038) on the 99,996-page planner sample: 1 − p(1−R) − pR(1−P)/P = 0.946138.
+  - id: C07
+    text: >-
+      the Common Crawl, a growing archive of websites dating back to 2008, contains over one quadrillion raw tokens of
+      HTML
+    section: sec4_gc_cascade
+    kind: DV
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c07
+    printed:
+      - {key: html_tokens_exceed_1e15, text: "1", rule: half_even}
+    evidence: >-
+      A lower bound from the as-run FLOP calculator: BASELINE_INPUT_TOKENS_ALL 2.207e12 input tokens per 3,000 WARCs,
+      scaled to TOTAL_WARCS_CC 7,925,398 WARCs, is 5.83e15 tokens.
+  - id: C08
+    text: >-
+      Unfortunately, running even an 8B model on the entire Common Crawl would take an estimated 1.78 × 10^26 FLOPs
+      … Running Qwen3-8B even in just the single-spec setting would cost 1.78×10^26 FLOPs on the full Common Crawl.
+    section: sec4_gc_cascade
+    kind: EX
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c08
+    printed:
+      - {key: intro_flops, text: "1.78e26", rule: half_even}
+      - {key: section4_flops, text: "1.78e26", rule: half_even}
+    evidence: >-
+      As-run flop_calculator.project_flops(1.0, "qwen3-8b", 7,925,398 WARCs) = 1.7753e26 (calibrated to the
+      single-spec Qwen3-8B 3,000-WARC baseline of 6.72e22 FLOPs).
+  - id: C09
+    text: >-
+      We condense our LLM + spec into a cascade of models and an extractor: a FastText classifier, a small 25.9M
+      parameter transformer, and a 68.4M parameter variant of ModernBERT … a 25.9M-parameter pooled transformer
+    section: sec4_gc_cascade
+    kind: EX
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c03
+    printed:
+      - {key: pooled_params_m, text: "25.9", rule: half_even}
+      - {key: ettin_params_m, text: "68.4", rule: half_even}
+    evidence: >-
+      Parameter counts in the v6e-4 inference benchmarks: pooled transformer 25,890,048; Ettin-68M 68,408,320.
+  - id: C10
+    text: >-
+      Our cascade brings costs down to a reasonable 5.3 × 10^21 FLOPs, closer to pretraining GPT-2. … We distill
+      this into an efficient model cascade that completes it in 5.3×10^21 FLOPs
+    section: sec4_gc_cascade
+    kind: EX
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c10
+    printed:
+      - {key: intro_flops, text: "5.3e21", rule: half_even}
+      - {key: section4_flops, text: "5.3e21", rule: half_even}
+    evidence: >-
+      Published per-document stage costs (padded lengths) and pass rates of the deployed cascade: 1.7414e10 FLOPs
+      per extracted document × 38,560 documents per WARC × 7,925,398 WARCs = 5.3217e21.
+  - id: C20
+    text: >-
+      Testing on 10,364 Web Archive (WARC) files from the Common Crawl … We run the two-spec system (§3) over the
+      10,364 WARC files of DCLM 400M-1x pool. This produces extraction/filtering decisions on ∼400 million pages,
+      which we sample to train our models. We randomly select 200 WARC files, at least one from every crawl snapshot
+      from 2013 to 2022, for evaluation.
+    section: sec4_gc_cascade
+    kind: ST
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c20
+    printed:
+      - {key: intro_pool_warcs, text: "10,364", rule: half_even}
+      - {key: pool_warcs, text: "10,364", rule: half_even}
+      - {key: pages_m, text: "400", rule: half_even}
+      - {key: eval_warcs, text: "200", rule: half_even}
+      - {key: eval_snapshots, text: "89", rule: half_even}
+      - {key: first_year, text: "2013", rule: half_even}
+      - {key: last_year, text: "2022", rule: half_even}
+    evidence: >-
+      The DCLM 400M-1x WARC list (10,364 WARCs in 89 crawl snapshots, CC-MAIN-2013-20 to CC-MAIN-2022-49) × 38,560
+      extracted documents per WARC = 399.6M; the 200-WARC evaluation list covers 76 of the 89 snapshots.
+  - id: C23
+    text: >-
+      We selected five pretrained encoders and three transformers trained from scratch and trained on 1M documents
+      to inform our architecture selection (Appendix E). Of these eight models, we selected the two on the Pareto
+      frontier of throughput and accuracy to scale to more data
+    section: sec4_gc_cascade
+    kind: AR
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c23
+    printed:
+      - {key: pretrained_encoders, text: "5", rule: half_even}
+      - {key: scratch_transformers, text: "3", rule: half_even}
+      - {key: models_on_1m, text: "8", rule: half_even}
+    evidence: >-
+      Transformer rows of tab:arch-sweep, all trained on the same 1M pages: 5 pretrained, 1 partially initialized
+      (funnel hybrid), 3 from scratch; 9 in all.
+  - id: C24
+    text: >-
+      Context length (1k, 2k, 4k, and 8k tokens) for the ModernBERT family; Data size (1M and 10M documents for
+      Ettin-68M and ModernBERT-base; 1M, 10M, and 90M for the pooled transformer); and Data diversity (3.4–6.7M
+      documents drawn from 80, 160, 256, or 640 WARC files) for FastText.
+    section: sec4_gc_cascade
+    kind: AR
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c24
+    printed:
+      - {key: context_1_k, text: "1", rule: half_even}
+      - {key: context_2_k, text: "2", rule: half_even}
+      - {key: context_3_k, text: "4", rule: half_even}
+      - {key: context_4_k, text: "8", rule: half_even}
+      - {key: ettin_size_1_m, text: "1", rule: half_even}
+      - {key: ettin_size_2_m, text: "10", rule: half_even}
+      - {key: base_size_1_m, text: "1", rule: half_even}
+      - {key: base_size_2_m, text: "10", rule: half_even}
+      - {key: pooled_size_1_m, text: "1", rule: half_even}
+      - {key: pooled_size_2_m, text: "10", rule: half_even}
+      - {key: pooled_size_3_m, text: "90", rule: half_even}
+      - {key: fasttext_docs_min_m, text: "3.4", rule: half_even}
+      - {key: fasttext_docs_max_m, text: "6.7", rule: half_even}
+      - {key: fasttext_warcs_1, text: "80", rule: half_even}
+      - {key: fasttext_warcs_2, text: "160", rule: half_even}
+      - {key: fasttext_warcs_3, text: "256", rule: half_even}
+      - {key: fasttext_warcs_4, text: "640", rule: half_even}
+    evidence: >-
+      Planner-series configurations of fig:cascade (Ettin-68M text contexts 1,024 / 2,048 / 4,096 / 8,192 tokens;
+      text-input training sizes per family) and the four HTML FastText training metrics (3,354,739 to 6,658,901
+      training lines from 80 / 160 / 256 / 640 WARCs).
+  - id: C25
+    text: >-
+      The final GC Cascade consists of the FastText classifier trained on 640 diverse WARC files for text input, the
+      Pooled Transformer trained on 90M pages with a context length of 8k tokens, and the 68M-parameter Ettin variant
+      of modernBERT with a 2k-token context length. … After tuning the thresholds, it reaches 0.871 F1 agreement
+      with our GC-LLM system while achieving 921× the throughput. … (Figure 3) Our final cascade achieves an F1 of
+      0.871 with 921 × the throughput.
+    section: sec4_gc_cascade
+    kind: EX
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c25
+    printed:
+      - {key: fasttext_warcs, text: "640", rule: half_even}
+      - {key: pooled_pages_m, text: "90", rule: half_even}
+      - {key: pooled_context_k, text: "8", rule: half_even}
+      - {key: ettin_params_m, text: "68", rule: half_even}
+      - {key: ettin_context_k, text: "2", rule: half_even}
+      - {key: text_f1, text: "0.871", rule: half_even}
+      - {key: text_speedup, text: "921", rule: half_even}
+      - {key: caption_f1, text: "0.871", rule: half_even}
+      - {key: caption_speedup, text: "921", rule: half_even}
+    evidence: >-
+      Planner anchor v2 (stages fasttext_lpv11_text_w640, text_pooled_90M, text_ettin68_10M_c2048): F1 0.871419
+      against GC-LLM; GC-LLM's fleet days over the cascade's (7,971.15 / 8.653) = 921.20, with GC-LLM at the
+      planner's 0.46 documents per chip-second.
+  - id: C45
+    text: >-
+      In order to run Generative Curation more efficiently, we distill it into a cascade small enough to run on the
+      full Common Crawl (just 94M parameters total).
+    section: sec4_gc_cascade
+    kind: EX
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c45
+    printed:
+      - {key: cascade_params_m, text: "94", rule: half_even}
+    evidence: >-
+      Pooled transformer 25,890,048 + Ettin-68M 68,408,320 = 94,298,368 parameters (FastText not counted).
+  - id: C52
+    text: >-
+      Our reference is ModernBERT-base, 149M parameters, which reaches 0.834 F1 at 1M training pages but processes
+      only 21.5 documents per second per chip. … (the Ettin encoders at 17M, 32M and 68M parameters, and
+      ModernBERT-base pruned to its bottom 8 of 22 layers), … (a funnel hybrid that runs four ModernBERT layers,
+      mean-pools 8×, and runs four more, warm-starting the first half; and a pooled transformer trained from scratch
+      that pools every 64 tokens before its first attention layer), and small encoders trained from scratch (2- and
+      4-layer ModernBERT configurations). Table 6 lists the eight candidates with their throughput and F1 after
+      training on 1M HTML pages. … (Table 6) Every model is trained on the same 1,000,000 HTML pages at 8,192 tokens of
+      context and scored on the 100k evaluation sample. … Parameter counts include the 50,368-entry embedding table,
+      which is why the pruned model keeps more than half of ModernBERT-base's parameters with a third of its layers.
+    section: sec4_gc_cascade
+    kind: EX
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c52
+    printed:
+      - {key: reference_params_m, text: "149", rule: trunc}
+      - {key: reference_f1, text: "0.834", rule: half_even}
+      - {key: reference_docs_per_s, text: "21.5", rule: half_even}
+      - {key: ettin_17_m, text: "17", rule: half_even}
+      - {key: ettin_32_m, text: "32", rule: half_even}
+      - {key: ettin_68_m, text: "68", rule: half_even}
+      - {key: pruned_layers, text: "8", rule: half_even}
+      - {key: base_layers, text: "22", rule: half_even}
+      - {key: funnel_full_layers, text: "4", rule: half_even}
+      - {key: funnel_pool_factor, text: "8", rule: half_even}
+      - {key: funnel_pooled_layers, text: "4", rule: half_even}
+      - {key: pooled_window, text: "64", rule: half_even}
+      - {key: tiny_layers_small, text: "2", rule: half_even}
+      - {key: tiny_layers_large, text: "4", rule: half_even}
+      - {key: candidates, text: "8", rule: half_even}
+      - {key: caption_pages, text: "1,000,000", rule: half_even}
+      - {key: caption_context, text: "8,192", rule: half_even}
+      - {key: caption_eval_sample_k, text: "100", rule: half_even}
+      - {key: caption_vocab, text: "50,368", rule: half_even}
+      - {key: pruned_keeps_over_half, text: "1", rule: half_even}
+      - {key: pruned_layer_fraction_thirds, text: "1", rule: half_even}
+    evidence: >-
+      Benchmark parameter counts (ModernBERT-base 149,606,400, its published size 149M; Ettin 16,863,744 /
+      32,031,744 / 68,408,320; pruned 79,395,840, 53% of the reference); planner singles (bert_lpv11_base_1M F1
+      0.8337, 21.5 docs/s/chip); W&B configs of the 1M runs (8 and 22 layers, Tiny-2 and Tiny-4); FunnelBertConfig
+      defaults (4 full layers, pool_factor 8, 4 pooled layers); the deployed pooled model's config (pool_window 64,
+      vocab_size 50,368); 8 candidate rows besides the reference in tab:arch-sweep; the 99,996-page planner sample.
+  - id: C53
+    text: >-
+      It tokenizes the page with the ModernBERT tokenizer and embeds each token in 256 dimensions. It then splits the
+      sequence into 64-token windows … so an 8,192-token page becomes 128 vectors. A 4-layer transformer with hidden
+      width 512, 8 attention heads, and an MLP ratio of 4 runs over these 128 vectors … Attention therefore costs
+      128^2 rather than 8,192^2 per layer … Of its 25.9M parameters, 12.9M are the embedding table.
+    section: sec4_gc_cascade
+    kind: CF
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c53
+    printed:
+      - {key: embed_dim, text: "256", rule: half_even}
+      - {key: window, text: "64", rule: half_even}
+      - {key: page_tokens, text: "8,192", rule: half_even}
+      - {key: vectors, text: "128", rule: half_even}
+      - {key: layers, text: "4", rule: half_even}
+      - {key: hidden, text: "512", rule: half_even}
+      - {key: heads, text: "8", rule: half_even}
+      - {key: mlp_ratio, text: "4", rule: half_even}
+      - {key: attention_windows, text: "128", rule: half_even}
+      - {key: attention_tokens, text: "8,192", rule: half_even}
+      - {key: params_m, text: "25.9", rule: half_even}
+      - {key: embedding_params_m, text: "12.9", rule: half_even}
+    evidence: >-
+      Config of the deployed stage-2 pooled transformer (embed_dim 256, pool_window 64, max_seq_len 8192, 4 layers,
+      hidden 512, 8 heads, mlp_ratio 4, vocab_size 50,368); 50,368 × 256 = 12,894,208 embedding parameters;
+      25,890,048 parameters in the inference benchmark.
+  - id: C54
+    text: >-
+      We follow the DCLM recipe: 5 epochs, learning rate 0.1, 100-dimensional embeddings, word bigrams and a softmax
+      loss, with the minimum token count raised from 1 to 500 so that singleton markup tokens do not bloat the model.
+      Training pages are sampled with 3.5 keep-labeled pages per drop-labeled page, stratified across the source WARC
+      files.
+    section: sec4_gc_cascade
+    kind: CF
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c54
+    printed:
+      - {key: epochs, text: "5", rule: half_even}
+      - {key: learning_rate, text: "0.1", rule: half_even}
+      - {key: dim, text: "100", rule: half_even}
+      - {key: word_ngrams, text: "2", rule: half_even}
+      - {key: min_count, text: "500", rule: half_even}
+      - {key: keep_per_drop, text: "3.5", rule: half_even}
+    evidence: >-
+      Training metrics of the deployed text FastText (640 WARCs): epoch 5, lr 0.1, dim 100, wordNgrams 2, minCount 500,
+      softmax loss; 1,462,564 keep-labeled and 4,170,558 drop-labeled training lines (0.351 keep per drop), with
+      neg_per_pos 3.5.
+  - id: C55
+    text: >-
+      All encoders are trained with AdamW at batch size 256 for one epoch over their training pages, with 200 warmup
+      steps, gradient clipping at 1.0, and a maximum sequence length of 8,192 tokens, on TPU v6e. Pretrained encoders
+      use a peak learning rate of 5×10^−5; models trained from scratch use 3×10^−4. The 10M and 90M runs use the same
+      recipe over more pages. Ettin-68M is deployed on the first 2,048 tokens of a page; because the pooled
+      transformer's cost is nearly flat in context (1.7 ms per page at 1k tokens and 2.0 ms at 8k, where
+      ModernBERT-base takes 36 and 362 ms), it always reads all 8,192.
+    section: sec4_gc_cascade
+    kind: CF
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c55
+    printed:
+      - {key: batch, text: "256", rule: half_even}
+      - {key: epochs_1m, text: "1", rule: half_even}
+      - {key: epochs_10m, text: "1", rule: half_even}
+      - {key: epochs_90m, text: "1", rule: half_even}
+      - {key: warmup_steps, text: "200", rule: half_even}
+      - {key: grad_clip, text: "1.0", rule: half_even}
+      - {key: max_tokens, text: "8,192", rule: half_even}
+      - {key: lr_pretrained, text: "5e-5", rule: half_even}
+      - {key: lr_scratch, text: "3e-4", rule: half_even}
+      - {key: ettin_deployed_tokens, text: "2,048", rule: half_even}
+      - {key: pooled_ms_1k, text: "1.7", rule: half_even}
+      - {key: pooled_ms_8k, text: "2.0", rule: half_even}
+      - {key: modernbert_ms_1k, text: "36", rule: half_even}
+      - {key: modernbert_ms_8k, text: "362", rule: half_even}
+      - {key: pooled_reads_tokens, text: "8,192", rule: half_even}
+    evidence: >-
+      W&B configs of the 22 finished classifier runs (batch 256, warmup 200, max_grad_norm 1, max_seq_len 8192; lr
+      5e-5 pretrained, 3e-4 Tiny/pooled); steps × batch over training pages is one epoch for the 1M, 10M and 90M runs;
+      the deployed Ettin stage scores 2,048 tokens; ms per forward of a 32-document batch on a v6e-4 (pooled 1.72 /
+      1.99, ModernBERT-base 36.51 / 362.28 at 1,024 / 8,192 tokens).
+  - id: C56
+    text: >-
+      Text input beats HTML input for every model at every scale, by 0.014–0.028 F1 for the transformers and 0.014 for
+      FastText. Context length does not matter for Ettin-68M once the input is text (0.871 to 0.874 from 1k to 8k
+      tokens), but throughput falls 6.7× across that range. Data size matters most for the pooled transformer, which
+      gains 0.029 F1 from 1M to 90M text pages but nothing from 2.4× more parameters (a 62.7M variant with embedding
+      384, hidden 768 and 6 layers) or from three epochs over the same 10M pages.
+    section: sec4_gc_cascade
+    kind: AR
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c56
+    printed:
+      - {key: text_beats_html_pairs, text: "8", rule: half_even}
+      - {key: transformer_gap_min, text: "0.014", rule: half_even}
+      - {key: transformer_gap_max, text: "0.028", rule: half_even}
+      - {key: fasttext_gap, text: "0.014", rule: half_even}
+      - {key: ettin_f1_1k, text: "0.871", rule: half_even}
+      - {key: ettin_f1_8k, text: "0.874", rule: half_even}
+      - {key: ettin_throughput_ratio, text: "6.7", rule: half_even}
+      - {key: pooled_text_gain_1m_to_90m, text: "0.029", rule: half_even}
+      - {key: bigger_pooled_params_ratio, text: "2.4", rule: half_even}
+      - {key: bigger_pooled_params_m, text: "62.7", rule: half_even}
+      - {key: bigger_pooled_hidden, text: "768", rule: half_even}
+      - {key: bigger_pooled_layers, text: "6", rule: half_even}
+      - {key: bigger_pooled_gain, text: "0.00", rule: half_even}
+      - {key: three_epochs_no_gain, text: "1", rule: half_even}
+    evidence: >-
+      Planner-series F1 of the tab:config-sweep configurations: text minus HTML for the 7 transformer pairs 0.0137 to
+      0.0352 (pooled 1M 0.8133 vs 0.7781), FastText 0.0141; Ettin-68M text 10M 0.8705 at 1k and 0.8735 at 8k
+      tokens, 244.37 vs 36.4 docs/s/chip; pooled text 90M − 1M = 0.0291; the 62,729,088-parameter variant (hidden
+      768, 6 layers) +0.0011 and three epochs −0.0073 at 10M.
+  - id: C57
+    text: >-
+      (Table 7) "Pages" is the number of training pages (10M is 10,002,709 and 90M is 88,839,133) … Text-input FastText
+      is faster per core because extracted text is about 14× shorter than the HTML.
+    section: sec4_gc_cascade
+    kind: EX
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c57
+    printed:
+      - {key: pages_10m, text: "10,002,709", rule: half_even}
+      - {key: pages_90m, text: "88,839,133", rule: half_even}
+      - {key: html_over_text_10m, text: "14", rule: half_even}
+      - {key: html_over_text_90m, text: "14", rule: half_even}
+    evidence: >-
+      Per-shard statistics of the 10M and 90M text training sets: documents summed, and document-weighted mean HTML
+      characters over mean extracted-text characters (13.80 and 14.03).

@@ -1,0 +1,349 @@
+# sec6_analyses claims: §6, the §4 extractor-loop numbers it scores, and the ReScraper comparison (§2, §6, the
+# Table 2-4 captions). Schema and conventions in the root claims.yaml; entries in claims.py. Count cells print the
+# count a word asserts; predicate cells print 1 (see generative_curation.claims).
+claims:
+  - id: C13
+    text: >-
+      Our final cascade resolves hallucinations by using our Resiliparse-based extractor. … Our distillation from
+      GC-LLM to GC-Cascade resolved this issue.
+    section: sec6_analyses
+    kind: AR
+    expect: values
+    entry: sections/sec6_analyses/claims.py:c13
+    printed:
+      - {key: intro_llm_extractors_with_more_major, text: "3", rule: half_even}
+      - {key: limitations_llm_extractors_with_more_major, text: "3", rule: half_even}
+    evidence: >-
+      tab:hallucination-1k page findings: GC Cascade has a major finding on 0.1% of the 1,000 pages, against 1.6%
+      (Qwen3-8B Distill), 2.0% (GPT-OSS-120B) and 0.3% (GLM-5.3) for the three LLM extractors.
+  - id: C21
+    text: "We set aside 12,000 documents: 10k/1k/1k for train/dev/test."
+    section: sec6_analyses
+    kind: ST
+    expect: values
+    entry: sections/sec6_analyses/claims.py:c21
+    printed:
+      - {key: documents_k, text: "12", rule: half_even}
+      - {key: train_k, text: "10", rule: half_even}
+      - {key: dev_k, text: "1", rule: half_even}
+      - {key: test_k, text: "1", rule: half_even}
+    evidence: >-
+      Split manifest of the lpv11 12k extractor evaluation set: 9,999 train, 1,000 dev and 1,000 test documents.
+  - id: C22
+    text: >-
+      Each cycle, the agent categorizes failures, forms a hypothesis to test, edits the extractor, re-scores the 1,000
+      dev pages, and benchmarks extraction efficiency. After 179 cycles, the agent introduced Markdown formatting,
+      comment forum parsing, and a feature-based classifier for deleting HTML blocks, bringing ROUGE-5 F1 agreement
+      with Qwen3-8B from 0.625 to 0.729.
+    section: sec6_analyses
+    kind: ST
+    expect: values
+    entry: sections/sec6_analyses/claims.py:c22
+    printed:
+      - {key: dev_pages, text: "1,000", rule: half_even}
+      - {key: cycles, text: "179", rule: half_even}
+      - {key: baseline_f1, text: "0.625", rule: half_even}
+      - {key: final_f1, text: "0.729", rule: half_even}
+    evidence: >-
+      ROUGE-5 F1 against the Qwen3-8B extractions on the 1,000-page test split of the lpv11 12k set: Cython
+      Resiliparse baseline 0.62516, final fork build 0.70693 (dev: 0.62216 and 0.74051); the scored loop builds run
+      to cycle 0179.
+  - id: C38
+    text: >-
+      We evaluate extraction using our 412-document gold dev set (§3) and WebMainBench, a collection of 7,809
+      human-annotated pages
+    section: sec6_analyses
+    kind: ST
+    expect: values
+    entry: sections/sec6_analyses/claims.py:c38
+    printed:
+      - {key: devset_pages, text: "412", rule: half_even}
+      - {key: webmainbench_pages, text: "7,809", rule: half_even}
+    evidence: Pages in the per-page score caches of tab:extraction-main (devset and WebMainBench).
+  - id: C39
+    text: >-
+      Trafilatura keeps 40% of comment attributions and 44% of math. MinerU-HTML keeps 36% of attributions and
+      ReScraper, whose boilerplate removal is distilled from MinerU-HTML, keeps 35%, while every Generative Curation
+      extractor keeps over 90% of attributions and over 82% of math.
+    section: sec6_analyses
+    kind: AR
+    expect: values
+    entry: sections/sec6_analyses/claims.py:c39
+    printed:
+      - {key: trafilatura_attr_pct, text: "40", rule: half_even}
+      - {key: trafilatura_math_pct, text: "44", rule: half_even}
+      - {key: mineru_attr_pct, text: "36", rule: half_even}
+      - {key: rescraper_attr_pct, text: "35", rule: half_even}
+      - {key: gc_attr_over_90, text: "4", rule: half_even}
+      - {key: gc_math_over_82, text: "4", rule: half_even}
+    evidence: >-
+      Target-content recall on the devset (47 attribution and 10 math pages): Trafilatura 0.398 / 0.440,
+      MinerU-HTML 0.362, ReScraper 0.346; the four GC rows (Qwen3-8B Distill, GPT-OSS-120B, GLM-5.3, our fork) have
+      attribution recall 0.908 to 0.984 and math recall 0.823 to 0.900.
+  - id: C40
+    text: >-
+      On our devset, the Cascade and GLM-5.3 lead. … MinerU-HTML performs best on WebMainBench … Our extractors
+      outperform Trafilatura and Resiliparse on WebMainBench. … GLM-5.3 is the best extractor on our devset and
+      second on WebMainBench. … (Table 2) Generative curation leads every devset column and recovers the most target
+      content. On WMB, it beats all baselines except MinerU-HTML
+    section: sec6_analyses
+    kind: AR
+    expect: values
+    entry: sections/sec6_analyses/claims.py:c40
+    printed:
+      - {key: devset_leaders, text: "2", rule: half_even}
+      - {key: glm_devset_rank, text: "1", rule: half_even}
+      - {key: glm_webmainbench_rank, text: "2", rule: half_even}
+      - {key: mineru_webmainbench_rank, text: "1", rule: half_even}
+      - {key: gc_beat_rule_based_on_wmb, text: "4", rule: half_even}
+      - {key: caption_devset_columns_led, text: "7", rule: half_even}
+      - {key: caption_wmb_baselines_beaten, text: "2", rule: half_even}
+    evidence: >-
+      Devset ROUGE-5 F1 from the per-page cache (GLM-5.3 0.895 first, our fork 0.828 second); WebMainBench F1 of the
+      four LLM rows from the per-page cache and of Trafilatura, Resiliparse, our fork and MinerU-HTML from the frozen
+      Sep-19 table (MinerU-HTML 0.900, GLM-5.3 0.708, our fork 0.696, Resiliparse 0.628, Trafilatura 0.609); a GC
+      row holds the best 3-place value of all 7 devset columns.
+  - id: C41
+    text: >-
+      We use WebOrganizer to bucket data into 24 buckets, which we group into these six categories. … Using a simple
+      URL match between kept documents, we determine that our data contains at least 88.3% of the documents in DCLM
+      and 89.8% of the documents in FineWeb Edu.
+    section: sec6_analyses
+    kind: EX
+    expect: values
+    entry: sections/sec6_analyses/claims.py:c41
+    printed:
+      - {key: topics, text: "24", rule: half_even}
+      - {key: dclm_pct, text: "88.3", rule: half_even}
+      - {key: fineweb_edu_pct, text: "89.8", rule: half_even}
+    evidence: >-
+      The 24 WebOrganizer topics of the fig:token-counts tally; url_h containment of DCLM (153,022 of 173,306) and
+      FineWeb-Edu (60,768 of 67,651) documents in GC-LLM's kept documents on the random 300-WARC tier.
+  - id: C42
+    text: >-
+      We test this on 1,000 pages kept by both GC systems, using the self-repetition score (SRS) … We also rephrase
+      the same pages' Resiliparse text with four WRAP prompts: Q/A, Easy, Medium, and Hard.
+    section: sec6_analyses
+    kind: ST
+    expect: values
+    entry: sections/sec6_analyses/claims.py:c42
+    printed:
+      - {key: pages, text: "1,000", rule: half_even}
+      - {key: wrap_prompts, text: "4", rule: half_even}
+    evidence: Pages and WRAP cells of the tab:srs-grid cross-count cache (intersect-1k sample).
+  - id: C43
+    text: >-
+      (Table 3) Extraction with our spec is close to rule-based (∼2.75), while rephrasing often raises cross-doc
+      repetition 1.6-3.3×. … On the same docs, Trafilatura scores 2.43 ± 0.19; Resiliparse scores 3.07 ± 0.18; and our
+      GC Cascade Resiliparse Fork scores 2.78 ± 0.19. Our extractions have a self-repetition similar to the rule-based
+      extractors, all within one standard deviation or below. … Meanwhile, LLM rephrases are much less diverse,
+      sometimes reaching 3.3×.
+    section: sec6_analyses
+    kind: EX
+    expect: values
+    entry: sections/sec6_analyses/claims.py:c43
+    printed:
+      - {key: caption_rule_based, text: "2.75", rule: half_even}
+      - {key: caption_ratio_min, text: "1.6", rule: half_even}
+      - {key: caption_ratio_max, text: "3.3", rule: half_even}
+      - {key: trafilatura, text: "2.43", rule: half_even}
+      - {key: trafilatura_sd, text: "0.19", rule: half_even}
+      - {key: resiliparse, text: "3.07", rule: half_even}
+      - {key: resiliparse_sd, text: "0.18", rule: half_even}
+      - {key: fork, text: "2.78", rule: half_even}
+      - {key: fork_sd, text: "0.19", rule: half_even}
+      - {key: ours_within_one_sd_or_below, text: "4", rule: half_even}
+      - {key: rephrase_max_ratio, text: "3.3", rule: half_even}
+    evidence: >-
+      SRS from the tab:srs-grid cross counts (Trafilatura 2.4335, Resiliparse 3.0703, fork 2.7753; mean of the two
+      rule-based extractors 2.7519) and srs_grid.py's WARC-cluster bootstrap SDs (2,000 resamples, seed 0: 0.199,
+      0.174, 0.189); WRAP over spec ratios of the 11 rephrasings at 1.5× or more: 1.6657 (GPT-OSS-120B Medium) to
+      3.3186 (Qwen3-8B Q/A); the three LLM spec extractions and the fork are at or below Resiliparse + 1 SD.
+  - id: C44
+    text: >-
+      Notably, GLM-5.3 had significantly fewer hallucinations, suggesting this is a limitation that may go away with
+      scale. Still, fewer than 2% of pages had major errors even with our Qwen3-8B distilled model. … (Table 4) Among
+      LLM extractors, stronger models have lower hallucination rates
+    section: sec6_analyses
+    kind: AR
+    expect: values
+    entry: sections/sec6_analyses/claims.py:c44
+    printed:
+      - {key: qwen_major_below_2pct, text: "1", rule: half_even}
+      - {key: glm_lowest_major_among_llms, text: "1", rule: half_even}
+    evidence: >-
+      tab:hallucination-1k page findings: major findings on 1.6% of pages for Qwen3-8B Distill, 2.0% for
+      GPT-OSS-120B, 0.3% for GLM-5.3 (no significance test was run).
+  - id: R1
+    text: >-
+      Concurrent to our work, ReScraper trains a 0.6B model that reads a page rendered one block per line by
+      MinerU-HTML and writes a short program: it removes boilerplate lines, then keeps, edits, rewrites, or deletes
+      the page, and a deterministic executor applies the program.
+    section: sec6_analyses
+    kind: CI
+    expect: values
+    entry: sections/sec6_analyses/claims.py:r1
+    printed:
+      - {key: model_b, text: "0.6", rule: half_even}
+    evidence: The model of the ReScraper runs scored here (Qwen3-0.6B, the authors' released checkpoint).
+  - id: R2
+    text: >-
+      Where possible, we compare against ReScraper, a concurrent LLM curator whose 0.6B model deletes boilerplate
+      lines, then keeps, edits, rewrites, or deletes each page, so most of its output is copied from the page (§2). We
+      run the authors' released code with their sampling settings.
+    section: sec6_analyses
+    kind: AR
+    expect: values
+    entry: sections/sec6_analyses/claims.py:r2
+    printed:
+      - {key: model_b, text: "0.6", rule: half_even}
+      - {key: copied_majority, text: "1", rule: half_even}
+    evidence: >-
+      On the 1,000 intersect pages ReScraper outputs text for 906, of which 34 are rewrites (the rest extract or
+      refine lines of the page).
+  - id: R3
+    text: MinerU-HTML keeps 36% of attributions and ReScraper, whose boilerplate removal is distilled from MinerU-HTML, keeps 35%
+    section: sec6_analyses
+    kind: EX
+    expect: values
+    entry: sections/sec6_analyses/claims.py:r3
+    printed:
+      - {key: attr_pct, text: "35", rule: half_even}
+    evidence: ReScraper's attribution recall on the 47 devset pages with attributions, 0.3459.
+  - id: R4
+    text: >-
+      ReScraper also trades recall for precision: on the 383 devset pages where it outputs text, its precision
+      (0.877) is second only to GLM-5.3, but its recall (0.771) trails both MinerU-HTML (0.85) and our Qwen3-8B (0.84).
+    section: sec6_analyses
+    kind: EX
+    expect: values
+    entry: sections/sec6_analyses/claims.py:r4
+    printed:
+      - {key: pages, text: "383", rule: half_even}
+      - {key: rescraper_precision, text: "0.877", rule: half_even}
+      - {key: rescraper_precision_rank, text: "2", rule: half_even}
+      - {key: glm_precision_first, text: "1", rule: half_even}
+      - {key: rescraper_recall, text: "0.771", rule: half_even}
+      - {key: mineru_recall, text: "0.85", rule: half_even}
+      - {key: qwen_recall, text: "0.84", rule: half_even}
+    evidence: >-
+      Mean ROUGE-5 precision and recall of the eight devset systems over the 383 pages where ReScraper's prediction is
+      not empty (ReScraper 0.8766 / 0.7706, GLM-5.3 first in precision, MinerU-HTML recall 0.8474, Qwen3-8B 0.8438).
+  - id: R5
+    text: >-
+      On WebMainBench it deletes 19% of pages, which score as empty, and on the pages it keeps it makes the same trade
+      against our Qwen3-8B (P 0.742 vs. 0.659, R 0.648 vs. 0.787).
+    section: sec6_analyses
+    kind: EX
+    expect: values
+    entry: sections/sec6_analyses/claims.py:r5
+    printed:
+      - {key: deleted_pct, text: "19", rule: half_even}
+      - {key: rescraper_precision, text: "0.742", rule: half_even}
+      - {key: qwen_precision, text: "0.659", rule: half_even}
+      - {key: rescraper_recall, text: "0.648", rule: half_even}
+      - {key: qwen_recall, text: "0.787", rule: half_even}
+    evidence: >-
+      The run log's <delete> tags (1,521 of 7,809 pages, 19.48%); mean ROUGE-5 precision and recall of ReScraper and
+      Qwen3-8B Distill over the 6,120 WebMainBench pages where ReScraper's prediction is not empty.
+  - id: R6
+    text: >-
+      (Table 2) ReScraper outputs no text for 29 of the 412 devset pages (8 deleted by the model, 14 longer than its
+      32k-token context, 7 removed by its other pipeline filters), which score as empty; on the other 383 pages its F1
+      is 0.799 (MinerU-HTML: 0.816). On WMB it outputs no text for 1,689 of the 7,809 pages (1,521 deleted by the
+      model); on the other 6,120 its F1 is 0.675 (Qwen3-8B: 0.692).
+    section: sec6_analyses
+    kind: EX
+    expect: values
+    entry: sections/sec6_analyses/claims.py:r6
+    printed:
+      - {key: devset_empty, text: "29", rule: half_even}
+      - {key: devset_pages, text: "412", rule: half_even}
+      - key: devset_deleted
+        text: "8"
+        recorded: "per-page outcomes of the ReScraper devset run are not in the frozen inputs"
+      - key: devset_too_long
+        text: "14"
+        recorded: "the run logs which pages exceeded the context only as a 1,934-page total"
+      - key: devset_filtered
+        text: "7"
+        recorded: "per-page outcomes of the ReScraper devset run are not in the frozen inputs"
+      - {key: devset_output_pages, text: "383", rule: half_even}
+      - {key: devset_output_f1, text: "0.799", rule: half_even}
+      - {key: devset_output_mineru_f1, text: "0.816", rule: half_even}
+      - {key: wmb_empty, text: "1,689", rule: half_even}
+      - {key: wmb_pages, text: "7,809", rule: half_even}
+      - {key: wmb_deleted, text: "1,521", rule: half_even}
+      - {key: wmb_output_pages, text: "6,120", rule: half_even}
+      - {key: wmb_output_f1, text: "0.675", rule: half_even}
+      - {key: wmb_output_qwen_f1, text: "0.692", rule: half_even}
+    evidence: >-
+      Empty ReScraper predictions in the per-page caches (29 of 412, 1,689 of 7,809); mean ROUGE-5 F1 over the pages
+      with output; the WebMainBench run log's <delete> tags. On the 412 pages the run's trace shows 383 outputs, 8
+      deletions, 2 texts removed after generation and 19 pages never sent to the model (too long, no main HTML or
+      render failure, not separated per page).
+  - id: R7
+    text: >-
+      ReScraper scores lowest (2.28 vs. 2.40 for Trafilatura on the same 906 pages), likely because it deletes
+      repeated site chrome and writes each rewrite from scratch; yet 62% of its rewrites contain a major hallucination
+      (Table 4), so low repetition does not imply faithful text. … (Table 3) ReScraper's own policy, not our spec, on
+      the 906 pages it outputs.
+    section: sec6_analyses
+    kind: EX
+    expect: values
+    entry: sections/sec6_analyses/claims.py:r7
+    printed:
+      - {key: rescraper_srs, text: "2.28", rule: half_even}
+      - {key: trafilatura_same_pages_srs, text: "2.40", rule: half_even}
+      - {key: pages, text: "906", rule: half_even}
+      - {key: rewrites_with_major_pct, text: "62", rule: half_even}
+      - {key: caption_pages, text: "906", rule: half_even}
+    evidence: >-
+      SRS of ReScraper's 906 outputs (2.2755) and of Trafilatura on the same pages (2.404, n = 905); 21 of its 34
+      rewrites carry a major finding (61.8%), as the merged Table 4 run notes record.
+  - id: R8
+    text: >-
+      ReScraper shows the same pattern: 21 of the 34 pages it rewrites contain a major hallucination, versus 3 of the
+      872 pages it keeps or edits with line-level operations. … (Table 4) Share of 1,000 Common Crawl pages with
+      hallucinations and spacing issues … ReScraper outputs text for 906 of the pages; the rest count as clean.
+    section: sec6_analyses
+    kind: EX
+    expect: values
+    entry: sections/sec6_analyses/claims.py:r8
+    printed:
+      - {key: rewrites_with_major, text: "21", rule: half_even}
+      - {key: rewrites, text: "34", rule: half_even}
+      - {key: kept_with_major, text: "3", rule: half_even}
+      - {key: kept, text: "872", rule: half_even}
+      - {key: caption_pages, text: "1,000", rule: half_even}
+      - {key: caption_output_pages, text: "906", rule: half_even}
+    evidence: >-
+      ReScraper's 24 pages with a major finding in the tab:hallucination-1k findings, less the 21 rewrites the merged
+      run notes count; 906 pages with output less 34 rewrites.
+  - id: R9
+    text: >-
+      (Tables 2, 3 and 4, ReScraper rows) ReScraper (Qwen3-0.6B)∗ 0.529 0.582 0.508 0.743 0.815 0.716 0.346 0.787 0.823
+      0.755 … ReScraper (0.6B)† 2.28 … ReScraper (0.6B) 2.4% 4.3% 3.7% 5.2%
+    section: sec6_analyses
+    kind: EX
+    expect: values
+    entry: sections/sec6_analyses/claims.py:r9
+    printed:
+      - {key: wmb_f1, text: "0.529", rule: half_even}
+      - {key: wmb_p, text: "0.582", rule: half_even}
+      - {key: wmb_r, text: "0.508", rule: half_even}
+      - {key: dev_f1, text: "0.743", rule: double, via: 4}
+      - {key: dev_p, text: "0.815", rule: double, via: 4}
+      - {key: dev_r, text: "0.716", rule: double, via: 4}
+      - {key: attr, text: "0.346", rule: double, via: 4}
+      - {key: code, text: "0.787", rule: double, via: 4}
+      - {key: math, text: "0.823", rule: double, via: 4}
+      - {key: table, text: "0.755", rule: double, via: 4}
+      - {key: srs, text: "2.28", rule: double, via: 3}
+      - {key: major_pct, text: "2.4", rule: half_even}
+      - {key: medium_pct, text: "4.3", rule: half_even}
+      - {key: minor_pct, text: "3.7", rule: half_even}
+      - {key: spacing_pct, text: "5.2", rule: half_even}
+    evidence: >-
+      The ReScraper rows as tab:extraction-main, tab:srs-grid and tab:hallucination-1k compute them (devset cells
+      rounded through 4 places, SRS through 3, as those tables print).

@@ -1,0 +1,299 @@
+# app_filter_vs_extraction claims: App I. Schema and conventions in the root claims.yaml; entries in claims.py.
+# Corpus shorthand of claims.py: R Resiliparse (no filter), U cascade filter + upstream Resiliparse, C GC-Cascade,
+# F LLM filter + our fork, L GC-LLM.
+claims:
+  - id: I1
+    text: >-
+      (Table 9) None & Resiliparse (340.0B) … Cascade & New (84.2B) & GC-Cascade (91.7B) … LLM & --- & New (94.4B) & GC-LLM
+      (111.3B) … Table 9 places five corpora on a grid of filter and extractor. … We build two new corpora, each by
+      re-extracting the final documents of an existing corpus. … Each new corpus keeps its parent's topic and quality
+      labels, so every document stays in the same one of the 120 mixing cells, and it reuses its parent's Olmix
+      weights without a re-fit
+    section: app_filter_vs_extraction
+    kind: EX
+    expect: values
+    entry: sections/app_filter_vs_extraction/claims.py:i1
+    printed:
+      - {key: corpora, text: "5", rule: half_even}
+      - {key: resiliparse_tokens_b, text: "340.0", rule: half_even}
+      - {key: cascade_upstream_tokens_b, text: "84.2", rule: half_even}
+      - {key: cascade_tokens_b, text: "91.7", rule: half_even}
+      - {key: llm_fork_tokens_b, text: "94.4", rule: half_even}
+      - {key: llm_tokens_b, text: "111.3", rule: half_even}
+      - {key: new_corpora, text: "2", rule: half_even}
+      - {key: mixing_cells, text: "120", rule: half_even}
+      - {key: parent_weights_reused, text: "2", rule: half_even}
+    evidence: >-
+      Pool sizes of the five arms in the as-run curation plan; the two new corpora's grid stores have 120 cells each;
+      their as-run Olmix mixtures carry weights identical to their parents' (GC-Cascade's and GC-LLM's).
+  - id: I2
+    text: >-
+      First, we drop pages whose new text is shorter than 50 characters: 5.0% of GC-Cascade's documents (79.6M to
+      75.6M) and 0.3% of GC-LLM's (80.7M to 80.5M).
+    section: app_filter_vs_extraction
+    kind: EX
+    expect: values
+    entry: sections/app_filter_vs_extraction/claims.py:i2
+    printed:
+      - {key: min_chars, text: "50", rule: half_even}
+      - {key: cascade_dropped_pct, text: "5.0", rule: half_even}
+      - {key: cascade_docs_m, text: "79.6", rule: half_even}
+      - {key: cascade_upstream_docs_m, text: "75.6", rule: half_even}
+      - {key: llm_dropped_pct, text: "0.3", rule: half_even}
+      - {key: llm_docs_m, text: "80.7", rule: half_even}
+      - {key: llm_fork_docs_m, text: "80.5", rule: half_even}
+    evidence: >-
+      As-run MIN_TEXT_CHARS 50 of the re-extraction; documents in the four grid stores: GC-Cascade 79,582,522,
+      cascade filter + Resiliparse 75,625,394, GC-LLM 80,728,641, LLM filter + fork 80,472,692.
+  - id: I3
+    text: >-
+      Second, the new corpora are smaller (8% and 15% fewer tokens than their parents), so the reused weights repeat
+      each cell slightly more often.
+    section: app_filter_vs_extraction
+    kind: EX
+    expect: values
+    entry: sections/app_filter_vs_extraction/claims.py:i3
+    printed:
+      - {key: cascade_upstream_fewer_pct, text: "8", rule: half_even}
+      - {key: llm_fork_fewer_pct, text: "15", rule: half_even}
+    evidence: Pool sizes in the as-run curation plan (84.18B against 91.65B; 94.40B against 111.32B).
+  - id: I4
+    text: >-
+      On one probe WARC file (15,298 documents), this gave 10% of documents different input HTML. … Charset-aware
+      decoding may contribute, since it changed the input HTML of about 10% of documents
+    section: app_filter_vs_extraction
+    kind: DV
+    expect: recorded
+    printed:
+      - key: probe_documents
+        text: "15,298"
+        recorded: "the probe-WARC comparison of UTF-8 and charset-detected decoding is not in the frozen inputs"
+      - key: changed_pct
+        text: "10"
+        recorded: "the probe-WARC comparison of UTF-8 and charset-detected decoding is not in the frozen inputs"
+      - key: changed_pct_results
+        text: "10"
+        recorded: "the probe-WARC comparison of UTF-8 and charset-detected decoding is not in the frozen inputs"
+    evidence: The comparison was run on one WARC during the re-extraction; its per-document output was not kept.
+  - id: I5
+    text: >-
+      We train on each corpus with the procedure of Section 5, at the compute budgets of Figure 4: up to 11 budgets at
+      157M, 9 at 998M, and 6 at 2.9B parameters. … We have not run Olmix evaluations for Cascade filter + Resiliparse
+      above 9×10^19 FLOPs at 998M and 2.9B, so its Olmix contrasts use fewer cells. … (Figure 9) Cascade filter +
+      Resiliparse has Olmix evaluations only up to 9×10^19 FLOPs at 998M and 2.9B.
+    section: app_filter_vs_extraction
+    kind: ST
+    expect: values
+    entry: sections/app_filter_vs_extraction/claims.py:i5
+    printed:
+      - {key: budgets_157m, text: "11", rule: half_even}
+      - {key: budgets_998m, text: "9", rule: half_even}
+      - {key: budgets_2p9b, text: "6", rule: half_even}
+      - {key: text_upstream_olmix_max_budget, text: "9e19", rule: half_even}
+      - {key: caption_upstream_olmix_max_budget, text: "9e19", rule: half_even}
+    evidence: >-
+      Distinct budgets per size among the five corpora's Olmix-51 records of 2026-11-03 (the 998M budgets include
+      2e21); the largest Olmix-evaluated budget of cascade filter + Resiliparse at 998M and 2.9B.
+  - id: I6
+    text: >-
+      (Table 10, All (wins) columns) No filter → cascade filter +0.124 (18/18), +0.091 (25/25); Upstream Resiliparse →
+      our fork −0.002 (8/17), −0.005 (0/24); LLM extraction → our fork +0.036 (16/23), +0.039 (22/25); LLM filter →
+      cascade filter +0.022 (19/22), +0.011 (24/24); Resiliparse (no filter) → GC-Cascade +0.110 (25/25), +0.085
+      (25/25); GC-LLM → GC-Cascade +0.058 (22/25), +0.050 (25/25)
+    section: app_filter_vs_extraction
+    kind: EX
+    expect: values
+    entry: sections/app_filter_vs_extraction/claims.py:i6
+    printed:
+      - {key: olmix.filter.all, text: "0.124", rule: half_even}
+      - {key: olmix.filter.wins, text: "18", rule: half_even}
+      - {key: olmix.filter.cells, text: "18", rule: half_even}
+      - {key: olmix.extractor.all, text: "-0.002", rule: half_even}
+      - {key: olmix.extractor.wins, text: "8", rule: half_even}
+      - {key: olmix.extractor.cells, text: "17", rule: half_even}
+      - {key: olmix.llm_extraction.all, text: "0.036", rule: half_even}
+      - {key: olmix.llm_extraction.wins, text: "16", rule: half_even}
+      - {key: olmix.llm_extraction.cells, text: "23", rule: half_even}
+      - {key: olmix.llm_filter.all, text: "0.022", rule: half_even}
+      - {key: olmix.llm_filter.wins, text: "19", rule: half_even}
+      - {key: olmix.llm_filter.cells, text: "22", rule: half_even}
+      - {key: olmix.resiliparse_to_cascade.all, text: "0.110", rule: half_even}
+      - {key: olmix.resiliparse_to_cascade.wins, text: "25", rule: half_even}
+      - {key: olmix.resiliparse_to_cascade.cells, text: "25", rule: half_even}
+      - {key: olmix.llm_to_cascade.all, text: "0.058", rule: half_even}
+      - {key: olmix.llm_to_cascade.wins, text: "22", rule: half_even}
+      - {key: olmix.llm_to_cascade.cells, text: "25", rule: half_even}
+      - {key: uncheatable.filter.all, text: "0.091", rule: half_even}
+      - {key: uncheatable.filter.wins, text: "25", rule: half_even}
+      - {key: uncheatable.filter.cells, text: "25", rule: half_even}
+      - {key: uncheatable.extractor.all, text: "-0.005", rule: half_even}
+      - {key: uncheatable.extractor.wins, text: "0", rule: half_even}
+      - {key: uncheatable.extractor.cells, text: "24", rule: half_even}
+      - {key: uncheatable.llm_extraction.all, text: "0.039", rule: half_even}
+      - {key: uncheatable.llm_extraction.wins, text: "22", rule: half_even}
+      - {key: uncheatable.llm_extraction.cells, text: "25", rule: half_even}
+      - {key: uncheatable.llm_filter.all, text: "0.011", rule: half_even}
+      - {key: uncheatable.llm_filter.wins, text: "24", rule: half_even}
+      - {key: uncheatable.llm_filter.cells, text: "24", rule: half_even}
+      - {key: uncheatable.resiliparse_to_cascade.all, text: "0.085", rule: half_even}
+      - {key: uncheatable.resiliparse_to_cascade.wins, text: "25", rule: half_even}
+      - {key: uncheatable.resiliparse_to_cascade.cells, text: "25", rule: half_even}
+      - {key: uncheatable.llm_to_cascade.all, text: "0.050", rule: half_even}
+      - {key: uncheatable.llm_to_cascade.wins, text: "25", rule: half_even}
+      - {key: uncheatable.llm_to_cascade.cells, text: "25", rule: half_even}
+    evidence: >-
+      The pooled column of tab:fx-contrasts as its generator computes it from the frozen Olmix-51 and Uncheatable
+      Eval records: mean BPB reduction over matched cells, cells where the change lowers BPB, and matched cells.
+  - id: I7
+    text: >-
+      With upstream Resiliparse extraction held fixed, the cascade filter lowers Olmix bpb by 0.124 and lowers it in
+      all 18 matched cells (p < 10^−5; Table 10), although the filtered corpus holds a quarter of the tokens (84.2B
+      against 340.0B). With the cascade filter held fixed, replacing upstream Resiliparse with our fork raises Olmix
+      bpb by 0.002 on average and lowers it in 8 of 17 cells (p = 0.52). … With the LLM filter held fixed, replacing
+      LLM extraction with our fork lowers Olmix bpb by 0.036 (p = 0.007). With our fork held fixed, replacing the LLM
+      filter with the cascade lowers it by 0.022, in 19 of 22 cells (p < 10^−4).
+    section: app_filter_vs_extraction
+    kind: EX
+    expect: values
+    entry: sections/app_filter_vs_extraction/claims.py:i7
+    printed:
+      - {key: filter_lowers, text: "0.124", rule: half_even}
+      - {key: filter_wins, text: "18", rule: half_even}
+      - {key: filter_p_below_1e-5, text: "1", rule: half_even}
+      - {key: filtered_tokens_quarters, text: "1", rule: half_even}
+      - {key: filtered_tokens_b, text: "84.2", rule: half_even}
+      - {key: unfiltered_tokens_b, text: "340.0", rule: half_even}
+      - {key: extractor_raises, text: "0.002", rule: half_even}
+      - {key: extractor_wins, text: "8", rule: half_even}
+      - {key: extractor_cells, text: "17", rule: half_even}
+      - {key: extractor_p, text: "0.52", rule: half_even}
+      - {key: llm_extraction_lowers, text: "0.036", rule: half_even}
+      - {key: llm_extraction_p, text: "0.007", rule: half_even}
+      - {key: llm_filter_lowers, text: "0.022", rule: half_even}
+      - {key: llm_filter_wins, text: "19", rule: half_even}
+      - {key: llm_filter_cells, text: "22", rule: half_even}
+      - {key: llm_filter_p_below_1e-4, text: "1", rule: half_even}
+    evidence: >-
+      tab:fx-contrasts means and win counts on the Olmix-51 records, two-sided Wilcoxon signed-rank tests over the
+      matched cells (p = 7.6e-6, 0.517, 0.0067, 1.2e-5), and pool sizes (84.18B is 0.248 of 339.97B).
+  - id: I8
+    text: >-
+      On the 17 cells where all three corpora were evaluated, Resiliparse (no filter) to GC-Cascade lowers Olmix bpb by
+      0.124: the filter step lowers it by 0.126 and the extractor step raises it by 0.002. Uncheatable Eval gives the
+      same split: the filter step lowers bpb by 0.091 and the extractor step raises it by 0.005, for a total of 0.086.
+    section: app_filter_vs_extraction
+    kind: EX
+    expect: values
+    entry: sections/app_filter_vs_extraction/claims.py:i8
+    printed:
+      - {key: cells, text: "17", rule: half_even}
+      - {key: olmix_total, text: "0.124", rule: half_even}
+      - {key: olmix_filter_step, text: "0.126", rule: half_even}
+      - {key: olmix_extractor_step_raises, text: "0.002", rule: half_even}
+      - {key: uncheatable_filter_step, text: "0.091", rule: half_even}
+      - {key: uncheatable_extractor_step_raises, text: "0.005", rule: half_even}
+      - {key: uncheatable_total, text: "0.086", rule: half_even}
+    evidence: >-
+      Mean per-cell steps Resiliparse → cascade filter + Resiliparse → GC-Cascade over the cells all three share
+      (decompose.py): Olmix 0.1262 − 0.0024 = 0.1238 on 17 cells; Uncheatable 0.0910 − 0.0051 = 0.0859.
+  - id: I9
+    text: >-
+      On the 22 cells where GC-LLM, LLM filter + our fork, and GC-Cascade were all evaluated, passing through the
+      intermediate corpus splits the GC-LLM to GC-Cascade gap into an extraction step and a filter step. The extraction
+      step is 0.000 of a 0.028 gap at 157M, 0.055 of 0.079 at 998M, and 0.080 of 0.091 at 2.9B (64% of the pooled
+      gap, and 78% on Uncheatable Eval).
+    section: app_filter_vs_extraction
+    kind: EX
+    expect: values
+    entry: sections/app_filter_vs_extraction/claims.py:i9
+    printed:
+      - {key: cells, text: "22", rule: half_even}
+      - {key: extraction_step_157M, text: "0.000", rule: half_even}
+      - {key: gap_157M, text: "0.028", rule: half_even}
+      - {key: extraction_step_998M, text: "0.055", rule: half_even}
+      - {key: gap_998M, text: "0.079", rule: half_even}
+      - {key: extraction_step_2.9B, text: "0.080", rule: half_even}
+      - {key: gap_2.9B, text: "0.091", rule: half_even}
+      - {key: olmix_extraction_share_pct, text: "64", rule: half_even}
+      - {key: uncheatable_extraction_share_pct, text: "78", rule: half_even}
+    evidence: >-
+      Mean per-cell steps GC-LLM → LLM filter + fork → GC-Cascade over the cells all three share (decompose.py), per
+      size (0.0001 / 0.0277, 0.0547 / 0.0786, 0.0798 / 0.0908) and pooled (extraction share 0.642 Olmix, 0.780
+      Uncheatable).
+  - id: I10
+    text: >-
+      On Olmix, our fork raises bpb by 0.003 at 157M, where LLM extraction is better in 7 of 10 cells. Our fork lowers
+      bpb by 0.055 at 998M and by 0.080 at 2.9B, and is better in all 13 matched cells at these two sizes. At 157M the
+      effect stays near zero across a 2,000× range of compute budgets, so more training compute alone does not produce
+      it. On Uncheatable Eval our fork already lowers bpb at 157M (by 0.020), and the effect grows to 0.063 at 2.9B.
+    section: app_filter_vs_extraction
+    kind: EX
+    expect: values
+    entry: sections/app_filter_vs_extraction/claims.py:i10
+    printed:
+      - {key: fork_raises_157m, text: "0.003", rule: half_even}
+      - {key: llm_better_157m, text: "7", rule: half_even}
+      - {key: cells_157m, text: "10", rule: half_even}
+      - {key: fork_lowers_998m, text: "0.055", rule: half_even}
+      - {key: fork_lowers_2p9b, text: "0.080", rule: half_even}
+      - {key: fork_better_large, text: "13", rule: half_even}
+      - {key: cells_large, text: "13", rule: half_even}
+      - {key: budget_range_157m, text: "2,000", rule: half_even}
+      - {key: uncheatable_fork_lowers_157m, text: "0.020", rule: half_even}
+      - {key: uncheatable_fork_lowers_2p9b, text: "0.063", rule: half_even}
+    evidence: >-
+      The LLM extraction → our fork row of tab:fx-contrasts per size (Olmix −0.0027 / +0.0547 / +0.0798; Uncheatable
+      +0.0196 at 157M, +0.0626 at 2.9B); 3 of 10 157M cells favour the fork, 13 of 13 at 998M and 2.9B; the 157M
+      matched budgets span 1e17 to 2e20.
+  - id: I11
+    text: >-
+      With our fork, GC-LLM's documents beat Resiliparse (no filter) by 0.079, 0.095, and 0.101 Olmix bpb at the three
+      sizes. With LLM extraction, the same documents beat it by 0.086, 0.034, and 0.021.
+    section: app_filter_vs_extraction
+    kind: EX
+    expect: values
+    entry: sections/app_filter_vs_extraction/claims.py:i11
+    printed:
+      - {key: fork_beats_resiliparse_157M, text: "0.079", rule: half_even}
+      - {key: fork_beats_resiliparse_998M, text: "0.095", rule: half_even}
+      - {key: fork_beats_resiliparse_2.9B, text: "0.101", rule: half_even}
+      - {key: llm_beats_resiliparse_157M, text: "0.086", rule: half_even}
+      - {key: llm_beats_resiliparse_998M, text: "0.034", rule: half_even}
+      - {key: llm_beats_resiliparse_2.9B, text: "0.021", rule: half_even}
+    evidence: >-
+      Mean Olmix-51 BPB of Resiliparse minus LLM filter + fork (0.0790 / 0.0950 / 0.1006) and minus GC-LLM (0.0860 /
+      0.0340 / 0.0207) over their matched cells at each size.
+  - id: I12
+    text: >-
+      The fork adds Markdown formatting, forum parsing, and a classifier that deletes boilerplate blocks, which raise
+      WebMainBench F1 from 0.628 to 0.696 (Table 2). Under the cascade filter they do not lower bpb: the fork raises
+      Olmix bpb by 0.002, and on Uncheatable Eval upstream Resiliparse is better by 0.005 bpb (0.5%) in all 24 matched
+      cells. … on the same documents, LLM extraction yields 18% more tokens than our fork (111.3B against 94.4B) … our
+      Qwen3-8B extractor produces a major hallucination on 1.6% of pages and a minor one on 8.5%, against 0.1% and
+      1.7% for our fork (Table 4). Our fork produces more spacing errors (17.8% of pages against 4.0%) … GLM-5.3
+      hallucinates less (0.3% major)
+    section: app_filter_vs_extraction
+    kind: AR
+    expect: values
+    entry: sections/app_filter_vs_extraction/claims.py:i12
+    printed:
+      - {key: wmb_f1_upstream, text: "0.628", rule: half_even}
+      - {key: wmb_f1_fork, text: "0.696", rule: half_even}
+      - {key: olmix_fork_raises, text: "0.002", rule: half_even}
+      - {key: uncheatable_upstream_better, text: "0.005", rule: half_even}
+      - {key: uncheatable_upstream_better_pct, text: "0.5", rule: half_even}
+      - {key: uncheatable_upstream_wins, text: "24", rule: half_even}
+      - {key: llm_more_tokens_pct, text: "18", rule: half_even}
+      - {key: llm_tokens_b, text: "111.3", rule: half_even}
+      - {key: fork_tokens_b, text: "94.4", rule: half_even}
+      - {key: qwen_major_pct, text: "1.6", rule: half_even}
+      - {key: qwen_minor_pct, text: "8.5", rule: half_even}
+      - {key: fork_major_pct, text: "0.1", rule: half_even}
+      - {key: fork_minor_pct, text: "1.7", rule: half_even}
+      - {key: fork_spacing_pct, text: "17.8", rule: half_even}
+      - {key: qwen_spacing_pct, text: "4.0", rule: half_even}
+      - {key: glm_major_pct, text: "0.3", rule: half_even}
+    evidence: >-
+      tab:extraction-main's WebMainBench F1 of Resiliparse and our fork (carried from the Sep-19 table); the upstream
+      → fork row of tab:fx-contrasts (Olmix −0.0024; Uncheatable −0.0051, 0.50% of BPB, upstream lower in 24 of 24);
+      pool sizes 111.32B and 94.40B; tab:hallucination-1k shares for Qwen3-8B Distill, GC Cascade and GLM-5.3.

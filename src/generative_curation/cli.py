@@ -6,7 +6,7 @@
     gencur list [--section S] [--kind K]
     gencur env check
     gencur figure|table|text ID [--out DIR] [--check]
-    gencur claims [ID] [--section S]
+    gencur claims [ID] [--section S] [--offline]
     gencur verify [--section S] [--id ID ...] [--offline] [--out DIR] [--report FILE]
     gencur recompute ID --tier 1|2 --dry-run [--family F] [--site FILE]
 
@@ -69,6 +69,7 @@ def _parser() -> argparse.ArgumentParser:
     claims = commands.add_parser("claims", help="compute and check the printed claims")
     claims.add_argument("id", nargs="?")
     claims.add_argument("--section", choices=SECTIONS)
+    claims.add_argument("--offline", action="store_true", help="refuse network access while computing")
     claims.set_defaults(run=_claims)
 
     verify = commands.add_parser("verify", help="render and check every selected artifact")
@@ -164,7 +165,11 @@ def _claims(args: argparse.Namespace) -> int:
     if claims.paper != registry.paper:
         raise SystemExit(f"{CLAIMS_FILE} pins paper {claims.paper}, the registry {registry.paper}")
     selected = [claims.get(args.id)] if args.id else [c for c in claims.claims if args.section in (None, c.section)]
-    results = harness.verify_claims(claims, selected)
+    if args.offline:
+        with harness.offline():
+            results = harness.verify_claims(claims, selected)
+    else:
+        results = harness.verify_claims(claims, selected)
     print(harness.results_table(results) if results else "no claims selected")
     return _exit_status(results)
 

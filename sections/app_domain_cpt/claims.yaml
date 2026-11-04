@@ -1,0 +1,78 @@
+# app_domain_cpt claims: App K. Schema and conventions in the root claims.yaml; entries in claims.py.
+claims:
+  - id: C66
+    text: >-
+      The pools differ in size and character: code draws from 47 hosts spanning Q&A communities, language and
+      framework documentation, and tutorial sites; math is restricted to three Q&A forums … medical draws from 13
+      sources, comprising six Q&A forums, six clinical-reference sites, and PubMed/NCBI for biomedical literature. …
+      For math we use Minerva Math 4-shot as the test set and GSM8K Platinum 8-shot CoT for validation. For code we use
+      HumanEval 0-shot pass@1 as the test set and Mostly Basic Python Puzzles (MBPP) 3-shot pass@1 for validation. For
+      medicine we use 5-shot MMLU … We continue pretraining Qwen3 base models at 0.6B, 8B, and 14B. … At 8B and 14B
+      we run a fresh sweep on code and transfer three configurations to math and medical … We hold the cosine
+      schedule, maximum sequence length of 4096, and single epoch fixed for all runs
+    section: app_domain_cpt
+    kind: ST
+    expect: values
+    entry: sections/app_domain_cpt/claims.py:c66
+    printed:
+      - {key: code_hosts, text: "47", rule: half_even}
+      - {key: math_forums, text: "3", rule: half_even}
+      - {key: medical_sources, text: "13", rule: half_even}
+      - {key: medical_forums, text: "6", rule: half_even}
+      - {key: medical_reference, text: "6", rule: half_even}
+      - {key: medical_literature, text: "1", rule: half_even}
+      - {key: minerva_shots, text: "4", rule: half_even}
+      - {key: gsm8k_shots, text: "8", rule: half_even}
+      - {key: humaneval_shots, text: "0", rule: half_even}
+      - {key: mbpp_shots, text: "3", rule: half_even}
+      - {key: mmlu_shots, text: "5", rule: half_even}
+      - {key: sizes, text: "3", rule: half_even}
+      - {key: size_small_b, text: "0.6", rule: half_even}
+      - {key: size_mid_b, text: "8", rule: half_even}
+      - {key: size_large_b, text: "14", rule: half_even}
+      - {key: transferred_configs, text: "3", rule: half_even}
+      - {key: seq_len, text: "4096", rule: half_even}
+    evidence: >-
+      UrlPattern lists of the vendored code (20 + 11 + 5 + 11 hosts) and medical (11 domains + 2 hosts) experiments;
+      the math sweep's TOP_3 forums (brainly, jiskha, mathhelpforum); the vendored table builder's validation and
+      test tasks; tab:domain_specific's sizes; the 8B math runs' three configurations (default, best-extract,
+      best-resili); max_seq_len 4096 in the three experiments.
+  - id: C67
+    text: >-
+      In every (scale, domain) cell, GC-LLM data improves over base by more than Resiliparse data (Table 11). The one
+      exception is 0.6B medical, where both sources slightly decrease performance. At 14B the gap between GC-LLM and
+      Resiliparse reaches 7.9 points on HumanEval and 6.6 on Minerva Math. … Re-grading the baseline samples with the
+      fences stripped lifts pass@1 from 54.3 to 71.3, so ∼17 points of the raw +23.1 reflect format hygiene and only
+      ∼6 reflect genuine capability improvement. … (Table 11) GC-LLM (G) matches or beats Resiliparse (R) in every
+      (scale, domain) cell despite training on 2–4× fewer tokens. … (Resiliparse yields 2–4× more tokens than GC-LLM)
+    section: app_domain_cpt
+    kind: AR
+    expect: values
+    entry: sections/app_domain_cpt/claims.py:c67
+    printed:
+      - {key: exceptions, text: "1", rule: half_even}
+      - {key: medical_small_both_decrease, text: "1", rule: half_even}
+      - {key: code_gap_14b, text: "7.9", rule: half_even}
+      - key: math_gap_14b
+        text: "6.6"
+        recorded: "uses the 14B Minerva Math gain of tab:domain_specific, a cell carried as data"
+      - {key: code_base_14b, text: "54.3", rule: half_even}
+      - key: regraded_pass_at_1
+        text: "71.3"
+        recorded: "no script or log of the fence-stripped regrade that gives 71.3 was located"
+      - key: format_points
+        text: "17"
+        recorded: "follows from the recorded regrade (71.3 − 54.3)"
+      - {key: code_gain_14b, text: "23.1", rule: half_even}
+      - key: capability_points
+        text: "6"
+        recorded: "follows from the recorded regrade (23.1 − 17)"
+      - {key: caption_cells_matched_or_beaten, text: "9", rule: half_even}
+      - {key: caption_token_ratio_min, text: "2", rule: half_even}
+      - {key: caption_token_ratio_max, text: "4", rule: half_even}
+      - {key: training_token_ratio_min, text: "2", rule: half_even}
+      - {key: training_token_ratio_max, text: "4", rule: half_even}
+    evidence: >-
+      tab:domain_specific cells from this section's builder: ΔG > ΔR in 8 of 9 cells, 0.6B medical ΔG = ΔR = −0.4;
+      14B code ΔG 23.1, ΔR 15.2, base 54.27; R over G tokens 3.04 (code), 1.94 (math), 4.34 (medical). The documented
+      fence-stripped regrade of the frozen 14B HumanEval samples is 119 of 164 (72.6%).
