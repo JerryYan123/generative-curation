@@ -480,7 +480,7 @@ def main() -> None:
                     "cell": c["cell"],
                     "region": c["region"],
                     "run": f"{c['run']}-gencur-seed{c['seed']}",
-                    "checkpoint": f"{{bucket}}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/{
+                    "checkpoint": f"{{output_root}}/seed-spotcheck/checkpoints/isoflop-curation/{
                         c[('run')]
                     }-gencur-seed{c[('seed')]}/hf/step-{c[('step')]}",
                     "artifacts": c["artifacts"],

@@ -67,6 +67,7 @@ def _job_spec(family: Family, site: Site, cell: Mapping[str, Any]) -> JobSpec:
     base = {
         "region": region,
         "bucket": bucket,
+        "output_root": site.output_root.format(bucket=bucket),
         "output": f"{site.output_root.format(bucket=bucket)}/{family.name}",
         "wandb_entity": site.wandb_entity,
         "wandb_project": site.wandb_project,

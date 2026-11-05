@@ -22,175 +22,175 @@ cells:
 - cell: dclm-1e17-d512-b8-s1
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed1
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed1/hf/step-4378'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed1/hf/step-4378'
   artifacts: ['fig:main-results']
 - cell: dclm-1e17-d512-b8-s2
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed2
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed2/hf/step-4378'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed2/hf/step-4378'
   artifacts: ['fig:main-results']
 - cell: dclm-1e17-d512-b8-s3
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed3
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed3/hf/step-4378'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed3/hf/step-4378'
   artifacts: ['fig:main-results']
 - cell: dclm-3e17-d512-b8-s0
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed0
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed0/hf/step-13137'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed0/hf/step-13137'
   artifacts: ['fig:main-results']
 - cell: dclm-3e17-d512-b8-s1
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed1
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed1/hf/step-13137'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed1/hf/step-13137'
   artifacts: ['fig:main-results']
 - cell: dclm-3e17-d512-b8-s2
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed2
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed2/hf/step-13137'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed2/hf/step-13137'
   artifacts: ['fig:main-results']
 - cell: dclm-3e17-d512-b8-s3
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed3
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed3/hf/step-13137'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed3/hf/step-13137'
   artifacts: ['fig:main-results']
 - cell: dclm-9e17-d512-b8-s0
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed0
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed0/hf/step-39412'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed0/hf/step-39412'
   artifacts: ['fig:main-results']
 - cell: dclm-9e17-d512-b8-s1
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed1
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed1/hf/step-39412'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed1/hf/step-39412'
   artifacts: ['fig:main-results']
 - cell: dclm-9e17-d512-b8-s2
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed2
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed2/hf/step-39412'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed2/hf/step-39412'
   artifacts: ['fig:main-results']
 - cell: dclm-9e17-d512-b8-s3
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed3
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed3/hf/step-39412'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed3/hf/step-39412'
   artifacts: ['fig:main-results']
 - cell: gcllm-1e17-d512-b8-s0
   region: us-central2
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed0
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed0/hf/step-4378'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed0/hf/step-4378'
   artifacts: ['fig:main-results']
 - cell: gcllm-1e17-d512-b8-s1
   region: us-central2
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed1
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed1/hf/step-4378'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed1/hf/step-4378'
   artifacts: ['fig:main-results']
 - cell: gcllm-1e17-d512-b8-s2
   region: us-central2
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed2
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed2/hf/step-4378'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed2/hf/step-4378'
   artifacts: ['fig:main-results']
 - cell: gcllm-1e17-d512-b8-s3
   region: us-central2
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed3
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed3/hf/step-4378'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed3/hf/step-4378'
   artifacts: ['fig:main-results']
 - cell: gcllm-3e17-d512-b8-s0
   region: us-central2
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed0
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed0/hf/step-13137'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed0/hf/step-13137'
   artifacts: ['fig:main-results']
 - cell: gcllm-3e17-d512-b8-s1
   region: us-central2
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed1
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed1/hf/step-13137'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed1/hf/step-13137'
   artifacts: ['fig:main-results']
 - cell: gcllm-3e17-d512-b8-s2
   region: us-central2
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed2
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed2/hf/step-13137'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed2/hf/step-13137'
   artifacts: ['fig:main-results']
 - cell: gcllm-3e17-d512-b8-s3
   region: us-central2
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed3
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed3/hf/step-13137'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed3/hf/step-13137'
   artifacts: ['fig:main-results']
 - cell: gcllm-9e17-d512-b8-s0
   region: us-central2
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed0
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed0/hf/step-39412'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed0/hf/step-39412'
   artifacts: ['fig:main-results']
 - cell: gcllm-9e17-d512-b8-s1
   region: us-central2
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed1
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed1/hf/step-39412'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed1/hf/step-39412'
   artifacts: ['fig:main-results']
 - cell: gcllm-9e17-d512-b8-s2
   region: us-central2
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed2
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed2/hf/step-39412'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed2/hf/step-39412'
   artifacts: ['fig:main-results']
 - cell: gcllm-9e17-d512-b8-s3
   region: us-central2
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed3
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed3/hf/step-39412'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed3/hf/step-39412'
   artifacts: ['fig:main-results']
 - cell: cascade-1e17-d512-b8-s0
   region: us-central2
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed0
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed0/hf/step-4378'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed0/hf/step-4378'
   artifacts: ['fig:main-results']
 - cell: cascade-1e17-d512-b8-s1
   region: us-central2
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed1
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed1/hf/step-4378'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed1/hf/step-4378'
   artifacts: ['fig:main-results']
 - cell: cascade-1e17-d512-b8-s2
   region: us-central2
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed2
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed2/hf/step-4378'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed2/hf/step-4378'
   artifacts: ['fig:main-results']
 - cell: cascade-1e17-d512-b8-s3
   region: us-central2
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed3
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed3/hf/step-4378'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8-gencur-seed3/hf/step-4378'
   artifacts: ['fig:main-results']
 - cell: cascade-3e17-d512-b8-s0
   region: us-central2
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed0
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed0/hf/step-13137'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed0/hf/step-13137'
   artifacts: ['fig:main-results']
 - cell: cascade-3e17-d512-b8-s1
   region: us-central2
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed1
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed1/hf/step-13137'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed1/hf/step-13137'
   artifacts: ['fig:main-results']
 - cell: cascade-3e17-d512-b8-s2
   region: us-central2
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed2
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed2/hf/step-13137'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed2/hf/step-13137'
   artifacts: ['fig:main-results']
 - cell: cascade-3e17-d512-b8-s3
   region: us-central2
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed3
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed3/hf/step-13137'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8-gencur-seed3/hf/step-13137'
   artifacts: ['fig:main-results']
 - cell: cascade-9e17-d512-b8-s0
   region: us-central2
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed0
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed0/hf/step-39412'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed0/hf/step-39412'
   artifacts: ['fig:main-results']
 - cell: cascade-9e17-d512-b8-s1
   region: us-central2
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed1
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed1/hf/step-39412'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed1/hf/step-39412'
   artifacts: ['fig:main-results']
 - cell: cascade-9e17-d512-b8-s2
   region: us-central2
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed2
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed2/hf/step-39412'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed2/hf/step-39412'
   artifacts: ['fig:main-results']
 - cell: cascade-9e17-d512-b8-s3
   region: us-central2
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed3
-  checkpoint: '{bucket}/tmp/ttl=30d/gencur_repro/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed3/hf/step-39412'
+  checkpoint: '{output_root}/seed-spotcheck/checkpoints/isoflop-curation/curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8-gencur-seed3/hf/step-39412'
   artifacts: ['fig:main-results']
