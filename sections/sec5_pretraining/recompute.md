@@ -36,4 +36,12 @@ Several of these families carry a blocker, which the dry run prints. For example
 `grid-label` write the paper's own paths and need an output root first, the baseline pipelines fail at the pin on
 fork modules that later diverged, and `olmix-fit` needs its objective flags checked per cell. The
 cheapest spot check is a 157M arm at the lowest budgets: `seed-spotcheck` specifies DCLM, GC-LLM and GC-Cascade at
-157M x {1e17, 3e17, 9e17} with seeds 0-3 on v4-8, and is not launched until it is approved.
+157M x {1e17, 3e17, 9e17} with seeds 0-3 on v4-8. It ran on 2026-11-05; its summary is
+`cache/seed_spotcheck/seed_spotcheck_2026-11-05.json`, written by
+
+```
+python sections/sec5_pretraining/recompute.py seed-spotcheck --root ROOT --out FILE
+```
+
+where `ROOT` is the site's output root. Its 70 result files are kept in layer 2 [L2-090, L2-091], in the same
+layout; the checkpoints stay under the run's temporary prefix and expire with it.

@@ -144,11 +144,21 @@ training run is statistical.
 | App L WARC-scaling grid | `train-warc-scaling` | 1.01e22 FLOPs for the 299 fit runs; 2.3e20 FLOPs for the 38 runs of `fig:scaling_pool_results` |
 | Seed spot-check | `seed-spotcheck`, `seed-spotcheck-eval` | 35 runs: DCLM, GC-LLM and GC-Cascade at 157M x {1e17, 3e17, 9e17} FLOPs, seeds 0-3, on v4-8 in us-central2; about 1.6e19 FLOPs, 130 v4 chip-hours of training plus 50 of evaluation, about 90 GB of temporary storage |
 
-The seed spot-check is designed to measure run-to-run spread on the cheapest grid cells, from which a Tier 2
-tolerance would be set. It is specified and available but has not been run; its family carries a blocker until it
-is approved. A spike reproduced one 157M
-training cell (all 61 evaluation metrics bit-equal to the paper's run), one olmo_bpb evaluation and one Olmix
-re-solve bit for bit, so the stack is deterministic given the seed, TPU type and data.
+The seed spot-check measures run-to-run spread on the cheapest grid cells. It ran on 2026-11-05, and
+`python sections/sec5_pretraining/recompute.py seed-spotcheck --root ROOT --out FILE` summarizes it
+(`sections/sec5_pretraining/cache/seed_spotcheck/`):
+
+- Across the 4 seeds of a cell, the SD is 0.002-0.022 for Olmix-51 bpb, 0.0004-0.012 for Paloma macro bpb and
+  0.003-0.035 for Uncheatable macro loss.
+- Every gap between an arm and DCLM in the paper's runs has the sign of the 4-seed mean gap, except GC-LLM at 9e17
+  on Olmix-51 (paper -0.004, seed mean +0.001; both inside the seed noise).
+- Seed 0 reproduces the paper's DCLM runs bit for bit (same TPU type and region). The paper's GC-LLM and
+  GC-Cascade runs used other TPU types; seed 0 differs from them by at most 0.022 in Olmix-51 bpb, the size of
+  the largest seed SD.
+
+Before it, a spike reproduced one 157M training cell (all 61 evaluation metrics bit-equal to the paper's run), one
+olmo_bpb evaluation and one Olmix re-solve bit for bit, so the stack is deterministic given the seed, TPU type and
+data.
 
 API spend and paid GPU time need the maintainer's approval for each run.
 

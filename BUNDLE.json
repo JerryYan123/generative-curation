@@ -11,7 +11,7 @@
   "layer2": {
     "kind": "gcs",
     "manifest": "private, maintainer-only",
-    "rows": 89
+    "rows": 91
   },
   "manifests": {
     "references/MANIFEST.tsv": "6c70d51d288f76d5d900d51be67a8595ed947dd2ca3585f6b2baf600ff77ec14",
@@ -21,7 +21,7 @@
     "sections/sec1_intro/cache/MANIFEST.tsv": "91d9ab08ae2f7391cfb3e25b10e3eae7cbace4e4b3fc979747e8d3009fb1f616",
     "sections/sec3_gc_llm/cache/MANIFEST.tsv": "c46685d0696d686cae409edcc2a2bb341f55d137eded1c78ba166ec210acf7ca",
     "sections/sec4_gc_cascade/cache/MANIFEST.tsv": "ebf061bcfa5060e6021c433054aeb9f823a7c2ace6940b3027c5d2a6d6660bc5",
-    "sections/sec5_pretraining/cache/MANIFEST.tsv": "2c338b0f4d774611c6b694efda41915f376c7f92ac571b2579e9cb0d0bf17b5e",
+    "sections/sec5_pretraining/cache/MANIFEST.tsv": "10097ffa19ec1ba8739edf136d4b3dfc12e2764f3c4c3e02d21e3b42bbb00f5f",
     "sections/sec6_analyses/cache/MANIFEST.tsv": "e49a113c6362029270673bb9e7584dbe75d634661683de5c335e1736f7bb076c"
   },
   "deferred_labels": []
