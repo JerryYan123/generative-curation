@@ -40,9 +40,9 @@ artifacts:
       - {key: resiliparse.code, text: "0.933", rule: double, via: 4}
       - {key: resiliparse.math, text: "0.823", rule: double, via: 4}
       - {key: resiliparse.table, text: "0.895", rule: double, via: 4}
-      - {key: mineru_html.wmb_f1, text: "0.900", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); MinerU-HTML's per-page WebMainBench outputs exist only on another cluster; its run summary (tab2/sep19_assembled/mineru_html_sc_results_7809.md) gives 0.8997, 0.9000 with the emulated fallback"}
-      - {key: mineru_html.wmb_p, text: "0.893", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); MinerU-HTML's per-page WebMainBench outputs and P/R exist only on another cluster"}
-      - {key: mineru_html.wmb_r, text: "0.945", recorded: "Sep-19 assembled table (cache tab2/sep19_assembled/extraction_main_table.md); MinerU-HTML's per-page WebMainBench outputs and P/R exist only on another cluster"}
+      - {key: mineru_html.wmb_f1, text: "0.900", rule: half_even}
+      - {key: mineru_html.wmb_p, text: "0.893", rule: half_even}
+      - {key: mineru_html.wmb_r, text: "0.945", rule: half_even}
       - {key: mineru_html.dev_f1, text: "0.815", rule: double, via: 4}
       - {key: mineru_html.dev_p, text: "0.812", rule: double, via: 4}
       - {key: mineru_html.dev_r, text: "0.845", rule: double, via: 4}
@@ -101,9 +101,9 @@ artifacts:
       - {key: fork.math, text: "0.823", rule: double, via: 4}
       - {key: fork.table, text: "0.972", rule: double, via: 4}
     tier1:
-      what: rescore every page from the predictions (devset 8 systems against the 412 markdown golds; WebMainBench 4 LLM runs against the 7,809 golds); exact, each page checked against the harness
+      what: rescore every page from the predictions (devset 8 systems against the 412 markdown golds; WebMainBench 4 LLM runs and MinerU-HTML against the 7,809 golds); exact, each page checked against the harness
       command: python -m generative_curation.metrics.extraction_scoring devset|webmainbench ... (arguments in sections/sec6_analyses/recompute.md)
-      compute: CPU, about 15 min (devset) and 25 min (WebMainBench) on one core; jieba 0.42.1 + rouge-score 0.1.2
+      compute: CPU, about 15 min (devset) and 30 min (WebMainBench) on one core; jieba 0.42.1 + rouge-score 0.1.2
     tier2:
       what: re-extract the pages (Qwen3-8B on TPU, GPT-OSS-120B via Together, GLM-5.3 on a private router, MinerU-HTML and ReScraper on GPUs) and rerun the rule-based extractors (trafilatura 2.0.0, resiliparse 0.15.2, the fork) through the MinerU-HTML harness; statistical for the LLM rows
       compute: about 130 v6e chip-hours for Qwen3-8B on WebMainBench; API and GPU hours for the rest; minutes of CPU per rule-based extractor

@@ -5,7 +5,7 @@ Three layers of inputs, one per tier:
 | Layer | Holds | Where | Size |
 |---|---|---|---|
 | Tier 0 cache | every input of every artifact and claim, plus the paper's own files | in the repo: `sections/<section>/cache/` and `references/` | about 26 MB |
-| Layer 2 | the Tier 1 intermediates: per-page predictions and scores, judge runs, sidecars, the planner matrix, backed-up scripts | a private GCS layer; its manifest is maintainer-only | 87 rows |
+| Layer 2 | the Tier 1 intermediates: per-page predictions and scores, judge runs, sidecars, the planner matrix, backed-up scripts | a private GCS layer; its manifest is maintainer-only | 89 rows |
 | Tier 2 inputs | checkpoints, grid stores, classifier checkpoints and training shards, tokenized caches | the paper's own GCS paths, named in `sections/*/configs/*.yaml` and `sections/*/recompute.md` | TB scale |
 
 Nothing is on Hugging Face or in GitHub release assets. Tier 0 needs no network.

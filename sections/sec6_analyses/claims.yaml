@@ -100,7 +100,7 @@ claims:
       - {key: caption_wmb_baselines_beaten, text: "2", rule: half_even}
     evidence: >-
       Devset ROUGE-5 F1 from the per-page cache (GLM-5.3 0.895 first, our fork 0.828 second); WebMainBench F1 of the
-      four LLM rows from the per-page cache and of Trafilatura, Resiliparse, our fork and MinerU-HTML from the frozen
+      four LLM rows and MinerU-HTML from the per-page cache and of Trafilatura, Resiliparse and our fork from the frozen
       Sep-19 table (MinerU-HTML 0.900, GLM-5.3 0.708, our fork 0.696, Resiliparse 0.628, Trafilatura 0.609); a GC
       row holds the best 3-place value of all 7 devset columns.
   - id: C41

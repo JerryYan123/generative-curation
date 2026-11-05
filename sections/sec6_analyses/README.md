@@ -5,7 +5,7 @@ per-page statistics, including the ReScraper rows.
 
 | Artifact | Command | Expect | Tier 1 / Tier 2 |
 |---|---|---|---|
-| `tab:extraction-main` | `gencur table tab:extraction-main --check` | values: 68 cells computed, 12 recorded | `metrics.extraction_scoring devset`, `webmainbench` / `wmb-qwen-extract`, `extraction-external` |
+| `tab:extraction-main` | `gencur table tab:extraction-main --check` | values: 71 cells computed, 9 recorded | `metrics.extraction_scoring devset`, `webmainbench` / `wmb-qwen-extract`, `extraction-external` |
 | `fig:token-counts` | `gencur figure fig:token-counts --check` | stream (PDF), byte (PNG), and its 43 printed labels | re-tally from `cache/fig6/sources/` / `grid-label` |
 | `tab:srs-grid` | `gencur table tab:srs-grid --check` | values: 16 cells | `metrics.srs_counts`, `recompute.py tab3-bootstrap` / `extraction-external` |
 | `tab:hallucination-1k` | `gencur table tab:hallucination-1k --check` | values: 28 cells | `metrics.hallucination_merge` / `extraction-external` |
@@ -16,9 +16,8 @@ per-page statistics, including the ReScraper rows.
 **How each reproduces.**
 - `tab:extraction-main`: every cell is a mean over pages of cached ROUGE-5 n-gram counts and target-content recalls
   (`generative_curation.metrics.extraction`). Devset cells round twice, as the paper's assembler did (4 places,
-  then 3). The twelve WebMainBench cells of Trafilatura, Resiliparse, MinerU-HTML and the fork are recorded from
-  the assembled table of 2026-09-19: their per-page outputs were lost with a scratchpad or exist only on another
-  cluster.
+  then 3). The nine WebMainBench cells of Trafilatura, Resiliparse and the fork are recorded from the assembled
+  table of 2026-09-19: their per-page outputs were lost with a scratchpad.
 - `fig:token-counts`: the as-run script (Marin `d3ebceb6bc`, `vendored/`) on the cached tally, cropped with pdfcrop
   as the paper's file was (with pdfcrop 1.40). The crop wrapper's dates, `/ID` and file name cannot match the paper's, so the PDF is
   checked stream by stream. Label fitting measures the macOS Arial: without it the figure drops to its printed

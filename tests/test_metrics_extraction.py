@@ -5,6 +5,8 @@ import json
 import re
 from pathlib import Path
 
+import numpy as np
+
 from generative_curation.metrics.extraction import (
     PageScores,
     SystemPages,
@@ -16,6 +18,7 @@ from generative_curation.metrics.extraction import (
     system_rouge,
     write_page_scores,
 )
+from generative_curation.metrics.rouge import rouge_score
 
 CACHE = Path(__file__).parent.parent / "sections" / "sec6_analyses" / "cache" / "tab2"
 RESCRAPER = "ReScraper (Qwen3-0.6B)"
@@ -75,6 +78,17 @@ def test_cached_pages_reproduce_rescrapers_reported_webmainbench_scores_exactly(
     assert len(scores.page_ids) == reported["n"] == 7809
     assert len(scores.systems[RESCRAPER].prediction_blank) == reported["empty"]
     assert (score.f1, score.precision, score.recall) == (reported["f1"], reported["prec"], reported["rec"])
+
+
+def test_cached_pages_reproduce_mineru_htmls_harness_summary_exactly():
+    # The MinerU-HTML harness averages its per-page scores with numpy, in WebMainBench file order.
+    reported = json.loads((CACHE / "mineru_html" / "webmainbench_mean_eval_result.json").read_text())["all"]
+    scores = load_page_scores(CACHE / "webmainbench_page_scores.json.gz")
+    pages = [rouge_score(c) for c in scores.counts("MinerU-HTML")]
+    assert len(pages) == 7809
+    assert float(np.mean([s.precision for s in pages])) == reported["prec"]
+    assert float(np.mean([s.recall for s in pages])) == reported["rec"]
+    assert float(np.mean([s.f1 for s in pages])) == reported["f1"]
 
 
 def test_cached_pages_reproduce_the_four_place_devset_table():

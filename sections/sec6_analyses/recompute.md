@@ -21,9 +21,10 @@ python -m generative_curation.metrics.extraction_scoring webmainbench --gold web
 ```
 
 Inputs: the devset golds and `set412` [L2-022], the predictions of all eight devset systems [L2-023, L2-025, L2-045],
-the WebMainBench golds (`opendatalab/WebMainBench`, `convert_main_content`) [L2-028] and the four LLM runs
-[L2-026, L2-045]. The `--run` labels and paths of the cached files are in their `source` fields. On one core: 7 min
-for the devset, about 25 min for WebMainBench, under 1 GB. Every page's counts are checked against the harness's
+the WebMainBench golds (`opendatalab/WebMainBench`, `convert_main_content`) [L2-028], the four LLM runs
+[L2-026, L2-045] and MinerU-HTML's predictions [L2-088] (from its harness run, [L2-089], whose per-page scores they
+reproduce). The `--run` labels and paths of the cached files are in their `source` fields. On one core: 7 min for
+the devset, about 30 min for WebMainBench, under 1.2 GB. Every page's counts are checked against the harness's
 own floats; the outputs equal the cached files.
 
 **Not recomputable here:** the WebMainBench F1/P/R of Trafilatura (2.0.0 defaults), Resiliparse (0.15.2 defaults)
