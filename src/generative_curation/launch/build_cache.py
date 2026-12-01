@@ -14,6 +14,8 @@ import argparse
 import glob
 import logging
 
+from fray.current_client import set_current_client
+from fray.local_backend import LocalClient
 from levanter.data.text.datasets import DatasetComponent, LMMixtureDatasetConfig, UrlDatasetSourceConfig
 from levanter.data.text.formats import TextLmDatasetFormat
 
@@ -42,7 +44,10 @@ def main() -> None:
         train_weights={COMPONENT: 1.0},
         auto_build_caches=True,
     )
-    cache = config.build_caches("train")[COMPONENT]
+    # Tokenize in this process. Inside an Iris job, Zephyr would otherwise hand the work to worker jobs on other
+    # machines, which cannot read local input paths.
+    with set_current_client(LocalClient()):
+        cache = config.build_caches("train")[COMPONENT]
     print(f"cache {args.cache_dir}: {len(urls)} files, {cache.ledger.total_num_rows} documents")
 
 

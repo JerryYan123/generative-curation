@@ -254,3 +254,8 @@ corpus. The cache built in 6 minutes, and all 4,379 steps (143,491,072 tokens) t
 checkpoint and a Hugging Face export under the output root. Without validation sets the as-run child has no final
 evaluation to record, so it logs an error and writes no results summary or `DONE` marker; the checkpoint and the
 export are the run's outputs.
+
+The same recipe on a v4-8 TPU, inside an Iris job, built a byte-identical cache and trained on the same batches in
+12 minutes. The two runs' training losses differ by 0.0003 at step 0 and by 0.007 per step on average afterwards,
+against a typical step-to-step change of 0.30; only 9 of 4,379 steps differ by more than 0.05, each an isolated
+batch. Over the last 500 steps the mean loss is 3.3531 on the GPU and 3.3560 on the TPU, 0.09% apart.
