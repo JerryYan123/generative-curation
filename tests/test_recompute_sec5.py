@@ -13,6 +13,7 @@ SPOTCHECK = SECTION / "cache" / "seed_spotcheck" / "seed_spotcheck_2026-11-05.js
 
 @pytest.fixture(scope="module")
 def recompute():
+    pytest.importorskip("fsspec")  # recompute.py reads its inputs through fsspec (the gcs extra)
     spec = importlib.util.spec_from_file_location("gencur_test_sec5_recompute", SECTION / "recompute.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

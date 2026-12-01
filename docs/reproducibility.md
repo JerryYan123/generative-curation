@@ -247,3 +247,10 @@ cd ../.. && uv run gencur launch train-natural-rerun cascade-nat-1e17-d512-b8 --
     --output-root /data/out --data-root /data/marin --train-cache /data/marin/tokenized/my_corpus --no-validation \
     --tokenizer marin-community/marin-tokenizer --wandb-mode offline_no_sync --allow-missing-secrets
 ```
+
+**Checked on a GPU.** This recipe ran `cascade-nat-1e17-d512-b8` on one NVIDIA RTX A6000 (48 GB) with the public
+[Atlantic-CC sample](https://huggingface.co/datasets/marin-community/Atlantic-CC-Sample) (75,330 documents) as the
+corpus. The cache built in 6 minutes, and all 4,379 steps (143,491,072 tokens) trained in 74 minutes, ending with a
+checkpoint and a Hugging Face export under the output root. Without validation sets the as-run child has no final
+evaluation to record, so it logs an error and writes no results summary or `DONE` marker; the checkpoint and the
+export are the run's outputs.

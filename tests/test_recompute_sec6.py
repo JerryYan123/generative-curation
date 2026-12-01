@@ -5,7 +5,6 @@ import importlib.util
 import json
 from pathlib import Path
 
-import duckdb
 import numpy as np
 import pytest
 
@@ -61,6 +60,7 @@ def test_chunked_bootstrap_draws_exactly_what_one_pass_draws(recompute):
 
 
 def test_url_coverage_counts_distinct_keys_and_skips_nulls(recompute, tmp_path):
+    duckdb = pytest.importorskip("duckdb")  # the t1-cpu extra
     rows = {
         "a": [1, 2, 2, 3, None],
         "b": [2, 3, 3, 4, 5],

@@ -76,13 +76,14 @@ print(json.dumps({
 """
 
 
-def _probe(tmp_path: Path, run: local.LocalRun) -> dict:
+def _probe(tmp_path: Path, run: local.LocalRun, code: str = PROBE) -> dict:
+    """Runs ``code`` as the launched job would: the shim and the fake as-run modules on the path."""
     for rel, text in FAKES.items():
         path = tmp_path / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)
     env = {**os.environ, **run.env, "PYTHONPATH": os.pathsep.join([str(local.SHIM_DIR), str(tmp_path)])}
-    out = subprocess.run([sys.executable, "-c", PROBE], cwd=tmp_path, env=env, capture_output=True, text=True)
+    out = subprocess.run([sys.executable, "-c", code], cwd=tmp_path, env=env, capture_output=True, text=True)
     assert out.returncode == 0, out.stderr
     return json.loads(out.stdout)
 
@@ -141,11 +142,7 @@ def test_data_options_replace_the_training_cache_validation_and_tokenizer(tmp_pa
         validation=False,
         tokenizer="marin-community/marin-tokenizer",
     )
-    _probe(tmp_path, run)  # writes the fake modules
-    env = {**os.environ, **run.env, "PYTHONPATH": os.pathsep.join([str(local.SHIM_DIR), str(tmp_path)])}
-    out = subprocess.run([sys.executable, "-c", DATA_PROBE], cwd=tmp_path, env=env, capture_output=True, text=True)
-    assert out.returncode == 0, out.stderr
-    assert json.loads(out.stdout) == {
+    assert _probe(tmp_path, run, DATA_PROBE) == {
         "tokenizer": "marin-community/marin-tokenizer",
         "components": {"gc": ["/data/tokenized/sample", "/data/tokenized/sample"]},
     }
@@ -153,10 +150,7 @@ def test_data_options_replace_the_training_cache_validation_and_tokenizer(tmp_pa
 
 def test_without_data_options_the_mixture_is_untouched(tmp_path):
     run = _run(local.Accelerator.GPU, data_root="/data")
-    _probe(tmp_path, run)
-    env = {**os.environ, **run.env, "PYTHONPATH": os.pathsep.join([str(local.SHIM_DIR), str(tmp_path)])}
-    out = subprocess.run([sys.executable, "-c", DATA_PROBE], cwd=tmp_path, env=env, capture_output=True, text=True)
-    assert json.loads(out.stdout)["components"] == {
+    assert _probe(tmp_path, run, DATA_PROBE)["components"] == {
         "gc": ["gs://b/tokenized/x", "gs://b/tokenized/x"],
         "paloma/c4_en": ["gs://b/p", "gs://b/p"],
     }
