@@ -1,6 +1,7 @@
 family: train-warc-scaling
 tier: 2
 runner: iris
+marin: paper-asrun
 artifacts: [fig:scaling_pool_results, fig:winner_regions, tab:scaling-fit-params]
 summary: Retrain the WARC-scaling grid (38 157M runs for fig:scaling_pool_results; 299 runs over 100 to 3,000-WARC pools for the law fit) with the as-run coordinator.
 entry: experiments/scaling_law_sweeps/launch_warc_scaling_sweep.py (children run_curation_train_standalone.py)

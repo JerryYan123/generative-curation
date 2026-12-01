@@ -25,21 +25,21 @@ artifacts:
         origin: as-paper script gc_cascade_f1_vs_throughput.py (2026-09-25 00:03 PDT), never committed upstream
   - id: fig:main-results
     kind: figure
-    title: Olmix-51 BPB against tokens trained, by model size, 5 arms
+    title: Olmix-51 BPB against tokens trained, by model size, 6 arms (c075 rerun)
     section: sec5_pretraining
     paper_file: img/olmixexact_olmix51_bpb_by_size_5arm.pdf
     entry: main_results/figure.py:render
     expect: byte
-    render: {dpr: 1, creation_date: "D:20261101234215-07'00'", fonts: [DejaVu Sans]}
+    render: {dpr: 1, creation_date: "D:20261128001358-04'00'", fonts: [DejaVu Sans]}
     outputs:
       - file: olmixexact_olmix51_bpb_by_size_5arm.pdf
-        md5: "ef1a638a435419f89a546ce318856e95"
+        md5: "408f187fd3d361b4b92f2866783de0bb"
         reference: main_results/reference/olmixexact_olmix51_bpb_by_size_5arm.pdf
     inputs: [main_results/records.json]
     vendored:
       - path: main_results/vendored/plot_olmixexact_bpb_by_size.py
-        sha256: "6f80d002326d928c457eec364a7960becb9c3c0abb3c173a31671587d5595720"
-        origin: Marin working tree experiments/scaling_law_sweeps/plot_olmixexact_bpb_by_size.py of 2026-11-01 23:41 PST (uncommitted)
+        sha256: "164b064d6264f51992247dc70adafa23520cc3b6acd91d2deee93fe586f62333"
+        origin: Marin 54891ca34f (rerun as-run snapshot) experiments/scaling_law_sweeps/plot_olmixexact_bpb_by_size.py
   - id: fig:scaling_pool_results
     kind: figure
     title: 157M models on 100 WARCs, five curation strategies

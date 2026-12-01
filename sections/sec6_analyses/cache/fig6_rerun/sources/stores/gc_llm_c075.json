@@ -1,0 +1,1013 @@
+{
+  "name": "",
+  "version": "",
+  "fingerprint": "",
+  "result_type": "",
+  "output_path": "gs://marin-us-central1/datakit/store/gc_llm_c075_10k_gridv1",
+  "deps": [],
+  "dep_paths": [],
+  "config": null,
+  "source": null,
+  "result": {
+    "version": "v3",
+    "cache_path": "datakit/store/gc_llm_c075_10k_gridv1",
+    "cluster_view": 24,
+    "bucket_edges": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "split": "train",
+    "buckets": [
+      {
+        "cluster_id": 0,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=0/quality=0/train",
+        "total_elements": 16444,
+        "total_tokens": 10900472,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 0,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=0/quality=1/train",
+        "total_elements": 75350,
+        "total_tokens": 63347475,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 0,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=0/quality=2/train",
+        "total_elements": 226176,
+        "total_tokens": 577690115,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 0,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=0/quality=3/train",
+        "total_elements": 5013,
+        "total_tokens": 14250893,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 0,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=0/quality=4/train",
+        "total_elements": 284,
+        "total_tokens": 3653144,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 1,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=1/quality=0/train",
+        "total_elements": 105851,
+        "total_tokens": 42897011,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 1,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=1/quality=1/train",
+        "total_elements": 606662,
+        "total_tokens": 407197755,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 1,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=1/quality=2/train",
+        "total_elements": 1643423,
+        "total_tokens": 2530066922,
+        "n_shards": 9
+      },
+      {
+        "cluster_id": 1,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=1/quality=3/train",
+        "total_elements": 257867,
+        "total_tokens": 352878374,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 1,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=1/quality=4/train",
+        "total_elements": 634,
+        "total_tokens": 8223752,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 2,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=2/quality=0/train",
+        "total_elements": 80656,
+        "total_tokens": 49090263,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 2,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=2/quality=1/train",
+        "total_elements": 574254,
+        "total_tokens": 463473582,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 2,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=2/quality=2/train",
+        "total_elements": 2357422,
+        "total_tokens": 4721374853,
+        "n_shards": 15
+      },
+      {
+        "cluster_id": 2,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=2/quality=3/train",
+        "total_elements": 539805,
+        "total_tokens": 1377023710,
+        "n_shards": 5
+      },
+      {
+        "cluster_id": 2,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=2/quality=4/train",
+        "total_elements": 8666,
+        "total_tokens": 32833407,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 3,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=3/quality=0/train",
+        "total_elements": 50862,
+        "total_tokens": 12091693,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 3,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=3/quality=1/train",
+        "total_elements": 288928,
+        "total_tokens": 144290759,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 3,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=3/quality=2/train",
+        "total_elements": 1777249,
+        "total_tokens": 2504743049,
+        "n_shards": 8
+      },
+      {
+        "cluster_id": 3,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=3/quality=3/train",
+        "total_elements": 902371,
+        "total_tokens": 1428650140,
+        "n_shards": 5
+      },
+      {
+        "cluster_id": 3,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=3/quality=4/train",
+        "total_elements": 580,
+        "total_tokens": 3279658,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 4,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=4/quality=0/train",
+        "total_elements": 132913,
+        "total_tokens": 60127507,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 4,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=4/quality=1/train",
+        "total_elements": 822763,
+        "total_tokens": 572310552,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 4,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=4/quality=2/train",
+        "total_elements": 3585004,
+        "total_tokens": 5758805772,
+        "n_shards": 18
+      },
+      {
+        "cluster_id": 4,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=4/quality=3/train",
+        "total_elements": 539970,
+        "total_tokens": 793139330,
+        "n_shards": 3
+      },
+      {
+        "cluster_id": 4,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=4/quality=4/train",
+        "total_elements": 914,
+        "total_tokens": 13600367,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 5,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=5/quality=0/train",
+        "total_elements": 59598,
+        "total_tokens": 16767338,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 5,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=5/quality=1/train",
+        "total_elements": 380999,
+        "total_tokens": 234308677,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 5,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=5/quality=2/train",
+        "total_elements": 1481192,
+        "total_tokens": 2549386771,
+        "n_shards": 9
+      },
+      {
+        "cluster_id": 5,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=5/quality=3/train",
+        "total_elements": 124380,
+        "total_tokens": 285879161,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 5,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=5/quality=4/train",
+        "total_elements": 509,
+        "total_tokens": 7345306,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 6,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=6/quality=0/train",
+        "total_elements": 318565,
+        "total_tokens": 109884418,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 6,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=6/quality=1/train",
+        "total_elements": 1636995,
+        "total_tokens": 984611845,
+        "n_shards": 3
+      },
+      {
+        "cluster_id": 6,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=6/quality=2/train",
+        "total_elements": 5283603,
+        "total_tokens": 8384504929,
+        "n_shards": 29
+      },
+      {
+        "cluster_id": 6,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=6/quality=3/train",
+        "total_elements": 556535,
+        "total_tokens": 824899939,
+        "n_shards": 3
+      },
+      {
+        "cluster_id": 6,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=6/quality=4/train",
+        "total_elements": 1722,
+        "total_tokens": 22368296,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 7,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=7/quality=0/train",
+        "total_elements": 175737,
+        "total_tokens": 39539848,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 7,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=7/quality=1/train",
+        "total_elements": 909921,
+        "total_tokens": 796300251,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 7,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=7/quality=2/train",
+        "total_elements": 2348409,
+        "total_tokens": 4269814350,
+        "n_shards": 14
+      },
+      {
+        "cluster_id": 7,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=7/quality=3/train",
+        "total_elements": 112452,
+        "total_tokens": 143939043,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 7,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=7/quality=4/train",
+        "total_elements": 557,
+        "total_tokens": 7266062,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 8,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=8/quality=0/train",
+        "total_elements": 64021,
+        "total_tokens": 12327746,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 8,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=8/quality=1/train",
+        "total_elements": 424593,
+        "total_tokens": 324307161,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 8,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=8/quality=2/train",
+        "total_elements": 1230280,
+        "total_tokens": 1939883349,
+        "n_shards": 7
+      },
+      {
+        "cluster_id": 8,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=8/quality=3/train",
+        "total_elements": 50947,
+        "total_tokens": 77864096,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 8,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=8/quality=4/train",
+        "total_elements": 167,
+        "total_tokens": 3235597,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 9,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=9/quality=0/train",
+        "total_elements": 139314,
+        "total_tokens": 38785833,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 9,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=9/quality=1/train",
+        "total_elements": 785115,
+        "total_tokens": 502226381,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 9,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=9/quality=2/train",
+        "total_elements": 3819401,
+        "total_tokens": 6181928896,
+        "n_shards": 20
+      },
+      {
+        "cluster_id": 9,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=9/quality=3/train",
+        "total_elements": 1012223,
+        "total_tokens": 1510954074,
+        "n_shards": 6
+      },
+      {
+        "cluster_id": 9,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=9/quality=4/train",
+        "total_elements": 1186,
+        "total_tokens": 12129102,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 10,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=10/quality=0/train",
+        "total_elements": 78088,
+        "total_tokens": 17032361,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 10,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=10/quality=1/train",
+        "total_elements": 453727,
+        "total_tokens": 236227048,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 10,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=10/quality=2/train",
+        "total_elements": 2418783,
+        "total_tokens": 3593087136,
+        "n_shards": 13
+      },
+      {
+        "cluster_id": 10,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=10/quality=3/train",
+        "total_elements": 223257,
+        "total_tokens": 279663543,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 10,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=10/quality=4/train",
+        "total_elements": 295,
+        "total_tokens": 4353343,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 11,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=11/quality=0/train",
+        "total_elements": 106036,
+        "total_tokens": 36890367,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 11,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=11/quality=1/train",
+        "total_elements": 661107,
+        "total_tokens": 459838195,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 11,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=11/quality=2/train",
+        "total_elements": 1934617,
+        "total_tokens": 3765766677,
+        "n_shards": 13
+      },
+      {
+        "cluster_id": 11,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=11/quality=3/train",
+        "total_elements": 58388,
+        "total_tokens": 145762984,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 11,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=11/quality=4/train",
+        "total_elements": 622,
+        "total_tokens": 7957616,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 12,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=12/quality=0/train",
+        "total_elements": 79067,
+        "total_tokens": 25733898,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 12,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=12/quality=1/train",
+        "total_elements": 530916,
+        "total_tokens": 379711451,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 12,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=12/quality=2/train",
+        "total_elements": 2994880,
+        "total_tokens": 5341983136,
+        "n_shards": 17
+      },
+      {
+        "cluster_id": 12,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=12/quality=3/train",
+        "total_elements": 1191735,
+        "total_tokens": 2159330941,
+        "n_shards": 8
+      },
+      {
+        "cluster_id": 12,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=12/quality=4/train",
+        "total_elements": 8223,
+        "total_tokens": 18265105,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 13,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=13/quality=0/train",
+        "total_elements": 29020,
+        "total_tokens": 8555022,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 13,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=13/quality=1/train",
+        "total_elements": 177170,
+        "total_tokens": 90389098,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 13,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=13/quality=2/train",
+        "total_elements": 850957,
+        "total_tokens": 1557122962,
+        "n_shards": 5
+      },
+      {
+        "cluster_id": 13,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=13/quality=3/train",
+        "total_elements": 395691,
+        "total_tokens": 913289865,
+        "n_shards": 3
+      },
+      {
+        "cluster_id": 13,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=13/quality=4/train",
+        "total_elements": 332,
+        "total_tokens": 3889142,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 14,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=14/quality=0/train",
+        "total_elements": 126456,
+        "total_tokens": 29256810,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 14,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=14/quality=1/train",
+        "total_elements": 854071,
+        "total_tokens": 575040003,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 14,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=14/quality=2/train",
+        "total_elements": 3186707,
+        "total_tokens": 5069479978,
+        "n_shards": 18
+      },
+      {
+        "cluster_id": 14,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=14/quality=3/train",
+        "total_elements": 164097,
+        "total_tokens": 216989478,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 14,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=14/quality=4/train",
+        "total_elements": 402,
+        "total_tokens": 8754160,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 15,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=15/quality=0/train",
+        "total_elements": 25630,
+        "total_tokens": 9773150,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 15,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=15/quality=1/train",
+        "total_elements": 162140,
+        "total_tokens": 84462128,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 15,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=15/quality=2/train",
+        "total_elements": 841436,
+        "total_tokens": 1118303452,
+        "n_shards": 4
+      },
+      {
+        "cluster_id": 15,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=15/quality=3/train",
+        "total_elements": 412342,
+        "total_tokens": 587403744,
+        "n_shards": 3
+      },
+      {
+        "cluster_id": 15,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=15/quality=4/train",
+        "total_elements": 555,
+        "total_tokens": 4550778,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 16,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=16/quality=0/train",
+        "total_elements": 82110,
+        "total_tokens": 29412019,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 16,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=16/quality=1/train",
+        "total_elements": 449446,
+        "total_tokens": 309972053,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 16,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=16/quality=2/train",
+        "total_elements": 1958803,
+        "total_tokens": 3881221953,
+        "n_shards": 13
+      },
+      {
+        "cluster_id": 16,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=16/quality=3/train",
+        "total_elements": 227472,
+        "total_tokens": 553610909,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 16,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=16/quality=4/train",
+        "total_elements": 814,
+        "total_tokens": 9748813,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 17,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=17/quality=0/train",
+        "total_elements": 87475,
+        "total_tokens": 32352268,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 17,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=17/quality=1/train",
+        "total_elements": 427682,
+        "total_tokens": 258238051,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 17,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=17/quality=2/train",
+        "total_elements": 2910801,
+        "total_tokens": 5787367265,
+        "n_shards": 18
+      },
+      {
+        "cluster_id": 17,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=17/quality=3/train",
+        "total_elements": 1628525,
+        "total_tokens": 2646700666,
+        "n_shards": 10
+      },
+      {
+        "cluster_id": 17,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=17/quality=4/train",
+        "total_elements": 801,
+        "total_tokens": 8352584,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 18,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=18/quality=0/train",
+        "total_elements": 76258,
+        "total_tokens": 25149024,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 18,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=18/quality=1/train",
+        "total_elements": 391684,
+        "total_tokens": 221195605,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 18,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=18/quality=2/train",
+        "total_elements": 1868787,
+        "total_tokens": 4504240982,
+        "n_shards": 14
+      },
+      {
+        "cluster_id": 18,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=18/quality=3/train",
+        "total_elements": 316777,
+        "total_tokens": 814707241,
+        "n_shards": 3
+      },
+      {
+        "cluster_id": 18,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=18/quality=4/train",
+        "total_elements": 514,
+        "total_tokens": 5623953,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 19,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=19/quality=0/train",
+        "total_elements": 53845,
+        "total_tokens": 44271655,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 19,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=19/quality=1/train",
+        "total_elements": 363787,
+        "total_tokens": 378948594,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 19,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=19/quality=2/train",
+        "total_elements": 1913607,
+        "total_tokens": 4136706561,
+        "n_shards": 11
+      },
+      {
+        "cluster_id": 19,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=19/quality=3/train",
+        "total_elements": 1381180,
+        "total_tokens": 3307086165,
+        "n_shards": 10
+      },
+      {
+        "cluster_id": 19,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=19/quality=4/train",
+        "total_elements": 34711,
+        "total_tokens": 112871616,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 20,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=20/quality=0/train",
+        "total_elements": 157053,
+        "total_tokens": 182750751,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 20,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=20/quality=1/train",
+        "total_elements": 730453,
+        "total_tokens": 587335011,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 20,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=20/quality=2/train",
+        "total_elements": 2047117,
+        "total_tokens": 4528233309,
+        "n_shards": 13
+      },
+      {
+        "cluster_id": 20,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=20/quality=3/train",
+        "total_elements": 95690,
+        "total_tokens": 186193841,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 20,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=20/quality=4/train",
+        "total_elements": 2820,
+        "total_tokens": 36003949,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 21,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=21/quality=0/train",
+        "total_elements": 260466,
+        "total_tokens": 70345588,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 21,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=21/quality=1/train",
+        "total_elements": 1236989,
+        "total_tokens": 849366360,
+        "n_shards": 3
+      },
+      {
+        "cluster_id": 21,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=21/quality=2/train",
+        "total_elements": 5311512,
+        "total_tokens": 8737837637,
+        "n_shards": 30
+      },
+      {
+        "cluster_id": 21,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=21/quality=3/train",
+        "total_elements": 665456,
+        "total_tokens": 870712290,
+        "n_shards": 3
+      },
+      {
+        "cluster_id": 21,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=21/quality=4/train",
+        "total_elements": 774,
+        "total_tokens": 13828030,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 22,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=22/quality=0/train",
+        "total_elements": 104838,
+        "total_tokens": 18261238,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 22,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=22/quality=1/train",
+        "total_elements": 466026,
+        "total_tokens": 219593758,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 22,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=22/quality=2/train",
+        "total_elements": 1790461,
+        "total_tokens": 2661983866,
+        "n_shards": 9
+      },
+      {
+        "cluster_id": 22,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=22/quality=3/train",
+        "total_elements": 424002,
+        "total_tokens": 551575678,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 22,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=22/quality=4/train",
+        "total_elements": 418,
+        "total_tokens": 4907149,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 23,
+        "quality_bucket": 0,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=23/quality=0/train",
+        "total_elements": 54984,
+        "total_tokens": 15871375,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 23,
+        "quality_bucket": 1,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=23/quality=1/train",
+        "total_elements": 320820,
+        "total_tokens": 192869331,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 23,
+        "quality_bucket": 2,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=23/quality=2/train",
+        "total_elements": 1924651,
+        "total_tokens": 3257438339,
+        "n_shards": 11
+      },
+      {
+        "cluster_id": 23,
+        "quality_bucket": 3,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=23/quality=3/train",
+        "total_elements": 184478,
+        "total_tokens": 274734174,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 23,
+        "quality_bucket": 4,
+        "path": "datakit/store/gc_llm_c075_10k_gridv1/cluster=23/quality=4/train",
+        "total_elements": 198,
+        "total_tokens": 3780461,
+        "n_shards": 1
+      }
+    ],
+    "source_names": [
+      "gc_llm_c075_10k"
+    ],
+    "fuzzy_exempt_sources": [],
+    "tokenizer": "marin-community/marin-tokenizer",
+    "counters": {
+      "zephyr/item_count": 12458773,
+      "zephyr/bytes_processed": 2292406480,
+      "zephyr/worker/cpu_pct_average": 46.869671261930016,
+      "zephyr/worker/cpu_time": 7794.0999999999985,
+      "zephyr/worker/mem_average_bytes": 1526226178.8052316,
+      "zephyr/worker/mem_peak_bytes": 7551987712,
+      "datakit_store/records_in": 83439514,
+      "datakit_store/contaminated_dropped": 0,
+      "datakit_store/exact_duplicate_dropped": 0,
+      "datakit_store/fuzzy_duplicate_dropped": 0,
+      "datakit_store/records_out": 83439514,
+      "datakit_store/tokens_out": 16315433989,
+      "zephyr/worker/cpu_pct_current": 42336.29999999998,
+      "zephyr/worker/mem_current_bytes": 426444120064,
+      "zephyr/shuffle/input_rows": 12458716,
+      "zephyr/shuffle/payload_bytes": 67401402912,
+      "zephyr/shuffle/num_sources": 4500,
+      "datakit_store/reduce_rows": 12276254,
+      "datakit_store/reduce_resumed": 1
+    }
+  },
+  "fingerprint_payload": null,
+  "provenance": null
+}

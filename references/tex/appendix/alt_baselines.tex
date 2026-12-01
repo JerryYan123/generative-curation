@@ -1,0 +1,55 @@
+\section{Alternative Baseline Reproduction}
+\label{appendix:alt_baselines}
+
+In Section~\ref{sec:results}, we reproduce each baseline by running its published pipeline on the raw WARC files of the DCLM 400M-1x pool.  An earlier version of this work took a simpler approach: we collected each released dataset and kept only the documents that came from WARCs in the pool.  Here we report results against these filtered releases and explain why we moved to reproductions.
+
+\textbf{Filtering a release penalizes cross-crawl deduplication.}  The released datasets were deduplicated over far more data than our pool, which changes what survives filtering.  For instance, suppose the same article was crawled in 2016 and again in 2019, and only the 2016 copy is in our pool.  A dataset that deduplicates across crawls keeps just one of the two copies.  If it keeps the 2019 copy, filtering to the pool removes the article entirely, even though running the pipeline on the pool alone would have kept it.  The more data a dataset deduplicates over, the more documents it loses this way.  DCLM-baseline deduplicates across crawls, but only within shards about 3.5$\times$ the size of our pool, and FineWeb deduplicates within each crawl.  Their filtered releases keep 77\% (DCLM-baseline) and about 60\% (FineWeb and FineWeb-Edu) of the tokens in our reproductions (Table~\ref{tab:alt-baseline-tokens}).  Nemotron-CC and Atlantic-CC, our released GC-Cascade dataset, deduplicate across every crawl they cover, so their filtered releases keep only 11\% and 23\%.  At full scale, cross-crawl deduplication is a strength, since it removes repeated documents that per-crawl deduplication leaves in.  On a small pool, it instead throws away documents that the pool contains, leaving these datasets fewer tokens and forcing them to epoch at lower budgets.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+\rowcolor[gray]{0.9}
+\textbf{Dataset} & \textbf{Released, filtered to pool} & \textbf{Reproduced on pool} & \textbf{Kept} \\
+\midrule
+DCLM & 7.3B & 9.5B & 77\% \\
+Nemotron-CC & 10.1B & 95.2B & 11\% \\
+FineWeb & 28.0B & 44.8B & 63\% \\
+FineWeb-Edu & 2.3B & 3.9B & 60\% \\
+\midrule
+Atlantic-CC / GC-Cascade & 23.5B & 103.5B & 23\% \\
+\bottomrule
+\end{tabular}
+\caption{Llama 3 tokens on the DCLM 400M-1x pool.  \emph{Released, filtered to pool} keeps the documents of each released dataset that come from the pool's WARCs.  \emph{Reproduced on pool} runs the dataset's pipeline on the pool (the corpora of Section~\ref{sec:results}).  \emph{Kept} is the ratio of the two.  For GC-Cascade, the released dataset is Atlantic-CC.  Nemotron-CC counts include its synthetic rewrites (2.8B released, 26.1B reproduced).}
+\label{tab:alt-baseline-tokens}
+\end{table}
+
+\textbf{GC-Cascade still beats the released baselines.}  Figures~\ref{fig:alt-baselines-olmix} and~\ref{fig:alt-baselines-uncheatable} repeat Figures~\ref{fig:main-results} and~\ref{fig:main-results-uncheatable} with the filtered releases of DCLM-baseline and Nemotron-CC in place of our reproductions.  Resiliparse, GC-LLM, and GC-Cascade are unchanged.  At 2.9B parameters, GC-Cascade gets 9.3\% lower best observed bpb than DCLM-baseline and 17.5\% lower than Nemotron-CC on Olmix evals (9.2\% and 18.6\% on Uncheatable Eval).  GC-LLM also beats both at every model size, though only by 0.2\% against DCLM-baseline at 2.9B on Olmix evals.
+
+\textbf{Our reproductions are stronger baselines than the releases.}  With Olmix mixing, our DCLM reproduction gets lower bpb than DCLM-baseline in all 25 matched model size and compute budget pairs (by 0.035 bpb on average), and our Nemotron-CC reproduction beats its release in all 25 (by 0.125 bpb).  For FineWeb, neither is consistently better.  Comparing against our reproductions, as we do in Section~\ref{sec:results}, is therefore the harder test for our data.
+
+\textbf{Without mixing, GC-Cascade matches DCLM-baseline.}  Figure~\ref{fig:alt-baselines-natural} repeats Figure~\ref{fig:natural-mix} with the released baselines, and adds Atlantic-CC filtered to the pool the same way.  Without Olmix, GC-Cascade comes within 0.5\% of DCLM-baseline on average across the 25 matched pairs (DCLM-baseline is lower in 17), and beats Nemotron-CC, FineWeb, and FineWeb-Edu at every matched budget.  Mixing helps the released baselines less than it helps our data: Olmix lowers bpb by 2.8\% for DCLM-baseline, 2.6\% for Nemotron-CC, and 7.3\% for FineWeb, compared to 8.0\% for GC-Cascade (Appendix~\ref{appendix:natural_mix}).  For FineWeb-Edu, mixing actually raises bpb by 2.1\%.  We attribute this to its size: 2.3B tokens leave the mixer little room.\footnote{For FineWeb and FineWeb-Edu, over the 22 pairs where both the natural and the mixed run exist.}
+
+\textbf{Atlantic-CC pays the same deduplication penalty.}  Atlantic-CC is the GC-Cascade data we release, deduplicated across all of its crawls, so filtering it to the pool leaves 23.5B tokens against GC-Cascade's 103.5B.  Without mixing, Atlantic-CC is worse than GC-Cascade and DCLM-baseline at every matched budget (by 3.3\% and 3.8\% on average), but it still beats Nemotron-CC (by 5.1\%) and both FineWeb datasets (by over 27\%) at every matched budget.
+
+\begin{figure*}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{img/alt_baselines_olmix51_bpb_by_size.pdf}
+  \caption{Olmix eval bpb on data mixes tuned for Olmix evals, as in Figure~\ref{fig:main-results}, but with the released DCLM-baseline and Nemotron-CC datasets filtered to the DCLM-400M-1x pool.  Resiliparse, GC-LLM, and GC-Cascade are the corpora of Section~\ref{sec:results}.  GC-Cascade or GC-LLM has the lowest bpb in 18 of 25 settings, including every setting at $2\times10^{20}$ FLOPs and above.  DCLM-baseline is lowest only at smaller budgets.}
+  \label{fig:alt-baselines-olmix}
+\end{figure*}
+
+\begin{figure*}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{img/alt_baselines_uncheatable_bpb_by_size.pdf}
+  \caption{Uncheatable Eval bpb for the data mixes of Figure~\ref{fig:alt-baselines-olmix}.  GC-Cascade has the lowest bpb in 21 of 25 settings, and GC-LLM in the other 4.}
+  \label{fig:alt-baselines-uncheatable}
+\end{figure*}
+
+\begin{figure*}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{img/alt_baselines_natural_olmix51_bpb_by_size.pdf}
+  \caption{Olmix eval bpb on natural data mixes, with no Olmix re-weighting, as in Figure~\ref{fig:natural-mix}, but with the released baselines filtered to the DCLM-400M-1x pool.  Atlantic-CC (released) is our GC-Cascade release, filtered the same way; it is missing one run (157M parameters at $2\times10^{20}$ FLOPs).  Dashed ticks mark where each dataset finishes its first epoch.  Without mixing, GC-Cascade comes within 0.5\% of DCLM-baseline, and beats Nemotron-CC, FineWeb, FineWeb-Edu, Resiliparse, and Atlantic-CC at every matched budget.}
+  \label{fig:alt-baselines-natural}
+\end{figure*}

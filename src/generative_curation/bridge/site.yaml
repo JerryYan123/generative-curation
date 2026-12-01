@@ -1,11 +1,20 @@
 # Where Tier 1/2 recompute jobs run and write. Nothing here is a paper input; edit it for another cluster.
 #
-# Jobs are submitted from `workdir` (the pinned as-run Marin) with today's Iris CLI (`iris`), so the job bundle
-# is the pinned tree and only the submitting client is current. Every family writes under
+# Jobs are submitted from the checkout of the family's Marin pin (`marin` below) with today's Iris CLI (`iris`),
+# so the job bundle is the pinned tree and only the submitting client is current. Every family writes under
 # `{output_root}/{family}/`, never to the paper's own paths; data is read and written in the cell's region.
 
 iris: iris --cluster=marin
-workdir: third_party/marin
+# The as-run Marin trees, one submodule each, both fetched from this repository's hidden refs. A family's
+# `marin` field names one: paper-asrun ran the paper's original corpora and runs; rerun-asrun-20261201 ran the
+# c075 corpora, the reproduced baselines and every run trained on them.
+marin:
+  paper-asrun:
+    ref: refs/marin/heads/gencur/paper-asrun
+    workdir: third_party/marin
+  rerun-asrun-20261201:
+    ref: refs/marin/heads/gencur/rerun-asrun-20261201
+    workdir: third_party/marin-rerun
 priority: interactive
 output_root: "{bucket}/tmp/ttl=30d/gencur_repro"
 wandb:
@@ -19,8 +28,10 @@ buckets:
   us-west4: gs://marin-us-west4
   europe-west4: gs://marin-eu-west4
 # Keep the job bundle under Iris's 25 MB cap without dropping files a job reads (never a blanket `\.html$`:
-# Zephyr serves its dashboard from a bundled index.html).
+# Zephyr serves its dashboard from a bundled index.html). `.cache/` holds the as-run laptop drivers of the
+# rerun tree; no job reads it.
 excludes:
+  - "^\\.cache/"
   - "^experiments/scaling_law_sweeps/dclm_core/custom_tasks/"
   - "^vendor/evalchemy/"
   - "^docs/"

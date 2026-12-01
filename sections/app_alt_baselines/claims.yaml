@@ -1,0 +1,153 @@
+# app_alt_baselines claims: App L (alternative baseline reproduction), checked against the Dec-1 paper (Overleaf
+# bc3aa88). tab:alt-baseline-tokens' cells are checked by its registry entry. Schema and conventions in the root
+# claims.yaml; entries in claims.py. Count cells print the count a word asserts; predicate cells print 1.
+claims:
+  - id: C80
+    text: >-
+      DCLM-baseline deduplicates across crawls, but only within shards about 3.5× the size of our pool, and FineWeb
+      deduplicates within each crawl. Their filtered releases keep 77% (DCLM-baseline) and about 60% (FineWeb and
+      FineWeb-Edu) of the tokens in our reproductions. Nemotron-CC and Atlantic-CC, our released GC-Cascade
+      dataset, deduplicate across every crawl they cover, so their filtered releases keep only 11% and 23%.
+    section: app_alt_baselines
+    kind: EX
+    expect: values
+    entry: sections/app_alt_baselines/claims.py:c80
+    printed:
+      - key: dclm_shard_over_pool
+        text: "3.5"
+        recorded: "DCLM's deduplication shard size is cited from Li et al.; no shard sizes are in the repository"
+      - {key: dclm_kept_pct, text: "77", rule: half_even}
+      - {key: fineweb_kept_tens_pct, text: "6", rule: half_even}
+      - {key: fineweb_edu_kept_tens_pct, text: "6", rule: half_even}
+      - {key: nemotron_kept_pct, text: "11", rule: half_even}
+      - {key: atlantic_kept_pct, text: "23", rule: half_even}
+    evidence: >-
+      Pool sizes of the rerun curation plan, released-and-filtered over reproduced: DCLM 7,331,583,927 /
+      9,474,936,557 = 77.4%; FineWeb 28,004,233,781 / 44,754,216,144 = 62.6% and FineWeb-Edu 2,346,934,380 /
+      3,894,991,324 = 60.3% ("about 60", checked in tens of percent); Nemotron-CC 10,130,086,896 / 95,246,536,426 =
+      10.6%; Atlantic-CC 23,475,610,169 / GC-Cascade 103,539,122,178 = 22.7%.
+  - id: C81
+    text: >-
+      At 2.9B parameters, GC-Cascade gets 9.3% lower best observed bpb than DCLM-baseline and 17.5% lower than
+      Nemotron-CC on Olmix evals (9.2% and 18.6% on Uncheatable Eval). GC-LLM also beats both at every model size,
+      though only by 0.2% against DCLM-baseline at 2.9B on Olmix evals.
+    section: app_alt_baselines
+    kind: EX
+    expect: values
+    entry: sections/app_alt_baselines/claims.py:c81
+    printed:
+      - {key: cascade_vs_dclm_olmix_2p9b, text: "9.3", rule: half_even}
+      - {key: cascade_vs_nemotron_olmix_2p9b, text: "17.5", rule: half_even}
+      - {key: cascade_vs_dclm_unch_2p9b, text: "9.2", rule: half_even}
+      - {key: cascade_vs_nemotron_unch_2p9b, text: "18.6", rule: half_even}
+      - {key: llm_beats_both_every_size, text: "1", rule: half_even}
+      - {key: llm_vs_dclm_olmix_2p9b, text: "0.2", rule: half_even}
+    evidence: >-
+      alt_baselines.py's best-observed comparisons on the released arms' mix snapshots and the current arms' (App
+      H): GC-Cascade 9.26% / 17.48% (Olmix) and 9.15% / 18.56% (Uncheatable) below DCLM-baseline / Nemotron-CC at
+      2.9B; GC-LLM lower than both at all 3 sizes on both suites, by 0.20% against DCLM-baseline at 2.9B on Olmix.
+  - id: C82
+    text: >-
+      With Olmix mixing, our DCLM reproduction gets lower bpb than DCLM-baseline in all 25 matched model size and
+      compute budget pairs (by 0.035 bpb on average), and our Nemotron-CC reproduction beats its release in all 25
+      (by 0.125 bpb). For FineWeb, neither is consistently better.
+    section: app_alt_baselines
+    kind: EX
+    expect: values
+    entry: sections/app_alt_baselines/claims.py:c82
+    printed:
+      - {key: dclm_repro_better, text: "25", rule: half_even}
+      - {key: dclm_cells, text: "25", rule: half_even}
+      - {key: dclm_mean_gap, text: "0.035", rule: half_even}
+      - {key: nemotron_repro_better, text: "25", rule: half_even}
+      - {key: nemotron_mean_gap, text: "0.125", rule: half_even}
+      - {key: fineweb_neither_consistent, text: "1", rule: half_even}
+    evidence: >-
+      Reproduced minus released Olmix-51 BPB over matched cells: DCLM −0.0353 (25/25), Nemotron-CC −0.1245
+      (0.124549; 25/25), FineWeb +0.0046 (reproduction lower in 8 of 22).
+  - id: C83
+    text: >-
+      Without Olmix, GC-Cascade comes within 0.5% of DCLM-baseline on average across the 25 matched pairs
+      (DCLM-baseline is lower in 17), and beats Nemotron-CC, FineWeb, and FineWeb-Edu at every matched budget.
+      Mixing helps the released baselines less than it helps our data: Olmix lowers bpb by 2.8% for DCLM-baseline,
+      2.6% for Nemotron-CC, and 7.3% for FineWeb, compared to 8.0% for GC-Cascade. For FineWeb-Edu, mixing actually
+      raises bpb by 2.1%. We attribute this to its size: 2.3B tokens leave the mixer little room. (Footnote) For
+      FineWeb and FineWeb-Edu, over the 22 pairs where both the natural and the mixed run exist.
+    section: app_alt_baselines
+    kind: EX
+    expect: values
+    entry: sections/app_alt_baselines/claims.py:c83
+    printed:
+      - {key: within_pct_of_dclm, text: "0.5", rule: ceil}
+      - {key: matched_pairs, text: "25", rule: half_even}
+      - {key: dclm_lower_in, text: "17", rule: half_even}
+      - {key: cascade_beats_everywhere, text: "3", rule: half_even}
+      - {key: gain_dclm_pct, text: "2.8", rule: half_even}
+      - {key: gain_nemotron_pct, text: "2.6", rule: half_even}
+      - {key: gain_fineweb_pct, text: "7.3", rule: half_even}
+      - {key: gain_cascade_pct, text: "8.0", rule: half_even}
+      - {key: fineweb_edu_raise_pct, text: "2.1", rule: half_even}
+      - {key: fineweb_edu_tokens_b, text: "2.3", rule: half_even}
+      - {key: fineweb_pairs, text: "22", rule: half_even}
+      - {key: fineweb_edu_pairs, text: "22", rule: half_even}
+    evidence: >-
+      Natural snapshots: GC-Cascade's mean gap to DCLM-baseline is −0.44% (lower in 8 of 25; the bound is checked
+      rounded up); GC-Cascade lower in every matched cell against Nemotron-CC, FineWeb and FineWeb-Edu. Olmix gain
+      (mean (natural − mix) / natural): DCLM-baseline 2.79%, Nemotron-CC 2.62%, FineWeb 7.30% and FineWeb-Edu
+      −2.14% (22 pairs each for the two FineWebs), GC-Cascade 8.02%; FineWeb-Edu's filtered release is
+      2,346,934,380 tokens.
+  - id: C84
+    text: >-
+      Atlantic-CC is the GC-Cascade data we release, deduplicated across all of its crawls, so filtering it to the
+      pool leaves 23.5B tokens against GC-Cascade's 103.5B. Without mixing, Atlantic-CC is worse than GC-Cascade and
+      DCLM-baseline at every matched budget (by 3.3% and 3.8% on average), but it still beats Nemotron-CC (by 5.1%)
+      and both FineWeb datasets (by over 27%) at every matched budget.
+    section: app_alt_baselines
+    kind: EX
+    expect: values
+    entry: sections/app_alt_baselines/claims.py:c84
+    printed:
+      - {key: atlantic_tokens_b, text: "23.5", rule: half_even}
+      - {key: cascade_tokens_b, text: "103.5", rule: half_even}
+      - {key: worse_everywhere, text: "2", rule: half_even}
+      - {key: behind_cascade_pct, text: "3.3", rule: half_even}
+      - {key: behind_dclm_pct, text: "3.8", rule: half_even}
+      - {key: beats_everywhere, text: "3", rule: half_even}
+      - {key: ahead_of_nemotron_pct, text: "5.1", rule: half_even}
+      - {key: ahead_of_finewebs_floor_pct, text: "27", rule: floor}
+    evidence: >-
+      Natural snapshots, Atlantic-CC (released) as reference over 24 matched cells: lower in 0 against GC-Cascade
+      (−3.27%) and DCLM-baseline (−3.79%), in all 24 against Nemotron-CC (+5.08%), FineWeb (+27.11%) and FineWeb-Edu
+      (+27.38%). Pool sizes from the rerun curation plan.
+  - id: C85
+    text: >-
+      (fig:alt-baselines-olmix) GC-Cascade or GC-LLM has the lowest bpb in 18 of 25 settings, including every setting
+      at 2×10^20 FLOPs and above. DCLM-baseline is lowest only at smaller budgets. (fig:alt-baselines-uncheatable)
+      GC-Cascade has the lowest bpb in 21 of 25 settings, and GC-LLM in the other 4. (fig:alt-baselines-natural)
+      Atlantic-CC (released) … is missing one run (157M parameters at 2×10^20 FLOPs). … Without mixing, GC-Cascade
+      comes within 0.5% of DCLM-baseline, and beats Nemotron-CC, FineWeb, FineWeb-Edu, Resiliparse, and Atlantic-CC
+      at every matched budget.
+    section: app_alt_baselines
+    kind: VI
+    expect: values
+    entry: sections/app_alt_baselines/claims.py:c85
+    printed:
+      - {key: olmix_gc_lowest, text: "18", rule: half_even}
+      - {key: olmix_settings, text: "25", rule: half_even}
+      - {key: olmix_gc_lowest_at_large_budgets, text: "1", rule: half_even}
+      - {key: olmix_large_budget, text: "2e20", rule: half_even}
+      - {key: olmix_dclm_lowest_only_in_smaller_half_sizes, text: "3", rule: half_even}
+      - {key: unch_cascade_lowest, text: "21", rule: half_even}
+      - {key: unch_settings, text: "25", rule: half_even}
+      - {key: unch_llm_lowest, text: "4", rule: half_even}
+      - {key: natural_missing_runs, text: "1", rule: half_even}
+      - {key: natural_missing_params_m, text: "157", rule: half_even}
+      - {key: natural_missing_budget, text: "2e20", rule: half_even}
+      - {key: natural_within_pct_of_dclm, text: "0.5", rule: ceil}
+      - {key: natural_cascade_beats_everywhere, text: "5", rule: half_even}
+    evidence: >-
+      Per (size, budget) cell of the records fig:alt-baselines-olmix plots (5 arms): GC-Cascade or GC-LLM lowest in
+      18 of 25, in every cell at 2e20 and above; DCLM-baseline's 7 cells sit in the smaller half of each size's
+      budgets. Uncheatable records of fig:alt-baselines-uncheatable: GC-Cascade 21, GC-LLM 4. The natural snapshot
+      lacks Atlantic-CC's 157M (156,506,624-parameter) run at 2e20 among the 25 cells of the main text; GC-Cascade is
+      lower in every matched cell against the five corpora named.

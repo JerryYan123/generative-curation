@@ -1,0 +1,7 @@
+family: fx-corpora
+tier: 2
+runner: archival
+artifacts: ['fig:extractor-ablation', 'fig:filter-ablation']
+summary: 'Rebuild the ablations'' re-extracted corpus: refetch each document GC-LLM keeps after deduplication by its WARC record ID and re-extract it with the Cascade Extractor (the atlantic-cc Resiliparse fork), about 80.7M documents on CPU; it keeps GC-LLM''s topic and quality labels, so it reuses GC-LLM''s grid cells and mixture (fx-train). The generators live in the author''s scratch (frozen in sections/app_ablations/cache/scripts/), not in the pinned Marin tree.'
+entry: sections/app_ablations/cache/scripts/ (as-run scratch copies)
+compare: the corpus's token count in the figure legends (cache/scripts/README.md); exact for the extraction given the same WARC bytes

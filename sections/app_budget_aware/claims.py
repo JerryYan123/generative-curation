@@ -1,7 +1,7 @@
 # Copyright The Marin Authors
 # SPDX-License-Identifier: Apache-2.0
 
-"""Claims of App L (budget-aware specs).
+"""Claims of App O (budget-aware specs).
 
 Each function returns the computed value of every printed cell of one claim in ``claims.yaml``. The token
 crossovers of ``fig:scaling_pool_results`` come from the as-paper script's own winner shading

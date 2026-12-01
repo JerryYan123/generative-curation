@@ -1,0 +1,122 @@
+{
+ "paloma_4chan": {
+  "source": "gs://marin-us-central2/raw/paloma-fc6827/65cd6fc/4chan_meta_sep/val/val*.jsonl.gz",
+  "files": 4,
+  "records": 523
+ },
+ "paloma_c4_100_domains": {
+  "source": "gs://marin-us-central2/raw/paloma-fc6827/65cd6fc/c4_100_domains/val/val*.jsonl.gz",
+  "files": 99,
+  "records": 14059
+ },
+ "paloma_c4_en": {
+  "source": "gs://marin-us-central2/raw/paloma-fc6827/65cd6fc/c4_en/val/val*.jsonl.gz",
+  "files": 6,
+  "records": 2091
+ },
+ "paloma_dolma-v1_5": {
+  "source": "gs://marin-us-central2/raw/paloma-fc6827/65cd6fc/dolma-v1_5/val/val*.jsonl.gz",
+  "files": 6,
+  "records": 4600
+ },
+ "paloma_dolma_100_programing_languages": {
+  "source": "gs://marin-us-central2/raw/paloma-fc6827/65cd6fc/dolma_100_programing_languages/val/val*.jsonl.gz",
+  "files": 100,
+  "records": 8123
+ },
+ "paloma_dolma_100_subreddits": {
+  "source": "gs://marin-us-central2/raw/paloma-fc6827/65cd6fc/dolma_100_subreddits/val/val*.jsonl.gz",
+  "files": 100,
+  "records": 46347
+ },
+ "paloma_falcon-refinedweb": {
+  "source": "gs://marin-us-central2/raw/paloma-fc6827/65cd6fc/falcon-refinedweb/val/val*.jsonl.gz",
+  "files": 6,
+  "records": 1553
+ },
+ "paloma_gab": {
+  "source": "gs://marin-us-central2/raw/paloma-fc6827/65cd6fc/gab/val/val*.jsonl.gz",
+  "files": 10,
+  "records": 23249
+ },
+ "paloma_m2d2_s2orc_unsplit": {
+  "source": "gs://marin-us-central2/raw/paloma-fc6827/65cd6fc/m2d2_s2orc_unsplit/val/val*.jsonl.gz",
+  "files": 167,
+  "records": 167
+ },
+ "paloma_m2d2_wikipedia_unsplit": {
+  "source": "gs://marin-us-central2/raw/paloma-fc6827/65cd6fc/m2d2_wikipedia_unsplit/val/val*.jsonl.gz",
+  "files": 49,
+  "records": 49
+ },
+ "paloma_manosphere_meta_sep": {
+  "source": "gs://marin-us-central2/raw/paloma-fc6827/65cd6fc/manosphere_meta_sep/val/val*.jsonl.gz",
+  "files": 8,
+  "records": 2382
+ },
+ "paloma_mc4": {
+  "source": "gs://marin-us-central2/raw/paloma-fc6827/65cd6fc/mc4/val/val*.jsonl.gz",
+  "files": 5,
+  "records": 1108
+ },
+ "paloma_ptb": {
+  "source": "gs://marin-us-central2/raw/paloma-fc6827/65cd6fc/ptb/val/val*.jsonl.gz",
+  "files": 1,
+  "records": 1
+ },
+ "paloma_redpajama": {
+  "source": "gs://marin-us-central2/raw/paloma-fc6827/65cd6fc/redpajama/val/val*.jsonl.gz",
+  "files": 7,
+  "records": 632
+ },
+ "paloma_twitterAAE_HELM_fixed": {
+  "source": "gs://marin-us-central2/raw/paloma-fc6827/65cd6fc/twitterAAE_HELM_fixed/val/val*.jsonl.gz",
+  "files": 2,
+  "records": 50000
+ },
+ "paloma_wikitext_103": {
+  "source": "gs://marin-us-central2/raw/paloma-fc6827/65cd6fc/wikitext_103/val/val*.jsonl.gz",
+  "files": 1,
+  "records": 59
+ },
+ "uncheatable_wikipedia_english": {
+  "source": "gs://marin-us-central2/raw/uncheatable-eval/latest_43d8c7f4/wikipedia_english_*.jsonl.gz",
+  "files": 1,
+  "records": 1000
+ },
+ "uncheatable_github_python": {
+  "source": "gs://marin-us-central2/raw/uncheatable-eval/latest_43d8c7f4/github_python_*.jsonl.gz",
+  "files": 1,
+  "records": 973
+ },
+ "uncheatable_github_cpp": {
+  "source": "gs://marin-us-central2/raw/uncheatable-eval/latest_43d8c7f4/github_cpp_*.jsonl.gz",
+  "files": 1,
+  "records": 998
+ },
+ "uncheatable_bbc_news": {
+  "source": "gs://marin-us-central2/raw/uncheatable-eval/latest_43d8c7f4/bbc_news_*.jsonl.gz",
+  "files": 1,
+  "records": 1081
+ },
+ "uncheatable_arxiv_physics": {
+  "source": "gs://marin-us-central2/raw/uncheatable-eval/latest_43d8c7f4/arxiv_physics_*.jsonl.gz",
+  "files": 1,
+  "records": 1000
+ },
+ "uncheatable_arxiv_computer_science": {
+  "source": "gs://marin-us-central2/raw/uncheatable-eval/latest_43d8c7f4/arxiv_computer_science_*.jsonl.gz",
+  "files": 1,
+  "records": 1000
+ },
+ "uncheatable_ao3_english": {
+  "source": "gs://marin-us-central2/raw/uncheatable-eval/latest_43d8c7f4/ao3_english_*.jsonl.gz",
+  "files": 1,
+  "records": 1000
+ },
+ "lima": {
+  "source": "gs://marin-us-central2/raw/lima_text-68958e9/68958e9/train.jsonl.gz",
+  "files": 1,
+  "records": 1330
+ }
+}

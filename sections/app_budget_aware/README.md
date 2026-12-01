@@ -1,4 +1,4 @@
-# Appendix L: budget-aware specs
+# Appendix O: budget-aware specs
 
 Redraws the 100-WARC comparison and the winner regions, and prints the fitted law, from the frozen run
 summaries, gold CSV, fit and bootstrap, with the as-paper Marin scripts (`src/generative_curation/scaling_law/`).

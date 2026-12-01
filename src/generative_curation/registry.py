@@ -32,7 +32,9 @@ SECTIONS = (
     "sec4_gc_cascade",
     "sec5_pretraining",
     "sec6_analyses",
-    "app_filter_vs_extraction",
+    "app_natural_mix",
+    "app_ablations",
+    "app_alt_baselines",
     "app_domain_cpt",
     "app_budget_aware",
 )

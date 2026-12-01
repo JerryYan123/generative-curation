@@ -1,6 +1,7 @@
 family: planner-matrix
 tier: 2
 runner: iris
+marin: paper-asrun
 artifacts: [fig:cascade, tab:arch-sweep, tab:config-sweep]
 summary: Rebuild the 118 MB planner matrix (pipeline_matrix_100k.json) from the 100k-page sample's stored scores; then the Tier 1 node chain (gen_data.js + engine.js, B=2).
 entry: experiments/baseline_collection/pipeline_planner/precompute_pipeline_matrix.py

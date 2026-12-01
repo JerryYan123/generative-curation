@@ -1,4 +1,5 @@
 # sec3_gc_llm artifacts; schema and conventions in the root registry.yaml.
+# Every artifact is checked against the Dec-1 paper (Overleaf bc3aa88).
 artifacts:
   - id: tab:extraction-benchmark
     kind: table
@@ -100,21 +101,43 @@ artifacts:
     tier2:
       what: re-extract the 181 Zyte pages and the 550 custom page-spec pairs with all 12 systems, then re-judge with gemini-3-flash-preview; statistical, and API spend needs a per-item approval
       compute: about 11,000 judge calls (about $200-300) plus vLLM/API extraction
+  - id: fig:gc-llm-harness
+    kind: figure
+    title: Appendix C, the GC-LLM harness (filter spec on Resiliparse text, chunked extraction, guards)
+    section: sec3_gc_llm
+    paper_file: img/GC-LLM-Harness.pdf
+    entry: sections/sec3_gc_llm/figures.py:gc_llm_harness
+    # A hand-made Keynote illustration; nothing in it is computed.
+    expect: copy
+    render: {dpr: 1, fonts: [DejaVu Sans]}
+    outputs:
+      - file: GC-LLM-Harness.pdf
+        md5: "ac7e035c1432c383412dfe74cd4ea774"
+        reference: references/img/GC-LLM-Harness.pdf
+    inputs: [sections/sec3_gc_llm/cache/assets/GC-LLM-Harness.pdf]
+    tier1:
+      what: nothing to recompute; a static diagram
+      compute: none
+    tier2:
+      what: none; the harness it draws is run by corpus-gc-llm
+      compute: none
   - id: tab:guardrails
     kind: table
-    title: Appendix C guardrails table (with its section text), checked against the as-run guard set
+    title: Appendix C guardrails table (with the appendix text and the harness figure block), checked against the as-run guard set
     section: sec3_gc_llm
     paper_file: appendix/guardrails.tex
     entry: sections/sec3_gc_llm/tables.py:guardrails
+    # The Dec-1 appendix renames the section "GC-LLM Harness" and adds the fig:gc-llm-harness paragraph and figure;
+    # the table itself is unchanged since Nov-3.
     expect: copy
     outputs:
       - file: guardrails.tex
-        md5: "42515c1fdbd2d12e24e2d3b738291462"
+        md5: "4e98f671dcb3ba2194e213e07d432de5"
         reference: references/tex/appendix/guardrails.tex
     vendored:
       - path: sections/sec3_gc_llm/vendored/guardrails.tex
-        sha256: "bec4eaeacdf83894ba0b44660a91f33cf58166f2e9531f72cfc3c374ff4bb0a6"
-        origin: "Nov-3 export appendix/guardrails.tex"
+        sha256: "f2853319deb57e4b6d2ed6fd9a8b4ce2e2962e4d4e0edc8ff394b6ed4fc01f76"
+        origin: "Overleaf bc3aa88 (Dec-1 paper) appendix/guardrails.tex"
       - path: src/generative_curation/curator/vendored/extraction_specs.py
         sha256: "4a97e30b4bf451212135919bf03115d7152c17ca4b48ce99cb028a806050e6a8"
         origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/extraction_specs.py"
@@ -285,7 +308,7 @@ artifacts:
     vendored:
       - path: sections/sec3_gc_llm/vendored/distillation.tex
         sha256: "469b9b08ea68a75e1382139688ec4d5ce8a94de5e6771a8a181045f47754a645"
-        origin: "Nov-3 export appendix/distillation.tex"
+        origin: "Overleaf bc3aa88 (Dec-1 paper) appendix/distillation.tex, byte-identical to the Nov-3 export"
     tier1:
       what: re-derive the recipe's inputs from the frozen cache (spec pool, spec-bench N-curve, SFT run metadata and cache ledgers in cache/appB); the numbers are claims
       compute: seconds on CPU

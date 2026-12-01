@@ -3,13 +3,15 @@
 
 """Best MMLU choice log-probability per target domain (``fig:domain-comparison-1b``, ``fig:domain-comparison-157``).
 
-The as-run ``plot_domain_comparison_bars --layout split`` draws both figures from Marin's MMLU rollup, a CSV
-that ``consolidate_model_evals`` rewrites as evaluations land. The cache freezes, per figure, the rows of runs
-whose per-run ``results.json`` existed at the render time (``rollup_asof``); the script then reads that file
-where it would read the live rollup. Its output is cropped with pdfcrop, as in the paper, when this machine
-has the paper's pdfcrop and Ghostscript.
+The rerun's ``plot_mmlu_bars_rerun`` draws both figures with the as-run ``plot_domain_comparison_bars``, its
+rows swapped for the rerun arms, from Marin's MMLU rollup: a CSV that ``consolidate_model_evals`` rewrites as
+evaluations land. The cache freezes the rollup rows a render read, either the generation that was live then or
+the rows of runs whose per-run ``results.json`` existed at the render time (``rollup_asof``, for a rollup
+rewritten later); the scripts read that file where they would read the live rollup. Output is cropped with
+pdfcrop, as in the paper, when this machine has the paper's pdfcrop and Ghostscript.
 """
 
+import contextlib
 import csv
 import gzip
 import io
@@ -22,6 +24,7 @@ from pathlib import Path
 from generative_curation.pretraining.asrun import (
     SWEEPS,
     TAG,
+    VENDORED,
     constant,
     marin_modules,
     paper_style_stand_in,
@@ -31,9 +34,10 @@ from generative_curation.provenance import run_script, stub_module
 
 BARS_SCRIPT = "plot_domain_comparison_bars.py"
 MMLU_LOADER = TAG / "plot_domain_v2_mmlu.py"
-# Where the bar script writes, relative to its checkout.
-CULTURAL_TARGET = "scratch/plots/cultural_target"
-SPLIT_LAYOUT = ("--layout", "split")
+# The rerun's wrapper (Marin 54891ca34f .cache/gc_rerun/), and where it writes, relative to its working directory:
+# one subdirectory per variant, "available" (best over each arm's budgets) and "common" (budgets every arm has).
+BARS_RERUN = VENDORED / "rerun_20261201" / "plot_mmlu_bars_rerun.py"
+BARS_RERUN_OUT = "scratch/plots/mmlu_bars_rerun_initial"
 RESULTS_JSON = "results.json"
 SHOT_DIR = "/5shot/"
 
@@ -68,20 +72,24 @@ def write_rollup(rows: Iterable[list[str]], path: Path) -> None:
     path.write_bytes(gzip.compress(text.getvalue().encode(), compresslevel=9, mtime=0))
 
 
-def render_domain_bars(rollup: Path, out_dir: Path) -> None:
-    """Run the as-run split-layout bar script on a frozen rollup; writes ``domain_comparison_bars_{157m,1b}``."""
-    script = f"experiments/scaling_law_sweeps/{BARS_SCRIPT}"
+def render_domain_bars_rerun(rollup: Path, out_dir: Path) -> None:
+    """Run the rerun's ``plot_mmlu_bars_rerun`` on a frozen rollup.
+
+    Writes ``<variant>/domain_comparison_bars_{157m,1b}`` under ``out_dir`` for both variants. The wrapper
+    writes relative to its working directory, so it runs from a scratch directory.
+    """
+    script = f".cache/gc_rerun/{BARS_RERUN.name}"
     vendored = [
         (f"{SWEEPS}.olmo_bpb.mmlu_olmes", TAG / "mmlu_olmes.py"),
         (f"{SWEEPS}.plot_domain_v2_mmlu", MMLU_LOADER),
         (f"{SWEEPS}.make_domain_comparison_table", TAG / "make_domain_comparison_table.py"),
+        (f"{SWEEPS}.plot_domain_comparison_bars", TAG / BARS_SCRIPT),
     ]
-    with scratch_tree({script: TAG / BARS_SCRIPT}) as tree:
-        stand_ins = [paper_style_stand_in(), rollup_filesystem(rollup)]
-        with marin_modules(stand_ins, vendored):
-            run_script(tree / script, SPLIT_LAYOUT)
-        for figure in (tree / CULTURAL_TARGET).iterdir():
-            shutil.move(figure, out_dir / figure.name)
+    with scratch_tree({script: BARS_RERUN}) as tree, contextlib.chdir(tree):
+        with marin_modules([paper_style_stand_in(), rollup_filesystem(rollup)], vendored):
+            run_script(tree / script)
+        for variant in (tree / BARS_RERUN_OUT).iterdir():
+            shutil.move(variant, out_dir / variant.name)
 
 
 def rollup_filesystem(rollup: Path):

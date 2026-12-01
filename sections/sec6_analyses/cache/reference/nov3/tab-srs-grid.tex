@@ -1,0 +1,25 @@
+\begin{wraptable}{r}{0.4\columnwidth}
+\vspace{-30pt}
+\centering
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l | r | rrrr}
+\toprule
+\rowcolor[gray]{0.9}
+& \multicolumn{1}{c|}{} & \multicolumn{4}{c}{\textbf{WRAP Rephrasing}} \\
+\rowcolor[gray]{0.9}
+\textbf{Model} & Our Spec & Q/A & Easy & Med & Hard \\
+\midrule
+Qwen3-8B SFT & 2.66 & 8.82 & 7.17 & 6.35 & 4.99 \\
+GPT-OSS-120B & 2.52 & 8.06 & 4.53 & 4.19 & 2.70 \\
+GLM-5.3 & 2.68 & 7.02 & 5.55 & 4.72 & 4.75 \\
+\midrule
+ReScraper (0.6B)$^\dagger$ & 2.28 & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Self-repetition score of extracted/rephrased text on 1k pages. Extraction with our spec is close to rule-based ($\sim$2.75), while rephrasing often raises cross-doc repetition 1.6-3.3$\times$. $^\dagger$ReScraper's own policy, not our spec, on the 906 pages it outputs.}
+\vspace{-12pt}
+\label{tab:srs-grid}
+\end{wraptable}

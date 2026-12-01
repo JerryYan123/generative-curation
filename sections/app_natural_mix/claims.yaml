@@ -1,0 +1,55 @@
+# app_natural_mix claims: App H (impact of data mixing), checked against the Dec-1 paper (Overleaf bc3aa88).
+# Schema and conventions in the root claims.yaml; entries in claims.py. Count cells print the count a word asserts.
+claims:
+  - id: C78
+    text: >-
+      Without mixing, DCLM edges out GC-Cascade (by 0.014 bpb, or 1.0%, on average across 25 matched model size and
+      compute budget pairs), while GC-Cascade keeps nearly 11× as many tokens (103.5B vs. 9.5B). GC-Cascade beats
+      Nemotron-CC (with and without its synthetic data), Resiliparse, FineWeb, and FineWeb-Edu at every matched
+      budget. GC-LLM beats FineWeb, FineWeb-Edu, and Nemotron-CC (org) at every matched budget but trails DCLM by
+      5.0% on average. Mixing helps every dataset on average, and it helps the broad corpora most: Olmix lowers bpb
+      by 8.0% for GC-Cascade, 9.2% for GC-LLM, 9.0% for Nemotron-CC, and 10.5% for Resiliparse, compared to 4.8% for
+      DCLM and 4.9% for FineWeb.
+    section: app_natural_mix
+    kind: EX
+    expect: values
+    entry: sections/app_natural_mix/claims.py:c78
+    printed:
+      - {key: dclm_lead_bpb, text: "0.014", rule: half_even}
+      - {key: dclm_lead_pct, text: "1.0", rule: half_even}
+      - {key: matched_pairs, text: "25", rule: half_even}
+      - {key: token_ratio, text: "11", rule: half_even}
+      - {key: cascade_tokens_b, text: "103.5", rule: half_even}
+      - {key: dclm_tokens_b, text: "9.5", rule: half_even}
+      - {key: cascade_beats_everywhere, text: "5", rule: half_even}
+      - {key: llm_beats_everywhere, text: "3", rule: half_even}
+      - {key: llm_trails_dclm_pct, text: "5.0", rule: half_even}
+      - {key: mixing_helps_on_average, text: "7", rule: half_even}
+      - {key: gain_cascade_pct, text: "8.0", rule: half_even}
+      - {key: gain_llm_pct, text: "9.2", rule: half_even}
+      - {key: gain_nemotron_pct, text: "9.0", rule: half_even}
+      - {key: gain_resiliparse_pct, text: "10.5", rule: half_even}
+      - {key: gain_dclm_pct, text: "4.8", rule: half_even}
+      - {key: gain_fineweb_pct, text: "4.9", rule: half_even}
+    evidence: >-
+      natural_mix_stats.py's comparisons on the natural snapshot of fig:natural-mix and the Olmix snapshot of the
+      mix arms (25 matched cells each): DCLM below GC-Cascade by 0.0141 bpb (0.956%; GC-Cascade lower in 6/25);
+      GC-Cascade lower in 25/25 against the other five; GC-LLM lower in 25/25 against FineWeb, FineWeb-Edu and
+      Nemotron-CC (org), 5.04% behind DCLM. Olmix gains: GC-Cascade 8.02%, GC-LLM 9.20%, Nemotron-CC 9.04%,
+      Nemotron-CC (org) 10.13%, Resiliparse 10.53%, DCLM 4.79%, FineWeb 4.86% (all 7 positive). Pool sizes from the
+      rerun curation plan: 103,539,122,178 / 9,474,936,557 = 10.93.
+  - id: C79
+    text: >-
+      (fig:natural-mix) Without mixing, GC-Cascade comes within 1% of DCLM while keeping nearly 11× as many tokens, and beats
+      Nemotron-CC, Resiliparse, FineWeb, and FineWeb-Edu at every model scale and token budget.
+    section: app_natural_mix
+    kind: EX
+    expect: values
+    entry: sections/app_natural_mix/claims.py:c79
+    printed:
+      - {key: within_pct_of_dclm, text: "1", rule: ceil}
+      - {key: token_ratio, text: "11", rule: half_even}
+      - {key: cascade_beats_everywhere, text: "4", rule: half_even}
+    evidence: >-
+      The caption's bound is checked rounded up: GC-Cascade's mean natural gap to DCLM is 0.956%; pool ratio 10.93;
+      GC-Cascade lower in all 25 matched cells against each of the four.

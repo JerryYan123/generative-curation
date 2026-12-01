@@ -1,83 +1,88 @@
-# sec5_pretraining claims: §5, the abstract and introduction numbers it supports, and App F (mixing), App G
-# (AdamH) and App J (single spec). Schema and conventions in the root claims.yaml; entries in claims.py.
+# sec5_pretraining claims: §5, the abstract, introduction and conclusion numbers it supports, App G (mixing),
+# App I (AdamH), App M (single spec), App K's Figures 11 and 12, and App F's data-mixing cost. Checked against the Dec-1 paper (Overleaf
+# bc3aa88). Schema and conventions in the root claims.yaml; entries in claims.py.
 # Count cells print the count a word asserts ("all", "every", "five"); predicate cells print 1 (see
-# generative_curation.claims).
+# generative_curation.claims). Keys an entry returns beyond the printed cells are context for the report.
 claims:
   - id: C01
     text: >-
-      On a fixed pool of Common Crawl data, GC-LLM yields 11–15× as many training tokens as DCLM-baseline and
-      Nemotron-CC.
+      On a fixed pool of Common Crawl data, GC-LLM yields 13.5× as many training tokens as DCLM and 1.3× as many
+      as Nemotron-CC.
     section: sec5_pretraining
     kind: EX
     expect: values
     entry: sections/sec5_pretraining/claims.py:c01
     printed:
-      - {key: ratio_vs_nemotron, text: "11", rule: half_even}
-      - {key: ratio_vs_dclm, text: "15", rule: half_even}
+      - {key: ratio_vs_dclm, text: "13.5", rule: half_even}
+      - {key: ratio_vs_nemotron, text: "1.3", rule: half_even}
     evidence: >-
-      Pool sizes (Llama-3 tokens) from the as-run curation plan's _D_OBS_DEFAULTS: GC-LLM 111,324,334,812 over
-      Nemotron-CC 10,130,086,896 (10.99) and DCLM 7,331,583,927 (15.18).
+      Pool sizes (Llama-3 tokens) from the rerun curation plan's _D_OBS_DEFAULTS (Marin 54891ca34f): GC-LLM
+      (c075) 128,306,662,707 over the DCLM reproduction 9,474,936,557 (13.54) and the Nemotron-CC reproduction
+      95,246,536,426 (1.35).
   - id: C02
     text: >-
       Across models with 157M, 1B, & 2.9B parameters and two LM evaluation suites, models pretrained on these
-      tokens achieve 1.6–17.5% lower bits per byte (bpb) than those trained on either baseline.
+      tokens achieve lower bits per byte (bpb) than both baselines by up to 12.9%.
     section: sec5_pretraining
     kind: EX
     expect: values
     entry: sections/sec5_pretraining/claims.py:c02
     printed:
-      - {key: low_pct, text: "1.6", rule: half_even}
-      - {key: high_pct, text: "17.5", rule: half_even}
+      - {key: high_pct, text: "12.9", rule: half_even}
     evidence: >-
-      Best observed BPB reduction of GC-LLM against DCLM and Nemotron-CC at each model size, on the Olmix-51
-      records of fig:main-results and the Uncheatable Eval W&B cache of fig:main-results-uncheatable (as of
-      2026-09-25T08:23:05Z): 1.6152% (Olmix, 2.9B, DCLM) to 17.1890% (Uncheatable, 157M, Nemotron-CC).
+      Best observed BPB reduction of GC-LLM against the DCLM and Nemotron-CC reproductions at each size, on the
+      Olmix-51 records of fig:main-results and the Uncheatable completion records of fig:main-results-uncheatable:
+      largest 12.89% (Uncheatable, 157M, Nemotron-CC). GC-LLM is lower in 11 of the 12 comparisons; at 2.9B on
+      Olmix it is 1.64% above DCLM.
   - id: C05
     text: >-
       GC-Cascade agrees with the LLM curator on 94.6% of filtering decisions and further reduces best observed bpb
-      by 2.8–7.3% on 1B and 2.9B models.
+      by 5.3–9.1% on 1B and 2.9B models.
     section: sec5_pretraining
     kind: EX
     expect: values
     entry: sections/sec5_pretraining/claims.py:c05
     printed:
-      - {key: low_pct, text: "2.8", rule: half_even}
-      - {key: high_pct, text: "7.3", rule: half_even}
+      - {key: low_pct, text: "5.3", rule: half_even}
+      - {key: high_pct, text: "9.1", rule: half_even}
     evidence: >-
-      Best observed BPB reduction of GC-Cascade against GC-LLM at 998M and 2.9B, on the inputs of
-      fig:main-results and fig:main-results-uncheatable: 4.5668% (Olmix, 998M) to 7.2549% (Olmix, 2.9B).
+      Best observed BPB reduction of GC-Cascade against GC-LLM at 998M and 2.9B on the inputs of fig:main-results
+      and fig:main-results-uncheatable: 5.25% (Uncheatable, 998M) to 9.08% (Olmix, 2.9B).
   - id: C11
     text: >-
-      we find that 2.9B-parameter models trained on our GC-Cascade data achieve 7.5 to 17% lower bits per byte
+      we find that 2.9B-parameter models trained on our GC-Cascade data achieve 7.6 to 36.3% lower bits per byte
       (bpb) on the Olmix LM eval suite compared to a set of five common Common Crawl datasets … GC-Cascade gets
       7.5–17% lower best observed bpb on Olmix Evals than baselines. … We find that models trained on our data
-      achieve between 7.5% and 17% lower bpb on Olmix compared to models trained on existing datasets.
+      achieve between 7.6% and 36.3% lower bpb on Olmix compared to models trained on existing datasets.
     section: sec5_pretraining
     kind: EX
     expect: values
     entry: sections/sec5_pretraining/claims.py:c11
     printed:
-      - {key: intro_low_pct, text: "7.5", rule: half_even}
-      - {key: intro_high_pct, text: "17", rule: half_even}
+      - {key: intro_low_pct, text: "7.6", rule: half_even}
+      - {key: intro_high_pct, text: "36.3", rule: half_even}
+      - {key: intro_datasets, text: "5", rule: half_even}
       - {key: heading_low_pct, text: "7.5", rule: half_even}
       - {key: heading_high_pct, text: "17", rule: half_even}
-      - {key: conclusion_low_pct, text: "7.5", rule: half_even}
-      - {key: conclusion_high_pct, text: "17", rule: half_even}
+      - {key: conclusion_low_pct, text: "7.6", rule: half_even}
+      - {key: conclusion_high_pct, text: "36.3", rule: half_even}
     evidence: >-
-      Best observed Olmix-51 BPB reduction of GC-Cascade (1.0476, 2.9B) against the five baseline datasets of
-      §5.1.1 (Resiliparse 7.48%, DCLM 8.75%, Nemotron-CC 17.02%, FineWeb 35.19%, FineWeb-Edu 41.31%), at 2.9B
-      and over all sizes alike, from the Olmix-51 records of fig:main-results.
+      Best observed Olmix-51 BPB reduction of GC-Cascade (1.0418, 2.9B) against the five baselines with Olmix
+      mixtures (DCLM 7.58%, Resiliparse 7.65%, Nemotron-CC 9.18%, Nemotron-CC (org) 14.58%, FineWeb 36.34%), at
+      2.9B and over all sizes alike. FineWeb is not plotted in fig:main-results; its runs come from the headline
+      snapshot paper_numbers_rerun.py read. The results heading compares against the baselines of Figure 4
+      (DCLM, Nemotron-CC, Nemotron-CC (org), Resiliparse) at 2.9B: 7.58–14.58%.
   - id: C12
-    text: Additionally, our method curates up to 12× more tokens than these datasets on the same fixed data pool.
+    text: Additionally, our method curates up to 13.5× more tokens than DCLM on the same fixed data pool.
     section: sec5_pretraining
     kind: EX
     expect: values
     entry: sections/sec5_pretraining/claims.py:c12
     printed:
-      - {key: max_ratio_vs_baselines, text: "12", rule: half_even}
+      - {key: max_ratio_vs_dclm, text: "13.5", rule: half_even}
     evidence: >-
-      GC-Cascade's 91,653,647,234 tokens over each of the five baseline datasets' pools (as-run curation plan):
-      largest 39.05 (FineWeb-Edu, 2,346,934,380); DCLM 12.50, Nemotron-CC 9.05, FineWeb 3.27, Resiliparse 0.27.
+      The larger of GC-LLM's 128,306,662,707 and GC-Cascade's 103,539,122,178 tokens over the DCLM reproduction's
+      9,474,936,557 (rerun curation plan): 13.54 (GC-LLM); GC-Cascade 10.93.
   - id: C26
     text: We train over 500 models of various parameter counts, data mixes, and token budgets.
     section: sec5_pretraining
@@ -86,11 +91,12 @@ claims:
     printed:
       - {key: models, text: "500", recorded: "the set of runs counted is not stated"}
     evidence: >-
-      Which runs count is not stated. Candidates at paper time: 297 olmixexact runs (258 in the 8 paper arms),
-      the MMLU-domain runs, the 299 App L runs and the App K sweeps, plus 9 × 363 swarm proxies.
+      Which runs count is not stated. The rerun alone trained 7 swarms of 363 proxies, the 150 runs of
+      fig:main-results, the natural-mix and MMLU-domain grids, and the released-baseline arms of App L.
   - id: C27
     text: >-
-      We include five baseline datasets. … Using this, the authors reduce FineWeb to the best 1.3T tokens.
+      We include five baseline datasets. … Using this, the authors reduce FineWeb to the best 1.3T tokens. On our
+      pool it keeps only 3.9B tokens, too few for Olmix to re-weight, so we report FineWeb-Edu only without mixing.
     section: sec5_pretraining
     kind: CI
     expect: values
@@ -98,9 +104,12 @@ claims:
     printed:
       - {key: baseline_datasets, text: "5", rule: half_even}
       - {key: fineweb_edu_tokens_t, text: "1.3", rule: half_even}
+      - {key: fineweb_edu_pool_tokens_b, text: "3.9", rule: half_even}
     evidence: >-
-      Baseline arms: DCLM, Nemotron-CC, FineWeb, FineWeb-Edu, Resiliparse. FineWeb-Edu's released size is the
-      Figure 1 panel constant RELEASED_TOKENS (1.3e12; Lozhkov et al.).
+      Baseline datasets: DCLM, Nemotron-CC, FineWeb, FineWeb-Edu, Resiliparse (Nemotron-CC (org) is a part of
+      Nemotron-CC). FineWeb-Edu's released size is the Figure 1 panel script's RELEASED_TOKENS (1.3e12; Lozhkov et
+      al.); its reproduction on the pool is fineweb_edu_repro_10k, 3,894,991,324 tokens (rerun curation plan), and
+      the rerun has no Olmix mixture for it.
   - id: C28
     text: >-
       For both, we do exact-match deduplication, followed by MinHash-LSH connected-components fuzzy deduplication
@@ -115,8 +124,11 @@ claims:
       - {key: ngram_chars, text: "5", rule: half_even}
       - {key: jaccard, text: "0.75", rule: half_even}
     evidence: >-
-      As-run dedup_extracted.py (the cc_canonical connected-components rule behind the 10k corpora): MinHash
-      num_perms=286, num_bands=26, ngram_size=5, approx_jaccard_threshold 0.75 in its run metadata.
+      The c075 rule that deduplicated the rerun's Resiliparse, GC-LLM and GC-Cascade corpora (Marin 54891ca34f):
+      MinHash num_perms 286, num_bands 26, ngram_size 5 and approx_jaccard_threshold 0.75 in dedup_extracted.py and
+      dedup_resiliparse_warc_scaling.py, and NUM_PERMS / NUM_BANDS / NGRAM_SIZE in Atlantic-CC's rdedup/docs.py. The
+      candidates are then verified (verified_dedup.C075_PARAMS: a document is removed only when a longer one in its
+      cluster holds at least 75% of its word 3-grams); the entry returns both as unprinted keys.
   - id: C29
     text: >-
       We decontaminate Resiliparse and Generative Curation against 21 benchmarks in DCLM's CORE eval. … We drop any
@@ -130,13 +142,14 @@ claims:
       - {key: benchmarks, text: "21", rule: half_even}
       - {key: ngram, text: "15", rule: half_even}
       - {key: df_threshold, text: "10", rule: half_even}
-      - key: removed_pct
-        text: "0.01"
-        recorded: "per-corpus decontamination removal counts are not in the frozen inputs"
+      - {key: removed_pct, text: "0.01", rule: half_even}
     evidence: >-
-      21 distinct lm-eval tasks in the as-run CORE_TASK_MAP (22 CORE tasks; hellaswag 0- and 10-shot share one
-      rendered file); decon_apply.py defaults --ngram-length 15 and --df-threshold 10. The removal rate is one
-      number for three corpora; the only located rate is 0.0087% for the single-spec corpus.
+      Decon v4 with eval set full-val, as run on the rerun's three corpora (their filter summary.json files):
+      339 configured lm-eval-harness tasks (plus 9 Artificial Analysis benchmarks, 16 Paloma and 7 Uncheatable
+      Eval subsets and LIMA; the eval-corpus manifests), word 13-grams with a paragraph overlap of 0.5 and at least
+      2 distinct matches (decon_8m.FILTER_NGRAM), boilerplate 13-grams in at least 1,000 pool documents or 100
+      StarCoderData files. Removed: GC-Cascade 9,431 of 82,354,319 (0.011%), GC-LLM 17,232 of 83,456,746 (0.021%),
+      Resiliparse 178,384 of 320,782,989 (0.056%); removed_pct is the largest.
   - id: C30
     text: >-
       To perform mixing we partition each corpus into 120 cells crossing 24 WebOrganizer topics with five quality
@@ -155,13 +168,15 @@ claims:
       - {key: tasks, text: "51", rule: half_even}
       - {key: mmlu_mixes, text: "3", rule: half_even}
     evidence: >-
-      The as-run Olmix mixtures of the seven §5 arms (mixing domains c00..c23 × q0..q4; swarm_runs 363 in each),
-      the 51 task keys of the as-run build_olmix_exact_tasks, and the three MMLU targets of the domain table.
+      The rerun's Olmix mixtures of the seven mixed corpora (Marin 54891ca34f experiments/data_mixing/mixtures;
+      domains c00..c23 × q0..q4, swarm_runs 363 in each), the 51 task keys of the as-run build_olmix_exact_tasks,
+      and the three MMLU targets.
   - id: C31
     text: >-
       We choose 3 parameter sizes from the Delphi scaling suite: 157M, 998M, and 2.9B (hidden dimensions 512, 1536,
-      and 2432) … we set 12 distinct token budgets from 1e17 to 9e20 FLOPs. Filtering to the DCLM pool leaves the
-      baselines with just 7.3B (DCLM) and 10.1B (Nemotron) tokens.
+      and 2432) … we set 12 distinct token budgets from 1e17 to 9e20 FLOPs. On this pool our reproductions yield
+      9.5B tokens for DCLM, 95.2B for Nemotron-CC (69.2B organic), and 44.8B for FineWeb, against 103.5B for
+      GC-Cascade, 128.3B for GC-LLM, and 387.5B for Resiliparse.
     section: sec5_pretraining
     kind: EX
     expect: values
@@ -176,12 +191,17 @@ claims:
       - {key: budgets, text: "12", rule: half_even}
       - {key: budget_min, text: "1e17", rule: half_even}
       - {key: budget_max, text: "9e20", rule: half_even}
-      - {key: dclm_tokens_b, text: "7.3", rule: half_even}
-      - {key: nemotron_tokens_b, text: "10.1", rule: half_even}
+      - {key: dclm_tokens_b, text: "9.5", rule: half_even}
+      - {key: nemotron_tokens_b, text: "95.2", rule: half_even}
+      - {key: nemotron_org_tokens_b, text: "69.2", rule: half_even}
+      - {key: fineweb_tokens_b, text: "44.8", rule: half_even}
+      - {key: cascade_tokens_b, text: "103.5", rule: half_even}
+      - {key: llm_tokens_b, text: "128.3", rule: half_even}
+      - {key: resiliparse_tokens_b, text: "387.5", rule: half_even}
     evidence: >-
-      Runs of the five arms of fig:main-results (Olmix-51 records of 2026-11-03) at the Figure 4 script's PAPER_DIMS:
-      156,506,624 / 998,032,896 / 2,895,171,968 parameters; 13 run budgets, 1e17 to 2e21 (998M runs at 2e21).
-      Pool sizes from the as-run curation plan.
+      The 150 runs of fig:main-results at the Figure 4 script's PAPER_DIMS: 156,506,624 / 998,032,896 /
+      2,895,171,968 parameters; 12 run budgets, 1e17 to 9e20. Pool sizes from the rerun curation plan (Marin
+      54891ca34f).
   - id: C32
     text: >-
       This simulates full scale, where a frontier model trained on 15T+ tokens would epoch over DCLM (3.8T) or
@@ -194,7 +214,8 @@ claims:
       - {key: dclm_tokens_t, text: "3.8", rule: half_even}
       - {key: nemotron_tokens_t, text: "6.3", rule: half_even}
     evidence: >-
-      Released corpus sizes in the Figure 1 panel constant RELEASED_TOKENS: DCLM 4.0e12, Nemotron-CC 6.3e12.
+      Released corpus sizes in the rerun Figure 1 panel's labels (plot_fig1_rerun.RELEASED): DCLM 4.0e12,
+      Nemotron-CC 6.3e12.
   - id: C33
     text: >-
       In particular, we evaluate on the September 1–14, 2025 split. We also compute and average 51 tasks from the
@@ -222,40 +243,40 @@ claims:
   - id: C34
     text: >-
       Across all compute budgets, GC-Cascade achieves the lowest BPB. GC-LLM similarly outperforms baseline
-      datasets, though it requires larger-scale budgets to outperform DCLM. … (Figure 7) Across all model scales and
-      token budgets, our GC-Cascade achieves the lowest bpb of any curation strategy.
+      datasets, though it requires larger-scale budgets to outperform DCLM.
     section: sec5_pretraining
     kind: VI
     expect: values
     entry: sections/sec5_pretraining/claims.py:c34
     printed:
       - {key: olmix_cells_cascade_lowest, text: "25", rule: half_even}
-      - {key: uncheatable_cells_cascade_lowest, text: "22", rule: half_even}
+      - {key: uncheatable_cells_cascade_lowest, text: "25", rule: half_even}
       - {key: llm_best_below_baselines, text: "6", rule: half_even}
       - {key: llm_behind_dclm_at_smallest_ahead_at_largest, text: "6", rule: half_even}
     evidence: >-
-      (size, budget) cells of fig:main-results with a GC-Cascade run (25) and of fig:main-results-uncheatable
-      (22) in which GC-Cascade has the lowest BPB: 21 and 22; GC-LLM's best observed BPB is below DCLM, Nemotron-CC
-      and Resiliparse at all 3 sizes of both suites, and DCLM is lower than GC-LLM at the smallest shared budget
-      and higher at the largest at all 3 sizes of both suites.
+      (size, budget) cells of fig:main-results (25) and fig:main-results-uncheatable (25) in which GC-Cascade has
+      the lowest BPB of the six plotted arms: 7 and 15 (DCLM is lowest in 13 Olmix cells, GC-LLM in 5). GC-LLM's
+      best observed BPB is below DCLM, Nemotron-CC, Nemotron-CC (org) and Resiliparse at 5 of the 3 sizes × 2
+      suites (not at 2.9B on Olmix, 1.6% above DCLM); DCLM is lower than GC-LLM at the smallest shared budget and
+      higher at the largest at all 3 sizes of both suites.
   - id: C35
     text: >-
-      Common datasets like DCLM and Nemotron begin to saturate around 20B tokens, since this fixed pool only
-      affords them around 10B unique tokens, after which they need to epoch. Meanwhile, our datasets continue to
-      improve well into the 100B token range.
+      Smaller datasets like DCLM saturate after 15--45B tokens, since this fixed pool only affords DCLM 9.5B unique
+      tokens, after which it needs to epoch. Meanwhile, our datasets continue to improve well into the 100B token
+      range.
     section: sec5_pretraining
     kind: VI
     expect: values
     entry: sections/sec5_pretraining/claims.py:c35
     printed:
-      - {key: saturation_tokens_tens_of_billions, text: "2", rule: half_even}
-      - {key: dclm_unique_tokens_tens_of_billions, text: "1", rule: half_even}
-      - {key: nemotron_unique_tokens_tens_of_billions, text: "1", rule: half_even}
+      - {key: dclm_best_within_15_to_45b, text: "3", rule: half_even}
+      - {key: dclm_best_before_largest_budget, text: "3", rule: half_even}
+      - {key: dclm_unique_tokens_b, text: "9.5", rule: half_even}
       - {key: gc_suites_best_beyond_100b, text: "4", rule: half_even}
     evidence: >-
-      "Around 20B" and "around 10B" checked at one significant figure: the median tokens trained by DCLM's and
-      Nemotron-CC's best observed run (3 sizes × 2 suites) is 16.3B; their pools are 7.3B and 10.1B. GC-LLM's and
-      GC-Cascade's best observed run is beyond 100B tokens at some size in both suites (4 of 4).
+      DCLM's best observed Olmix run trained 43.0B / 29.9B / 16.3B tokens at 157M / 998M / 2.9B (all 3 within
+      15-45B, each before DCLM's largest budget); its pool is 9,474,936,557 tokens. GC-LLM's and GC-Cascade's best
+      observed run is beyond 100B tokens at some size in both suites (4 of 4).
   - id: C36
     text: >-
       Scaled up, this will enable training models well beyond the data limit of current released corpora (between
@@ -269,15 +290,15 @@ claims:
       - {key: released_max_t, text: "15", rule: half_even}
       - {key: qwen3_tokens_t, text: "36", recorded: "cited (Yang et al., Qwen3 technical report); no source in the repository"}
     evidence: >-
-      Released sizes of the four released baseline corpora in the Figure 1 panel constant RELEASED_TOKENS: DCLM 4.0T,
-      Nemotron-CC 6.3T, FineWeb 15T, FineWeb-Edu 1.3T.
+      Released sizes of the four released baseline corpora in the Figure 1 panel constants: DCLM 4.0T, Nemotron-CC
+      6.3T, FineWeb 15T (plot_fig1_rerun.RELEASED), FineWeb-Edu 1.3T (the panel script's RELEASED_TOKENS).
   - id: C37
     text: >-
-      (Figure 5) Highest MMLU choice log-probability per target domain at the 1B scale (higher is better) swept from
+      (fig:domain-comparison-1b) Highest MMLU choice log-probability per target domain at the 1B scale (higher is better) swept from
       3e18 to 3e20 FLOPs. Each plot represents training on a different data mix optimized for that domain.
       GC-Cascade dominates the top spot in every domain. … We find that our Generative Curation data is best across
-      all domains. … (Figure 8) Highest MMLU choice log-probability per target domain at the 157M scale (higher is
-      better) swept from 1e17 to 2e20 FLOPs. Each plot represents training on a different data mix optimized for
+      all domains. … (fig:domain-comparison-157) Highest MMLU choice log-probability per target domain at the 157M scale (higher is
+      better) swept from 1e17 to 3e20 FLOPs. Each plot represents training on a different data mix optimized for
       that domain. GC-LLM or GC-Cascade methods dominate the top spot in every domain.
     section: sec5_pretraining
     kind: VI
@@ -289,15 +310,16 @@ claims:
       - {key: fig5_domain_mix_bars, text: "21", rule: half_even}
       - {key: fig5_cascade_top_domains, text: "3", rule: half_even}
       - {key: text_gc_best_domains, text: "3", rule: half_even}
-      - {key: fig8_sweep_min, text: "1e17", rule: half_even}
-      - {key: fig8_sweep_max, text: "2e20", rule: half_even}
-      - {key: fig8_domain_mix_bars, text: "21", rule: half_even}
-      - {key: fig8_gc_top_domains, text: "3", rule: half_even}
+      - {key: fig12_sweep_min, text: "1e17", rule: half_even}
+      - {key: fig12_sweep_max, text: "3e20", rule: half_even}
+      - {key: fig12_domain_mix_bars, text: "21", rule: half_even}
+      - {key: fig12_gc_top_domains, text: "3", rule: half_even}
     evidence: >-
-      Bars as the as-run bar script picks them from the frozen MMLU rollups of fig:domain-comparison-1b (as of
-      2026-11-02) and fig:domain-comparison-157 (as of 2026-09-26): 21 bars per figure, of which 18 come from
-      domain mixtures (the FineWeb-Edu bars from natural runs); domain-mixture budgets 3e18 to 3e20 (1B) and
-      1e17 to 3e20 (157M); GC-Cascade tops all 3 domains at 1B, GC-LLM all 3 at 157M.
+      Bars as the rerun's plot_mmlu_bars_rerun draws the paper's "common" variant (best target-category choice
+      log-prob over the budgets every row has) from the frozen MMLU rollup of fig:domain-comparison-1b and -157
+      (as of 2026-11-30T15:57:38Z): 21 domain-mixture bars per figure (7 corpora × 3 targets) next to 3 natural
+      FineWeb-Edu bars; common budgets 3e18 to 3e20 (1B) and 1e17 to 3e20 (157M); GC-Cascade tops all 3 domains at
+      1B, GC-LLM or GC-Cascade all 3 at 157M.
   - id: C58
     text: >-
       five bins of the calibrated quality score … (cut at 0.2, 0.4, 0.6, 0.8). … For each corpus we train K = 363 proxy
@@ -323,8 +345,8 @@ claims:
       - {key: proxy_tokens_b, text: "4.3", rule: half_even}
     evidence: >-
       As-run quality BUCKET_EDGES (0.2, 0.4, 0.6, 0.8); launch_olmix_swarm.py SWARM_SIZE 363 and STRENGTH_MIN/MAX
-      1.0/20.0; olmix_sample.minimum_weight_for_m(120) = 1.2/120; GC-LLM mixture: 120 domains, 363 swarm runs; the
-      157M run at 3e18 FLOPs trained 4,304,928,768 tokens.
+      1.0/20.0; olmix_sample.minimum_weight_for_m(120) = 1.2/120; the rerun GC-LLM mixture: 120 domains, 363 swarm
+      runs; the 157M runs at 3e18 FLOPs of fig:main-results trained 4,304,928,768 tokens.
   - id: C59
     text: >-
       including the four MMLU categories, the seven Minerva MATH subjects, HumanEval, and MBPP in 17 languages. …
@@ -352,20 +374,20 @@ claims:
       lists and MMLU_NUM_SHOTS of the as-run mmlu_olmes.py (18 + 13 + 12 + 14 other = 57).
   - id: C60
     text: >-
-      Cells that no swarm mixture sampled (29 of 120 for Generative Curation, 38 for the Cascade, holding <1% of
-      tokens) have no identifiable coefficient and are held at their natural share.
+      Cells that no swarm mixture sampled (23 of 120 for GC-LLM, 35 for GC-Cascade, holding <1% of tokens) have no
+      identifiable coefficient and are held at their natural share.
     section: sec5_pretraining
     kind: EX
     expect: values
     entry: sections/sec5_pretraining/claims.py:c60
     printed:
-      - {key: llm_held_cells, text: "29", rule: half_even}
+      - {key: llm_held_cells, text: "23", rule: half_even}
       - {key: cells, text: "120", rule: half_even}
-      - {key: cascade_held_cells, text: "38", rule: half_even}
+      - {key: cascade_held_cells, text: "35", rule: half_even}
       - {key: held_share_below_1pct, text: "1", rule: half_even}
     evidence: >-
-      As-run general mixtures of GC-LLM and GC-Cascade: 120 − live_domains (91, 82) cells sit at their natural
-      share, holding 0.346% and 0.126% of tokens.
+      The rerun general mixtures of GC-LLM (c075) and GC-Cascade (c075): 120 − live_domains (97, 85) cells sit at
+      their natural share, holding 0.21% and 0.08% of tokens.
   - id: C61
     text: >-
       The general mixture uses λ = 0.01, R = 30B tokens, and k = 20. The domain-targeted mixtures use λ = 0.05 and
@@ -384,7 +406,7 @@ claims:
       - {key: domain_k, text: "20", rule: half_even}
       - {key: cap_tightening, text: "3.3", rule: half_even}
     evidence: >-
-      kl_reg, requested_tokens and repetition_factor of the as-run GC-LLM general mixture and the six GC-LLM and
+      kl_reg, requested_tokens and repetition_factor of the rerun GC-LLM general mixture and the six GC-LLM and
       GC-Cascade MMLU-domain mixtures; 1e11 / 3e10 = 3.33.
   - id: C62
     text: >-
@@ -430,7 +452,7 @@ claims:
     evidence: >-
       As-run CompletedAdamHHeuristic: hidden_head_ratio 128, mlp_ratio 4, layers round(d / (64 + 4 log2 d − 9)),
       STEPS_PER_RUN 2^16, max_learning_rate 0.01, min_beta2 0.9, min_batch_size 8; the formula gives the trained
-      layer counts L6 / L16 / L24 at all 3 paper sizes.
+      layer counts L6 / L16 / L24 of fig:main-results' runs at all 3 paper sizes.
   - id: C64
     text: >-
       A Single-Spec call must fit the raw HTML, the reasoning trace, and the extracted text within the model's
@@ -448,9 +470,9 @@ claims:
     text: >-
       we built a Single-Spec system and ran it over the same 10,364-WARC DCLM-400M-1x pool. … the page must be in
       English, contain roughly 300 or more words of prose, and meet a high bar for educational value, with a target
-      of keeping about one page in ten. … At small and moderate token budgets, Single-Spec (High Quality) performs
-      on par with GC-Cascade and reaches lower bpb than GC-LLM at every model scale. It yields 21.3B tokens, against
-      111.3B for GC-LLM and 91.7B for GC-Cascade.
+      of keeping about one page in ten. … At small and moderate token budgets, Single-Spec (High Quality) reaches
+      slightly lower bpb than GC-Cascade (by up to 0.05 at 1B and 2.9B) and lower bpb than GC-LLM at the 1B and
+      2.9B scales. It yields 21.3B tokens, against 128.3B for GC-LLM and 103.5B for GC-Cascade.
     section: sec5_pretraining
     kind: EX
     expect: values
@@ -459,11 +481,65 @@ claims:
       - {key: pool_warcs, text: "10,364", rule: half_even}
       - {key: prose_words, text: "300", rule: half_even}
       - {key: keep_one_in, text: "10", rule: half_even}
-      - {key: lower_than_llm_sizes, text: "3", rule: half_even}
+      - {key: max_lead_over_cascade, text: "0.05", rule: half_even}
+      - {key: below_cascade_at_smallest_budget_sizes, text: "2", rule: half_even}
+      - {key: below_llm_at_every_budget_sizes, text: "2", rule: half_even}
       - {key: single_spec_tokens_b, text: "21.3", rule: half_even}
-      - {key: llm_tokens_b, text: "111.3", rule: half_even}
-      - {key: cascade_tokens_b, text: "91.7", rule: half_even}
+      - {key: llm_tokens_b, text: "128.3", rule: half_even}
+      - {key: cascade_tokens_b, text: "103.5", rule: half_even}
     evidence: >-
       DCLM 400M-1x WARC list (10,364 lines); the high-quality spec rules ("roughly 300 or more words", "only about 1
-      in 10 pages should pass"); on the fig:single_spec snapshot, Single-Spec has lower Olmix-51 BPB than GC-LLM at
-      the smallest shared budget of all 3 sizes; pool sizes from the as-run curation plan.
+      in 10 pages should pass"); on the records of fig:single_spec (as of 2026-11-30T15:49:39Z), Single-Spec's
+      Olmix-51 BPB is up to 0.0495 below GC-Cascade's at 1B and 2.9B, below it at the smallest budget of both
+      sizes, and below GC-LLM's at every budget of both; pool sizes from the rerun curation plan.
+  - id: C72
+    text: >-
+      (fig:main-results) At the 1B and 2.9B scales GC-Cascade reaches the lowest best observed bpb of any curation strategy,
+      and at 157M GC-LLM does. DCLM is lowest at small budgets, but degrades quickly upon exhausting its unique
+      tokens.
+    section: sec5_pretraining
+    kind: VI
+    expect: values
+    entry: sections/sec5_pretraining/claims.py:c72
+    printed:
+      - {key: cascade_lowest_best_large_sizes, text: "2", rule: half_even}
+      - {key: llm_lowest_best_157m, text: "1", rule: half_even}
+      - {key: dclm_lowest_at_smallest_budget_sizes, text: "3", rule: half_even}
+      - {key: dclm_worse_at_largest_than_best_sizes, text: "3", rule: half_even}
+    evidence: >-
+      Best observed Olmix-51 BPB of the six arms of fig:main-results at each size: GC-Cascade lowest at 998M and
+      2.9B, GC-LLM at 157M. DCLM has the lowest BPB at each size's smallest budget, and its largest budget is worse
+      than its best at all 3 sizes.
+  - id: C73
+    text: >-
+      (fig:main-results-uncheatable) GC-Cascade achieves the lowest bpb of any curation strategy in 15 of 25 settings and GC-LLM in 4
+      more. DCLM is lowest only at smaller budgets.
+    section: sec5_pretraining
+    kind: VI
+    expect: values
+    entry: sections/sec5_pretraining/claims.py:c73
+    printed:
+      - {key: cascade_lowest, text: "15", rule: half_even}
+      - {key: settings, text: "25", rule: half_even}
+      - {key: llm_lowest, text: "4", rule: half_even}
+      - {key: dclm_lowest_only_in_smaller_half_sizes, text: "3", rule: half_even}
+    evidence: >-
+      Per (size, budget) cell of fig:main-results-uncheatable, the lowest Uncheatable macro BPB of the six arms:
+      GC-Cascade 15, GC-LLM 4, DCLM 6 (157M 1e17 and 3e17; 998M 3e18 and 2e19; 2.9B 2e19 and 3e19, all in the
+      smaller half of each size's budgets).
+  - id: C74
+    text: >-
+      (App F) Every corpus except FineWeb-Edu, ours and the baselines alike, is mixed with the same procedure: 363
+      proxy models trained at 3×10^18 FLOPs each, or 1.1×10^21 FLOPs per corpus.
+    section: sec5_pretraining
+    kind: CF
+    expect: values
+    entry: sections/sec5_pretraining/claims.py:c74
+    printed:
+      - {key: fineweb_edu_unmixed, text: "1", rule: half_even}
+      - {key: proxies, text: "363", rule: half_even}
+      - {key: proxy_flops, text: "3e18", rule: half_even}
+      - {key: flops_per_corpus, text: "1.1e21", rule: half_even}
+    evidence: >-
+      swarm_runs of the seven rerun general mixtures (363 each; none exists for FineWeb-Edu) at the swarm proxy's
+      3e18 FLOPs: 1.089e21 per corpus.

@@ -48,10 +48,10 @@ what is checked, and the result line says so:
 
 `gencur verify` and `gencur claims` print one line per artifact or claim and one indented line per check, with the
 computed value, the printed text, the rule and the distance from the nearest rounding boundary. They exit 0 when
-everything is `PASS` or `RECORDED`, 1 on any `DIFF`, and 2 on a usage error. For bundle `2026-11-03.1`:
+everything is `PASS` or `RECORDED`, 1 on any `DIFF`, and 2 on a usage error. For bundle `2026-12-01.1`:
 
-- `gencur verify --offline`: 31 artifacts; 28 PASS, 2 RECORDED, 1 DIFF.
-- `gencur claims --offline`: 92 claims; 63 PASS, 10 RECORDED, 19 DIFF.
+- `gencur verify --offline`: 36 artifacts; 34 PASS, 2 RECORDED.
+- `gencur claims --offline`: 95 claims; 71 PASS, 9 RECORDED, 15 DIFF.
 
 To see what differs, run `gencur claims --section S` or `gencur verify --id ID`.
 
@@ -96,8 +96,11 @@ Install an extra with `uv sync --extra t1-cpu` (also `t1-tokens`, `gcs`), and ru
 that read GCS in the region holding the data; the subcommand after them compares the job's output locally.
 Arguments and inputs per artifact are in each section's `recompute.md`.
 
-**TPU re-evaluations** run on Iris through the bridge (below): families `olmo-bpb`, `mmlu`, `olmix-resolve`
-(a CPU re-solve of each mixture) and `fx-olmo-bpb`.
+**TPU re-evaluations** run on Iris through the bridge (below): families `olmo-bpb-rerun`, `mmlu-rerun` and
+`natural-olmo-bpb` for the c075 corpora and the reproduced baselines; `olmo-bpb`, `mmlu`, `alt-olmo-bpb` and
+`fx-olmo-bpb` for the Single-Spec arm, the released-data baselines and the ablation arms; `olmix-resolve` is a CPU
+re-solve of each mixture. Uncheatable Eval was scored inside training, so its Tier 1 is the training completion
+records (`uncheatable`, `alt-uncheatable`).
 
 **Snapshot rebuild (maintainers).** `tools/snapshot` rebuilds the GCS- and W&B-derived cache files from the live
 stores, keeping only what existed at each file's cutoff, and compares them byte for byte with the cache
@@ -120,26 +123,33 @@ olmo_bpb evaluation of a paper checkpoint matched 120 of 120 values bit for bit 
 a value near a rounding boundary.
 
 **Cost.** CPU commands take seconds to about 25 min on one core and under 1.2 GB of RAM; the App L B=100
-bootstrap is about 5 CPU-hours. olmo_bpb is about 16 min per checkpoint on a v4-8 (127 checkpoints for
-`fig:main-results`, 70 for `fig:single_spec`, 118 jobs for App I). MMLU re-runs about 420 checkpoint evaluations,
-and the per-run results are about 228 MB each, so they are consolidated on Iris. GCS reads stay in-region.
+bootstrap is about 5 CPU-hours. olmo_bpb is about 16 min per checkpoint on a v4-8 (150 checkpoints for
+`fig:main-results`, 200 for `fig:natural-mix`, plus the single-spec, alt-baselines and ablation arms). MMLU re-runs
+about 400 checkpoint evaluations, and the per-run results are about 228 MB each, so they are consolidated on Iris.
+GCS reads stay in-region.
 
 ## Tier 2: from scratch
 
-Tier 2 regenerates corpora, retrains models and re-runs judges. It runs on Iris from the pinned as-run Marin
-(`third_party/marin`, [provenance.md](provenance.md)) through the bridge, or outside Iris for API and GPU rows.
+Tier 2 regenerates corpora, retrains models and re-runs judges. It runs on Iris from one of the two pinned as-run
+Marin trees ([provenance.md](provenance.md#the-submodules)) through the bridge, or outside Iris for API and GPU rows:
+`third_party/marin-rerun` for the c075 corpora, the reproduced baselines and their runs, `third_party/marin` for
+everything else.
 Only the deterministic CPU stages (rule-based filtering, Resiliparse extraction, deduplication, decontamination,
 tokenization) can reproduce exactly, and only given identical inputs; everything after an LLM, a classifier or a
 training run is statistical.
 
 | Work | Families | Scale |
 |---|---|---|
-| Pretraining grids and swarms (Section 5) | `train-grid`, `train-domain-grid`, `olmix-swarm`, `olmix-fit` | about 6.7e22 FLOPs in all: main grid about 2.9e22, domain arms about 2.3e22, swarms about 1e22 |
-| Corpora (Section 5) | `corpus-gc-llm`, `corpus-gc-cascade`, `corpus-baselines`, `corpus-dedup`, `corpus-decon`, `corpus-tokenize`, `grid-label` | GC-LLM extraction about 2.5e5 TPU chip-hours (planner estimate); WebOrganizer re-labelling about 900 v6e-4 hours |
+| c075 corpora (Section 5) | `corpus-gc-cascade-c075`, `corpus-gc-llm-c075`, `corpus-resiliparse-c075`; `atlantic-cc-dedup` (external: the same dedup and decon for GC-Cascade with the public `atlantic-cc` package) | CPU dedup and decontamination; their extractions are `corpus-gc-llm` and a `corpus-baselines` cell (GC-LLM about 2.5e5 TPU chip-hours, planner estimate) |
+| Reproduced baselines (Section 5) | `corpus-repro-dclm`, `corpus-repro-fineweb`, `corpus-repro-nemotron` | CPU stages, edu and quality classifiers on TPU, Nemotron-CC's synthetic data (207 v5litepod-4 shards, about 26.7B generated tokens) |
+| Grid labels and stores (Section 5, `fig:token-counts`) | `grid-label-rerun` | about 1,000 v6e-4 hours of WebOrganizer labelling for the eight corpora |
+| Pretraining (Section 5, natural mix) | `train-natural-rerun`, `train-grid-rerun`, `train-domain-grid-rerun`, then `train-eval-rerun`, `mmlu-eval-rerun`; swarms and fits `olmix-swarm-rerun`, `olmix-fit-rerun` | natural arms 3.3e22 FLOPs (225 cells), general arms 2.6e22 (175), MMLU-domain arms 2.7e22 (378), seven swarms about 7.7e21 |
+| Released-data baselines (alt-baselines appendix) | `corpus-baselines`, `alt-corpus-atlantic`, `alt-train-released`, `alt-eval-released`; the released DCLM-baseline and Nemotron-CC Olmix arms are `train-grid` cells | released arms 2.2e22 FLOPs (150 cells) |
+| Single-Spec (High Quality) | `corpus-gc-llm`, `corpus-dedup`, `corpus-decon`, `corpus-tokenize`, `grid-label`, `olmix-swarm`, `olmix-fit`, `train-grid` | its 37 cells and swarm |
 | Classifier cascade (Section 4) | `classifier-train`, `classifier-rescore`, `planner-matrix`, `arch-benchmark` | about 1,988 v6e and 572 v4 chip-hours to retrain; TPU minutes per model to re-score |
 | Curator distillation (Section 3) | `teacher-data`, `sft-distill` | about 1,900 v5p chip-hours of SFT, plus the teacher data (about $2,000 of API in the original run) |
 | Judges (Sections 3 and 6) | `benchmark-rejudge`, `extraction-external` | about 11,000 judge calls (about $200-300) for `tab:extraction-benchmark`; about $82 for `tab:hallucination-1k` |
-| App I corpora and arms | `fx-corpora`, `fx-train` | CPU re-extraction of about 160M documents; about 6e21 FLOPs |
+| Ablation corpus and arm | `fx-corpora` (archival), `fx-train`; the other three arms are `train-grid` cells | CPU re-extraction of about 80.7M documents; 3.1e21 FLOPs (23 cells) |
 | App K continued pretraining | `domain-cpt` | about 5e21 FLOPs; archival code |
 | App L WARC-scaling grid | `train-warc-scaling` | 1.01e22 FLOPs for the 299 fit runs; 2.3e20 FLOPs for the 38 runs of `fig:scaling_pool_results` |
 | Seed spot-check | `seed-spotcheck`, `seed-spotcheck-eval` | 35 runs: DCLM, GC-LLM and GC-Cascade at 157M x {1e17, 3e17, 9e17} FLOPs, seeds 0-3, on v4-8 in us-central2; about 1.6e19 FLOPs, 130 v4 chip-hours of training plus 50 of evaluation, about 90 GB of temporary storage |
@@ -164,21 +174,22 @@ API spend and paid GPU time need the maintainer's approval for each run.
 
 ## The Iris bridge
 
-Each section's `configs/<family>.yaml` names an as-run entry point in `third_party/marin`, the artifacts it
-recomputes, the tier, its resources and one cell per job. `src/generative_curation/bridge/site.yaml` sets the
-cluster, the per-region buckets, the W&B project and the output root, `{bucket}/tmp/ttl=30d/gencur_repro/<family>/`;
-pass `--site FILE` to use another.
+Each section's `configs/<family>.yaml` names its Marin pin (`marin`), an as-run entry point in that tree, the
+artifacts it recomputes, the tier, its resources and one cell per job. `src/generative_curation/bridge/site.yaml`
+maps each pin to its ref and submodule checkout (`paper-asrun`: `third_party/marin`; `rerun-asrun-20261201`:
+`third_party/marin-rerun`) and sets the cluster, the per-region buckets, the W&B project and the output root,
+`{bucket}/tmp/ttl=30d/gencur_repro/<family>/`; pass `--site FILE` to use another.
 
 ```bash
 uv run gencur recompute fig:main-results --tier 1 --dry-run                  # the plan and every family's jobs
-uv run gencur recompute fig:main-results --tier 1 --family olmo-bpb --dry-run
+uv run gencur recompute fig:main-results --tier 1 --family olmo-bpb-rerun --dry-run
 ```
 
-The dry run prints the registry's plan and compute estimate, then each family's entry point, what its output is
-compared with, its `BLOCKER` if any, and one `iris job run` command per cell. Submitting is not wired in: without
+The dry run prints the registry's plan and compute estimate, then each family's Marin pin and checkout, its entry
+point, what its output is compared with, its `BLOCKER` if any, and one `iris job run` command per cell. Submitting is not wired in: without
 `--dry-run` the command exits 2. To run a family, copy its printed commands and run them from the repo root,
-with the submodule checked out ([provenance.md](provenance.md#the-submodule)) and `HF_TOKEN` and `WANDB_API_KEY`
-set. Jobs read and write in their cell's region.
+with the family's submodule checked out ([provenance.md](provenance.md#the-submodules)) and `HF_TOKEN` and
+`WANDB_API_KEY` set. Jobs read and write in their cell's region.
 
 A family's `runner` is `iris` (it has cells), `external` (APIs, external GPUs or a laptop; nothing to submit) or
 `archival` (its code is Ray-era or lost and does not run from the pinned tree; it ships as pointers and configs).

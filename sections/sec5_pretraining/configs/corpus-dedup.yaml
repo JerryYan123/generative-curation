@@ -2,20 +2,38 @@
 family: corpus-dedup
 tier: 2
 runner: iris
-artifacts: [fig:main-results, fig:single_spec, fig:headline-figure, fig:token-counts]
-summary: >-
-  MinHash LSH (286 permutations, 26 bands x 11 rows, 5-character n-grams, seed 42); drop every non-canonical member
-  of a connected component. One Zephyr pipeline per extracted corpus.
+marin: paper-asrun
+artifacts: ['fig:alt-baselines-natural', 'fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable', 'fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:extractor-ablation', 'fig:filter-ablation', 'fig:main-results', 'fig:main-results-uncheatable', 'fig:natural-mix', 'fig:single_spec', 'fig:token-counts']
+summary: MinHash LSH (286 permutations, 26 bands x 11 rows, 5-character n-grams, seed 42); drop every non-canonical member of a connected component. One Zephyr pipeline per extracted corpus.
 entry: experiments/paper_dedup/{dedup_extracted,dedup_resiliparse_warc_scaling,dedup}.py (38da2431d2)
 compare: surviving document ids and counts against the paper's deduped trees (GC-LLM 80,728,641 docs; GC-Cascade 79,582,522); exact (deterministic CPU)
-blocker: >-
-  The drivers write {bucket}/documents/baseline_<spec>_deduped/<n>warcs/ (the paper's own trees) and skip finished
-  steps, so they need their input re-extracted under a scratch namespace and an output root before any re-run.
+blocker: The drivers write {bucket}/documents/baseline_<spec>_deduped/<n>warcs/ (the paper's own trees) and skip finished steps, so they need their input re-extracted under a scratch namespace and an output root before any re-run.
 command: [python, -m, '{module}', '*{args}']
-resources: {cpu: 4, memory: 16GB, disk: 20GB, extras: [cpu], timeout: 0}
+resources:
+  cpu: 4
+  memory: 16GB
+  disk: 20GB
+  extras: [cpu]
+  timeout: 0
 secrets: [HF_TOKEN, WANDB_API_KEY]
 cells:
-  - {cell: gc-llm, region: us-east5, module: experiments.paper_dedup.dedup_extracted, args: --spec llm_pipeline_v1_1 --n 10364}
-  - {cell: single-spec-hq, region: us-central1, module: experiments.paper_dedup.dedup_extracted, args: --spec high_quality --n 10364}
-  - {cell: resiliparse, region: us-central2, module: experiments.paper_dedup.dedup_resiliparse_warc_scaling, args: --n 10364}
-  - {cell: gc-cascade, region: us-east5, module: experiments.paper_dedup.dedup, args: --spec lpv11_fastpipe_v2 --region us-east5}
+- cell: gc-llm
+  region: us-east5
+  module: experiments.paper_dedup.dedup_extracted
+  args: --spec llm_pipeline_v1_1 --n 10364
+  artifacts: ['fig:alt-baselines-natural', 'fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable', 'fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:extractor-ablation', 'fig:filter-ablation', 'fig:main-results', 'fig:main-results-uncheatable', 'fig:natural-mix', 'fig:single_spec', 'fig:token-counts']
+- cell: single-spec-hq
+  region: us-central1
+  module: experiments.paper_dedup.dedup_extracted
+  args: --spec high_quality --n 10364
+  artifacts: ['fig:single_spec']
+- cell: resiliparse
+  region: us-central2
+  module: experiments.paper_dedup.dedup_resiliparse_warc_scaling
+  args: --n 10364
+  artifacts: ['fig:filter-ablation']
+- cell: gc-cascade
+  region: us-east5
+  module: experiments.paper_dedup.dedup
+  args: --spec lpv11_fastpipe_v2 --region us-east5
+  artifacts: ['fig:filter-ablation']

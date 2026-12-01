@@ -132,7 +132,7 @@ COPY_PREFIXES = {
         "survivor_stats/",
         "clf_text_",
     ),
-    "sections/sec6_analyses/cache": ("fig6/sources/",),
+    "sections/sec6_analyses/cache": ("fig6/sources/", "fig6_rerun/sources/"),
 }
 
 # The bundle builder's W&B record files: run selection and the keys kept.

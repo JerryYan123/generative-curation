@@ -1,0 +1,19 @@
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+\rowcolor[gray]{0.9}
+\textbf{Dataset} & \textbf{Released, filtered to pool} & \textbf{Reproduced on pool} & \textbf{Kept} \\
+\midrule
+DCLM & 7.3B & 9.5B & 77\% \\
+Nemotron-CC & 10.1B & 95.2B & 11\% \\
+FineWeb & 28.0B & 44.8B & 63\% \\
+FineWeb-Edu & 2.3B & 3.9B & 60\% \\
+\midrule
+Atlantic-CC / GC-Cascade & 23.5B & 103.5B & 23\% \\
+\bottomrule
+\end{tabular}
+\caption{Llama 3 tokens on the DCLM 400M-1x pool.  \emph{Released, filtered to pool} keeps the documents of each released dataset that come from the pool's WARCs.  \emph{Reproduced on pool} runs the dataset's pipeline on the pool (the corpora of Section~\ref{sec:results}).  \emph{Kept} is the ratio of the two.  For GC-Cascade, the released dataset is Atlantic-CC.  Nemotron-CC counts include its synthetic rewrites (2.8B released, 26.1B reproduced).}
+\label{tab:alt-baseline-tokens}
+\end{table}

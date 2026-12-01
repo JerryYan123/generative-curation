@@ -1,6 +1,7 @@
 family: classifier-train
 tier: 2
 runner: iris
+marin: paper-asrun
 artifacts: [fig:cascade, tab:arch-sweep, tab:config-sweep]
 summary: Retrain the 22 Levanter encoder classifiers (ModernBERT / pooled / Ettin variants) and the 5 FastText models from the training shards; then classifier-rescore.
 entry: experiments/baseline_collection/launch_modernbert_levanter.py (TPU); experiments/baseline_collection/fasttext_useful_classifier.py (CPU)

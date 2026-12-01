@@ -1,0 +1,38 @@
+# app_ablations claims: App J (data curation ablations), checked against the Dec-1 paper (Overleaf bc3aa88). The
+# ablation arms keep the earlier deduplication, as the figures do. Schema and conventions in the root
+# claims.yaml; entries in claims.py. Count cells print the count a word asserts; predicate cells print 1.
+claims:
+  - id: C86
+    text: >-
+      We train 157M, 998M, and 2.9B parameter models across the same compute budgets as in Section 5. … the Cascade
+      filter agrees on 94.6% of filtering decisions with the LLM filter. … at larger scales this grows until at 2.9B
+      parameters the Cascade Extractor wins by 0.080 bpb on average (6.1% lower), and at all 6 compute budgets. …
+      (fig:filter-ablation) Both the LLM Filter and the Cascade Filter beat No-Filter at every model size and token
+      budget, even though No-Filter has 3.6× as many tokens. The two filters are close, with the Cascade Filter
+      slightly ahead (0.022 bpb on average). (fig:extractor-ablation) The Cascade Extractor matches the LLM
+      Extractor at 157M parameters, but wins at every token budget at 998M and 2.9B, despite producing 15% fewer
+      tokens.
+    section: app_ablations
+    kind: EX
+    expect: values
+    entry: sections/app_ablations/claims.py:c86
+    printed:
+      - {key: sizes, text: "3", rule: half_even}
+      - {key: agreement_pct, text: "94.6", rule: half_even}
+      - {key: extractor_gain_2p9b, text: "0.080", rule: half_even}
+      - {key: extractor_gain_2p9b_pct, text: "6.1", rule: half_even}
+      - {key: extractor_wins_2p9b, text: "6", rule: half_even}
+      - {key: budgets_2p9b, text: "6", rule: half_even}
+      - {key: filters_beat_no_filter_everywhere, text: "2", rule: half_even}
+      - {key: no_filter_token_ratio, text: "3.6", rule: half_even}
+      - {key: cascade_filter_lead, text: "0.022", rule: half_even}
+      - {key: extractor_wins_large_sizes, text: "2", rule: half_even}
+      - {key: fork_fewer_tokens_pct, text: "15", rule: half_even}
+    evidence: >-
+      Matched-cell contrasts on the Olmix-51 records of fig:filter-ablation and fig:extractor-ablation
+      (filter_extract.contrasts, as analyze.py): GC-LLM minus the re-extracted LLM-filter corpus at 2.9B 0.0798 bpb
+      (6.10% of GC-LLM's BPB, lower at 6 of 6 budgets; also at every budget at 998M); LLM filter minus cascade filter
+      0.0218 over 22 shared cells; Resiliparse higher than both filtered corpora in every shared cell. Pool sizes
+      (lpv11-8m-as-run curation plan): Resiliparse 339.97B over the larger filtered corpus, the LLM-filter
+      re-extraction's 94.39B (3.60×; 3.71× over GC-Cascade's 91.65B); the re-extraction is 15.2% smaller than
+      GC-LLM's 111.32B. Filter agreement: §4's C04 (94.61%).

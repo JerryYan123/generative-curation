@@ -1,0 +1,28 @@
+# Resiliparse c075 at the rerun pin. The atlantic-cc package does not apply: its dedup reads the cascade's
+# kept parquet schema and its decon needs a doc_id field, which these records lack.
+# Cells are the pipeline's steps; submit each after the previous one has finished.
+family: corpus-resiliparse-c075
+tier: 2
+runner: iris
+marin: rerun-asrun-20261201
+artifacts: ['fig:alt-baselines-natural', 'fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable', 'fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:main-results', 'fig:main-results-uncheatable', 'fig:natural-mix', 'fig:token-counts']
+summary: 'Resiliparse c075: the full Resiliparse extraction of the 10,364 WARCs (no filtering), deduplicated with the c075 rule (exact via normalize, MinHash LSH 286/26/5-char seed 42, connected components, containment verification at 0.75 word-3-gram), decontaminated (decon v4 as for GC-Cascade, rows keyed by position) and tokenized.'
+entry: experiments/baseline_collection/dedup_resiliparse_warc_scaling.py (--dedup-rule c075), experiments/fast_curation/decon_8m.py, experiments/fast_curation/tokenize_lpv11.py
+compare: documents after dedup (320,782,989), after decon (320,604,605) and total_tokens (387,530,349,605) against gs://marin-us-central2/documents/baseline_resiliparse_10k_deduped/10364warcs_random/ and tokenized/resiliparse_c075_decon_10364warcs-eef2f94f0d; exact (deterministic CPU)
+blocker: 'The dedup driver writes {bucket}/documents/<output-name>/ (its bucket comes from --region; there is no output-root flag), and the decon writes next to its pool. The cells use the fresh name gencur_resiliparse_10k_deduped, so nothing of the paper''s is touched, but that tree is outside the output root: delete it afterwards. Input: gs://marin-us-central2/extracted/dclm_400m_1x_10k_resiliparse-f0887f.'
+command: ['*{cmd}']
+resources:
+  cpu: 4
+  memory: 16GB
+  disk: 20GB
+  extras: [cpu]
+  timeout: 0
+  max_retries: 3
+  preemptible: false
+env: {MARIN_PREFIX: '{bucket}'}
+secrets: [HF_TOKEN, WANDB_API_KEY]
+cells:
+- {cell: 1-dedup, region: us-central2, cpu: 2, memory: 14GB, cmd: 'python experiments/baseline_collection/dedup_resiliparse_warc_scaling.py --n 10364 --region {region} --extraction-name dclm_400m_1x_10k_resiliparse-f0887f --output-name gencur_resiliparse_10k_deduped --total-shards 10364 --shard-order random --reshape-shards 1000 --normalize-ram 20g --dedup-rule c075 --cluster-worker-cpu 8 --cluster-worker-ram 64g --cluster-verify-worker-ram 64g --cluster-worker-disk 40g --cluster-task-ram 16g --cluster-task-disk 32g --cluster-output-shards 512'}
+- {cell: 2-decon-mark, region: us-central2, cpu: 2, memory: 14GB, cmd: 'python -m experiments.fast_curation.decon_8m mark --pool {bucket}/documents/gencur_resiliparse_10k_deduped/10364warcs_random --reference-pool gs://marin-us-central2/documents/baseline_lpv11_fastpipe_v2_1_fused_deduped/8582115warcs --id-field @row --max-workers 200'}
+- {cell: 3-decon-filter, region: us-central2, cpu: 2, memory: 14GB, cmd: 'python -m experiments.fast_curation.decon_8m filter --pool {bucket}/documents/gencur_resiliparse_10k_deduped/10364warcs_random --reference-pool gs://marin-us-central2/documents/baseline_lpv11_fastpipe_v2_1_fused_deduped/8582115warcs --id-field @row --eval-set full-val --pool-drop-min-df 1000 --code-drop-min-df 100 --max-workers 200'}
+- {cell: 4-tokenize, region: us-central2, cmd: 'python -m experiments.fast_curation.tokenize_lpv11 --input-glob ''{bucket}/documents/gencur_resiliparse_10k_deduped/10364warcs_random/deduped_c075_decon-full-val-pooldf1000-codedf100/*.jsonl.gz'' --cache-path {output}/tokenized/resiliparse_c075_decon_10364warcs'}

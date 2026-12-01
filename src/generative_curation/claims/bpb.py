@@ -3,48 +3,51 @@
 
 """The §5 pretraining grid as the paper's BPB figures plot it, and the comparisons the text draws from it.
 
-A run is one (corpus, model size, compute budget) cell. Olmix-51 runs come from the as-run loader's records
-(the input of ``fig:main-results``); Uncheatable Eval runs from the frozen W&B cache of
-``fig:main-results-uncheatable``, without the stems the as-run plots exclude. The text compares corpora by
-their *best observed* BPB, the minimum over the budgets a corpus was trained at.
+A run is one (corpus, model size, compute budget) cell. The Dec-1 paper trains the reproduced baselines and the
+c075-deduplicated corpora of the rerun. Olmix-51 runs come from the as-run loader's records (the input of
+``fig:main-results``) or from the rerun's point snapshots (``method,hidden_dim,budget,tokens,bpb,run_name`` rows);
+Uncheatable Eval runs from training completion records (``stem,method,dim,macro_bpb,tokens`` rows, the input of
+``fig:main-results-uncheatable``). The text compares corpora by their *best observed* BPB, the minimum over the
+budgets a corpus was trained at.
 """
 
+import csv
 import json
+import re
 from collections import defaultdict
 from collections.abc import Iterable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import StrEnum
 from pathlib import Path
 
-from generative_curation.pretraining.asrun import CORE_V2, compiled_pattern, constant
-from generative_curation.pretraining.olmo_bpb import LOADER, OLMIX51, load_records
+from generative_curation.pretraining.olmo_bpb import OLMIX51, load_records
 
 ARM_SUFFIX = "_10k_mix_olmixexact_lambda0p01"
 SIZES = {512: "157M", 1536: "998M", 2432: "2.9B"}
+_BUDGET_RE = re.compile(r"-expFM_natural-(?P<budget>[0-9.e+-]+)-d\d+-")
 
 
 class Arm(StrEnum):
-    """A corpus of §5, App I and App J, by its Marin method prefix (``<prefix>_10k_mix_olmixexact_lambda0p01``)."""
+    """A corpus of §5 and App H/J/L, by its Marin method prefix (``<prefix>_10k_mix_olmixexact_lambda0p01``)."""
 
-    DCLM = "dclm"
-    NEMOTRON = "nemotron_full"
-    FINEWEB = "fineweb_cc"
-    FINEWEB_EDU = "fineweb_edu"
-    RESILIPARSE = "resiliparse"
-    GC_LLM = "lpv11"
-    GC_CASCADE = "lpv11_fastpipe_v2"
+    DCLM = "dclm_repro"
+    NEMOTRON = "nemotron_repro_full"
+    NEMOTRON_ORG = "nemotron_repro_org"
+    FINEWEB = "fineweb_repro"
+    RESILIPARSE = "resiliparse_c075"
+    GC_LLM = "gc_llm_c075"
+    GC_CASCADE = "gc_cascade_c075"
     SINGLE_SPEC = "high_quality"
-    LLM_FILTER_FORK = "lpv11_forkrs"
-    CASCADE_FILTER_UPSTREAM = "lpv11_fastpipe_v2_upstreamrs"
 
     @property
     def method(self) -> str:
         return f"{self.value}{ARM_SUFFIX}"
 
 
-# The five baseline datasets of §5.1.1 and the five arms of Figures 4 and 7.
-BASELINES = (Arm.DCLM, Arm.NEMOTRON, Arm.FINEWEB, Arm.FINEWEB_EDU, Arm.RESILIPARSE)
-FIGURE_ARMS = (Arm.DCLM, Arm.NEMOTRON, Arm.RESILIPARSE, Arm.GC_LLM, Arm.GC_CASCADE)
+# The six arms of Figures 4 and 11, and the five baseline datasets with Olmix mixtures (FineWeb-Edu has none).
+FIGURE_ARMS = (Arm.DCLM, Arm.NEMOTRON, Arm.NEMOTRON_ORG, Arm.RESILIPARSE, Arm.GC_LLM, Arm.GC_CASCADE)
+FIGURE_BASELINES = (Arm.DCLM, Arm.NEMOTRON, Arm.NEMOTRON_ORG, Arm.RESILIPARSE)
+BASELINES = (Arm.DCLM, Arm.NEMOTRON, Arm.NEMOTRON_ORG, Arm.FINEWEB, Arm.RESILIPARSE)
 _ARMS = {arm.method: arm for arm in Arm}
 
 
@@ -66,17 +69,40 @@ def olmix_runs(records: Path) -> tuple[Run, ...]:
     )
 
 
-def uncheatable_runs(wandb_cache: Path) -> tuple[Run, ...]:
-    """Uncheatable Eval macro BPB of every arm's run at the paper's three sizes, from a frozen W&B cache."""
-    stem_re = compiled_pattern(CORE_V2, "_STEM_RE")
-    excluded = constant(LOADER, "EXCLUDED_RUN_STEMS")
-    runs = []
-    for row in json.loads(wandb_cache.read_text()):
-        if row["stem"] in excluded or row["method"] not in _ARMS or row["dim"] not in SIZES:
-            continue
-        budget = float(stem_re.match(row["stem"])["budget"])
-        runs.append(Run(_ARMS[row["method"]], row["dim"], budget, row["tokens"], row["macro_bpb"]))
-    return tuple(runs)
+def snapshot_olmix_runs(points: Path) -> dict[str, Run]:
+    """Run name -> Olmix-51 run, from a rerun point snapshot (``natural_mix_rerun.olmix_rows`` rows)."""
+    return {
+        row["run_name"]: Run(
+            _ARMS[row["method"]], int(row["hidden_dim"]), float(row["budget"]), float(row["tokens"]), float(row["bpb"])
+        )
+        for row in csv.DictReader(points.open())
+        if row["method"] in _ARMS and int(row["hidden_dim"]) in SIZES
+    }
+
+
+def uncheatable_runs(records: Path) -> tuple[Run, ...]:
+    """Uncheatable Eval macro BPB of every arm's run at the paper's three sizes, from completion records."""
+    return tuple(
+        Run(
+            _ARMS[row["method"]],
+            row["dim"],
+            float(_BUDGET_RE.search(row["stem"])["budget"]),
+            row["tokens"],
+            row["macro_bpb"],
+        )
+        for row in json.loads(records.read_text())
+        if row["method"] in _ARMS and row["dim"] in SIZES
+    )
+
+
+def snapshot_uncheatable_runs(values: Path, points: Path) -> tuple[Run, ...]:
+    """Uncheatable macro BPB of ``values`` (``stem,macro_bpb`` rows), placed by the run names of a point snapshot."""
+    olmix = snapshot_olmix_runs(points)
+    return tuple(
+        replace(olmix[row["stem"]], bpb=row["macro_bpb"])
+        for row in json.loads(values.read_text())
+        if row["stem"] in olmix
+    )
 
 
 def best(runs: Iterable[Run], arm: Arm, dim: int | None = None) -> Run:
@@ -102,6 +128,11 @@ def cells(runs: Iterable[Run], arms: Iterable[Arm]) -> dict[tuple[int, float], d
         if run.arm in wanted:
             grid[(run.dim, run.budget)][run.arm] = run.bpb
     return dict(grid)
+
+
+def lowest_by_cell(runs: Iterable[Run], arms: Iterable[Arm]) -> dict[tuple[int, float], Arm]:
+    """(size, budget) -> the arm with the lowest BPB, over the cells where at least two of ``arms`` ran."""
+    return {cell: min(bpbs, key=bpbs.get) for cell, bpbs in cells(runs, arms).items() if len(bpbs) > 1}
 
 
 def lowest_count(runs: Iterable[Run], arm: Arm, arms: Iterable[Arm]) -> tuple[int, int]:

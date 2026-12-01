@@ -4,10 +4,11 @@
 # The child runs unmodified; injob/train_redirected.py only moves its checkpoint root to {output}.
 family: train-grid
 tier: 2
-artifacts: ['fig:main-results', 'fig:main-results-uncheatable', 'fig:single_spec', 'fig:headline-figure']
+artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable', 'fig:extractor-ablation', 'fig:filter-ablation', 'fig:single_spec']
 summary: Retrain every plotted cell of the 6 arms (Olmix lambda=0.01 mixtures over each corpus's 24x5 grid) with the as-run child and the AdamH recipe; then olmo-bpb.
 compare: olmo-bpb of the retrained checkpoint against the paper's; statistical (seed, TPU type); tolerance from the seed spot-check
 runner: iris
+marin: paper-asrun
 entry: experiments/scaling_law_sweeps/run_curation_train_standalone.py (via @injob/train_redirected.py)
 command: [python, -c, '@injob/train_redirected.py', '{output}', '*{args}', --tracker-prefix, '{output}/region_locks/', --results-prefix, '{output}/results/', --sync-pending-path, '{output}/sync_pending.jsonl', --wandb-mode, online, --wandb-entity, '{wandb_entity}', --wandb-project, '{wandb_project}', --wandb-group, gencur-train-grid, --run-suffix, gencur, --no-canonical-summary]
 resources:
@@ -29,7 +30,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.000000e+17 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 8 --train-steps 4379 --learning-rate 5.249578e-03 --adam-lr 9.680704e-04 --epsilon 1.253628e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.434911e+08 --t-target 1.097283e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-2e18-d512-b16
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16
@@ -38,7 +39,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+18 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 16 --train-steps 39413 --learning-rate 3.119304e-03 --adam-lr 3.226901e-04 --epsilon 3.760884e-08 --beta1 0.9 --beta2 0.9999 --t-exp 2.582970e+09 --t-target 1.975209e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-2e19-d1536-b16
   region: us-east5
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16
@@ -47,7 +48,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+19 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 16 --train-steps 45617 --learning-rate 2.985450e-03 --adam-lr 2.999433e-04 --epsilon 4.046098e-08 --beta1 0.9 --beta2 0.9999 --t-exp 2.989556e+09 --t-target 2.286127e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-2e19-d2432-b8
   region: us-east5
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8
@@ -56,7 +57,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+19 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 8 --train-steps 29879 --learning-rate 2.950744e-03 --adam-lr 3.706114e-04 --epsilon 3.274589e-08 --beta1 0.9 --beta2 0.9999 --t-exp 9.790751e+08 --t-target 7.487032e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-2e19-d512-b128
   region: us-east5
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128
@@ -65,7 +66,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+19 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 128 --train-steps 49266 --learning-rate 4.421836e-03 --adam-lr 2.886228e-04 --epsilon 4.204796e-08 --beta1 0.9 --beta2 0.9998000100000001 --t-exp 2.582957e+10 --t-target 1.975199e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-2e20-d1536-b128
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128
@@ -74,7 +75,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+20 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 128 --train-steps 57022 --learning-rate 4.232088e-03 --adam-lr 2.682774e-04 --epsilon 4.523675e-08 --beta1 0.9 --beta2 0.9998000100000001 --t-exp 2.989595e+10 --t-target 2.286157e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-2e20-d2432-b64
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64
@@ -83,7 +84,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+20 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 64 --train-steps 37349 --learning-rate 4.182890e-03 --adam-lr 3.314849e-04 --epsilon 3.661102e-08 --beta1 0.9 --beta2 0.9999 --t-exp 9.790816e+09 --t-target 7.487082e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-2e20-d512-b1024
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024
@@ -92,7 +93,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+20 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 1024 --train-steps 61582 --learning-rate 6.268269e-03 --adam-lr 2.581521e-04 --epsilon 4.701104e-08 --beta1 0.9 --beta2 0.9984011994401821 --t-exp 2.582936e+11 --t-target 1.975183e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-3e17-d512-b8
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8
@@ -101,7 +102,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+17 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 8 --train-steps 13138 --learning-rate 3.775618e-03 --adam-lr 5.589157e-04 --epsilon 2.171347e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.305060e+08 --t-target 3.292099e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-3e18-d1536-b8
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8
@@ -110,7 +111,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+18 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 8 --train-steps 15206 --learning-rate 3.613600e-03 --adam-lr 5.195170e-04 --epsilon 2.336016e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.982702e+08 --t-target 3.810295e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-3e18-d512-b32
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32
@@ -119,7 +120,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+18 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 32 --train-steps 32844 --learning-rate 3.784583e-03 --adam-lr 3.534893e-04 --epsilon 3.433201e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.304929e+09 --t-target 3.291999e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-3e19-d1536-b32
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32
@@ -128,7 +129,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+19 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 32 --train-steps 38014 --learning-rate 3.622181e-03 --adam-lr 3.285714e-04 --epsilon 3.693565e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.982571e+09 --t-target 3.810195e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-3e19-d2432-b8
   region: us-east5
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8
@@ -137,7 +138,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+19 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 8 --train-steps 49799 --learning-rate 2.531494e-03 --adam-lr 2.870743e-04 --epsilon 4.227477e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.631814e+09 --t-target 1.247855e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-3e19-d512-b256
   region: us-east5
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256
@@ -146,7 +147,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+19 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 256 --train-steps 41055 --learning-rate 5.364917e-03 --adam-lr 3.161705e-04 --epsilon 3.838436e-08 --beta1 0.9 --beta2 0.9996000599960001 --t-exp 4.304929e+10 --t-target 3.291999e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-3e20-d1536-b256
   region: us-central1
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256
@@ -155,7 +156,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+20 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 256 --train-steps 47518 --learning-rate 5.134700e-03 --adam-lr 2.938832e-04 --epsilon 4.129532e-08 --beta1 0.9 --beta2 0.9996000599960001 --t-exp 4.982623e+10 --t-target 3.810235e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-3e20-d2432-b64
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64
@@ -164,7 +165,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+20 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 64 --train-steps 62249 --learning-rate 3.588574e-03 --adam-lr 2.567671e-04 --epsilon 4.726462e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.631820e+10 --t-target 1.247860e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-3e20-d512-b2048
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048
@@ -173,7 +174,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+20 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 2048 --train-steps 51319 --learning-rate 7.605154e-03 --adam-lr 2.827915e-04 --epsilon 4.291502e-08 --beta1 0.9 --beta2 0.9968049550435943 --t-exp 4.304950e+11 --t-target 3.292015e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-9e17-d512-b8
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8
@@ -182,7 +183,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+17 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 8 --train-steps 39413 --learning-rate 2.715512e-03 --adam-lr 3.226901e-04 --epsilon 3.760884e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.291485e+09 --t-target 9.876046e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-9e18-d1536-b8
   region: us-east5
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8
@@ -191,7 +192,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+18 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 8 --train-steps 45617 --learning-rate 2.598985e-03 --adam-lr 2.999433e-04 --epsilon 4.046098e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.494778e+09 --t-target 1.143063e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-9e18-d512-b64
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64
@@ -200,7 +201,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+18 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 64 --train-steps 49266 --learning-rate 3.849432e-03 --adam-lr 2.886228e-04 --epsilon 4.204796e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.291479e+10 --t-target 9.875996e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-9e19-d1536-b64
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64
@@ -209,7 +210,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+19 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 64 --train-steps 57022 --learning-rate 3.684247e-03 --adam-lr 2.682774e-04 --epsilon 4.523675e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.494798e+10 --t-target 1.143078e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-9e19-d2432-b32
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32
@@ -218,7 +219,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+19 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 32 --train-steps 37349 --learning-rate 3.641418e-03 --adam-lr 3.314849e-04 --epsilon 3.661102e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.895408e+09 --t-target 3.743541e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-9e19-d512-b512
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512
@@ -227,7 +228,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+19 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 512 --train-steps 61582 --learning-rate 5.456845e-03 --adam-lr 2.581521e-04 --epsilon 4.701104e-08 --beta1 0.9 --beta2 0.9992002799440071 --t-exp 1.291468e+11 --t-target 9.875916e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-9e20-d1536-b1024
   region: us-central2
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024
@@ -236,7 +237,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+20 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 1024 --train-steps 35639 --learning-rate 7.385990e-03 --adam-lr 3.393471e-04 --epsilon 3.576279e-08 --beta1 0.9 --beta2 0.9984011994401821 --t-exp 1.494808e+11 --t-target 1.143086e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: dclm-9e20-d2432-b256
   region: us-central1
   run: curation-dclm_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256
@@ -245,7 +246,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method dclm_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+20 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 256 --train-steps 46686 --learning-rate 5.161970e-03 --adam-lr 2.964891e-04 --epsilon 4.093237e-08 --beta1 0.9 --beta2 0.9996000599960001 --t-exp 4.895382e+10 --t-target 3.743521e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: hq-1e17-d512-b8
   region: us-central2
   run: curation-high_quality_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8
@@ -587,7 +588,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.000000e+17 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 8 --train-steps 4379 --learning-rate 5.249578e-03 --adam-lr 9.680704e-04 --epsilon 1.253628e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.434911e+08 --t-target 1.097283e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-2e18-d1024-b8
   region: us-east5
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d1024-L11-B8
@@ -596,7 +597,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+18 --hidden-dim 1024 --num-layers 11 --num-heads 8 --intermediate-dim 4096 --batch-size 8 --train-steps 22401 --learning-rate 3.217083e-03 --adam-lr 4.280258e-04 --epsilon 2.835343e-08 --beta1 0.9 --beta2 0.9999 --t-exp 7.340360e+08 --t-target 5.613206e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-2e18-d512-b16
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16
@@ -605,7 +606,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+18 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 16 --train-steps 39413 --learning-rate 3.119304e-03 --adam-lr 3.226901e-04 --epsilon 3.760884e-08 --beta1 0.9 --beta2 0.9999 --t-exp 2.582970e+09 --t-target 1.975209e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-2e19-d1024-b32
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1024-L11-B32
@@ -614,7 +615,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+19 --hidden-dim 1024 --num-layers 11 --num-heads 8 --intermediate-dim 4096 --batch-size 32 --train-steps 56003 --learning-rate 3.224721e-03 --adam-lr 2.707073e-04 --epsilon 4.483071e-08 --beta1 0.9 --beta2 0.9999 --t-exp 7.340425e+09 --t-target 5.613257e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-2e19-d1536-b16
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16
@@ -623,7 +624,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+19 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 16 --train-steps 45617 --learning-rate 2.985450e-03 --adam-lr 2.999433e-04 --epsilon 4.046098e-08 --beta1 0.9 --beta2 0.9999 --t-exp 2.989556e+09 --t-target 2.286127e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-2e19-d2432-b8
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8
@@ -632,7 +633,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+19 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 8 --train-steps 29879 --learning-rate 2.950744e-03 --adam-lr 3.706114e-04 --epsilon 3.274589e-08 --beta1 0.9 --beta2 0.9999 --t-exp 9.790751e+08 --t-target 7.487032e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-2e19-d512-b128
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128
@@ -641,7 +642,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+19 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 128 --train-steps 49266 --learning-rate 4.421836e-03 --adam-lr 2.886228e-04 --epsilon 4.204796e-08 --beta1 0.9 --beta2 0.9998000100000001 --t-exp 2.582957e+10 --t-target 1.975199e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-2e20-d1536-b128
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128
@@ -650,7 +651,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+20 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 128 --train-steps 57022 --learning-rate 4.232088e-03 --adam-lr 2.682774e-04 --epsilon 4.523675e-08 --beta1 0.9 --beta2 0.9998000100000001 --t-exp 2.989595e+10 --t-target 2.286157e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-2e20-d2432-b64
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64
@@ -659,7 +660,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+20 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 64 --train-steps 37349 --learning-rate 4.182890e-03 --adam-lr 3.314849e-04 --epsilon 3.661102e-08 --beta1 0.9 --beta2 0.9999 --t-exp 9.790816e+09 --t-target 7.487082e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-2e20-d512-b1024
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024
@@ -668,7 +669,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+20 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 1024 --train-steps 61582 --learning-rate 6.268269e-03 --adam-lr 2.581521e-04 --epsilon 4.701104e-08 --beta1 0.9 --beta2 0.9984011994401821 --t-exp 2.582936e+11 --t-target 1.975183e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-2e21-d1536-b1024
   region: us-east5
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+21-d1536-L16-B1024
@@ -677,7 +678,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+21 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 1024 --train-steps 71278 --learning-rate 5.999263e-03 --adam-lr 2.399530e-04 --epsilon 5.057658e-08 --beta1 0.9 --beta2 0.9984011994401821 --t-exp 2.989616e+11 --t-target 2.286173e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-3e17-d512-b8
   region: us-east5
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8
@@ -686,7 +687,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+17 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 8 --train-steps 13138 --learning-rate 3.775618e-03 --adam-lr 5.589157e-04 --epsilon 2.171347e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.305060e+08 --t-target 3.292099e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-3e18-d1024-b8
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1024-L11-B8
@@ -695,7 +696,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+18 --hidden-dim 1024 --num-layers 11 --num-heads 8 --intermediate-dim 4096 --batch-size 8 --train-steps 37335 --learning-rate 2.759991e-03 --adam-lr 3.315474e-04 --epsilon 3.660412e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.223393e+09 --t-target 9.355344e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-3e18-d1536-b8
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8
@@ -704,7 +705,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+18 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 8 --train-steps 15206 --learning-rate 3.613600e-03 --adam-lr 5.195170e-04 --epsilon 2.336016e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.982702e+08 --t-target 3.810295e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-3e18-d512-b32
   region: us-east5
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32
@@ -713,7 +714,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+18 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 32 --train-steps 32844 --learning-rate 3.784583e-03 --adam-lr 3.534893e-04 --epsilon 3.433201e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.304929e+09 --t-target 3.291999e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-3e19-d1024-b64
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1024-L11-B64
@@ -722,7 +723,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+19 --hidden-dim 1024 --num-layers 11 --num-heads 8 --intermediate-dim 4096 --batch-size 64 --train-steps 46669 --learning-rate 3.912484e-03 --adam-lr 2.965450e-04 --epsilon 4.092465e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.223400e+10 --t-target 9.355394e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-3e19-d1536-b32
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32
@@ -731,7 +732,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+19 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 32 --train-steps 38014 --learning-rate 3.622181e-03 --adam-lr 3.285714e-04 --epsilon 3.693565e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.982571e+09 --t-target 3.810195e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-3e19-d2432-b8
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8
@@ -740,7 +741,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+19 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 8 --train-steps 49799 --learning-rate 2.531494e-03 --adam-lr 2.870743e-04 --epsilon 4.227477e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.631814e+09 --t-target 1.247855e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-3e19-d512-b256
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256
@@ -749,7 +750,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+19 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 256 --train-steps 41055 --learning-rate 5.364917e-03 --adam-lr 3.161705e-04 --epsilon 3.838436e-08 --beta1 0.9 --beta2 0.9996000599960001 --t-exp 4.304929e+10 --t-target 3.291999e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-3e20-d1536-b256
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256
@@ -758,7 +759,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+20 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 256 --train-steps 47518 --learning-rate 5.134700e-03 --adam-lr 2.938832e-04 --epsilon 4.129532e-08 --beta1 0.9 --beta2 0.9996000599960001 --t-exp 4.982623e+10 --t-target 3.810235e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-3e20-d2432-b64
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64
@@ -767,7 +768,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+20 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 64 --train-steps 62249 --learning-rate 3.588574e-03 --adam-lr 2.567671e-04 --epsilon 4.726462e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.631820e+10 --t-target 1.247860e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-3e20-d512-b2048
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048
@@ -776,7 +777,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+20 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 2048 --train-steps 51319 --learning-rate 7.605154e-03 --adam-lr 2.827915e-04 --epsilon 4.291502e-08 --beta1 0.9 --beta2 0.9968049550435943 --t-exp 4.304950e+11 --t-target 3.292015e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-9e17-d1024-b8
   region: us-east5
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d1024-L11-B8
@@ -785,7 +786,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+17 --hidden-dim 1024 --num-layers 11 --num-heads 8 --intermediate-dim 4096 --batch-size 8 --train-steps 11201 --learning-rate 3.960693e-03 --adam-lr 6.053199e-04 --epsilon 2.004890e-08 --beta1 0.9 --beta2 0.9999 --t-exp 3.670344e+08 --t-target 2.806729e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-9e17-d512-b8
   region: us-east5
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8
@@ -794,7 +795,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+17 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 8 --train-steps 39413 --learning-rate 2.715512e-03 --adam-lr 3.226901e-04 --epsilon 3.760884e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.291485e+09 --t-target 9.876046e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-9e18-d1024-b16
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1024-L11-B16
@@ -803,7 +804,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+18 --hidden-dim 1024 --num-layers 11 --num-heads 8 --intermediate-dim 4096 --batch-size 16 --train-steps 56003 --learning-rate 2.807283e-03 --adam-lr 2.707073e-04 --epsilon 4.483071e-08 --beta1 0.9 --beta2 0.9999 --t-exp 3.670213e+09 --t-target 2.806628e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-9e18-d1536-b8
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8
@@ -812,7 +813,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+18 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 8 --train-steps 45617 --learning-rate 2.598985e-03 --adam-lr 2.999433e-04 --epsilon 4.046098e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.494778e+09 --t-target 1.143063e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-9e18-d512-b64
   region: us-east1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64
@@ -821,7 +822,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+18 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 64 --train-steps 49266 --learning-rate 3.849432e-03 --adam-lr 2.886228e-04 --epsilon 4.204796e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.291479e+10 --t-target 9.875996e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-9e19-d1024-b256
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1024-L11-B256
@@ -830,7 +831,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+19 --hidden-dim 1024 --num-layers 11 --num-heads 8 --intermediate-dim 4096 --batch-size 256 --train-steps 35002 --learning-rate 5.627898e-03 --adam-lr 3.424206e-04 --epsilon 3.544179e-08 --beta1 0.9 --beta2 0.9996000599960001 --t-exp 3.670226e+10 --t-target 2.806638e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-9e19-d1536-b64
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64
@@ -839,7 +840,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+19 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 64 --train-steps 57022 --learning-rate 3.684247e-03 --adam-lr 2.682774e-04 --epsilon 4.523675e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.494798e+10 --t-target 1.143078e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-9e19-d2432-b32
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32
@@ -848,7 +849,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+19 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 32 --train-steps 37349 --learning-rate 3.641418e-03 --adam-lr 3.314849e-04 --epsilon 3.661102e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.895408e+09 --t-target 3.743541e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-9e19-d512-b512
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512
@@ -857,7 +858,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+19 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 512 --train-steps 61582 --learning-rate 5.456845e-03 --adam-lr 2.581521e-04 --epsilon 4.701104e-08 --beta1 0.9 --beta2 0.9992002799440071 --t-exp 1.291468e+11 --t-target 9.875916e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-9e20-d1536-b1024
   region: us-central2
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024
@@ -866,7 +867,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+20 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 1024 --train-steps 35639 --learning-rate 7.385990e-03 --adam-lr 3.393471e-04 --epsilon 3.576279e-08 --beta1 0.9 --beta2 0.9984011994401821 --t-exp 1.494808e+11 --t-target 1.143086e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: gcllm-9e20-d2432-b256
   region: us-central1
   run: curation-lpv11_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256
@@ -875,7 +876,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+20 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 256 --train-steps 46686 --learning-rate 5.161970e-03 --adam-lr 2.964891e-04 --epsilon 4.093237e-08 --beta1 0.9 --beta2 0.9996000599960001 --t-exp 4.895382e+10 --t-target 3.743521e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation']
 - cell: cascade-1e17-d512-b8
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8
@@ -884,7 +885,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.000000e+17 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 8 --train-steps 4379 --learning-rate 5.249578e-03 --adam-lr 9.680704e-04 --epsilon 1.253628e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.434911e+08 --t-target 1.097283e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-2e18-d1024-b8
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d1024-L11-B8
@@ -893,7 +894,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+18 --hidden-dim 1024 --num-layers 11 --num-heads 8 --intermediate-dim 4096 --batch-size 8 --train-steps 22401 --learning-rate 3.217083e-03 --adam-lr 4.280258e-04 --epsilon 2.835343e-08 --beta1 0.9 --beta2 0.9999 --t-exp 7.340360e+08 --t-target 5.613206e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-2e18-d512-b16
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16
@@ -902,7 +903,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+18 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 16 --train-steps 39413 --learning-rate 3.119304e-03 --adam-lr 3.226901e-04 --epsilon 3.760884e-08 --beta1 0.9 --beta2 0.9999 --t-exp 2.582970e+09 --t-target 1.975209e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-2e19-d1024-b32
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1024-L11-B32
@@ -911,7 +912,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+19 --hidden-dim 1024 --num-layers 11 --num-heads 8 --intermediate-dim 4096 --batch-size 32 --train-steps 56003 --learning-rate 3.224721e-03 --adam-lr 2.707073e-04 --epsilon 4.483071e-08 --beta1 0.9 --beta2 0.9999 --t-exp 7.340425e+09 --t-target 5.613257e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-2e19-d1536-b16
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16
@@ -920,7 +921,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+19 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 16 --train-steps 45617 --learning-rate 2.985450e-03 --adam-lr 2.999433e-04 --epsilon 4.046098e-08 --beta1 0.9 --beta2 0.9999 --t-exp 2.989556e+09 --t-target 2.286127e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-2e19-d2432-b8
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8
@@ -929,7 +930,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+19 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 8 --train-steps 29879 --learning-rate 2.950744e-03 --adam-lr 3.706114e-04 --epsilon 3.274589e-08 --beta1 0.9 --beta2 0.9999 --t-exp 9.790751e+08 --t-target 7.487032e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-2e19-d512-b128
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128
@@ -938,7 +939,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+19 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 128 --train-steps 49266 --learning-rate 4.421836e-03 --adam-lr 2.886228e-04 --epsilon 4.204796e-08 --beta1 0.9 --beta2 0.9998000100000001 --t-exp 2.582957e+10 --t-target 1.975199e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-2e20-d1536-b128
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128
@@ -947,7 +948,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+20 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 128 --train-steps 57022 --learning-rate 4.232088e-03 --adam-lr 2.682774e-04 --epsilon 4.523675e-08 --beta1 0.9 --beta2 0.9998000100000001 --t-exp 2.989595e+10 --t-target 2.286157e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-2e20-d2432-b64
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64
@@ -956,7 +957,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+20 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 64 --train-steps 37349 --learning-rate 4.182890e-03 --adam-lr 3.314849e-04 --epsilon 3.661102e-08 --beta1 0.9 --beta2 0.9999 --t-exp 9.790816e+09 --t-target 7.487082e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-2e20-d3584-b16
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d3584-L35-B16
@@ -965,7 +966,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+20 --hidden-dim 3584 --num-layers 35 --num-heads 28 --intermediate-dim 14336 --batch-size 16 --train-steps 52698 --learning-rate 2.858973e-03 --adam-lr 2.790656e-04 --epsilon 4.348798e-08 --beta1 0.9 --beta2 0.9999 --t-exp 3.453616e+09 --t-target 2.640996e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-2e20-d512-b1024
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024
@@ -974,7 +975,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+20 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 1024 --train-steps 61582 --learning-rate 6.268269e-03 --adam-lr 2.581521e-04 --epsilon 4.701104e-08 --beta1 0.9 --beta2 0.9984011994401821 --t-exp 2.582936e+11 --t-target 1.975183e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-2e21-d1536-b1024
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+21-d1536-L16-B1024
@@ -983,7 +984,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+21 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 1024 --train-steps 71278 --learning-rate 5.999263e-03 --adam-lr 2.399530e-04 --epsilon 5.057658e-08 --beta1 0.9 --beta2 0.9984011994401821 --t-exp 2.989616e+11 --t-target 2.286173e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-3e17-d512-b8
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8
@@ -992,7 +993,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+17 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 8 --train-steps 13138 --learning-rate 3.775618e-03 --adam-lr 5.589157e-04 --epsilon 2.171347e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.305060e+08 --t-target 3.292099e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-3e18-d1024-b8
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1024-L11-B8
@@ -1001,7 +1002,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+18 --hidden-dim 1024 --num-layers 11 --num-heads 8 --intermediate-dim 4096 --batch-size 8 --train-steps 37335 --learning-rate 2.759991e-03 --adam-lr 3.315474e-04 --epsilon 3.660412e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.223393e+09 --t-target 9.355344e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-3e18-d1536-b8
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8
@@ -1010,7 +1011,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+18 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 8 --train-steps 15206 --learning-rate 3.613600e-03 --adam-lr 5.195170e-04 --epsilon 2.336016e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.982702e+08 --t-target 3.810295e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-3e18-d512-b32
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32
@@ -1019,7 +1020,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+18 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 32 --train-steps 32844 --learning-rate 3.784583e-03 --adam-lr 3.534893e-04 --epsilon 3.433201e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.304929e+09 --t-target 3.291999e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-3e19-d1024-b64
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1024-L11-B64
@@ -1028,7 +1029,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+19 --hidden-dim 1024 --num-layers 11 --num-heads 8 --intermediate-dim 4096 --batch-size 64 --train-steps 46669 --learning-rate 3.912484e-03 --adam-lr 2.965450e-04 --epsilon 4.092465e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.223400e+10 --t-target 9.355394e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-3e19-d1536-b32
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32
@@ -1037,7 +1038,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+19 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 32 --train-steps 38014 --learning-rate 3.622181e-03 --adam-lr 3.285714e-04 --epsilon 3.693565e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.982571e+09 --t-target 3.810195e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-3e19-d2432-b8
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8
@@ -1046,7 +1047,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+19 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 8 --train-steps 49799 --learning-rate 2.531494e-03 --adam-lr 2.870743e-04 --epsilon 4.227477e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.631814e+09 --t-target 1.247855e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-3e19-d512-b256
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256
@@ -1055,7 +1056,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+19 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 256 --train-steps 41055 --learning-rate 5.364917e-03 --adam-lr 3.161705e-04 --epsilon 3.838436e-08 --beta1 0.9 --beta2 0.9996000599960001 --t-exp 4.304929e+10 --t-target 3.291999e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-3e20-d1536-b256
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256
@@ -1064,7 +1065,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+20 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 256 --train-steps 47518 --learning-rate 5.134700e-03 --adam-lr 2.938832e-04 --epsilon 4.129532e-08 --beta1 0.9 --beta2 0.9996000599960001 --t-exp 4.982623e+10 --t-target 3.810235e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-3e20-d2432-b64
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64
@@ -1073,7 +1074,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+20 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 64 --train-steps 62249 --learning-rate 3.588574e-03 --adam-lr 2.567671e-04 --epsilon 4.726462e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.631820e+10 --t-target 1.247860e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-3e20-d512-b2048
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048
@@ -1082,7 +1083,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+20 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 2048 --train-steps 51319 --learning-rate 7.605154e-03 --adam-lr 2.827915e-04 --epsilon 4.291502e-08 --beta1 0.9 --beta2 0.9968049550435943 --t-exp 4.304950e+11 --t-target 3.292015e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-9e17-d1024-b8
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d1024-L11-B8
@@ -1091,7 +1092,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+17 --hidden-dim 1024 --num-layers 11 --num-heads 8 --intermediate-dim 4096 --batch-size 8 --train-steps 11201 --learning-rate 3.960693e-03 --adam-lr 6.053199e-04 --epsilon 2.004890e-08 --beta1 0.9 --beta2 0.9999 --t-exp 3.670344e+08 --t-target 2.806729e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-9e17-d512-b8
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8
@@ -1100,7 +1101,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+17 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 8 --train-steps 39413 --learning-rate 2.715512e-03 --adam-lr 3.226901e-04 --epsilon 3.760884e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.291485e+09 --t-target 9.876046e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-9e18-d1024-b16
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1024-L11-B16
@@ -1109,7 +1110,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+18 --hidden-dim 1024 --num-layers 11 --num-heads 8 --intermediate-dim 4096 --batch-size 16 --train-steps 56003 --learning-rate 2.807283e-03 --adam-lr 2.707073e-04 --epsilon 4.483071e-08 --beta1 0.9 --beta2 0.9999 --t-exp 3.670213e+09 --t-target 2.806628e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-9e18-d1536-b8
   region: us-east1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8
@@ -1118,7 +1119,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+18 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 8 --train-steps 45617 --learning-rate 2.598985e-03 --adam-lr 2.999433e-04 --epsilon 4.046098e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.494778e+09 --t-target 1.143063e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-9e18-d512-b64
   region: us-east5
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64
@@ -1127,7 +1128,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+18 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 64 --train-steps 49266 --learning-rate 3.849432e-03 --adam-lr 2.886228e-04 --epsilon 4.204796e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.291479e+10 --t-target 9.875996e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-9e19-d1024-b256
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1024-L11-B256
@@ -1136,7 +1137,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+19 --hidden-dim 1024 --num-layers 11 --num-heads 8 --intermediate-dim 4096 --batch-size 256 --train-steps 35002 --learning-rate 5.627898e-03 --adam-lr 3.424206e-04 --epsilon 3.544179e-08 --beta1 0.9 --beta2 0.9996000599960001 --t-exp 3.670226e+10 --t-target 2.806638e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-9e19-d1536-b64
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64
@@ -1145,7 +1146,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+19 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 64 --train-steps 57022 --learning-rate 3.684247e-03 --adam-lr 2.682774e-04 --epsilon 4.523675e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.494798e+10 --t-target 1.143078e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-9e19-d2432-b32
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32
@@ -1154,7 +1155,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+19 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 32 --train-steps 37349 --learning-rate 3.641418e-03 --adam-lr 3.314849e-04 --epsilon 3.661102e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.895408e+09 --t-target 3.743541e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-9e19-d512-b512
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512
@@ -1163,7 +1164,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+19 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 512 --train-steps 61582 --learning-rate 5.456845e-03 --adam-lr 2.581521e-04 --epsilon 4.701104e-08 --beta1 0.9 --beta2 0.9992002799440071 --t-exp 1.291468e+11 --t-target 9.875916e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-9e20-d1024-b2048
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1024-L11-B2048
@@ -1172,7 +1173,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+20 --hidden-dim 1024 --num-layers 11 --num-heads 8 --intermediate-dim 4096 --batch-size 2048 --train-steps 43752 --learning-rate 7.977948e-03 --adam-lr 3.062703e-04 --epsilon 3.962512e-08 --beta1 0.9 --beta2 0.9968049550435943 --t-exp 3.670184e+11 --t-target 2.806606e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-9e20-d1536-b1024
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024
@@ -1181,7 +1182,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+20 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 1024 --train-steps 35639 --learning-rate 7.385990e-03 --adam-lr 3.393471e-04 --epsilon 3.576279e-08 --beta1 0.9 --beta2 0.9984011994401821 --t-exp 1.494808e+11 --t-target 1.143086e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: cascade-9e20-d2432-b256
   region: us-central1
   run: curation-lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256
@@ -1190,7 +1191,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+20 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 256 --train-steps 46686 --learning-rate 5.161970e-03 --adam-lr 2.964891e-04 --epsilon 4.093237e-08 --beta1 0.9 --beta2 0.9996000599960001 --t-exp 4.895382e+10 --t-target 3.743521e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: nemotron-1e17-d512-b8
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8
@@ -1199,7 +1200,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.000000e+17 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 8 --train-steps 4379 --learning-rate 5.249578e-03 --adam-lr 9.680704e-04 --epsilon 1.253628e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.434911e+08 --t-target 1.097283e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-2e18-d512-b16
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16
@@ -1208,7 +1209,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+18 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 16 --train-steps 39413 --learning-rate 3.119304e-03 --adam-lr 3.226901e-04 --epsilon 3.760884e-08 --beta1 0.9 --beta2 0.9999 --t-exp 2.582970e+09 --t-target 1.975209e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-2e19-d1536-b16
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16
@@ -1217,7 +1218,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+19 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 16 --train-steps 45617 --learning-rate 2.985450e-03 --adam-lr 2.999433e-04 --epsilon 4.046098e-08 --beta1 0.9 --beta2 0.9999 --t-exp 2.989556e+09 --t-target 2.286127e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-2e19-d2432-b8
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8
@@ -1226,7 +1227,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+19 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 8 --train-steps 29879 --learning-rate 2.950744e-03 --adam-lr 3.706114e-04 --epsilon 3.274589e-08 --beta1 0.9 --beta2 0.9999 --t-exp 9.790751e+08 --t-target 7.487032e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-2e19-d512-b128
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128
@@ -1235,7 +1236,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+19 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 128 --train-steps 49266 --learning-rate 4.421836e-03 --adam-lr 2.886228e-04 --epsilon 4.204796e-08 --beta1 0.9 --beta2 0.9998000100000001 --t-exp 2.582957e+10 --t-target 1.975199e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-2e20-d1536-b128
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128
@@ -1244,7 +1245,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+20 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 128 --train-steps 57022 --learning-rate 4.232088e-03 --adam-lr 2.682774e-04 --epsilon 4.523675e-08 --beta1 0.9 --beta2 0.9998000100000001 --t-exp 2.989595e+10 --t-target 2.286157e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-2e20-d2432-b64
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64
@@ -1253,7 +1254,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+20 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 64 --train-steps 37349 --learning-rate 4.182890e-03 --adam-lr 3.314849e-04 --epsilon 3.661102e-08 --beta1 0.9 --beta2 0.9999 --t-exp 9.790816e+09 --t-target 7.487082e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-2e20-d512-b1024
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024
@@ -1262,7 +1263,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+20 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 1024 --train-steps 61582 --learning-rate 6.268269e-03 --adam-lr 2.581521e-04 --epsilon 4.701104e-08 --beta1 0.9 --beta2 0.9984011994401821 --t-exp 2.582936e+11 --t-target 1.975183e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-3e17-d512-b8
   region: us-east5
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8
@@ -1271,7 +1272,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+17 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 8 --train-steps 13138 --learning-rate 3.775618e-03 --adam-lr 5.589157e-04 --epsilon 2.171347e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.305060e+08 --t-target 3.292099e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-3e18-d1536-b8
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8
@@ -1280,7 +1281,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+18 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 8 --train-steps 15206 --learning-rate 3.613600e-03 --adam-lr 5.195170e-04 --epsilon 2.336016e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.982702e+08 --t-target 3.810295e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-3e18-d512-b32
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32
@@ -1289,7 +1290,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+18 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 32 --train-steps 32844 --learning-rate 3.784583e-03 --adam-lr 3.534893e-04 --epsilon 3.433201e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.304929e+09 --t-target 3.291999e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-3e19-d1536-b32
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32
@@ -1298,7 +1299,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+19 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 32 --train-steps 38014 --learning-rate 3.622181e-03 --adam-lr 3.285714e-04 --epsilon 3.693565e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.982571e+09 --t-target 3.810195e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-3e19-d2432-b8
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8
@@ -1307,7 +1308,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+19 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 8 --train-steps 49799 --learning-rate 2.531494e-03 --adam-lr 2.870743e-04 --epsilon 4.227477e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.631814e+09 --t-target 1.247855e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-3e19-d512-b256
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256
@@ -1316,7 +1317,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+19 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 256 --train-steps 41055 --learning-rate 5.364917e-03 --adam-lr 3.161705e-04 --epsilon 3.838436e-08 --beta1 0.9 --beta2 0.9996000599960001 --t-exp 4.304929e+10 --t-target 3.291999e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-3e20-d1536-b256
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256
@@ -1325,7 +1326,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+20 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 256 --train-steps 47518 --learning-rate 5.134700e-03 --adam-lr 2.938832e-04 --epsilon 4.129532e-08 --beta1 0.9 --beta2 0.9996000599960001 --t-exp 4.982623e+10 --t-target 3.810235e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-3e20-d2432-b64
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64
@@ -1334,7 +1335,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+20 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 64 --train-steps 62249 --learning-rate 3.588574e-03 --adam-lr 2.567671e-04 --epsilon 4.726462e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.631820e+10 --t-target 1.247860e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-3e20-d512-b2048
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048
@@ -1343,7 +1344,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+20 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 2048 --train-steps 51319 --learning-rate 7.605154e-03 --adam-lr 2.827915e-04 --epsilon 4.291502e-08 --beta1 0.9 --beta2 0.9968049550435943 --t-exp 4.304950e+11 --t-target 3.292015e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-9e17-d512-b8
   region: us-east5
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8
@@ -1352,7 +1353,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+17 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 8 --train-steps 39413 --learning-rate 2.715512e-03 --adam-lr 3.226901e-04 --epsilon 3.760884e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.291485e+09 --t-target 9.876046e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-9e18-d1536-b8
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8
@@ -1361,7 +1362,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+18 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 8 --train-steps 45617 --learning-rate 2.598985e-03 --adam-lr 2.999433e-04 --epsilon 4.046098e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.494778e+09 --t-target 1.143063e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-9e18-d512-b64
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64
@@ -1370,7 +1371,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+18 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 64 --train-steps 49266 --learning-rate 3.849432e-03 --adam-lr 2.886228e-04 --epsilon 4.204796e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.291479e+10 --t-target 9.875996e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-9e19-d1536-b64
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64
@@ -1379,7 +1380,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+19 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 64 --train-steps 57022 --learning-rate 3.684247e-03 --adam-lr 2.682774e-04 --epsilon 4.523675e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.494798e+10 --t-target 1.143078e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-9e19-d2432-b32
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32
@@ -1388,7 +1389,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+19 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 32 --train-steps 37349 --learning-rate 3.641418e-03 --adam-lr 3.314849e-04 --epsilon 3.661102e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.895408e+09 --t-target 3.743541e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-9e19-d512-b512
   region: us-central2
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512
@@ -1397,7 +1398,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+19 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 512 --train-steps 61582 --learning-rate 5.456845e-03 --adam-lr 2.581521e-04 --epsilon 4.701104e-08 --beta1 0.9 --beta2 0.9992002799440071 --t-exp 1.291468e+11 --t-target 9.875916e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-9e20-d1536-b1024
   region: us-east5
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024
@@ -1406,7 +1407,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+20 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 1024 --train-steps 35639 --learning-rate 7.385990e-03 --adam-lr 3.393471e-04 --epsilon 3.576279e-08 --beta1 0.9 --beta2 0.9984011994401821 --t-exp 1.494808e+11 --t-target 1.143086e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: nemotron-9e20-d2432-b256
   region: us-east5
   run: curation-nemotron_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256
@@ -1415,7 +1416,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method nemotron_full_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+20 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 256 --train-steps 46686 --learning-rate 5.161970e-03 --adam-lr 2.964891e-04 --epsilon 4.093237e-08 --beta1 0.9 --beta2 0.9996000599960001 --t-exp 4.895382e+10 --t-target 3.743521e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: resiliparse-1e17-d512-b8
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8
@@ -1424,7 +1425,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.000000e+17 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 8 --train-steps 4379 --learning-rate 5.249578e-03 --adam-lr 9.680704e-04 --epsilon 1.253628e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.434911e+08 --t-target 1.097283e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-2e18-d512-b16
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16
@@ -1433,7 +1434,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+18 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 16 --train-steps 39413 --learning-rate 3.119304e-03 --adam-lr 3.226901e-04 --epsilon 3.760884e-08 --beta1 0.9 --beta2 0.9999 --t-exp 2.582970e+09 --t-target 1.975209e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-2e19-d1536-b16
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16
@@ -1442,7 +1443,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+19 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 16 --train-steps 45617 --learning-rate 2.985450e-03 --adam-lr 2.999433e-04 --epsilon 4.046098e-08 --beta1 0.9 --beta2 0.9999 --t-exp 2.989556e+09 --t-target 2.286127e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-2e19-d2432-b8
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8
@@ -1451,7 +1452,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+19 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 8 --train-steps 29879 --learning-rate 2.950744e-03 --adam-lr 3.706114e-04 --epsilon 3.274589e-08 --beta1 0.9 --beta2 0.9999 --t-exp 9.790751e+08 --t-target 7.487032e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-2e19-d512-b128
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128
@@ -1460,7 +1461,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+19 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 128 --train-steps 49266 --learning-rate 4.421836e-03 --adam-lr 2.886228e-04 --epsilon 4.204796e-08 --beta1 0.9 --beta2 0.9998000100000001 --t-exp 2.582957e+10 --t-target 1.975199e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-2e20-d1536-b128
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128
@@ -1469,7 +1470,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+20 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 128 --train-steps 57022 --learning-rate 4.232088e-03 --adam-lr 2.682774e-04 --epsilon 4.523675e-08 --beta1 0.9 --beta2 0.9998000100000001 --t-exp 2.989595e+10 --t-target 2.286157e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-2e20-d2432-b64
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64
@@ -1478,7 +1479,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+20 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 64 --train-steps 37349 --learning-rate 4.182890e-03 --adam-lr 3.314849e-04 --epsilon 3.661102e-08 --beta1 0.9 --beta2 0.9999 --t-exp 9.790816e+09 --t-target 7.487082e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-2e20-d512-b1024
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024
@@ -1487,7 +1488,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+20 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 1024 --train-steps 61582 --learning-rate 6.268269e-03 --adam-lr 2.581521e-04 --epsilon 4.701104e-08 --beta1 0.9 --beta2 0.9984011994401821 --t-exp 2.582936e+11 --t-target 1.975183e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-2e21-d1536-b1024
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+21-d1536-L16-B1024
@@ -1496,7 +1497,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 1.800000e+21 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 1024 --train-steps 71278 --learning-rate 5.999263e-03 --adam-lr 2.399530e-04 --epsilon 5.057658e-08 --beta1 0.9 --beta2 0.9984011994401821 --t-exp 2.989616e+11 --t-target 2.286173e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-3e17-d512-b8
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8
@@ -1505,7 +1506,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+17 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 8 --train-steps 13138 --learning-rate 3.775618e-03 --adam-lr 5.589157e-04 --epsilon 2.171347e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.305060e+08 --t-target 3.292099e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-3e18-d1536-b8
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8
@@ -1514,7 +1515,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+18 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 8 --train-steps 15206 --learning-rate 3.613600e-03 --adam-lr 5.195170e-04 --epsilon 2.336016e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.982702e+08 --t-target 3.810295e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-3e18-d512-b32
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32
@@ -1523,7 +1524,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+18 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 32 --train-steps 32844 --learning-rate 3.784583e-03 --adam-lr 3.534893e-04 --epsilon 3.433201e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.304929e+09 --t-target 3.291999e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-3e19-d1536-b32
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32
@@ -1532,7 +1533,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+19 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 32 --train-steps 38014 --learning-rate 3.622181e-03 --adam-lr 3.285714e-04 --epsilon 3.693565e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.982571e+09 --t-target 3.810195e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-3e19-d2432-b8
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8
@@ -1541,7 +1542,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+19 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 8 --train-steps 49799 --learning-rate 2.531494e-03 --adam-lr 2.870743e-04 --epsilon 4.227477e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.631814e+09 --t-target 1.247855e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-3e19-d512-b256
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256
@@ -1550,7 +1551,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+19 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 256 --train-steps 41055 --learning-rate 5.364917e-03 --adam-lr 3.161705e-04 --epsilon 3.838436e-08 --beta1 0.9 --beta2 0.9996000599960001 --t-exp 4.304929e+10 --t-target 3.291999e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-3e20-d1536-b256
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256
@@ -1559,7 +1560,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+20 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 256 --train-steps 47518 --learning-rate 5.134700e-03 --adam-lr 2.938832e-04 --epsilon 4.129532e-08 --beta1 0.9 --beta2 0.9996000599960001 --t-exp 4.982623e+10 --t-target 3.810235e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-3e20-d2432-b64
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64
@@ -1568,7 +1569,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+20 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 64 --train-steps 62249 --learning-rate 3.588574e-03 --adam-lr 2.567671e-04 --epsilon 4.726462e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.631820e+10 --t-target 1.247860e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-3e20-d512-b2048
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048
@@ -1577,7 +1578,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 3.000000e+20 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 2048 --train-steps 51319 --learning-rate 7.605154e-03 --adam-lr 2.827915e-04 --epsilon 4.291502e-08 --beta1 0.9 --beta2 0.9968049550435943 --t-exp 4.304950e+11 --t-target 3.292015e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-9e17-d512-b8
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8
@@ -1586,7 +1587,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+17 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 8 --train-steps 39413 --learning-rate 2.715512e-03 --adam-lr 3.226901e-04 --epsilon 3.760884e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.291485e+09 --t-target 9.876046e+11 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-9e18-d1536-b8
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8
@@ -1595,7 +1596,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+18 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 8 --train-steps 45617 --learning-rate 2.598985e-03 --adam-lr 2.999433e-04 --epsilon 4.046098e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.494778e+09 --t-target 1.143063e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-9e18-d512-b64
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64
@@ -1604,7 +1605,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+18 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 64 --train-steps 49266 --learning-rate 3.849432e-03 --adam-lr 2.886228e-04 --epsilon 4.204796e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.291479e+10 --t-target 9.875996e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-9e19-d1536-b64
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64
@@ -1613,7 +1614,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+19 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 64 --train-steps 57022 --learning-rate 3.684247e-03 --adam-lr 2.682774e-04 --epsilon 4.523675e-08 --beta1 0.9 --beta2 0.9999 --t-exp 1.494798e+10 --t-target 1.143078e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-9e19-d2432-b32
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32
@@ -1622,7 +1623,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+19 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 32 --train-steps 37349 --learning-rate 3.641418e-03 --adam-lr 3.314849e-04 --epsilon 3.661102e-08 --beta1 0.9 --beta2 0.9999 --t-exp 4.895408e+09 --t-target 3.743541e+12 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-9e19-d512-b512
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512
@@ -1631,7 +1632,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+19 --hidden-dim 512 --num-layers 6 --num-heads 4 --intermediate-dim 2048 --batch-size 512 --train-steps 61582 --learning-rate 5.456845e-03 --adam-lr 2.581521e-04 --epsilon 4.701104e-08 --beta1 0.9 --beta2 0.9992002799440071 --t-exp 1.291468e+11 --t-target 9.875916e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-9e20-d1536-b1024
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024
@@ -1640,7 +1641,7 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+20 --hidden-dim 1536 --num-layers 16 --num-heads 12 --intermediate-dim 6144 --batch-size 1024 --train-steps 35639 --learning-rate 7.385990e-03 --adam-lr 3.393471e-04 --epsilon 3.576279e-08 --beta1 0.9 --beta2 0.9984011994401821 --t-exp 1.494808e+11 --t-target 1.143086e+14 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']
 - cell: resiliparse-9e20-d2432-b256
   region: us-east5
   run: curation-resiliparse_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256
@@ -1649,4 +1650,4 @@ cells:
   memory: 256GB
   disk: 50GB
   args: --method resiliparse_10k_mix_olmixexact_lambda0p01 --experiment-tag expFM_natural --budget 9.000000e+20 --hidden-dim 2432 --num-layers 24 --num-heads 19 --intermediate-dim 9728 --batch-size 256 --train-steps 46686 --learning-rate 5.161970e-03 --adam-lr 2.964891e-04 --epsilon 4.093237e-08 --beta1 0.9 --beta2 0.9996000599960001 --t-exp 4.895382e+10 --t-target 3.743521e+13 --seq-len 4096 --tensor-parallel 1 --z-loss-weight 1.000000e-07
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']

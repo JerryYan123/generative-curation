@@ -1,6 +1,7 @@
 family: arch-benchmark
 tier: 2
 runner: iris
+marin: paper-asrun
 artifacts: [tab:arch-sweep]
 summary: Re-measure the inference throughputs behind the Docs/s/chip cells (arch_inference on TPU v6e-4; model_timing on CPU).
 entry: experiments/baseline_collection/arch_inference_benchmark.py

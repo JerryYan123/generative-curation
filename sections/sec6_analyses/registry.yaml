@@ -1,11 +1,17 @@
 # sec6_analyses artifacts; schema and conventions in the root registry.yaml.
+# Checked against the Dec-1 paper (Overleaf bc3aa88), except each table's ReScraper row, which the Dec-1 paper
+# does not print: those cells (keys rescraper.*) are checked against the Nov-3 export.
 artifacts:
   - id: tab:extraction-main
     kind: table
-    title: Extraction quality on WebMainBench and the devset
+    title: Extraction quality on WebMainBench and the devset (ReScraper row as in the Nov-3 export)
     section: sec6_analyses
     paper_file: sections/validation.tex
     entry: sections/sec6_analyses/tables.py:extraction_main
+    # Every cell except the ReScraper row is checked against the Dec-1 paper, references/tex/blocks/tab-extraction-main.tex
+    # (unchanged since Nov-3 apart from that row and the caption). The rescraper.* cells are checked against the
+    # Nov-3 export's row, sections/sec6_analyses/cache/reference/nov3/tab-extraction-main.tex; tests/test_sec6_tables_pinned.py
+    # ties every printed text to its block.
     expect: values
     outputs: []
     inputs: [sections/sec6_analyses/cache/tab2]
@@ -109,81 +115,97 @@ artifacts:
       compute: about 130 v6e chip-hours for Qwen3-8B on WebMainBench; API and GPU hours for the rest; minutes of CPU per rule-based extractor
   - id: fig:token-counts
     kind: figure
-    title: WebOrganizer topic composition and size of each corpus
+    title: WebOrganizer topic composition and size of each rerun corpus
     section: sec6_analyses
     paper_file: img/topic_share_panel_sns.pdf
     entry: sections/sec6_analyses/figures.py:token_counts
+    # Redrawn for the rerun corpora (8 rows, with Nemotron-CC (org)) by plot_fig6_rerun.py at 2026-11-30T15:09:24Z.
+    # The PNG twin re-renders byte for byte; the PDF is the run's pdfcrop wrapper, checked stream for stream.
+    # Printed: every segment label the drawing keeps (Adult only where it fits) and every total.
     expect: stream
-    render: {dpr: 1, creation_date: "D:20260926034909-07'00'", crop: true, fonts: [Arial]}
+    render: {dpr: 1, creation_date: "D:20261130100924-04'00'", crop: true, fonts: [Arial]}
     outputs:
       - file: topic_share_panel_sns.pdf
-        md5: "f047039e591baa7aebb4dc6d9d80465b"
+        md5: "08f95c05667afbf035afc3739fcb982c"
         reference: references/img/topic_share_panel_sns.pdf
       - file: topic_share_panel_sns.png
-        md5: "21f49f12fe5cc08809408eab078fb200"
+        md5: "cad8205ecbe18a0c585bd20dc8391570"
         reference: references/img/png/topic_share_panel_sns.png
-    inputs: [sections/sec6_analyses/cache/fig6]
+    inputs: [sections/sec6_analyses/cache/fig6_rerun]
     vendored:
-      - path: sections/sec6_analyses/vendored/plot_topic_share_panel.py
-        sha256: "3402ebe3a09eb9c3de21dc2cb791b9c66dbd339d88631eca7213f6b1e140d3a9"
-        origin: Marin d3ebceb6bc (tag lpv11-8m-as-run) experiments/scaling_law_sweeps/plot_topic_share_panel.py
+      - path: sections/sec6_analyses/vendored/rerun_20261201/plot_fig6_rerun.py
+        sha256: "239af5ca88a5764bb37d4c3897dc22729a1966af5cfc8034d53ef2cc1c1b6774"
+        origin: Marin 54891ca34f (rerun as-run snapshot) .cache/gc_rerun/plot_fig6_rerun.py; last modified 2026-11-30T15:09:16Z, the start of the --refresh run that drew the figure
+      - path: sections/sec6_analyses/vendored/rerun_20261201/plot_topic_share_panel.py
+        sha256: "9d397c450e1be638ea69c0fc1f1077ba1b6586c9fe8787251f7f2a891f605739"
+        origin: Marin 54891ca34f (rerun as-run snapshot) experiments/scaling_law_sweeps/plot_topic_share_panel.py (the tag's script with the rigging.filesystem.factory import)
     printed:
-      - {key: fineweb_edu.science, text: "49", rule: half_even}
-      - {key: fineweb_edu.code, text: "4", rule: half_even}
-      - {key: fineweb_edu.humanities, text: "33", rule: half_even}
-      - {key: fineweb_edu.business, text: "7", rule: half_even}
-      - {key: fineweb_edu.leisure, text: "8", rule: half_even}
-      - {key: fineweb_edu.total, text: "2.3", rule: half_even}
-      - {key: dclm.science, text: "20", rule: half_even}
-      - {key: dclm.code, text: "8", rule: half_even}
-      - {key: dclm.humanities, text: "33", rule: half_even}
-      - {key: dclm.business, text: "9", rule: half_even}
-      - {key: dclm.leisure, text: "28", rule: half_even}
-      - {key: dclm.total, text: "7.3", rule: half_even}
-      - {key: nemotron_full.science, text: "23", rule: half_even}
-      - {key: nemotron_full.code, text: "7", rule: half_even}
-      - {key: nemotron_full.humanities, text: "22", rule: half_even}
-      - {key: nemotron_full.business, text: "12", rule: half_even}
-      - {key: nemotron_full.leisure, text: "34", rule: half_even}
-      - {key: nemotron_full.total, text: "10.1", rule: half_even}
-      - {key: fineweb_cc.science, text: "18", rule: half_even}
-      - {key: fineweb_cc.code, text: "6", rule: half_even}
-      - {key: fineweb_cc.humanities, text: "25", rule: half_even}
-      - {key: fineweb_cc.business, text: "13", rule: half_even}
-      - {key: fineweb_cc.leisure, text: "36", rule: half_even}
-      - {key: fineweb_cc.total, text: "28.0", rule: half_even}
-      - {key: lpv11_fastpipe_v2.science, text: "17", rule: half_even}
-      - {key: lpv11_fastpipe_v2.code, text: "11", rule: half_even}
-      - {key: lpv11_fastpipe_v2.humanities, text: "23", rule: half_even}
-      - {key: lpv11_fastpipe_v2.business, text: "10", rule: half_even}
-      - {key: lpv11_fastpipe_v2.leisure, text: "37", rule: half_even}
-      - {key: lpv11_fastpipe_v2.total, text: "91.7", rule: half_even}
-      - {key: lpv11.science, text: "18", rule: half_even}
-      - {key: lpv11.code, text: "12", rule: half_even}
-      - {key: lpv11.humanities, text: "22", rule: half_even}
-      - {key: lpv11.business, text: "11", rule: half_even}
-      - {key: lpv11.leisure, text: "37", rule: half_even}
-      - {key: lpv11.total, text: "111.3", rule: half_even}
-      - {key: resiliparse.science, text: "17", rule: half_even}
-      - {key: resiliparse.code, text: "11", rule: half_even}
-      - {key: resiliparse.humanities, text: "19", rule: half_even}
-      - {key: resiliparse.business, text: "13", rule: half_even}
-      - {key: resiliparse.leisure, text: "36", rule: half_even}
-      - {key: resiliparse.adult, text: "4", rule: half_even}
-      - {key: resiliparse.total, text: "340.0", rule: half_even}
+      - {key: fineweb_edu_repro.science, text: "49", rule: half_even}
+      - {key: fineweb_edu_repro.code, text: "4", rule: half_even}
+      - {key: fineweb_edu_repro.humanities, text: "32", rule: half_even}
+      - {key: fineweb_edu_repro.business, text: "6", rule: half_even}
+      - {key: fineweb_edu_repro.leisure, text: "8", rule: half_even}
+      - {key: fineweb_edu_repro.total, text: "3.9", rule: half_even}
+      - {key: dclm_repro.science, text: "20", rule: half_even}
+      - {key: dclm_repro.code, text: "9", rule: half_even}
+      - {key: dclm_repro.humanities, text: "34", rule: half_even}
+      - {key: dclm_repro.business, text: "9", rule: half_even}
+      - {key: dclm_repro.leisure, text: "28", rule: half_even}
+      - {key: dclm_repro.total, text: "9.5", rule: half_even}
+      - {key: fineweb_repro.science, text: "17", rule: half_even}
+      - {key: fineweb_repro.code, text: "7", rule: half_even}
+      - {key: fineweb_repro.humanities, text: "25", rule: half_even}
+      - {key: fineweb_repro.business, text: "13", rule: half_even}
+      - {key: fineweb_repro.leisure, text: "37", rule: half_even}
+      - {key: fineweb_repro.total, text: "44.8", rule: half_even}
+      - {key: nemotron_repro_org.science, text: "18", rule: half_even}
+      - {key: nemotron_repro_org.code, text: "8", rule: half_even}
+      - {key: nemotron_repro_org.humanities, text: "27", rule: half_even}
+      - {key: nemotron_repro_org.business, text: "11", rule: half_even}
+      - {key: nemotron_repro_org.leisure, text: "35", rule: half_even}
+      - {key: nemotron_repro_org.total, text: "69.2", rule: half_even}
+      - {key: nemotron_repro_full.science, text: "22", rule: half_even}
+      - {key: nemotron_repro_full.code, text: "8", rule: half_even}
+      - {key: nemotron_repro_full.humanities, text: "26", rule: half_even}
+      - {key: nemotron_repro_full.business, text: "11", rule: half_even}
+      - {key: nemotron_repro_full.leisure, text: "33", rule: half_even}
+      - {key: nemotron_repro_full.total, text: "95.2", rule: half_even}
+      - {key: gc_cascade_c075.science, text: "17", rule: half_even}
+      - {key: gc_cascade_c075.code, text: "11", rule: half_even}
+      - {key: gc_cascade_c075.humanities, text: "24", rule: half_even}
+      - {key: gc_cascade_c075.business, text: "11", rule: half_even}
+      - {key: gc_cascade_c075.leisure, text: "36", rule: half_even}
+      - {key: gc_cascade_c075.total, text: "103.5", rule: half_even}
+      - {key: gc_llm_c075.science, text: "18", rule: half_even}
+      - {key: gc_llm_c075.code, text: "12", rule: half_even}
+      - {key: gc_llm_c075.humanities, text: "23", rule: half_even}
+      - {key: gc_llm_c075.business, text: "11", rule: half_even}
+      - {key: gc_llm_c075.leisure, text: "36", rule: half_even}
+      - {key: gc_llm_c075.total, text: "128.3", rule: half_even}
+      - {key: resiliparse_c075.science, text: "17", rule: half_even}
+      - {key: resiliparse_c075.code, text: "11", rule: half_even}
+      - {key: resiliparse_c075.humanities, text: "19", rule: half_even}
+      - {key: resiliparse_c075.business, text: "14", rule: half_even}
+      - {key: resiliparse_c075.leisure, text: "35", rule: half_even}
+      - {key: resiliparse_c075.adult, text: "4", rule: half_even}
+      - {key: resiliparse_c075.total, text: "387.5", rule: half_even}
     tier1:
-      what: re-tally the topic tokens from the 7 store artifacts and the topic names (8 small GCS objects, frozen in cache/fig6/sources); exact
+      what: re-tally the topic tokens from the 8 rerun store artifacts and the topic names (9 small GCS objects, frozen in cache/fig6_rerun/sources, each created before the run); exact
       command: "pytest tests/test_token_counts_tally.py"
       compute: seconds
     tier2:
-      what: re-label the 7 corpora with WebOrganizer and the as-run grid_label.py (2,000-character windows; the model revision is unpinned); statistical
-      compute: about 900 v6e-4 hours
+      what: re-label the 8 rerun corpora with WebOrganizer and the as-run grid_label.py (2,000-character windows; the model revision is unpinned); statistical
+      compute: about 1,000 v6e-4 hours
   - id: tab:srs-grid
     kind: table
-    title: Self-repetition score of extracted and WRAP-rephrased text on 1k pages
+    title: Self-repetition score of extracted and WRAP-rephrased text on 1k pages (ReScraper row as in the Nov-3 export)
     section: sec6_analyses
     paper_file: sections/validation.tex
     entry: sections/sec6_analyses/tables.py:srs_grid
+    # Every cell except the ReScraper row is checked against the Dec-1 paper, references/tex/blocks/tab-srs-grid.tex
+    # (unchanged since Nov-3 apart from that row and the caption). The rescraper.* cells are checked against the
+    # Nov-3 export's row, sections/sec6_analyses/cache/reference/nov3/tab-srs-grid.tex; tests/test_sec6_tables_pinned.py
+    # ties every printed text to its block.
     expect: values
     outputs: []
     inputs: [sections/sec6_analyses/cache/tab3]
@@ -220,10 +242,14 @@ artifacts:
       compute: API and external GPU hours
   - id: tab:hallucination-1k
     kind: table
-    title: Share of 1,000 pages with hallucinations and spacing issues
+    title: Share of 1,000 pages with hallucinations and spacing issues (ReScraper row as in the Nov-3 export)
     section: sec6_analyses
     paper_file: sections/validation.tex
     entry: sections/sec6_analyses/tables.py:hallucination_1k
+    # Every cell except the ReScraper row is checked against the Dec-1 paper, references/tex/blocks/tab-hallucination-1k.tex
+    # (unchanged since Nov-3 apart from that row and the caption). The rescraper.* cells are checked against the
+    # Nov-3 export's row, sections/sec6_analyses/cache/reference/nov3/tab-hallucination-1k.tex; tests/test_sec6_tables_pinned.py
+    # ties every printed text to its block.
     expect: values
     outputs: []
     inputs: [sections/sec6_analyses/cache/tab4]

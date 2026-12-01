@@ -4,15 +4,15 @@
 
 ## `fig:headline-figure`
 
-- **Tier 1** (CPU, seconds; about 420 small GCS reads). Rebuild the panel's points cache,
-  `cache/fig1b_panel/points_cache_uncheatable_macro_loss.json`: the W&B Uncheatable runs of the six arms (see
-  `sections/sec5_pretraining/recompute.md`), each joined with `eval/uncheatable_eval/macro_loss` from its GCS run
-  summary (`plot_olmixexact_min_bpb_vs_corpus._scan_points` in the vendored panel script, seconds of small reads);
-  then redraw the panel and paste it into `small-rephraser/Figure1-v6.key` by hand. No `recompute.py` subcommand or
-  `tools/snapshot` family rebuilds the points cache: it is the output of a local script run over the W&B cache.
-- **Tier 2.** The panel's points are the minima of the six arms' training grids: retrain as in Section 5 (about
-  3e22 FLOPs for the six arms), with the bridge family `train-grid` (`sections/sec5_pretraining/configs/`) after the
-  corpus families.
+- **Tier 1** (CPU, seconds; about 175 small GCS reads). Rebuild the panel's points cache,
+  `cache/fig1_panel_rerun/points_cache_uncheatable_macro_loss_rerun.json`: the W&B runs of the seven rerun arms
+  (names matching `curation-.*olmixexact.*-expFM_natural-`), each joined with `eval/uncheatable_eval/macro_loss`
+  from its run summary under `gs://marin-us-central1/metadata/data_curation_10k_natural_results/`
+  (`plot_fig1_rerun._scan` in the vendored script, which `--refresh` runs). Keep what existed at the
+  2026-11-28T05:22Z render. Then redraw the panel and paste it into the Keynote composite by hand. No `recompute.py`
+  subcommand or `tools/snapshot` family rebuilds the points cache: it is the output of a local script run.
+- **Tier 2.** The panel's points are the minima of the seven rerun arms' training grids: retrain as in Section 5,
+  with the bridge families of the rerun grid (`sections/sec5_pretraining/configs/`) after the corpus families.
 
 ## `fig:curation-examples`
 

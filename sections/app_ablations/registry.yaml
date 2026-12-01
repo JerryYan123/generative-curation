@@ -1,0 +1,64 @@
+# app_ablations artifacts; schema and conventions in the root registry.yaml.
+# Checked against the Dec-1 paper (Overleaf bc3aa88), appendix/ablations.tex. Both figures stay on the old-dedup
+# corpora (Resiliparse, GC-Cascade = lpv11_fastpipe_v2, GC-LLM = lpv11, and GC-LLM's documents re-extracted with the
+# Cascade Extractor = lpv11_forkrs); they were not redrawn for the c075 rerun. Their records are the 2026-11-03
+# GCS scan of the earlier filter-vs-extraction draft (cache/scripts/README.md).
+artifacts:
+  - id: fig:filter-ablation
+    kind: figure
+    title: Olmix-51 BPB holding the Cascade Extractor fixed and varying the filter (No Filter, LLM Filter, Cascade Filter)
+    section: app_ablations
+    paper_file: img/filter_ablation.pdf
+    entry: sections/app_ablations/figures.py:filter_ablation
+    expect: byte
+    render: {dpr: 1, creation_date: "D:20261114161610-07'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: olmixexact_olmix51_bpb_by_size_filter_ablation_cascade_extractor.pdf
+        md5: "72fa1a42bead4d86751d7ea53580382d"
+        reference: references/img/filter_ablation.pdf
+      - file: olmixexact_olmix51_bpb_by_size_filter_ablation_cascade_extractor.png
+        md5: "967876933e66374b25ef7e2e8a0b253f"
+        reference: references/img/png/olmixexact_olmix51_bpb_by_size_filter_ablation_cascade_extractor.png
+    inputs: [sections/app_ablations/cache/records/olmix51_records_2026-11-03.json]
+    vendored: &ablation_code
+      - path: sections/app_ablations/vendored/plot_split.py
+        sha256: "84472f4c74eed71ea401c9cf365d3e83a1525ae330d4fa45575f28de495063a7"
+        origin: Marin working tree scratch/filter_extract_ablation/plot_split.py (untracked; last modified 2026-11-14 16:16:01 PST), which drew both figures at 16:16:10 PST
+      - path: sections/app_ablations/vendored/plot_olmixexact_bpb_by_size.py
+        sha256: "164b064d6264f51992247dc70adafa23520cc3b6acd91d2deee93fe586f62333"
+        origin: Marin 54891ca34f (rerun as-run snapshot) experiments/scaling_law_sweeps/plot_olmixexact_bpb_by_size.py; plot_split imports METRIC_LABEL, _legend_label and _tokens_label, identical in the 2026-11-01 working tree
+      - path: sections/app_ablations/vendored/curation_plan.py
+        sha256: "73079684b547139c8971bdd0e4c3a131d2f8949fae567fdb55fc9fae3e6ca634"
+        origin: Marin 54891ca34f (rerun as-run snapshot) experiments/scaling_law_sweeps/curation_plan.py; the four arms' pool sizes in the legends (parsed; the same at tag d3ebceb6bc)
+      - path: sections/app_ablations/vendored/plot_loss_vs_tokens_by_size.py
+        sha256: "73028d2eb05befe0c53a50372b02353e372d1ff2b435a83f19ae5efe1c63f6e9"
+        origin: Marin 54891ca34f (rerun as-run snapshot) experiments/scaling_law_sweeps/plot_loss_vs_tokens_by_size.py; PAPER_RCPARAMS (parsed; unchanged since 2026-09-26)
+    tier1:
+      what: re-evaluate the plotted checkpoints of the three arms with olmo_bpb (TPU) and re-dump the records (cache/scripts/dump_records.py)
+      compute: about 16 min per checkpoint on a v4-8 (74 checkpoints)
+    tier2:
+      what: rebuild the LLM Filter + Cascade Extractor corpus (refetch each document GC-LLM keeps after dedup by WARC record ID, re-extract it with the fork, keep GC-LLM's labels and Olmix weights) and retrain its arm; the No Filter and Cascade Filter arms are Section 5's old-dedup train-grid cells. Statistical
+      compute: CPU extraction over about 80.7M documents; one arm of the 157M/998M/2.9B grid, about 3e21 FLOPs
+  - id: fig:extractor-ablation
+    kind: figure
+    title: Olmix-51 BPB holding the LLM Filter fixed and varying the extractor (LLM Extractor, Cascade Extractor)
+    section: app_ablations
+    paper_file: img/extractor_ablation.pdf
+    entry: sections/app_ablations/figures.py:extractor_ablation
+    expect: byte
+    render: {dpr: 1, creation_date: "D:20261114161610-07'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: olmixexact_olmix51_bpb_by_size_extract_ablation_llm_filter.pdf
+        md5: "576a5970b18bb60ff0c265bbb6af9e6a"
+        reference: references/img/extractor_ablation.pdf
+      - file: olmixexact_olmix51_bpb_by_size_extract_ablation_llm_filter.png
+        md5: "bc71abfc170afe57f1175677b03c95f7"
+        reference: references/img/png/olmixexact_olmix51_bpb_by_size_extract_ablation_llm_filter.png
+    inputs: [sections/app_ablations/cache/records/olmix51_records_2026-11-03.json]
+    vendored: *ablation_code
+    tier1:
+      what: re-evaluate the plotted checkpoints of the two arms with olmo_bpb (TPU) and re-dump the records (cache/scripts/dump_records.py)
+      compute: about 16 min per checkpoint on a v4-8 (49 checkpoints)
+    tier2:
+      what: rebuild the LLM Filter + Cascade Extractor corpus as for fig:filter-ablation and retrain its arm; the LLM Extractor arm is Section 5's old-dedup GC-LLM train-grid cells. Statistical
+      compute: CPU extraction over about 80.7M documents; one arm of the 157M/998M/2.9B grid, about 3e21 FLOPs

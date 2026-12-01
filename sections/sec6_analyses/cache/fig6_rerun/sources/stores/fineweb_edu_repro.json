@@ -1,0 +1,1004 @@
+{
+  "name": "",
+  "version": "",
+  "fingerprint": "",
+  "result_type": "",
+  "output_path": "gs://marin-us-central1/datakit/store/fineweb_edu_repro_10k_gridv1",
+  "deps": [],
+  "dep_paths": [],
+  "config": null,
+  "source": null,
+  "result": {
+    "version": "v3",
+    "cache_path": "datakit/store/fineweb_edu_repro_10k_gridv1",
+    "cluster_view": 24,
+    "bucket_edges": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "split": "train",
+    "buckets": [
+      {
+        "cluster_id": 0,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=0/quality=0/train",
+        "total_elements": 1,
+        "total_tokens": 72,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 0,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=0/quality=1/train",
+        "total_elements": 5,
+        "total_tokens": 1684,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 0,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=0/quality=2/train",
+        "total_elements": 148,
+        "total_tokens": 208787,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 0,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=0/quality=3/train",
+        "total_elements": 130,
+        "total_tokens": 222715,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 1,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=1/quality=0/train",
+        "total_elements": 21,
+        "total_tokens": 1748,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 1,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=1/quality=1/train",
+        "total_elements": 2964,
+        "total_tokens": 557921,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 1,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=1/quality=2/train",
+        "total_elements": 40908,
+        "total_tokens": 23694158,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 1,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=1/quality=3/train",
+        "total_elements": 41857,
+        "total_tokens": 47101006,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 1,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=1/quality=4/train",
+        "total_elements": 41,
+        "total_tokens": 26594,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 2,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=2/quality=0/train",
+        "total_elements": 55,
+        "total_tokens": 5315,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 2,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=2/quality=1/train",
+        "total_elements": 4600,
+        "total_tokens": 887663,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 2,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=2/quality=2/train",
+        "total_elements": 47587,
+        "total_tokens": 37774781,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 2,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=2/quality=3/train",
+        "total_elements": 32001,
+        "total_tokens": 35147851,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 2,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=2/quality=4/train",
+        "total_elements": 355,
+        "total_tokens": 262288,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 3,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=3/quality=0/train",
+        "total_elements": 14,
+        "total_tokens": 1483,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 3,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=3/quality=1/train",
+        "total_elements": 1390,
+        "total_tokens": 271076,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 3,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=3/quality=2/train",
+        "total_elements": 22845,
+        "total_tokens": 19081005,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 3,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=3/quality=3/train",
+        "total_elements": 27875,
+        "total_tokens": 49779216,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 3,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=3/quality=4/train",
+        "total_elements": 36,
+        "total_tokens": 22609,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 4,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=4/quality=0/train",
+        "total_elements": 1239,
+        "total_tokens": 113509,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 4,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=4/quality=1/train",
+        "total_elements": 50515,
+        "total_tokens": 10265572,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 4,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=4/quality=2/train",
+        "total_elements": 263429,
+        "total_tokens": 208495174,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 4,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=4/quality=3/train",
+        "total_elements": 61865,
+        "total_tokens": 76772495,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 4,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=4/quality=4/train",
+        "total_elements": 98,
+        "total_tokens": 150294,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 5,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=5/quality=0/train",
+        "total_elements": 11,
+        "total_tokens": 1065,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 5,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=5/quality=1/train",
+        "total_elements": 1164,
+        "total_tokens": 218453,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 5,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=5/quality=2/train",
+        "total_elements": 18799,
+        "total_tokens": 14519743,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 5,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=5/quality=3/train",
+        "total_elements": 13619,
+        "total_tokens": 15120808,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 5,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=5/quality=4/train",
+        "total_elements": 120,
+        "total_tokens": 109306,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 6,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=6/quality=0/train",
+        "total_elements": 11,
+        "total_tokens": 1006,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 6,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=6/quality=1/train",
+        "total_elements": 1370,
+        "total_tokens": 246985,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 6,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=6/quality=2/train",
+        "total_elements": 16352,
+        "total_tokens": 13427070,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 6,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=6/quality=3/train",
+        "total_elements": 14737,
+        "total_tokens": 23575663,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 6,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=6/quality=4/train",
+        "total_elements": 9,
+        "total_tokens": 4184,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 7,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=7/quality=0/train",
+        "total_elements": 26,
+        "total_tokens": 2959,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 7,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=7/quality=1/train",
+        "total_elements": 2395,
+        "total_tokens": 799326,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 7,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=7/quality=2/train",
+        "total_elements": 22017,
+        "total_tokens": 19976873,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 7,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=7/quality=3/train",
+        "total_elements": 5950,
+        "total_tokens": 7358524,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 7,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=7/quality=4/train",
+        "total_elements": 6,
+        "total_tokens": 3710,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 8,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=8/quality=0/train",
+        "total_elements": 3,
+        "total_tokens": 207,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 8,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=8/quality=1/train",
+        "total_elements": 197,
+        "total_tokens": 33405,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 8,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=8/quality=2/train",
+        "total_elements": 4848,
+        "total_tokens": 3574665,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 8,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=8/quality=3/train",
+        "total_elements": 4607,
+        "total_tokens": 5025758,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 8,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=8/quality=4/train",
+        "total_elements": 1,
+        "total_tokens": 436,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 9,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=9/quality=0/train",
+        "total_elements": 15,
+        "total_tokens": 1549,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 9,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=9/quality=1/train",
+        "total_elements": 1909,
+        "total_tokens": 411795,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 9,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=9/quality=2/train",
+        "total_elements": 37599,
+        "total_tokens": 33745423,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 9,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=9/quality=3/train",
+        "total_elements": 37053,
+        "total_tokens": 53338870,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 9,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=9/quality=4/train",
+        "total_elements": 177,
+        "total_tokens": 163688,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 10,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=10/quality=0/train",
+        "total_elements": 9,
+        "total_tokens": 821,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 10,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=10/quality=1/train",
+        "total_elements": 1269,
+        "total_tokens": 222564,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 10,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=10/quality=2/train",
+        "total_elements": 26094,
+        "total_tokens": 20539854,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 10,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=10/quality=3/train",
+        "total_elements": 21007,
+        "total_tokens": 24419863,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 10,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=10/quality=4/train",
+        "total_elements": 19,
+        "total_tokens": 10609,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 11,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=11/quality=0/train",
+        "total_elements": 43,
+        "total_tokens": 4198,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 11,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=11/quality=1/train",
+        "total_elements": 2311,
+        "total_tokens": 478791,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 11,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=11/quality=2/train",
+        "total_elements": 9295,
+        "total_tokens": 7622511,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 11,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=11/quality=3/train",
+        "total_elements": 3036,
+        "total_tokens": 4076421,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 11,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=11/quality=4/train",
+        "total_elements": 1,
+        "total_tokens": 581,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 12,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=12/quality=0/train",
+        "total_elements": 116,
+        "total_tokens": 10685,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 12,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=12/quality=1/train",
+        "total_elements": 17224,
+        "total_tokens": 3771627,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 12,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=12/quality=2/train",
+        "total_elements": 376715,
+        "total_tokens": 292733993,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 12,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=12/quality=3/train",
+        "total_elements": 417683,
+        "total_tokens": 462385148,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 12,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=12/quality=4/train",
+        "total_elements": 5140,
+        "total_tokens": 4583715,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 13,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=13/quality=0/train",
+        "total_elements": 77,
+        "total_tokens": 6579,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 13,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=13/quality=1/train",
+        "total_elements": 8900,
+        "total_tokens": 1282461,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 13,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=13/quality=2/train",
+        "total_elements": 133012,
+        "total_tokens": 89235023,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 13,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=13/quality=3/train",
+        "total_elements": 233857,
+        "total_tokens": 387418209,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 13,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=13/quality=4/train",
+        "total_elements": 129,
+        "total_tokens": 83127,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 14,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=14/quality=0/train",
+        "total_elements": 20,
+        "total_tokens": 1955,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 14,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=14/quality=1/train",
+        "total_elements": 4682,
+        "total_tokens": 935095,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 14,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=14/quality=2/train",
+        "total_elements": 83417,
+        "total_tokens": 69864152,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 14,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=14/quality=3/train",
+        "total_elements": 27066,
+        "total_tokens": 29022422,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 14,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=14/quality=4/train",
+        "total_elements": 3,
+        "total_tokens": 2003,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 15,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=15/quality=0/train",
+        "total_elements": 2,
+        "total_tokens": 149,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 15,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=15/quality=1/train",
+        "total_elements": 1203,
+        "total_tokens": 170501,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 15,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=15/quality=2/train",
+        "total_elements": 34663,
+        "total_tokens": 21456144,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 15,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=15/quality=3/train",
+        "total_elements": 65983,
+        "total_tokens": 72479471,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 15,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=15/quality=4/train",
+        "total_elements": 299,
+        "total_tokens": 219357,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 16,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=16/quality=0/train",
+        "total_elements": 143,
+        "total_tokens": 12029,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 16,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=16/quality=1/train",
+        "total_elements": 10047,
+        "total_tokens": 1599845,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 16,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=16/quality=2/train",
+        "total_elements": 83362,
+        "total_tokens": 64873598,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 16,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=16/quality=3/train",
+        "total_elements": 59252,
+        "total_tokens": 101030702,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 16,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=16/quality=4/train",
+        "total_elements": 68,
+        "total_tokens": 109617,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 17,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=17/quality=0/train",
+        "total_elements": 8,
+        "total_tokens": 748,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 17,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=17/quality=1/train",
+        "total_elements": 2375,
+        "total_tokens": 398964,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 17,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=17/quality=2/train",
+        "total_elements": 57703,
+        "total_tokens": 50120922,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 17,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=17/quality=3/train",
+        "total_elements": 109142,
+        "total_tokens": 177660482,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 17,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=17/quality=4/train",
+        "total_elements": 75,
+        "total_tokens": 68635,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 18,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=18/quality=0/train",
+        "total_elements": 28,
+        "total_tokens": 3076,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 18,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=18/quality=1/train",
+        "total_elements": 3200,
+        "total_tokens": 564950,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 18,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=18/quality=2/train",
+        "total_elements": 68698,
+        "total_tokens": 87111722,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 18,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=18/quality=3/train",
+        "total_elements": 77155,
+        "total_tokens": 160848958,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 18,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=18/quality=4/train",
+        "total_elements": 22,
+        "total_tokens": 19362,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 19,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=19/quality=0/train",
+        "total_elements": 345,
+        "total_tokens": 29507,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 19,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=19/quality=1/train",
+        "total_elements": 23304,
+        "total_tokens": 3623990,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 19,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=19/quality=2/train",
+        "total_elements": 305186,
+        "total_tokens": 181083561,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 19,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=19/quality=3/train",
+        "total_elements": 569468,
+        "total_tokens": 665674445,
+        "n_shards": 3
+      },
+      {
+        "cluster_id": 19,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=19/quality=4/train",
+        "total_elements": 15370,
+        "total_tokens": 16328913,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 20,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=20/quality=0/train",
+        "total_elements": 92,
+        "total_tokens": 9363,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 20,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=20/quality=1/train",
+        "total_elements": 5052,
+        "total_tokens": 1209826,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 20,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=20/quality=2/train",
+        "total_elements": 42819,
+        "total_tokens": 36903819,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 20,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=20/quality=3/train",
+        "total_elements": 10154,
+        "total_tokens": 10999948,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 20,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=20/quality=4/train",
+        "total_elements": 19,
+        "total_tokens": 16271,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 21,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=21/quality=0/train",
+        "total_elements": 15,
+        "total_tokens": 1402,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 21,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=21/quality=1/train",
+        "total_elements": 2266,
+        "total_tokens": 474217,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 21,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=21/quality=2/train",
+        "total_elements": 27898,
+        "total_tokens": 23409639,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 21,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=21/quality=3/train",
+        "total_elements": 15091,
+        "total_tokens": 19432469,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 21,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=21/quality=4/train",
+        "total_elements": 11,
+        "total_tokens": 5895,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 22,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=22/quality=0/train",
+        "total_elements": 2,
+        "total_tokens": 177,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 22,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=22/quality=1/train",
+        "total_elements": 901,
+        "total_tokens": 148328,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 22,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=22/quality=2/train",
+        "total_elements": 22138,
+        "total_tokens": 15451387,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 22,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=22/quality=3/train",
+        "total_elements": 33026,
+        "total_tokens": 40982497,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 22,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=22/quality=4/train",
+        "total_elements": 89,
+        "total_tokens": 60440,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 23,
+        "quality_bucket": 0,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=23/quality=0/train",
+        "total_elements": 3,
+        "total_tokens": 267,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 23,
+        "quality_bucket": 1,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=23/quality=1/train",
+        "total_elements": 320,
+        "total_tokens": 55160,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 23,
+        "quality_bucket": 2,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=23/quality=2/train",
+        "total_elements": 13332,
+        "total_tokens": 15406791,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 23,
+        "quality_bucket": 3,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=23/quality=3/train",
+        "total_elements": 14509,
+        "total_tokens": 23699631,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 23,
+        "quality_bucket": 4,
+        "path": "datakit/store/fineweb_edu_repro_10k_gridv1/cluster=23/quality=4/train",
+        "total_elements": 2,
+        "total_tokens": 858,
+        "n_shards": 1
+      }
+    ],
+    "source_names": [
+      "fineweb_edu_repro_10k"
+    ],
+    "fuzzy_exempt_sources": [],
+    "tokenizer": "marin-community/marin-tokenizer",
+    "counters": {
+      "zephyr/item_count": 307309,
+      "zephyr/bytes_processed": 56544584,
+      "zephyr/worker/cpu_pct_average": 86.28949454905846,
+      "zephyr/worker/cpu_time": 281.2600000000002,
+      "zephyr/worker/mem_average_bytes": 545230080.7611499,
+      "zephyr/worker/mem_peak_bytes": 2655862784,
+      "datakit_store/records_in": 3828939,
+      "datakit_store/contaminated_dropped": 0,
+      "datakit_store/exact_duplicate_dropped": 0,
+      "datakit_store/fuzzy_duplicate_dropped": 0,
+      "datakit_store/records_out": 3828939,
+      "datakit_store/tokens_out": 414790904,
+      "zephyr/worker/cpu_pct_current": 38369.70000000003,
+      "zephyr/worker/mem_current_bytes": 248274948096,
+      "zephyr/shuffle/input_rows": 307307,
+      "zephyr/shuffle/payload_bytes": 1712020294,
+      "zephyr/shuffle/num_sources": 6,
+      "datakit_store/reduce_rows": 307307
+    }
+  },
+  "fingerprint_payload": null,
+  "provenance": null
+}

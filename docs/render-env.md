@@ -53,25 +53,31 @@ registry entry:
   `dpi="figure"` images) does not. Wrapping `pyplot.figure` (which also covers `subplots`) to call
   `fig.canvas._set_device_pixel_ratio(2)` reproduces this under Agg. Four figures were drawn this way (`dpr: 2`):
   `fig:domain-comparison-1b`, `fig:domain-comparison-157`, `fig:scaling_pool_results` and `fig:winner_regions`.
-- **PDF dates.** matplotlib stamps a PDF with a naive local `CreationDate` and the zone offset of `time.altzone`, so
-  even files drawn in winter say `-07'00'`. The registry pins each date string exactly as the paper's file prints
+- **PDF dates.** matplotlib stamps a PDF with a naive local `CreationDate` and the zone offset of `time.altzone` (the
+  daylight-saving offset), so files drawn in winter print the summer offset: `-07'00'` under US/Pacific, `-04'00'` under
+  US/Eastern. The registry pins each date string exactly as the paper's file prints
   it, and the render passes it to `savefig` as metadata, which also makes renders independent of the local time
   zone. A pinned date that the reference file does not print is reported as a problem before rendering. For a
   cropped figure the pinned date is the inner figure's.
 
 | Figure | `CreationDate` | `dpr` | Crop | Font |
 |---|---|---|---|---|
-| `fig:headline-figure` (the scatter panel) | `D:20261029173638-07'00'` | 1 | | DejaVu Sans |
-| `fig:cascade` | `D:20260925000321-07'00'` | 1 | | DejaVu Sans |
-| `fig:main-results` | `D:20261101234215-07'00'` | 1 | | DejaVu Sans |
-| `fig:domain-comparison-1b` | `D:20261101185800-07'00'` | 2 | yes | DejaVu Sans |
-| `fig:main-results-uncheatable` | `D:20260925020707-07'00'` | 1 | | DejaVu Sans |
-| `fig:domain-comparison-157` | `D:20260926034412-07'00'` | 2 | yes | DejaVu Sans |
-| `fig:single_spec` | `D:20260926025954-07'00'` | 1 | | DejaVu Sans |
-| `fig:token-counts` | `D:20260926034909-07'00'` | 1 | yes | Arial |
-| `fig:fx-curves` | `D:20261103012325-07'00'` | 1 | | DejaVu Sans |
-| `fig:scaling_pool_results` | `D:20260526023310-07'00'` | 2 | | DejaVu Sans |
-| `fig:winner_regions` | `D:20260526030700-07'00'` | 2 | | DejaVu Sans |
+| `fig:headline-figure (the scatter panel)` | `D:20261128002236-04'00'` | 1 |  | DejaVu Sans |
+| `fig:cascade` | `D:20260925000321-07'00'` | 1 |  | DejaVu Sans |
+| `fig:main-results` | `D:20261128001358-04'00'` | 1 |  | DejaVu Sans |
+| `fig:domain-comparison-1b` | `D:20261130105745-04'00'` | 2 | yes | DejaVu Sans |
+| `fig:main-results-uncheatable` | `D:20261130104932-04'00'` | 1 |  | DejaVu Sans |
+| `fig:domain-comparison-157` | `D:20261130105744-04'00'` | 2 | yes | DejaVu Sans |
+| `fig:single_spec` | `D:20261130104957-04'00'` | 1 |  | DejaVu Sans |
+| `fig:token-counts` | `D:20261130100924-04'00'` | 1 | yes | Arial |
+| `fig:natural-mix` | `D:20261130091109-04'00'` | 1 |  | DejaVu Sans |
+| `fig:filter-ablation` | `D:20261114161610-07'00'` | 1 |  | DejaVu Sans |
+| `fig:extractor-ablation` | `D:20261114161610-07'00'` | 1 |  | DejaVu Sans |
+| `fig:alt-baselines-olmix` | `D:20261130105504-04'00'` | 1 |  | DejaVu Sans |
+| `fig:alt-baselines-uncheatable` | `D:20261130105514-04'00'` | 1 |  | DejaVu Sans |
+| `fig:alt-baselines-natural` | `D:20261130105400-04'00'` | 1 |  | DejaVu Sans |
+| `fig:scaling_pool_results` | `D:20260526023310-07'00'` | 2 |  | DejaVu Sans |
+| `fig:winner_regions` | `D:20260526030700-07'00'` | 2 |  | DejaVu Sans |
 
 `fig:curation-examples` and the composite of `fig:headline-figure` are Keynote exports shipped as `copy`.
 
@@ -85,7 +91,7 @@ at `stream`, which holds with or without a crop.
 - The two bar figures are cropped (`pdfcrop --margins 0`) only where pdfcrop and Ghostscript match the pins, since
   other versions can move the bounding box. Elsewhere the PDF stays uncropped, with the same drawing.
 - `fig:token-counts` is cropped whenever pdfcrop is installed. `SOURCE_DATE_EPOCH` is set to the paper crop's time,
-  2026-09-26T10:49:27Z, so the wrapper is identical from run to run, though not to the paper's.
+  2026-11-30T15:09:24Z, so the wrapper is identical from run to run, though not to the paper's.
 
 ## Compression
 

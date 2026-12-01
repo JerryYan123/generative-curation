@@ -1,6 +1,7 @@
 family: wmb-qwen-extract
 tier: 2
 runner: iris
+marin: paper-asrun
 artifacts: [tab:extraction-main]
 summary: Re-extract the 7,809 WebMainBench pages with the Qwen3-8B curator on TPU (16 shards), then rescore on CPU (the Tier 1 extraction scoring).
 entry: experiments/baseline_collection/launch_wmb_tpu.py (children wmb_extract_tpu.py)

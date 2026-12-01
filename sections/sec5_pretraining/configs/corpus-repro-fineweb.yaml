@@ -1,0 +1,75 @@
+# FineWeb and FineWeb-Edu reproductions at the rerun pin. Each stage builds datatrove's pinned environment at
+# runtime (dependencies resolved as of 2024-01-20; libmagic 5.41 from source). See experiments/fineweb_repro/DESIGN_CHOICES.md.
+# Cells are the pipeline's steps; submit each after the previous one has finished.
+family: corpus-repro-fineweb
+tier: 2
+runner: iris
+marin: rerun-asrun-20261201
+artifacts: ['fig:alt-baselines-natural', 'fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:natural-mix', 'fig:token-counts', 'tab:alt-baseline-tokens']
+summary: FineWeb reproduced with HF's datatrove (v0.2.0 = 6d06210 with the pre-#133 Gopher filter; examples/fineweb.py stages incl. per-dump MinHash in HF's task layout) on the raw WARCs of the 10,364 WARCs; FineWeb-Edu = int_score >= 3 from HF's classifier (284663cb) over it; then tokenize and grid exports.
+entry: experiments/fineweb_repro/{base,dedup,edu,edu_select,export_grid}.py, experiments/fast_curation/tokenize_lpv11.py
+compare: documents (FineWeb 68,911,557; FineWeb-Edu 3,828,939) and total_tokens (44,754,216,144; 3,894,991,324) against tokenized/fineweb_400m_1x_repro-6d06210 and tokenized/fineweb_edu_400m_1x_repro-6d06210; exact for the CPU stages, exact on the same TPU type for the classifier
+blocker: 'The stage root is hard-coded (gs://marin-us-central2/tmp/ttl=30d/fineweb_repro, experiments/fineweb_repro/base.py; no prefix flag): base, dedup, the edu scorer''s inputs and edu_select write and read there; the paper''s intermediates under that 30-day prefix expire in December 2026, and a re-run before then would write into them. The edu scorer''s torch_xla 2.3 runs on v4 only (--device tpu2025 for other TPU types).'
+command: ['*{cmd}']
+resources:
+  cpu: 4
+  memory: 16GB
+  disk: 20GB
+  extras: [cpu]
+  timeout: 0
+  max_retries: 3
+  preemptible: false
+env: {MARIN_PREFIX: '{bucket}'}
+secrets: [HF_TOKEN, WANDB_API_KEY]
+cells:
+- {cell: 1-base-s0, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 0 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s1, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 1 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s2, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 2 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s3, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 3 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s4, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 4 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s5, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 5 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s6, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 6 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s7, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 7 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s8, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 8 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s9, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 9 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s10, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 10 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s11, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 11 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s12, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 12 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s13, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 13 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s14, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 14 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s15, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 15 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s16, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 16 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s17, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 17 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s18, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 18 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s19, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 19 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s20, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 20 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s21, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 21 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s22, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 22 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s23, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 23 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s24, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 24 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s25, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 25 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s26, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 26 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s27, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 27 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s28, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 28 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 1-base-s29, region: us-central2, cpu: 48, memory: 80GB, disk: 60GB, cmd: python -m experiments.fineweb_repro.base --variants t164_pre133 --shard 29 --num-shards 30 --workers 24 --max-downloads 3}
+- {cell: 2-dedup-s0, region: us-central2, cpu: 48, memory: 96GB, disk: 80GB, cmd: python -m experiments.fineweb_repro.dedup --variant t164_pre133 --shard 0 --num-shards 8 --workers 4 --processes 8}
+- {cell: 2-dedup-s1, region: us-central2, cpu: 48, memory: 96GB, disk: 80GB, cmd: python -m experiments.fineweb_repro.dedup --variant t164_pre133 --shard 1 --num-shards 8 --workers 4 --processes 8}
+- {cell: 2-dedup-s2, region: us-central2, cpu: 48, memory: 96GB, disk: 80GB, cmd: python -m experiments.fineweb_repro.dedup --variant t164_pre133 --shard 2 --num-shards 8 --workers 4 --processes 8}
+- {cell: 2-dedup-s3, region: us-central2, cpu: 48, memory: 96GB, disk: 80GB, cmd: python -m experiments.fineweb_repro.dedup --variant t164_pre133 --shard 3 --num-shards 8 --workers 4 --processes 8}
+- {cell: 2-dedup-s4, region: us-central2, cpu: 48, memory: 96GB, disk: 80GB, cmd: python -m experiments.fineweb_repro.dedup --variant t164_pre133 --shard 4 --num-shards 8 --workers 4 --processes 8}
+- {cell: 2-dedup-s5, region: us-central2, cpu: 48, memory: 96GB, disk: 80GB, cmd: python -m experiments.fineweb_repro.dedup --variant t164_pre133 --shard 5 --num-shards 8 --workers 4 --processes 8}
+- {cell: 2-dedup-s6, region: us-central2, cpu: 48, memory: 96GB, disk: 80GB, cmd: python -m experiments.fineweb_repro.dedup --variant t164_pre133 --shard 6 --num-shards 8 --workers 4 --processes 8}
+- {cell: 2-dedup-s7, region: us-central2, cpu: 48, memory: 96GB, disk: 80GB, cmd: python -m experiments.fineweb_repro.dedup --variant t164_pre133 --shard 7 --num-shards 8 --workers 4 --processes 8}
+- {cell: 3-tokenize-fineweb, region: us-central2, cmd: 'python -m experiments.fast_curation.tokenize_lpv11 --input-glob ''gs://marin-us-central2/tmp/ttl=30d/fineweb_repro/final/t164_pre133/*/00000.jsonl.gz'' --cache-path {output}/tokenized/fineweb_400m_1x_repro'}
+- {cell: 4-edu-score-s0, region: us-central2, tpu: v4-8, cpu: 16, memory: 128GB, disk: 40GB, cmd: 'python -m experiments.fineweb_repro.edu --device tpu --inputs-prefix gs://marin-us-central2/tmp/ttl=30d/fineweb_repro/final/t164_pre133 --output-prefix gs://marin-us-central2/tmp/ttl=30d/fineweb_repro/edu/t164_pre133 --key-columns id --files-per-round 4 --shard 0 --num-shards 8'}
+- {cell: 4-edu-score-s1, region: us-central2, tpu: v4-8, cpu: 16, memory: 128GB, disk: 40GB, cmd: 'python -m experiments.fineweb_repro.edu --device tpu --inputs-prefix gs://marin-us-central2/tmp/ttl=30d/fineweb_repro/final/t164_pre133 --output-prefix gs://marin-us-central2/tmp/ttl=30d/fineweb_repro/edu/t164_pre133 --key-columns id --files-per-round 4 --shard 1 --num-shards 8'}
+- {cell: 4-edu-score-s2, region: us-central2, tpu: v4-8, cpu: 16, memory: 128GB, disk: 40GB, cmd: 'python -m experiments.fineweb_repro.edu --device tpu --inputs-prefix gs://marin-us-central2/tmp/ttl=30d/fineweb_repro/final/t164_pre133 --output-prefix gs://marin-us-central2/tmp/ttl=30d/fineweb_repro/edu/t164_pre133 --key-columns id --files-per-round 4 --shard 2 --num-shards 8'}
+- {cell: 4-edu-score-s3, region: us-central2, tpu: v4-8, cpu: 16, memory: 128GB, disk: 40GB, cmd: 'python -m experiments.fineweb_repro.edu --device tpu --inputs-prefix gs://marin-us-central2/tmp/ttl=30d/fineweb_repro/final/t164_pre133 --output-prefix gs://marin-us-central2/tmp/ttl=30d/fineweb_repro/edu/t164_pre133 --key-columns id --files-per-round 4 --shard 3 --num-shards 8'}
+- {cell: 4-edu-score-s4, region: us-central2, tpu: v4-8, cpu: 16, memory: 128GB, disk: 40GB, cmd: 'python -m experiments.fineweb_repro.edu --device tpu --inputs-prefix gs://marin-us-central2/tmp/ttl=30d/fineweb_repro/final/t164_pre133 --output-prefix gs://marin-us-central2/tmp/ttl=30d/fineweb_repro/edu/t164_pre133 --key-columns id --files-per-round 4 --shard 4 --num-shards 8'}
+- {cell: 4-edu-score-s5, region: us-central2, tpu: v4-8, cpu: 16, memory: 128GB, disk: 40GB, cmd: 'python -m experiments.fineweb_repro.edu --device tpu --inputs-prefix gs://marin-us-central2/tmp/ttl=30d/fineweb_repro/final/t164_pre133 --output-prefix gs://marin-us-central2/tmp/ttl=30d/fineweb_repro/edu/t164_pre133 --key-columns id --files-per-round 4 --shard 5 --num-shards 8'}
+- {cell: 4-edu-score-s6, region: us-central2, tpu: v4-8, cpu: 16, memory: 128GB, disk: 40GB, cmd: 'python -m experiments.fineweb_repro.edu --device tpu --inputs-prefix gs://marin-us-central2/tmp/ttl=30d/fineweb_repro/final/t164_pre133 --output-prefix gs://marin-us-central2/tmp/ttl=30d/fineweb_repro/edu/t164_pre133 --key-columns id --files-per-round 4 --shard 6 --num-shards 8'}
+- {cell: 4-edu-score-s7, region: us-central2, tpu: v4-8, cpu: 16, memory: 128GB, disk: 40GB, cmd: 'python -m experiments.fineweb_repro.edu --device tpu --inputs-prefix gs://marin-us-central2/tmp/ttl=30d/fineweb_repro/final/t164_pre133 --output-prefix gs://marin-us-central2/tmp/ttl=30d/fineweb_repro/edu/t164_pre133 --key-columns id --files-per-round 4 --shard 7 --num-shards 8'}
+- {cell: 5-edu-select, region: us-central2, cpu: 8, memory: 32GB, cmd: python -m experiments.fineweb_repro.edu_select --variant t164_pre133}
+- {cell: 6-tokenize-edu, region: us-central2, cmd: 'python -m experiments.fast_curation.tokenize_lpv11 --input-glob ''gs://marin-us-central2/tmp/ttl=30d/fineweb_repro/edu_final/t164_pre133/*/00000.jsonl.gz'' --cache-path {output}/tokenized/fineweb_edu_400m_1x_repro'}
+- {cell: 7-export-fineweb, region: us-central2, cpu: 16, memory: 48GB, cmd: 'python -m experiments.fineweb_repro.export_grid --corpus fineweb --output {output}/documents/fineweb_400m_1x_repro/grid_flat'}
+- {cell: 7-export-edu, region: us-central2, cpu: 16, memory: 48GB, cmd: 'python -m experiments.fineweb_repro.export_grid --corpus edu --output {output}/documents/fineweb_edu_400m_1x_repro/grid_flat'}

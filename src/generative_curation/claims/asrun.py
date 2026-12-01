@@ -3,11 +3,13 @@
 
 """As-run Marin sources that claims read their constants from, and readers that parse them without running them.
 
-The files under ``vendored/<commit>/`` are byte copies, pinned with their Marin paths in that directory's
-``SHA256SUMS``. Most import JAX, Levanter, vLLM or cloud clients, so they are parsed, never imported: a keyword
-argument written as a literal in a call, a literal under a dict key, an ``argparse`` default, or the positional
-arguments of a constructor call (top-level literals: ``generative_curation.pretraining.asrun.constant``). The readers
-take any Python file, so they also read the as-run files other sections vendor.
+The files under ``vendored/<commit>/`` (the lpv11-8m-as-run tag) and ``vendored/rerun_20261201/`` (Marin
+``54891ca34f``, the as-run snapshot of the c075 rerun the Dec-1 paper reports) are byte copies, pinned with their
+Marin paths in that directory's ``SHA256SUMS``. Most import JAX, Levanter, vLLM or cloud clients, so they are
+parsed, never imported: a keyword argument written as a literal in a call, a literal under a dict key, an
+``argparse`` default, the positional arguments of a constructor call, or a dict keyed by module names (top-level
+literals: ``generative_curation.pretraining.asrun.constant``). The readers take any Python file, so they also read
+the as-run files other sections vendor.
 """
 
 import ast
@@ -18,25 +20,37 @@ from generative_curation.registry import Vendored
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 TAG = "d3ebceb6bc"  # Marin lpv11-8m-as-run
+RERUN = "54891ca34f"  # Marin rerun as-run snapshot, 2026-12-01
 VENDORED_DIR = Path(__file__).resolve().parent / "vendored" / TAG
-SUMS = VENDORED_DIR / "SHA256SUMS"  # "<sha256>  <path in Marin>" per vendored file
+RERUN_DIR = Path(__file__).resolve().parent / "vendored" / "rerun_20261201"
+SUMS = "SHA256SUMS"  # "<sha256>  <path in Marin>" per vendored file
 
 
-def _vendored() -> tuple[Vendored, ...]:
+def _vendored(directory: Path, origin: str) -> tuple[Vendored, ...]:
     entries = []
-    for line in SUMS.read_text().splitlines():
+    for line in (directory / SUMS).read_text().splitlines():
         sha256, marin_path = line.split()
-        path = (VENDORED_DIR / Path(marin_path).name).relative_to(REPO_ROOT).as_posix()
-        entries.append(Vendored(path=path, sha256=sha256, origin=f"Marin {TAG} {marin_path}"))
+        path = (directory / Path(marin_path).name).relative_to(REPO_ROOT).as_posix()
+        entries.append(Vendored(path=path, sha256=sha256, origin=f"{origin} {marin_path}"))
     return tuple(entries)
 
 
-VENDORED = _vendored()
+VENDORED = _vendored(VENDORED_DIR, f"Marin {TAG}")
+RERUN_VENDORED = _vendored(RERUN_DIR, f"Marin {RERUN} (rerun as-run snapshot)")
 
 
 def source(name: str) -> Path:
-    """The vendored copy of the as-run file ``name`` (its basename)."""
-    for item in VENDORED:
+    """The vendored copy of the lpv11-8m-as-run file ``name`` (its basename)."""
+    return _find(VENDORED, name)
+
+
+def rerun_source(name: str) -> Path:
+    """The vendored copy of the rerun as-run file ``name`` (its basename)."""
+    return _find(RERUN_VENDORED, name)
+
+
+def _find(vendored: tuple[Vendored, ...], name: str) -> Path:
+    for item in vendored:
         if Path(item.path).name == name:
             return REPO_ROOT / item.path
     raise KeyError(f"no vendored source named {name}")
@@ -77,6 +91,14 @@ def constructor_args(path: Path, constructor: str, within: str | None = None) ->
     root = _tree(path) if within is None else _assigned(path, within)
     calls = (n for n in ast.walk(root) if isinstance(n, ast.Call) and _function_name(n) == constructor)
     return [tuple(ast.literal_eval(a) for a in call.args) for call in calls]
+
+
+def name_keyed_dict(path: Path, name: str) -> dict[str, object]:
+    """A top-level dict display keyed by module names (``RELEASED = {DCLM: 4.0e12}``), keyed by those names."""
+    value = _assigned(path, name)
+    if not isinstance(value, ast.Dict) or not all(isinstance(k, ast.Name) for k in value.keys):
+        raise ValueError(f"{path.name}: {name} is not a dict display keyed by names")
+    return {k.id: ast.literal_eval(v) for k, v in zip(value.keys, value.values, strict=True)}
 
 
 def _assigned(path: Path, name: str) -> ast.expr:

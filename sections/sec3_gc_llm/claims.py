@@ -166,6 +166,7 @@ def c16() -> dict[str, float]:
         "filter_input_k": budget.filter_view_tokens / THOUSAND,
         "filter_reasoning_k": budget.filter_max_tokens / 1024,
         "chunk_k": budget.chunk_tokens / THOUSAND,
+        "harness_chunk_k": budget.chunk_tokens / THOUSAND,
         "min_calls": stages,
     }
 

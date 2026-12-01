@@ -1,0 +1,53 @@
+# app_natural_mix artifacts; schema and conventions in the root registry.yaml.
+# Pinned to the Dec-1 paper (Overleaf bc3aa88). The rerun's as-run code is vendored from Marin 54891ca34f into
+# src/generative_curation/natural_alt/vendored/rerun_20261201/ and run by generative_curation.natural_alt.rerun.
+artifacts:
+  - id: fig:natural-mix
+    kind: figure
+    title: Olmix-51 BPB against tokens trained, by model size, every corpus on its natural distribution (no Olmix)
+    section: app_natural_mix
+    paper_file: img/natural_olmix51_bpb_by_size.pdf
+    entry: sections/app_natural_mix/figures.py:natural_mix
+    expect: byte
+    render: {dpr: 1, creation_date: "D:20261130091109-04'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: natural_olmix51_bpb_by_size.pdf
+        md5: "c8317bb03f574c1967fed6c2bbf1cea6"
+        reference: references/img/natural_olmix51_bpb_by_size.pdf
+    inputs:
+      - sections/app_natural_mix/cache/natural_mix_rerun/natural_olmix51_points_rerun.csv
+      - sections/app_natural_mix/cache/natural_mix_rerun/natural_uncheatable_rerun.json
+    vendored:
+      - path: src/generative_curation/natural_alt/vendored/rerun_20261201/natural_mix_rerun.py
+        sha256: "53eb10116a6ef2a5e486fe54ed4483df16c2d1a26d6f06f826be8e7069fa2fb7"
+        origin: "Marin 54891ca34f (rerun as-run snapshot) .cache/gc_rerun/natural_mix_rerun.py. The 14:07:29Z render ran it before two edits recorded in the session (14:12:08Z, 14:53:09Z) that add a defaulted `methods` parameter to olmix_rows and uncheatable_rows (and reword olmix_rows' docstring); main(), the constants and the frozen path are the same"
+      - &plot_natural
+        path: src/generative_curation/natural_alt/vendored/rerun_20261201/plot_natural.py
+        sha256: "90dfe40fe9e3bd15d40059b35aecd3d88df17376ca70b2850bf98e0eb0598c99"
+        origin: "Marin 54891ca34f (rerun as-run snapshot) scratch/natural_mix_ablation/plot_natural.py (unchanged since 2026-11-15); its plot draws the figure, with ARMS and LINEWIDTH set by the driver"
+      - &bpb
+        path: src/generative_curation/natural_alt/vendored/rerun_20261201/plot_olmixexact_bpb_by_size.py
+        sha256: "164b064d6264f51992247dc70adafa23520cc3b6acd91d2deee93fe586f62333"
+        origin: "Marin 54891ca34f (rerun as-run snapshot) experiments/scaling_law_sweeps/plot_olmixexact_bpb_by_size.py (unchanged since 2026-11-21); executed as a module for _tokens_label"
+      - &uncheatable
+        path: src/generative_curation/natural_alt/vendored/rerun_20261201/plot_olmixexact_uncheatable_by_size.py
+        sha256: "f225e7d82e58b76581a3c30a070209d64d3507f1e2e57f93ca83089ae3918114"
+        origin: "Marin 54891ca34f (rerun as-run snapshot) experiments/scaling_law_sweeps/plot_olmixexact_uncheatable_by_size.py (unchanged since 2026-10-29); executed as a module for the W&B constants the driver imports"
+      - &curation_plan
+        path: src/generative_curation/natural_alt/vendored/rerun_20261201/curation_plan.py
+        sha256: "73079684b547139c8971bdd0e4c3a131d2f8949fae567fdb55fc9fae3e6ca634"
+        origin: "Marin 54891ca34f (rerun as-run snapshot) experiments/scaling_law_sweeps/curation_plan.py (unchanged since 2026-11-28); _D_OBS_DEFAULTS and METHODS give each corpus's pool size for the legend and the epoch ticks (parsed, not imported)"
+      - &paper_style
+        path: src/generative_curation/natural_alt/vendored/rerun_20261201/plot_loss_vs_tokens_by_size.py
+        sha256: "73028d2eb05befe0c53a50372b02353e372d1ff2b435a83f19ae5efe1c63f6e9"
+        origin: "Marin 54891ca34f (rerun as-run snapshot) experiments/scaling_law_sweeps/plot_loss_vs_tokens_by_size.py; PAPER_RCPARAMS (parsed)"
+      - &loader
+        path: src/generative_curation/natural_alt/vendored/rerun_20261201/plot_olmo_bpb_by_size_10k.py
+        sha256: "9272b4a4845763c2d11fd9f06a050a49e11c30b1d5184c6d3fd7c3828729d120"
+        origin: "Marin 54891ca34f (rerun as-run snapshot) experiments/scaling_law_sweeps/plot_olmo_bpb_by_size_10k.py; EXCLUDED_RUN_STEMS (parsed)"
+    tier1:
+      what: rebuild the two snapshots with the driver's --refresh path from the GCS objects and W&B runs that existed at 2026-11-30T14:07:29Z, or re-evaluate the 200 plotted checkpoints with olmo_bpb (TPU, exact on the same TPU type)
+      compute: seconds of small GCS and W&B reads; or about 16 min per checkpoint on a v4-8
+    tier2:
+      what: retrain the eight natural arms (DCLM, Nemotron-CC with and without its synthetic data, FineWeb and FineWeb-Edu reproductions, Resiliparse, GC-LLM and GC-Cascade c075), 25 cells each; statistical
+      compute: about 3.0e22 FLOPs (3.75e21 per arm), plus the corpora

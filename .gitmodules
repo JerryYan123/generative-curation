@@ -2,3 +2,7 @@
 	path = third_party/marin
 	url = ../generative-curation.git
 	shallow = true
+[submodule "third_party/marin-rerun"]
+	path = third_party/marin-rerun
+	url = ../generative-curation.git
+	shallow = true

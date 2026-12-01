@@ -6,6 +6,7 @@ summary: 'Seed spot-check: retrain DCLM, GC-LLM and GC-Cascade at 157M x {1e17, 
 compare: seed SD of Olmix-51 bpb, Uncheatable macro loss and Paloma macro bpb per (arm, budget); seed 0 against the paper's run
 blocker: about 1.6e19 FLOPs, 130 v4 chip-hours of training plus 50 of evaluation, 90 GB of tmp storage; ran 2026-11-05 (sections/sec5_pretraining/recompute.py seed-spotcheck)
 runner: iris
+marin: paper-asrun
 entry: experiments/scaling_law_sweeps/run_curation_train_standalone.py (via @injob/train_redirected.py)
 command: [python, -c, '@injob/train_redirected.py', '{output}', '*{args}', --tracker-prefix, '{output}/region_locks/', --results-prefix, '{output}/results/', --sync-pending-path, '{output}/sync_pending.jsonl', --wandb-mode, online, --wandb-entity, '{wandb_entity}', --wandb-project, '{wandb_project}', --wandb-group, gencur-seed-spotcheck, --run-suffix, 'gencur-seed{seed}', --no-canonical-summary, --seed, '{seed}']
 resources:

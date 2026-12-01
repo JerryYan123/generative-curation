@@ -1,0 +1,22 @@
+# The public atlantic-cc package (github.com/marin-community/atlantic-cc, tag v1.0 = 05015dfe7a) implements the
+# dedup and decontamination that built GC-Cascade c075. It runs from its own environment (a laptop, Slurm or Iris
+# workers submitted from an atlantic-cc checkout), not from a Marin pin, so it has no cells here; the commands are in
+# sections/sec5_pretraining/recompute.md. Install: `uv sync --extra gcs` in a checkout of the tag (Python 3.12).
+family: atlantic-cc-dedup
+tier: 2
+runner: external
+artifacts: [fig:main-results, fig:main-results-uncheatable, fig:single_spec, fig:natural-mix, fig:alt-baselines-olmix, fig:alt-baselines-uncheatable, fig:alt-baselines-natural, tab:alt-baseline-tokens, fig:domain-comparison-1b, fig:domain-comparison-157, fig:token-counts]
+summary: >-
+  GC-Cascade c075's dedup and decontamination with the public package: `atlantic-cc dedup init` on the fused
+  cascade's kept files restricted to the pool's 10,364 WARC hashes (--warc-hashes, --expect-files 10364), then
+  `atlantic-cc dedup worker` (any number of hosts sharing a gs:// run root) or `run` (one host); then `atlantic-cc
+  decon filter --kind dedup --bloom filter.bin` (or `decon mark` and `decon filter-pool`) with the packaged drop
+  hashes. The dedup parameters are the paper's: exact (xxh3-128 after capping whitespace runs at 128), MinHash 286
+  permutations, 26 bands x 11 rows, 5-character shingles, seed 42, then containment_ngram3_v2 at 0.75.
+entry: atlantic-cc dedup init|worker|run|status|verify; atlantic-cc decon filter|mark|filter-pool (atlantic_cc.dedup.cli, atlantic_cc.decon.cli)
+compare: >-
+  the dedup output against the paper's (334 files, 82,354,319 documents): byte-identical .gz in the package's parity
+  check T2 on this exact pool; the decon's flagged documents against the paper's 9,431 removals (the same drop
+  hashes; needs the 8M run's bloom, which the release does not ship, because the shipped eval_hits.npy is complete
+  only for text the 8M mark pass saw). Not applicable to GC-LLM c075 or Resiliparse c075, whose records are not
+  the cascade's kept parquet and carry no doc_id.

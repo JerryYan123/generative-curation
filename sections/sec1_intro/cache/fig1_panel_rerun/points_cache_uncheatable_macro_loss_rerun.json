@@ -1,0 +1,1046 @@
+[
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.424746036529541,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.9951798915863037,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.6939709186553955,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.3604838848114014,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.552338123321533,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.378695011138916,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.4750330448150635,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.3599050045013428,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.1828932762145996,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.5516555309295654,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.4542319774627686,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.0084400177001953,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.9059863090515137,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.561704635620117,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.7283618450164795,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.6524007320404053,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.220299243927002,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.753990650177002,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.782611131668091,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.602080821990967,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.6605069637298584,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.7691378593444824,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.666205883026123,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.0507144927978516,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8"
+},
+{
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.152592897415161,
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.512249946594238,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.0905914306640625,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.986136436462402,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.645619869232178,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.087953090667725,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.330122947692871,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.237289905548096,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.088055610656738,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.754984140396118,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 4.204697132110596,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.064211368560791,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.571178674697876,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.4963412284851074,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.792161226272583,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.608131170272827,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.260038375854492,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.3629040718078613,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.357642650604248,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.3492376804351807,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.228391408920288,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.1737754344940186,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.676931619644165,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.2330193519592285,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.622783184051514,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048"
+},
+{
+"method": "fineweb_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.4248058795928955,
+"stem": "curation-fineweb_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.231541156768799,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.946134090423584,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.848804473876953,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 4.102097034454346,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.031202793121338,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.073631763458252,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.64521861076355,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.0608439445495605,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.4951350688934326,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.549597263336182,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.113337993621826,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.857585906982422,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.171457052230835,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.7315561771392822,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.3524022102355957,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.482525110244751,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.5936343669891357,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.121171712875366,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.896566152572632,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.1989216804504395,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.9586353302001953,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.9787871837615967,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.0272061824798584,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.9195942878723145,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.738802433013916,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.2072947025299072,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.9105076789855957,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.619849920272827,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.0223495960235596,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.9528968334198,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048"
+},
+{
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.1192057132720947,
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.310757637023926,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.026618957519531,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.7879891395568848,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.8737847805023193,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.7345752716064453,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.6864802837371826,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.604166030883789,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.8618032932281494,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.4649760723114014,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.279029369354248,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.1688945293426514,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.4894142150878906,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.3194644451141357,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.950126886367798,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.8835291862487793,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.793673276901245,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.647557020187378,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048"
+},
+{
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.8932666778564453,
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.432215452194214,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.968862533569336,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.329199314117432,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.805799961090088,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.843421459197998,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.4379141330718994,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.7782092094421387,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.709383249282837,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.509227991104126,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.474017858505249,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.56634259223938,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.9465808868408203,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.484971284866333,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.2709386348724365,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.1434972286224365,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.560628652572632,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.8284051418304443,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.350867509841919,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.0177478790283203,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.8755345344543457,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.7577478885650635,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.4271483421325684,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.928607702255249,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.490085124969482,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.700465679168701,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.484022855758667,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.5692856311798096,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.348515033721924,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.298842668533325,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.02455997467041,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.5966241359710693,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.2572357654571533,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.1928822994232178,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.834677696228027,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 4.116732120513916,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.7185940742492676,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.5914573669433594,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.255220890045166,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.5098977088928223,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.357941150665283,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.305772542953491,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.211425542831421,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.738896131515503,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.7179982662200928,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.1927685737609863,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.831328868865967,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.029627561569214,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.262735605239868,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.909491777420044,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.068708896636963,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.1025283336639404,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.817826986312866,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.0251080989837646,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 3.276726007461548,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.399646282196045,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 3.1894290447235107,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.4207043647766113,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256"
+},
+{
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.6151015758514404,
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.513373851776123,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.789372682571411,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.205200433731079,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.5539488792419434,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.770853281021118,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.1759753227233887,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.8708701133728027,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.707000732421875,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.645949602127075,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.6235575675964355,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.980059862136841,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"value": 2.5972046852111816,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.65051531791687,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.2071282863616943,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048"
+},
+{
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.576591968536377,
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"value": 3.1746270656585693,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048"
+},
+{
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"value": 2.737415075302124,
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256"
+}
+]

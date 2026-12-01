@@ -1,0 +1,34 @@
+{
+ "gc_cascade_contains_dclm": {
+  "ref_docs": 7121733,
+  "ref_unique_urls": 7119501,
+  "exact_doc_share": 0.8734270155873577,
+  "exact_unique_url_share": 0.8734478722595868,
+  "norm_doc_share": 0.8750906556030674,
+  "norm_unique_url_share": 0.8751079396220839
+ },
+ "gc_llm_contains_dclm": {
+  "ref_docs": 7121733,
+  "ref_unique_urls": 7119501,
+  "exact_doc_share": 0.851463120001831,
+  "exact_unique_url_share": 0.8514779336360793,
+  "norm_doc_share": 0.853014708639035,
+  "norm_unique_url_share": 0.8530230047834092
+ },
+ "gc_cascade_contains_fineweb_edu": {
+  "ref_docs": 3828939,
+  "ref_unique_urls": 3763902,
+  "exact_doc_share": 0.8277193760464714,
+  "exact_unique_url_share": 0.8272813691748616,
+  "norm_doc_share": 0.8314358102858259,
+  "norm_unique_url_share": 0.8307023537544519
+ },
+ "gc_llm_contains_fineweb_edu": {
+  "ref_docs": 3828939,
+  "ref_unique_urls": 3763902,
+  "exact_doc_share": 0.8049538005175846,
+  "exact_unique_url_share": 0.804226305573312,
+  "norm_doc_share": 0.8085579321059959,
+  "norm_unique_url_share": 0.8074993790182058
+ }
+}

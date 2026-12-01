@@ -43,11 +43,11 @@ def test_fixture_inputs_code_and_references_match_their_pins(fixtures):
 
 def test_a_pinned_date_must_be_the_one_the_paper_file_prints(fixtures_copy):
     registry_file = fixtures_copy / "registry.yaml"
-    # The file was drawn under PST, but matplotlib wrote time.altzone's offset; a derived -08'00' is wrong.
-    registry_file.write_text(registry_file.read_text().replace("D:20261101234215-07'00'", "D:20261101234215-08'00'"))
+    # The file was drawn under EST, but matplotlib wrote time.altzone's offset; a derived -05'00' is wrong.
+    registry_file.write_text(registry_file.read_text().replace("D:20261128001358-04'00'", "D:20261128001358-05'00'"))
     registry = load_registry(registry_file)
     [issue] = harness.problems(registry, registry.get("fig:main-results"))
-    assert "is not among the CreationDate strings" in issue and "D:20261101234215-07'00'" in issue
+    assert "is not among the CreationDate strings" in issue and "D:20261128001358-04'00'" in issue
 
 
 def test_a_changed_input_is_a_diff_before_anything_renders(fixtures_copy, tmp_path):

@@ -1,4 +1,5 @@
-# app_budget_aware claims: App L. Schema and conventions in the root claims.yaml; entries in claims.py.
+# app_budget_aware claims: App O (Dec-1 lettering; only the Data paragraph's wording changed, with no numbers).
+# Schema and conventions in the root claims.yaml; entries in claims.py.
 claims:
   - id: C68
     text: >-

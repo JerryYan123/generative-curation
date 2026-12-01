@@ -1,4 +1,4 @@
-# Appendix K: domain-specific continued pretraining
+# Appendix N: domain-specific continued pretraining
 
 Reproduces `tab:domain_specific` (continued pretraining of Qwen3 0.6B, 8B and 14B base models on GC-LLM and on
 Resiliparse data, for code, math and medicine) and ships the three domain specs the study used, which the paper

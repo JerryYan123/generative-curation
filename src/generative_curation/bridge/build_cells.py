@@ -10,9 +10,10 @@ Marin, so it runs with the pinned tree's sources on ``sys.path`` and the tree as
     cd third_party/marin && PYTHONPATH=$(pwd):$(ls -d $(pwd)/lib/*/src | paste -sd:) \
         python ../../src/generative_curation/bridge/build_cells.py ../..
 
-It writes sections/{sec5_pretraining,app_filter_vs_extraction}/configs/*.yaml for the cell-heavy families, and
-does a few small GCS listings (the two App I arms the 09-26 snapshot predates; final HF steps of the off-grid
-FineWeb-Edu seed runs).
+It writes sections/{sec5_pretraining,app_ablations}/configs/*.yaml for the cell-heavy families, and does a few
+small GCS listings (the ablation arm the 09-26 snapshot predates; final HF steps of the off-grid FineWeb-Edu seed
+runs). Each cell is labelled with the current paper artifacts it feeds (paper_arms.py, beside this script); cells
+that no current artifact uses are left out.
 """
 
 import csv
@@ -28,10 +29,11 @@ import yaml
 from experiments.scaling_law_sweeps import curation_plan, launch_10k_natural
 from experiments.scaling_law_sweeps.data_curation_math import GridMixCurationMethod
 from experiments.scaling_law_sweeps.launch_curation_sweep import _vm_count
+from paper_arms import grid_corpus_artifacts, method_artifacts, run_method
 
 ROOT = Path(sys.argv[1]).resolve()
 SEC5 = ROOT / "sections/sec5_pretraining"
-APPI = ROOT / "sections/app_filter_vs_extraction"
+APPI = ROOT / "sections/app_ablations"
 ARM = "_mix_olmixexact_lambda0p01"
 FIG4 = [f"{c}{ARM}" for c in ("dclm_10k", "nemotron_full_10k", "resiliparse_10k", "lpv11_10k", "lpv11_fastpipe_v2_10k")]
 SINGLE = [f"{c}{ARM}" for c in ("lpv11_10k", "lpv11_fastpipe_v2_10k", "high_quality_10k")]
@@ -39,7 +41,6 @@ FX = [
     f"{c}{ARM}"
     for c in (
         "resiliparse_10k",
-        "lpv11_fastpipe_v2_upstreamrs_10k",
         "lpv11_fastpipe_v2_10k",
         "lpv11_forkrs_10k",
         "lpv11_10k",
@@ -56,7 +57,6 @@ RESCUE = {
     )
 }
 ABBREV = [
-    ("lpv11_fastpipe_v2_upstreamrs_10k", "cascade-upstreamrs"),
     ("lpv11_fastpipe_v2_10k", "cascade"),
     ("lpv11_forkrs_10k", "llmfilter-forkrs"),
     ("lpv11_10k", "gcllm"),
@@ -80,6 +80,7 @@ SPOT_ARMS = (f"dclm_10k{ARM}", f"lpv11_10k{ARM}", f"lpv11_fastpipe_v2_10k{ARM}")
 SPOT_BUDGETS = ("1e+17", "3e+17", "9e+17")
 SPOT_SEEDS = (0, 1, 2, 3)
 SPOT_REGION = "us-central2"
+ABLATION = "ablation"  # internal tag of the ablation arms' eval cells; dump() relabels every cell
 SPIKE_CELL = (f"dclm_10k{ARM}", "1e+17", 0)
 COPIES: list[str] = []
 STEM_RE = re.compile(
@@ -150,7 +151,7 @@ def pinned_bucket(stem: str) -> str:
     if not _LIVE:
         fs = gcsfs.GCSFileSystem()
         for bucket in LIVE_BUCKETS:
-            for method in ("lpv11_fastpipe_v2_upstreamrs_10k", "lpv11_forkrs_10k"):
+            for method in ("lpv11_forkrs_10k",):
                 for path in fs.glob(f"{bucket}/metadata/olmo_bpb_results/curation-{method}*/results.json"):
                     _LIVE.setdefault(path.split("/")[-2], bucket)
     return _LIVE[stem]
@@ -197,7 +198,34 @@ def tpu_variants(plan) -> str:
     return ",".join(v for v in dict.fromkeys(variants) if _vm_count(v) == _vm_count(plan.v4_tpu))
 
 
+GENERAL_FIT = "_olmixexact_lambda0p01"
+MMLU_FAMILIES = ("mmlu",)
+OLMO_BPB_FAMILIES = ("olmo-bpb", "fx-olmo-bpb")  # Uncheatable Eval was scored inside training, not by olmo_bpb
+UNLABELLED_FAMILIES = ("seed-spotcheck", "seed-spotcheck-eval")  # keep their own artifacts
+
+
+def cell_artifacts(family: str, cell: dict) -> list[str]:
+    """The current paper artifacts a cell feeds (paper_arms.py)."""
+    if "run" in cell:
+        arts = method_artifacts(run_method(cell["run"]))
+        if family in MMLU_FAMILIES:
+            return [a for a in arts if a.startswith("fig:domain-comparison")]
+        return [a for a in arts if "uncheatable" not in a] if family in OLMO_BPB_FAMILIES else arts
+    if "vendored" in cell:  # a fit or re-solve: only the general Olmix mixtures feed a current artifact
+        return grid_corpus_artifacts(cell["corpus"]) if GENERAL_FIT in cell["vendored"] else []
+    return grid_corpus_artifacts(cell["corpus"])
+
+
+def relabel(body: dict) -> dict:
+    if body["family"] in UNLABELLED_FAMILIES:
+        return body
+    cells = [{**c, "artifacts": cell_artifacts(body["family"], c)} for c in body["cells"]]
+    cells = [c for c in cells if c["artifacts"]]
+    return {**body, "artifacts": sorted({a for c in cells for a in c["artifacts"]}), "cells": cells}
+
+
 def dump(path: Path, header: str, body: dict) -> None:
+    body = relabel(body)
     text = yaml.safe_dump(body, sort_keys=False, width=1000, default_flow_style=None)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(header.rstrip() + "\n" + text)
@@ -212,7 +240,7 @@ def main() -> None:
         if r["method"] in FIG4 and r["hidden_dim"] in DIMS:
             use.setdefault(r["run_stem"], set()).add("fig:main-results")
         if r["method"] in FX and r["hidden_dim"] in DIMS:
-            use.setdefault(r["run_stem"], set()).add("fig:fx-curves")
+            use.setdefault(r["run_stem"], set()).add(ABLATION)
     with open(SEC5 / "cache/paper_snapshot/gcs_listing.tsv") as f:
         for row in csv.DictReader(f, delimiter="\t"):
             parts = row["name"].split("/")
@@ -222,8 +250,8 @@ def main() -> None:
             m = STEM_RE.match(stem)
             if m and m["method"] in SINGLE and row["time_created"][:19] <= SINGLE_CUTOFF:
                 use.setdefault(stem, set()).add("fig:single_spec")
-    sec5_eval = {s: a for s, a in use.items() if a - {"fig:fx-curves"}}
-    fx_eval = {s: a & {"fig:fx-curves"} for s, a in use.items() if "fig:fx-curves" in a}
+    sec5_eval = {s: a for s, a in use.items() if a - {ABLATION}}
+    fx_eval = {s: a & {ABLATION} for s, a in use.items() if ABLATION in a}
 
     olmo_cmd = [
         "python",
@@ -249,6 +277,7 @@ def main() -> None:
     )
     olmo_common = {
         "runner": "iris",
+        "marin": "paper-asrun",
         "entry": "experiments/scaling_law_sweeps/olmo_bpb/run_olmo_bpb_eval.py",
         "command": [t.replace("TASKS", tasks) for t in olmo_cmd],
         "resources": {
@@ -298,14 +327,18 @@ def main() -> None:
         {
             "family": "fx-olmo-bpb",
             "tier": 1,
-            "artifacts": ["fig:fx-curves", "tab:fx-contrasts"],
+            "artifacts": ["fig:filter-ablation", "fig:extractor-ablation"],
             "summary": (
-                "Re-evaluate the five App I arms' checkpoints with olmo_bpb, then re-dump the records"
-                " (cache/scripts/dump_records.py)."
+                "Re-evaluate the LLM Filter + Cascade Extractor arm's checkpoints (GC-LLM's documents re-extracted"
+                " with the Cascade Extractor) with olmo_bpb, then re-dump the records (cache/scripts/dump_records.py);"
+                " the No Filter, Cascade Filter and LLM Extractor arms are cells of olmo-bpb."
             ),
-            "compare": "the cells of cache/records/olmix51_records_2026-11-03.json; exact on the same TPU type",
+            "compare": (
+                "the cells of sections/app_ablations/cache/records/olmix51_records_2026-11-03.json; exact on the same"
+                " TPU type"
+            ),
             **olmo_common,
-            "cells": olmo_cells(fx_eval),
+            "cells": olmo_cells({s: a for s, a in fx_eval.items() if "forkrs" in s}),
         },
     )
 
@@ -325,6 +358,7 @@ def main() -> None:
 
     train_common = {
         "runner": "iris",
+        "marin": "paper-asrun",
         "entry": "experiments/scaling_law_sweeps/run_curation_train_standalone.py (via @injob/train_redirected.py)",
         "command": [
             "python",
@@ -387,19 +421,19 @@ def main() -> None:
             "cells": train_cells(sec5_eval),
         },
     )
-    fx_new = {s: a for s, a in fx_eval.items() if any(k in s for k in ("upstreamrs", "forkrs"))}
+    fx_new = {s: a for s, a in fx_eval.items() if "forkrs" in s}
     dump(
         APPI / "configs/fx-train.yaml",
         HEADER_TRAIN,
         {
             "family": "fx-train",
             "tier": 2,
-            "artifacts": ["fig:fx-curves", "tab:fx-contrasts", "tab:fx-design"],
+            "artifacts": ["fig:filter-ablation", "fig:extractor-ablation"],
             "summary": (
-                "Retrain the two App I arms that exist only in App I (upstream-Resiliparse cascade, "
-                "fork-extracted LLM filter); the other three are train-grid cells."
+                "Retrain the LLM Filter + Cascade Extractor arm (GC-LLM's documents re-extracted with the Cascade"
+                " Extractor, GC-LLM's labels and Olmix weights); the other ablation arms are train-grid cells."
             ),
-            "compare": "olmo-bpb (fx-olmo-bpb) against the App I records; statistical",
+            "compare": "olmo-bpb (fx-olmo-bpb) against the ablation records; statistical",
             **{
                 **train_common,
                 "command": [t.replace("gencur-train-grid", "gencur-fx-train") for t in train_common["command"]],
@@ -536,6 +570,7 @@ def main() -> None:
             "tier": 1,
             "artifacts": ["fig:domain-comparison-1b", "fig:domain-comparison-157"],
             "runner": "iris",
+            "marin": "paper-asrun",
             "summary": (
                 "Re-run MMLU 5-shot (mmlu_sl_verb) on every run in the frozen MMLU rollups, then "
                 "consolidate_model_evals on Iris (the per-run results.json are about 228 MB)."
@@ -584,31 +619,6 @@ def main() -> None:
             "cells": mmlu_cells,
         },
     )
-    dump(
-        SEC5 / "configs/train-domain-grid.yaml",
-        HEADER_TRAIN,
-        {
-            "family": "train-domain-grid",
-            "tier": 2,
-            "artifacts": ["fig:domain-comparison-1b", "fig:domain-comparison-157"],
-            "summary": (
-                "Retrain the MMLU-domain mixture arms (18 k20 + 6 k5) and FineWeb-Edu natural with "
-                "the as-run child; then mmlu."
-            ),
-            "compare": "MMLU 5-shot of the retrained checkpoints against the rollups; statistical",
-            **{
-                **train_common,
-                "command": [
-                    t.replace("gencur-train-grid", "gencur-train-domain-grid") for t in train_common["command"]
-                ],
-            },
-            "cells": [
-                train_cell(c["run"], c["region"], train_domain[c["run"]])
-                for c in mmlu_cells
-                if c["run"] in train_domain
-            ],
-        },
-    )
     print("not on the 10k-natural grid (eval only):", UNPLANNED)
 
     # Olmix: every vendored mixture a plotted arm trains on.
@@ -652,12 +662,12 @@ def main() -> None:
             "family": "olmix-resolve",
             "tier": 1,
             "runner": "iris",
+            "marin": "paper-asrun",
             "artifacts": [
                 "fig:main-results",
                 "fig:single_spec",
                 "fig:domain-comparison-1b",
                 "fig:domain-comparison-157",
-                "fig:fx-curves",
             ],
             "summary": (
                 "Re-solve each arm's mixture from its stored fit (interaction matrix + log c) with "
@@ -691,12 +701,12 @@ def main() -> None:
             "family": "olmix-swarm",
             "tier": 2,
             "runner": "iris",
+            "marin": "paper-asrun",
             "artifacts": [
                 "fig:main-results",
                 "fig:single_spec",
                 "fig:domain-comparison-1b",
                 "fig:domain-comparison-157",
-                "fig:fx-curves",
             ],
             "summary": (
                 "Retrain each corpus's 363-run proxy swarm (157M at 3e18 FLOPs on the paper's frozen "
@@ -739,12 +749,12 @@ def main() -> None:
             "family": "olmix-fit",
             "tier": 2,
             "runner": "iris",
+            "marin": "paper-asrun",
             "artifacts": [
                 "fig:main-results",
                 "fig:single_spec",
                 "fig:domain-comparison-1b",
                 "fig:domain-comparison-157",
-                "fig:fx-curves",
             ],
             "summary": (
                 "Refit the per-task log-linear laws on a (re)trained swarm and solve at the arm's (R,"

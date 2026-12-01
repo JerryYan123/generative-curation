@@ -1,10 +1,11 @@
 family: uncheatable
 tier: 1
 runner: archival
-artifacts: [fig:main-results-uncheatable]
+artifacts: [fig:main-results-uncheatable, fig:headline-figure]
 summary: >-
-  Uncheatable Eval was scored inside each training run (Levanter validation sets, eval/uncheatable_eval/macro_loss),
-  so there is no as-run post-hoc evaluator to rerun on a checkpoint. Tier 1 rebuilds the W&B snapshot on CPU (tools/snapshot);
-  a TPU re-score means retraining (train-grid) or a new eval_lm job that is not part of the as-run code.
-entry: W&B snapshot rebuild (runs with created_at and summary _timestamp <= 2026-09-25T08:23:05Z)
-compare: sections/sec5_pretraining/cache/paper_snapshot/wandb/uncheatable_cache_asof_2026-09-25T082305Z.json
+  Uncheatable Eval was scored inside each training run (Levanter validation sets, eval/uncheatable_eval/macro_loss
+  and macro bpb), so there is no as-run evaluator to rerun on a checkpoint. Tier 1 re-reads each run's completion
+  record (small GCS reads); a TPU re-score means retraining (train-grid-rerun) or a new eval_lm job that is not part
+  of the as-run code.
+entry: the completion records gs://marin-us-central1/metadata/data_curation_10k_natural_results/<stem>.json (final-step eval and tokens trained)
+compare: sections/sec5_pretraining/cache/rerun_dec1/uncheatable_gcs_records_rerun_rerun_final.json

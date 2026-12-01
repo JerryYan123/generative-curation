@@ -1,0 +1,15 @@
+{
+ "decon/docs_in": 320782989,
+ "decon/docs_removed": 178384,
+ "decon/docs_kept": 320604605,
+ "decon/chars_removed": 1052484603,
+ "decon/chars_kept": 1198836086456,
+ "files": 9126,
+ "eval_set": "full-val",
+ "drop_sets": "per-crawl",
+ "feature_filter_version": 4,
+ "min_matched_features": 2,
+ "pool_drop_min_df": 1000,
+ "code_drop_min_df": 100,
+ "reference_pool": "gs://marin-us-central2/documents/baseline_lpv11_fastpipe_v2_1_fused_deduped/8582115warcs"
+}

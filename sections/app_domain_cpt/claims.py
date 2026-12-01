@@ -1,7 +1,7 @@
 # Copyright The Marin Authors
 # SPDX-License-Identifier: Apache-2.0
 
-"""Claims of App K (domain-specific continued pretraining).
+"""Claims of App N (domain-specific continued pretraining).
 
 Each function returns the computed value of every printed cell of one claim in ``claims.yaml``. The scores, gains
 and token counts are ``tab:domain_specific``'s, built by this section's ``tables.py`` from the frozen evaluation

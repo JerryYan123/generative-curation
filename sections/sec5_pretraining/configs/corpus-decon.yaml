@@ -1,15 +1,33 @@
 family: corpus-decon
 tier: 2
 runner: iris
-artifacts: [fig:main-results, fig:single_spec, fig:headline-figure]
+marin: paper-asrun
+artifacts: ['fig:extractor-ablation', 'fig:filter-ablation', 'fig:single_spec']
 summary: CORE-v2 decontamination (15-gram, drop a document whose match has corpus DF <= 10) of each deduped corpus.
-entry: "experiments/baseline_collection/decon_apply.py (source: scaling_law_sweeps/dclm_core/dump_core_v2_decon_source.py)"
+entry: 'experiments/baseline_collection/decon_apply.py (source: scaling_law_sweeps/dclm_core/dump_core_v2_decon_source.py)'
 compare: survivor counts against the paper's *_decon trees (about 0.01% of documents removed); exact (deterministic CPU)
-command: [python, experiments/baseline_collection/decon_apply.py, --input-path, '{input}', --decon-source, gs://marin-us-central1/decontamination/dclm_core_v2/, --output-path, '{output}/{cell}/', --ngram-length, '15', --df-threshold, '10']
-resources: {cpu: 4, memory: 16GB, disk: 20GB, extras: [cpu], timeout: 0}
+command: [python, experiments/baseline_collection/decon_apply.py, --input-path, '{input}', --decon-source, 'gs://marin-us-central1/decontamination/dclm_core_v2/', --output-path, '{output}/{cell}/', --ngram-length, '15', --df-threshold, '10']
+resources:
+  cpu: 4
+  memory: 16GB
+  disk: 20GB
+  extras: [cpu]
+  timeout: 0
 blocker: the decon source lives in us-central1 only; mirror it into each corpus's region before the other cells run (never read it cross-region)
 cells:
-  - {cell: single-spec-hq, region: us-central1, input: gs://marin-us-central1/documents/baseline_high_quality_deduped/10364warcs/deduped/}
-  - {cell: gc-llm, region: us-east5, input: gs://marin-us-east5/documents/baseline_llm_pipeline_v1_1_deduped/10364warcs/deduped/}
-  - {cell: gc-cascade, region: us-east5, input: gs://marin-us-east5/documents/baseline_lpv11_fastpipe_v2_deduped/10364warcs/deduped/}
-  - {cell: resiliparse, region: us-central2, input: gs://marin-us-central2/documents/baseline_resiliparse_deduped/10364warcs/deduped/}
+- cell: single-spec-hq
+  region: us-central1
+  input: gs://marin-us-central1/documents/baseline_high_quality_deduped/10364warcs/deduped/
+  artifacts: ['fig:single_spec']
+- cell: gc-llm
+  region: us-east5
+  input: gs://marin-us-east5/documents/baseline_llm_pipeline_v1_1_deduped/10364warcs/deduped/
+  artifacts: ['fig:extractor-ablation', 'fig:filter-ablation']
+- cell: gc-cascade
+  region: us-east5
+  input: gs://marin-us-east5/documents/baseline_lpv11_fastpipe_v2_deduped/10364warcs/deduped/
+  artifacts: ['fig:filter-ablation']
+- cell: resiliparse
+  region: us-central2
+  input: gs://marin-us-central2/documents/baseline_resiliparse_deduped/10364warcs/deduped/
+  artifacts: ['fig:filter-ablation']

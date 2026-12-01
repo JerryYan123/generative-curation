@@ -1,5 +1,7 @@
 # sec6_analyses claims: §6, the §4 extractor-loop numbers it scores, and the ReScraper comparison (§2, §6, the
-# Table 2-4 captions). Schema and conventions in the root claims.yaml; entries in claims.py. Count cells print the
+# Table 2-4 captions). Checked against the Dec-1 paper (Overleaf bc3aa88), except the ReScraper claims R1-R9,
+# which stay checked against their Nov-3 text (.release-pinned snapshot 20261103T1247) while ReScraper is ported
+# back into the paper. Schema and conventions in the root claims.yaml; entries in claims.py. Count cells print the
 # count a word asserts; predicate cells print 1 (see generative_curation.claims).
 claims:
   - id: C13
@@ -62,9 +64,8 @@ claims:
     evidence: Pages in the per-page score caches of tab:extraction-main (devset and WebMainBench).
   - id: C39
     text: >-
-      Trafilatura keeps 40% of comment attributions and 44% of math. MinerU-HTML keeps 36% of attributions and
-      ReScraper, whose boilerplate removal is distilled from MinerU-HTML, keeps 35%, while every Generative Curation
-      extractor keeps over 90% of attributions and over 82% of math.
+      Trafilatura keeps 40% of comment attributions and 44% of math. MinerU-HTML keeps 36% of attributions, while
+      every Generative Curation extractor keeps over 90% of attributions and over 82% of math.
     section: sec6_analyses
     kind: AR
     expect: values
@@ -73,12 +74,11 @@ claims:
       - {key: trafilatura_attr_pct, text: "40", rule: half_even}
       - {key: trafilatura_math_pct, text: "44", rule: half_even}
       - {key: mineru_attr_pct, text: "36", rule: half_even}
-      - {key: rescraper_attr_pct, text: "35", rule: half_even}
       - {key: gc_attr_over_90, text: "4", rule: half_even}
       - {key: gc_math_over_82, text: "4", rule: half_even}
     evidence: >-
       Target-content recall on the devset (47 attribution and 10 math pages): Trafilatura 0.398 / 0.440,
-      MinerU-HTML 0.362, ReScraper 0.346; the four GC rows (Qwen3-8B Distill, GPT-OSS-120B, GLM-5.3, our fork) have
+      MinerU-HTML 0.362; the four GC rows (Qwen3-8B Distill, GPT-OSS-120B, GLM-5.3, our fork) have
       attribution recall 0.908 to 0.984 and math recall 0.823 to 0.900.
   - id: C40
     text: >-
@@ -106,19 +106,21 @@ claims:
   - id: C41
     text: >-
       We use WebOrganizer to bucket data into 24 buckets, which we group into these six categories. … Using a simple
-      URL match between kept documents, we determine that our data contains at least 88.3% of the documents in DCLM
-      and 89.8% of the documents in FineWeb Edu.
+      URL match between kept documents, we determine that our data contains at least 87.3% of the documents in DCLM
+      and 82.8% of the documents in FineWeb Edu.
     section: sec6_analyses
     kind: EX
     expect: values
     entry: sections/sec6_analyses/claims.py:c41
     printed:
       - {key: topics, text: "24", rule: half_even}
-      - {key: dclm_pct, text: "88.3", rule: half_even}
-      - {key: fineweb_edu_pct, text: "89.8", rule: half_even}
+      - {key: dclm_pct, text: "87.3", rule: half_even}
+      - {key: fineweb_edu_pct, text: "82.8", rule: half_even}
     evidence: >-
-      The 24 WebOrganizer topics of the fig:token-counts tally; url_h containment of DCLM (153,022 of 173,306) and
-      FineWeb-Edu (60,768 of 67,651) documents in GC-LLM's kept documents on the random 300-WARC tier.
+      The 24 WebOrganizer topics of the fig:token-counts tally (rerun corpora); the URL overlap job of the rerun
+      (.cache/gc_rerun/url_overlap.py, Marin 54891ca34f; result frozen from gs://marin-us-central1/tmp/ttl=14d/):
+      the share of the reproduced DCLM's 7,121,733 and FineWeb-Edu's 3,828,939 documents whose exact URL is among
+      GC-Cascade's kept documents, 87.34% and 82.77% (GC-LLM: 85.15% and 80.50%).
   - id: C42
     text: >-
       We test this on 1,000 pages kept by both GC systems, using the self-repetition score (SRS) … We also rephrase

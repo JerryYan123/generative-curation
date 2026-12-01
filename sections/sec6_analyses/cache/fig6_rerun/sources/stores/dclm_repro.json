@@ -1,0 +1,988 @@
+{
+  "name": "",
+  "version": "",
+  "fingerprint": "",
+  "result_type": "",
+  "output_path": "gs://marin-us-central1/datakit/store/dclm_repro_10k_gridv1",
+  "deps": [],
+  "dep_paths": [],
+  "config": null,
+  "source": null,
+  "result": {
+    "version": "v3",
+    "cache_path": "datakit/store/dclm_repro_10k_gridv1",
+    "cluster_view": 24,
+    "bucket_edges": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "split": "train",
+    "buckets": [
+      {
+        "cluster_id": 0,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=0/quality=0/train",
+        "total_elements": 1275,
+        "total_tokens": 117057,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 0,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=0/quality=1/train",
+        "total_elements": 12280,
+        "total_tokens": 3814003,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 0,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=0/quality=2/train",
+        "total_elements": 45721,
+        "total_tokens": 107510842,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 0,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=0/quality=3/train",
+        "total_elements": 1913,
+        "total_tokens": 4490660,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 1,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=1/quality=0/train",
+        "total_elements": 2263,
+        "total_tokens": 188990,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 1,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=1/quality=1/train",
+        "total_elements": 26366,
+        "total_tokens": 5445215,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 1,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=1/quality=2/train",
+        "total_elements": 87618,
+        "total_tokens": 87014836,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 1,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=1/quality=3/train",
+        "total_elements": 29681,
+        "total_tokens": 38856035,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 1,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=1/quality=4/train",
+        "total_elements": 15,
+        "total_tokens": 9221,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 2,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=2/quality=0/train",
+        "total_elements": 2089,
+        "total_tokens": 169657,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 2,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=2/quality=1/train",
+        "total_elements": 41775,
+        "total_tokens": 10851228,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 2,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=2/quality=2/train",
+        "total_elements": 235123,
+        "total_tokens": 314402394,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 2,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=2/quality=3/train",
+        "total_elements": 75629,
+        "total_tokens": 121571699,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 2,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=2/quality=4/train",
+        "total_elements": 438,
+        "total_tokens": 515160,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 3,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=3/quality=0/train",
+        "total_elements": 817,
+        "total_tokens": 61171,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 3,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=3/quality=1/train",
+        "total_elements": 16094,
+        "total_tokens": 2973222,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 3,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=3/quality=2/train",
+        "total_elements": 149146,
+        "total_tokens": 175740574,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 3,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=3/quality=3/train",
+        "total_elements": 103593,
+        "total_tokens": 143945869,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 3,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=3/quality=4/train",
+        "total_elements": 84,
+        "total_tokens": 56415,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 4,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=4/quality=0/train",
+        "total_elements": 4101,
+        "total_tokens": 343001,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 4,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=4/quality=1/train",
+        "total_elements": 49740,
+        "total_tokens": 12639139,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 4,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=4/quality=2/train",
+        "total_elements": 213701,
+        "total_tokens": 263498267,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 4,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=4/quality=3/train",
+        "total_elements": 34154,
+        "total_tokens": 49579001,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 4,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=4/quality=4/train",
+        "total_elements": 48,
+        "total_tokens": 32577,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 5,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=5/quality=0/train",
+        "total_elements": 1804,
+        "total_tokens": 151070,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 5,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=5/quality=1/train",
+        "total_elements": 26204,
+        "total_tokens": 6078511,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 5,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=5/quality=2/train",
+        "total_elements": 110911,
+        "total_tokens": 130614280,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 5,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=5/quality=3/train",
+        "total_elements": 17530,
+        "total_tokens": 22215371,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 5,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=5/quality=4/train",
+        "total_elements": 61,
+        "total_tokens": 47013,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 6,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=6/quality=0/train",
+        "total_elements": 6035,
+        "total_tokens": 524598,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 6,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=6/quality=1/train",
+        "total_elements": 92980,
+        "total_tokens": 30902173,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 6,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=6/quality=2/train",
+        "total_elements": 445779,
+        "total_tokens": 661865471,
+        "n_shards": 3
+      },
+      {
+        "cluster_id": 6,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=6/quality=3/train",
+        "total_elements": 83168,
+        "total_tokens": 123077454,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 6,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=6/quality=4/train",
+        "total_elements": 6,
+        "total_tokens": 3665,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 7,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=7/quality=0/train",
+        "total_elements": 5061,
+        "total_tokens": 485576,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 7,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=7/quality=1/train",
+        "total_elements": 71313,
+        "total_tokens": 34988581,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 7,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=7/quality=2/train",
+        "total_elements": 220383,
+        "total_tokens": 349722674,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 7,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=7/quality=3/train",
+        "total_elements": 7782,
+        "total_tokens": 10824217,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 7,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=7/quality=4/train",
+        "total_elements": 3,
+        "total_tokens": 3641,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 8,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=8/quality=0/train",
+        "total_elements": 2257,
+        "total_tokens": 193964,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 8,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=8/quality=1/train",
+        "total_elements": 27405,
+        "total_tokens": 6675637,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 8,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=8/quality=2/train",
+        "total_elements": 61557,
+        "total_tokens": 54511321,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 8,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=8/quality=3/train",
+        "total_elements": 6192,
+        "total_tokens": 6624186,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 9,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=9/quality=0/train",
+        "total_elements": 5258,
+        "total_tokens": 442314,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 9,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=9/quality=1/train",
+        "total_elements": 57561,
+        "total_tokens": 17839971,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 9,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=9/quality=2/train",
+        "total_elements": 330266,
+        "total_tokens": 402483011,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 9,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=9/quality=3/train",
+        "total_elements": 98135,
+        "total_tokens": 149329110,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 9,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=9/quality=4/train",
+        "total_elements": 141,
+        "total_tokens": 128777,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 10,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=10/quality=0/train",
+        "total_elements": 1661,
+        "total_tokens": 137038,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 10,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=10/quality=1/train",
+        "total_elements": 27492,
+        "total_tokens": 5562545,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 10,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=10/quality=2/train",
+        "total_elements": 159564,
+        "total_tokens": 162679758,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 10,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=10/quality=3/train",
+        "total_elements": 27774,
+        "total_tokens": 31045858,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 10,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=10/quality=4/train",
+        "total_elements": 7,
+        "total_tokens": 3352,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 11,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=11/quality=0/train",
+        "total_elements": 3926,
+        "total_tokens": 330308,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 11,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=11/quality=1/train",
+        "total_elements": 43031,
+        "total_tokens": 12549814,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 11,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=11/quality=2/train",
+        "total_elements": 204422,
+        "total_tokens": 385640355,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 11,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=11/quality=3/train",
+        "total_elements": 22627,
+        "total_tokens": 43017216,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 11,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=11/quality=4/train",
+        "total_elements": 2,
+        "total_tokens": 1510,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 12,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=12/quality=0/train",
+        "total_elements": 3258,
+        "total_tokens": 250426,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 12,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=12/quality=1/train",
+        "total_elements": 44666,
+        "total_tokens": 13254376,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 12,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=12/quality=2/train",
+        "total_elements": 355295,
+        "total_tokens": 440818615,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 12,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=12/quality=3/train",
+        "total_elements": 188790,
+        "total_tokens": 277164840,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 12,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=12/quality=4/train",
+        "total_elements": 2076,
+        "total_tokens": 2068362,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 13,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=13/quality=0/train",
+        "total_elements": 423,
+        "total_tokens": 29631,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 13,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=13/quality=1/train",
+        "total_elements": 8337,
+        "total_tokens": 1209386,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 13,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=13/quality=2/train",
+        "total_elements": 70645,
+        "total_tokens": 88097595,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 13,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=13/quality=3/train",
+        "total_elements": 100071,
+        "total_tokens": 223995297,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 13,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=13/quality=4/train",
+        "total_elements": 41,
+        "total_tokens": 28381,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 14,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=14/quality=0/train",
+        "total_elements": 3758,
+        "total_tokens": 316006,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 14,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=14/quality=1/train",
+        "total_elements": 48649,
+        "total_tokens": 10556945,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 14,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=14/quality=2/train",
+        "total_elements": 182909,
+        "total_tokens": 195745365,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 14,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=14/quality=3/train",
+        "total_elements": 21202,
+        "total_tokens": 23814308,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 14,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=14/quality=4/train",
+        "total_elements": 1,
+        "total_tokens": 546,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 15,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=15/quality=0/train",
+        "total_elements": 449,
+        "total_tokens": 34113,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 15,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=15/quality=1/train",
+        "total_elements": 8676,
+        "total_tokens": 1239293,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 15,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=15/quality=2/train",
+        "total_elements": 46423,
+        "total_tokens": 34134175,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 15,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=15/quality=3/train",
+        "total_elements": 37469,
+        "total_tokens": 43094066,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 15,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=15/quality=4/train",
+        "total_elements": 132,
+        "total_tokens": 118925,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 16,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=16/quality=0/train",
+        "total_elements": 2273,
+        "total_tokens": 200149,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 16,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=16/quality=1/train",
+        "total_elements": 38321,
+        "total_tokens": 9940789,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 16,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=16/quality=2/train",
+        "total_elements": 247111,
+        "total_tokens": 513358013,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 16,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=16/quality=3/train",
+        "total_elements": 70506,
+        "total_tokens": 178325051,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 16,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=16/quality=4/train",
+        "total_elements": 47,
+        "total_tokens": 96806,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 17,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=17/quality=0/train",
+        "total_elements": 1466,
+        "total_tokens": 109597,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 17,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=17/quality=1/train",
+        "total_elements": 30024,
+        "total_tokens": 5818104,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 17,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=17/quality=2/train",
+        "total_elements": 378739,
+        "total_tokens": 734593209,
+        "n_shards": 3
+      },
+      {
+        "cluster_id": 17,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=17/quality=3/train",
+        "total_elements": 257661,
+        "total_tokens": 460994507,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 17,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=17/quality=4/train",
+        "total_elements": 60,
+        "total_tokens": 41225,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 18,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=18/quality=0/train",
+        "total_elements": 1729,
+        "total_tokens": 145431,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 18,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=18/quality=1/train",
+        "total_elements": 25501,
+        "total_tokens": 6977703,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 18,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=18/quality=2/train",
+        "total_elements": 185976,
+        "total_tokens": 379511804,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 18,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=18/quality=3/train",
+        "total_elements": 60877,
+        "total_tokens": 161397007,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 18,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=18/quality=4/train",
+        "total_elements": 10,
+        "total_tokens": 7526,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 19,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=19/quality=0/train",
+        "total_elements": 1526,
+        "total_tokens": 101971,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 19,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=19/quality=1/train",
+        "total_elements": 23276,
+        "total_tokens": 3921566,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 19,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=19/quality=2/train",
+        "total_elements": 201735,
+        "total_tokens": 243468910,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 19,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=19/quality=3/train",
+        "total_elements": 301137,
+        "total_tokens": 546659034,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 19,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=19/quality=4/train",
+        "total_elements": 13044,
+        "total_tokens": 16681415,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 20,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=20/quality=0/train",
+        "total_elements": 7855,
+        "total_tokens": 636650,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 20,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=20/quality=1/train",
+        "total_elements": 57189,
+        "total_tokens": 13241090,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 20,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=20/quality=2/train",
+        "total_elements": 170663,
+        "total_tokens": 180642480,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 20,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=20/quality=3/train",
+        "total_elements": 14025,
+        "total_tokens": 15945925,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 20,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=20/quality=4/train",
+        "total_elements": 13,
+        "total_tokens": 9710,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 21,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=21/quality=0/train",
+        "total_elements": 2802,
+        "total_tokens": 228341,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 21,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=21/quality=1/train",
+        "total_elements": 40290,
+        "total_tokens": 10462128,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 21,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=21/quality=2/train",
+        "total_elements": 241145,
+        "total_tokens": 314590799,
+        "n_shards": 2
+      },
+      {
+        "cluster_id": 21,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=21/quality=3/train",
+        "total_elements": 37925,
+        "total_tokens": 47759100,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 21,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=21/quality=4/train",
+        "total_elements": 11,
+        "total_tokens": 6931,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 22,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=22/quality=0/train",
+        "total_elements": 1905,
+        "total_tokens": 143573,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 22,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=22/quality=1/train",
+        "total_elements": 21540,
+        "total_tokens": 3863299,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 22,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=22/quality=2/train",
+        "total_elements": 110354,
+        "total_tokens": 118192901,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 22,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=22/quality=3/train",
+        "total_elements": 40603,
+        "total_tokens": 52513477,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 22,
+        "quality_bucket": 4,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=22/quality=4/train",
+        "total_elements": 46,
+        "total_tokens": 37840,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 23,
+        "quality_bucket": 0,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=23/quality=0/train",
+        "total_elements": 2420,
+        "total_tokens": 160617,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 23,
+        "quality_bucket": 1,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=23/quality=1/train",
+        "total_elements": 16182,
+        "total_tokens": 3131260,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 23,
+        "quality_bucket": 2,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=23/quality=2/train",
+        "total_elements": 74655,
+        "total_tokens": 81444283,
+        "n_shards": 1
+      },
+      {
+        "cluster_id": 23,
+        "quality_bucket": 3,
+        "path": "datakit/store/dclm_repro_10k_gridv1/cluster=23/quality=3/train",
+        "total_elements": 15859,
+        "total_tokens": 19013554,
+        "n_shards": 1
+      }
+    ],
+    "source_names": [
+      "dclm_repro_10k"
+    ],
+    "fuzzy_exempt_sources": [],
+    "tokenizer": "marin-community/marin-tokenizer",
+    "counters": {
+      "zephyr/item_count": 7121865,
+      "zephyr/bytes_processed": 1310405208,
+      "zephyr/worker/cpu_pct_average": 43.704769001490355,
+      "zephyr/worker/cpu_time": 2971.9200000000037,
+      "zephyr/worker/mem_average_bytes": 1210563405.4485848,
+      "zephyr/worker/mem_peak_bytes": 7893737472,
+      "datakit_store/records_in": 7121733,
+      "datakit_store/contaminated_dropped": 0,
+      "datakit_store/exact_duplicate_dropped": 0,
+      "datakit_store/fuzzy_duplicate_dropped": 0,
+      "datakit_store/records_out": 7121733,
+      "datakit_store/tokens_out": 9474870999,
+      "zephyr/worker/cpu_pct_current": 37126.50000000001,
+      "zephyr/worker/mem_current_bytes": 274702254080,
+      "zephyr/shuffle/input_rows": 7121733,
+      "zephyr/shuffle/payload_bytes": 39123342021,
+      "zephyr/shuffle/num_sources": 464,
+      "datakit_store/reduce_rows": 7121733
+    }
+  },
+  "fingerprint_payload": null,
+  "provenance": null
+}

@@ -1,7 +1,7 @@
 # Copyright The Marin Authors
 # SPDX-License-Identifier: Apache-2.0
 
-"""Claims of §4 and App E (with the abstract and introduction numbers they support).
+"""Claims of §4, App E and App F (with the abstract, introduction and §6 numbers they support).
 
 Each function returns the computed value of every printed cell of one claim in ``claims.yaml``. Sources: the
 planner series behind ``fig:cascade`` (each classifier's F1 and throughput, and the deployed cascade), the
@@ -18,7 +18,9 @@ from pathlib import Path
 
 from generative_curation.cascade.sweep import ARCH_SWEEP, load_singles
 from generative_curation.claims import asrun
+from generative_curation.harness import load_entry
 from generative_curation.pretraining.asrun import class_constants, constant
+from generative_curation.registry import EntryRef
 
 HERE = Path(__file__).parent
 CACHE = HERE / "cache"
@@ -34,6 +36,15 @@ EVAL_WARCS = CACHE / "claims" / "dclm_1p7b_completed_sample200_warcs.txt"
 POOLED_CONFIG = CACHE / "claims" / "pooled_transformer_config.json"
 
 MILLION, BILLION = 1e6, 1e9
+REPO = HERE.parents[1]
+SEC6_CLAIMS = "sections/sec6_analyses/claims.py"
+# App F's recorded build costs, carried as data (the runs' logs are not in the frozen inputs): fine-tuning FLOPs,
+# the per-page labeling cost range of the two-spec system, the pool's page count, and the classifier-training
+# FLOP ceiling. The claims derive the totals the appendix states from them.
+FINETUNE_FLOPS = 2.9e20
+LABEL_FLOPS_PER_PAGE = (8e13, 1e14)
+POOL_PAGES = 474e6
+CLASSIFIER_TRAINING_FLOPS_CEILING = 1e20
 SNAPSHOT_RE = re.compile(r"crawl-data/CC-MAIN-(\d{4})-(\d{2})/")
 CONTEXT_RE = re.compile(r"_c(\d+)$")
 FULL_CONTEXT = 8192  # a planner id without a _c<tokens> suffix scores the full 8,192-token context
@@ -378,4 +389,71 @@ def c57() -> dict[str, float]:
         "pages_90m": _survivor_docs("90M_text"),
         "html_over_text_10m": ratios["10M_text"],
         "html_over_text_90m": ratios["90M_text"],
+    }
+
+
+def _cascade_flops() -> tuple[float, dict]:
+    """Per extracted document FLOPs of the deployed cascade (padded lengths), and the stage costs it adds up."""
+    c47 = json.loads(FLOPS_C47.read_text())
+    cost = c47["cost_per_doc_padded"]
+    passed, band = c47["p_fasttext_pass"], c47["p_band"]
+    stages = {"fasttext": cost["fasttext"], "pooled": passed * cost["pooled"], "ettin": passed * band * cost["ettin68"]}
+    return sum(stages.values()), {**c47, "stages": stages}
+
+
+def c75() -> dict[str, float]:
+    """App F, running GC-LLM: the FLOP model's constants and the single-spec projection."""
+    calculator = _flop_calculator()
+    qwen = calculator.QWEN3_FAMILY["qwen3-8b"]
+    attention = qwen.n_layers * (4 * qwen.num_heads * qwen.head_dim + 3 * qwen.num_heads)
+    if attention != qwen.c_attn:
+        raise ValueError(f"A = L(4 n_h d_h + 3 n_h) = {attention}, the calculator's c_attn is {qwen.c_attn}")
+    total = calculator.project_flops(1.0, "qwen3-8b", _total_warcs())["total"]
+    return {
+        "non_embedding_params": qwen.c_non_attn / 2,  # weight matrices, lm_head included; 2 FLOPs per multiply-add
+        "layers": qwen.n_layers,
+        "heads": qwen.num_heads,
+        "head_dim": qwen.head_dim,
+        "sample_warcs": calculator.BASELINE_WARCS,
+        "sample_flops": calculator.BASELINE_TOTAL_FLOPS,
+        "cc_warcs": _total_warcs(),
+        "cc_flops": total,
+    }
+
+
+def c76() -> dict[str, float]:
+    """App F, running GC-Cascade: E[F] from the published stage costs and pass rates."""
+    per_doc, c47 = _cascade_flops()
+    return {
+        "total_flops": per_doc * c47["extracted_docs_per_warc"] * c47["warcs_cc"],
+        "p_fasttext": c47["p_fasttext_pass"],
+        "p_band": c47["p_band"],
+        "ettin_share_pct": 100 * c47["stages"]["ettin"] / per_doc,
+        "docs_per_warc": c47["extracted_docs_per_warc"],
+        "cc_warcs": c47["warcs_cc"],
+        "total_flops_again": per_doc * c47["extracted_docs_per_warc"] * c47["warcs_cc"],
+    }
+
+
+def c77() -> dict[str, float]:
+    """App F and §6 Limitations: the cost of building GC-Cascade, of rebuilding it for a new spec, and in total."""
+    per_doc, c47 = _cascade_flops()
+    run = per_doc * c47["extracted_docs_per_warc"] * c47["warcs_cc"]
+    label_mid = sum(LABEL_FLOPS_PER_PAGE) / 2
+    labeling = POOL_PAGES * label_mid
+    respec_pages = c57()["pages_90m"]  # the largest classifier's training set
+    respec = respec_pages * label_mid + CLASSIFIER_TRAINING_FLOPS_CEILING
+    total = FINETUNE_FLOPS + labeling + CLASSIFIER_TRAINING_FLOPS_CEILING + run
+    single_spec = _flop_calculator().project_flops(1.0, "qwen3-8b", _total_warcs())["total"]
+    cycles = load_entry(REPO, EntryRef(SEC6_CLAIMS, "c22"))()["cycles"]
+    return {
+        "labeling_flops": labeling,
+        "build_flops": labeling,
+        "extractor_cycles": cycles,
+        "respec_pages_tens_of_millions": respec_pages / 1e7,
+        "respec_flops": respec,
+        "limitations_respec_pages_tens_of_millions": respec_pages / 1e7,
+        "limitations_respec_flops": respec,
+        "total_flops": total,
+        "single_spec_over_total_exceeds_3000": float(single_spec / total > 3000),
     }

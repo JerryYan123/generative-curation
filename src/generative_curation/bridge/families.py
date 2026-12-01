@@ -9,6 +9,10 @@ job's resources, and its cells. ``command`` is a list of tokens formatted per ce
 ``wandb_entity`` and ``wandb_project``. A token ``@injob/<file>`` stands for a helper script of this package
 that runs inside the pinned Marin checkout (it is passed inline, ``python -c "$(cat ...)"``).
 
+``marin`` names the as-run Marin tree the family's code is at: a pin of the site file (``paper-asrun`` for the
+paper's original runs, ``rerun-asrun-20261201`` for the corpora, reproductions and runs added afterwards). Every
+``iris`` family names one; its jobs are submitted from that pin's checkout.
+
 ``runner`` says whether the family is an Iris job (``iris``), runs elsewhere (``external``: APIs, university-cluster
 GPUs, a laptop) or cannot run from the pinned tree (``archival``: its code is Ray-era or lost). Only ``iris``
 families have cells. ``blocker`` records what still stops an ``iris`` family from running as specified.
@@ -30,7 +34,7 @@ CONFIGS_DIR = "configs"
 DEFAULT_SITE = Path(__file__).with_name("site.yaml")
 INJOB_PREFIX = "@injob/"
 INJOB_DIR = Path(__file__).with_name("injob")
-_FAMILY_RE = re.compile(r"^[a-z][a-z0-9-]*$")
+_FAMILY_RE = re.compile(r"^[a-z][a-z0-9-]*$")  # also the form of a Marin pin name
 _SECRET_RE = re.compile(r"^[A-Z][A-Z0-9_]*$")
 
 
@@ -45,9 +49,17 @@ class Runner(StrEnum):
 
 
 @dataclass(frozen=True)
+class MarinPin:
+    """One as-run Marin tree: the hidden ref it is pinned to and its submodule checkout."""
+
+    ref: str  # e.g. refs/marin/heads/gencur/paper-asrun
+    workdir: str  # the submodule checkout, relative to the repo root
+
+
+@dataclass(frozen=True)
 class Site:
     iris: str  # the submitting CLI, e.g. "iris --cluster=marin"
-    workdir: str  # the pinned Marin checkout, relative to the repo root
+    marin: Mapping[str, MarinPin]  # pin name -> tree; a family's `marin` field picks one
     priority: str
     output_root: str  # formatted with {bucket}
     wandb_entity: str
@@ -59,6 +71,11 @@ class Site:
         if region not in self.buckets:
             raise FamilyError(f"region {region!r} has no bucket in the site file")
         return self.buckets[region]
+
+    def pin(self, name: str) -> MarinPin:
+        if name not in self.marin:
+            raise FamilyError(f"Marin pin {name!r} is not in the site file (known: {sorted(self.marin)})")
+        return self.marin[name]
 
 
 @dataclass(frozen=True)
@@ -84,6 +101,7 @@ class Family:
     entry: str  # the as-run entry point (a path in the pinned checkout) or, off Iris, what runs
     compare: str  # what a run's output is checked against
     blocker: str | None
+    marin: str | None  # the site's Marin pin the entry point is at; required for an Iris family
     command: tuple[str, ...]
     resources: Resources | None
     env: Mapping[str, str]
@@ -92,9 +110,10 @@ class Family:
     path: Path
 
 
-_SITE_KEYS = {"iris", "workdir", "priority", "output_root", "wandb", "buckets", "excludes"}
+_SITE_KEYS = {"iris", "marin", "priority", "output_root", "wandb", "buckets", "excludes"}
+_PIN_KEYS = {"ref", "workdir"}
 _FAMILY_KEYS = {
-    "family", "tier", "runner", "artifacts", "summary", "entry", "compare", "blocker",
+    "family", "tier", "runner", "artifacts", "summary", "entry", "compare", "blocker", "marin",
     "command", "resources", "env", "secrets", "cells",
 }  # fmt: skip
 _IRIS_ONLY = {"command", "resources", "env", "secrets", "cells"}
@@ -106,9 +125,16 @@ def load_site(path: Path = DEFAULT_SITE) -> Site:
     _keys(data, _SITE_KEYS, _SITE_KEYS, path)
     wandb = _mapping(data["wandb"], path)
     _keys(wandb, {"entity", "project"}, {"entity", "project"}, path)
+    pins = {}
+    for name, raw in _mapping(data["marin"], path).items():
+        if not _FAMILY_RE.match(str(name)):
+            raise FamilyError(f"{path}: Marin pin {name!r} must be lowercase-hyphenated")
+        pin = _mapping(raw, path)
+        _keys(pin, _PIN_KEYS, _PIN_KEYS, path)
+        pins[str(name)] = MarinPin(ref=str(pin["ref"]), workdir=str(pin["workdir"]))
     return Site(
         iris=str(data["iris"]),
-        workdir=str(data["workdir"]),
+        marin=pins,
         priority=str(data["priority"]),
         output_root=str(data["output_root"]),
         wandb_entity=str(wandb["entity"]),
@@ -138,13 +164,16 @@ def load_family(path: Path, section: str) -> Family:
     runner = Runner(data["runner"])
     required = {"family", "tier", "runner", "artifacts", "summary", "entry", "compare"}
     if runner == Runner.IRIS:
-        required |= {"command", "resources", "cells"}
+        required |= {"marin", "command", "resources", "cells"}
     _keys(data, required, _FAMILY_KEYS if runner == Runner.IRIS else _FAMILY_KEYS - _IRIS_ONLY, path)
     name = str(data["family"])
     if not _FAMILY_RE.match(name) or path.stem != name:
         raise FamilyError(f"{path}: family {name!r} must be lowercase-hyphenated and match the file name")
     if data["tier"] not in TIERS:
         raise FamilyError(f"{path}: tier must be one of {TIERS}")
+    marin = None if data.get("marin") is None else str(data["marin"])
+    if marin is not None and not _FAMILY_RE.match(marin):
+        raise FamilyError(f"{path}: marin {marin!r} must name a pin of the site file")
     secrets = tuple(str(s) for s in data.get("secrets", ()))
     for secret in secrets:
         if not _SECRET_RE.match(secret):
@@ -159,6 +188,7 @@ def load_family(path: Path, section: str) -> Family:
         entry=str(data["entry"]),
         compare=str(data["compare"]).strip(),
         blocker=None if data.get("blocker") is None else str(data["blocker"]).strip(),
+        marin=marin,
         command=tuple(str(t) for t in data.get("command", ())),
         resources=_resources(data["resources"], path) if runner == Runner.IRIS else None,
         env={str(k): str(v) for k, v in (data.get("env") or {}).items()},

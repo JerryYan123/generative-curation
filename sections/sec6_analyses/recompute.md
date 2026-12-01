@@ -4,8 +4,9 @@ Tier 0 aggregates the per-page statistics in `cache/`. Tier 1 rebuilds them on a
 texts and judge runs (layer 2 rows in brackets), with the as-paper scorers in `src/generative_curation/metrics/vendored/`.
 Each Tier 1 command checks itself against the published numbers before it writes. Tier 2 regenerates those
 predictions, texts and judgments; it needs GPUs, TPUs or paid APIs and is described, not run, here. Its bridge
-families are `wmb-qwen-extract` (TPU), `grid-label` (TPU) and `extraction-external` (APIs and external GPUs), in
-`configs/`.
+families are `wmb-qwen-extract` (TPU), `grid-label` (TPU; the paper-pin corpora's stores) and `extraction-external`
+(APIs and external GPUs), in `configs/`, and `grid-label-rerun` (TPU; the eight corpora of `fig:token-counts`), in
+`sections/sec5_pretraining/configs/`.
 
 ## `tab:extraction-main`
 
@@ -75,15 +76,17 @@ about $82 for the six paper arms; family `extraction-external`). Statistical, an
 
 ## `fig:token-counts`
 
-**Tier 1** (exact, seconds): re-tally the topic tokens from the seven grid-store artifacts and the topic names
-(`gs://marin-us-east5/datakit/store/<corpus>_10k_gridv1/.artifact.json`,
-`gs://marin-us-central1/metadata/grid_v1/dclm_10k/distribution.json`), frozen in `cache/fig6/sources/`.
-`tests/test_token_counts_tally.py` runs the script's own tally step over the frozen copies. The `tools/snapshot`
-family `gcs_copies` re-reads the sources at their recorded GCS generations (maintainers).
+**Tier 1** (exact, seconds): re-tally the topic tokens from the eight rerun grid-store artifacts and the topic
+names (`gs://marin-<region>/datakit/store/<corpus>_10k_gridv1/.artifact.json`, each read in the one region the rerun
+script names, and `gs://marin-us-central1/metadata/grid_v1/dclm_10k/distribution.json`), frozen in
+`cache/fig6_rerun/sources/` with their GCS generations; every object was created before the 2026-11-30T15:09Z run.
+`tests/test_token_counts_tally.py` runs the script's own tally step, patched as `plot_fig6_rerun.py` patches it, over
+the frozen copies.
 
-**Tier 2:** re-label the seven corpora with WebOrganizer and the as-run `grid_label.py` (2,000-character windows;
-the model revision is unpinned), about 900 v6e-4 hours; family `grid-label`, which needs an output root before it
-can run without overwriting the paper's grid stores. Statistical.
+**Tier 2:** re-label the eight rerun corpora with WebOrganizer and the as-run `grid_label.py` (2,000-character
+windows; the model revision is unpinned), about 1,000 v6e-4 hours; family `grid-label-rerun`
+(`sections/sec5_pretraining/configs/`, rerun pin), which writes every label table and store under its output root
+(`--output-base`). Statistical.
 
 ## Claims
 

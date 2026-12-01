@@ -1,0 +1,10 @@
+family: alt-uncheatable
+tier: 1
+runner: archival
+artifacts: [fig:alt-baselines-uncheatable]
+summary: >-
+  As family uncheatable, for the released DCLM-baseline and Nemotron-CC Olmix arms and the c075 arms: Uncheatable
+  Eval was scored inside each training run, so Tier 1 re-reads each run's completion record; a TPU re-score means
+  retraining (train-grid, train-grid-rerun).
+entry: the completion records gs://marin-us-central1/metadata/data_curation_10k_natural_results/<stem>.json
+compare: sections/app_alt_baselines/cache/olmo_bpb_10k_paper/uncheatable_gcs_records_rerun_released_baselines.json

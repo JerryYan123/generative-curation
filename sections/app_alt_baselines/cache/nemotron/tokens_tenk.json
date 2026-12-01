@@ -1,0 +1,35 @@
+{
+  "label": "tenk",
+  "root": "gs://marin-us-central2/filtered/dclm_400m_1x_10k_nemotron_full-96bad9",
+  "tokenizer": "meta-llama/Meta-Llama-3.1-8B",
+  "add_special_tokens": false,
+  "n_shards": 24390,
+  "errors": 0,
+  "by_quality_kind_tokens": {
+    "high|actual": 814006008,
+    "high|synthetic": 2238571864,
+    "medium-high|actual": 806197791,
+    "medium|actual": 3365329589,
+    "medium-low|actual": 1531815983,
+    "low|actual": 717194219,
+    "low|synthetic": 603767202
+  },
+  "by_quality_kind_chars": {
+    "high|actual": 3815361820,
+    "high|synthetic": 11026445996,
+    "medium-high|actual": 3762415404,
+    "medium|actual": 15672783508,
+    "medium-low|actual": 7060478405,
+    "low|actual": 3252169628,
+    "low|synthetic": 2977251098
+  },
+  "by_quality_kind_records": {
+    "high|actual": 1240769,
+    "high|synthetic": 5764926,
+    "medium-high|actual": 963868,
+    "medium|actual": 4039642,
+    "medium-low|actual": 2381614,
+    "low|actual": 1687436,
+    "low|synthetic": 1679911
+  }
+}

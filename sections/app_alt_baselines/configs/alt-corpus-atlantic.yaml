@@ -1,0 +1,28 @@
+# Atlantic-CC (released) filtered to the pool, at the rerun pin. The other released baselines (DCLM-baseline,
+# Nemotron-CC, FineWeb, FineWeb-Edu filtered to the pool) are family corpus-baselines (paper pin).
+# Cells are the pipeline's steps; submit each after the previous one has finished.
+family: alt-corpus-atlantic
+tier: 2
+runner: iris
+marin: rerun-asrun-20261201
+artifacts: ['fig:alt-baselines-natural', 'tab:alt-baseline-tokens']
+summary: Atlantic-CC (released; globally deduplicated over 8,582,115 WARCs and decontaminated) restricted to the 10,364 WARCs of the pool, the same 'filter what was released' procedure as the other released baselines; then tokenize.
+entry: experiments/fast_curation/subset_release_to_warcs.py (--part, --merge, --export), experiments/fast_curation/tokenize_lpv11.py
+compare: 13,186,688 documents and total_tokens 23,475,610,169 against tokenized/atlantic_cc_released_10364warcs-eef2f94f0d (us-east5); exact (deterministic CPU)
+blocker: The cells follow the script's documented invocation (two parts on preemptible v4-8 hosts used as CPU boxes, the default WARC manifest and release root); the as-run job's CPU and memory requests were not recorded. The paper's copy was exported to us-east5 for labelling; here every step stays in us-central2.
+command: ['*{cmd}']
+resources:
+  cpu: 4
+  memory: 16GB
+  disk: 20GB
+  extras: [cpu]
+  timeout: 0
+  max_retries: 3
+  preemptible: false
+env: {MARIN_PREFIX: '{bucket}'}
+secrets: [HF_TOKEN, WANDB_API_KEY]
+cells:
+- {cell: 1-subset-p0, region: us-central2, tpu: v4-8, cpu: 96, memory: 128GB, cmd: 'python -m experiments.fast_curation.subset_release_to_warcs --part 0/2 --workers 96 --output {output}/subset --export {output}/documents/atlantic_cc_released_10364warcs'}
+- {cell: 1-subset-p1, region: us-central2, tpu: v4-8, cpu: 96, memory: 128GB, cmd: 'python -m experiments.fast_curation.subset_release_to_warcs --part 1/2 --workers 96 --output {output}/subset --export {output}/documents/atlantic_cc_released_10364warcs'}
+- {cell: 2-merge, region: us-central2, cmd: 'python -m experiments.fast_curation.subset_release_to_warcs --merge --output {output}/subset'}
+- {cell: 3-tokenize, region: us-central2, cmd: 'python -m experiments.fast_curation.tokenize_lpv11 --input-glob ''{output}/documents/atlantic_cc_released_10364warcs/data-*.jsonl.gz'' --cache-path {output}/tokenized/atlantic_cc_released_10364warcs'}

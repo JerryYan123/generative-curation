@@ -3,7 +3,8 @@
 family: olmix-swarm
 tier: 2
 runner: iris
-artifacts: ['fig:main-results', 'fig:single_spec', 'fig:domain-comparison-1b', 'fig:domain-comparison-157', 'fig:fx-curves']
+marin: paper-asrun
+artifacts: ['fig:alt-baselines-natural', 'fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable', 'fig:extractor-ablation', 'fig:filter-ablation', 'fig:single_spec']
 summary: Retrain each corpus's 363-run proxy swarm (157M at 3e18 FLOPs on the paper's frozen swarm manifest) with the as-run coordinator; then olmix-fit.
 entry: 'experiments/data_mixing/launch_olmix_swarm.py (children: run_olmix_swarm_standalone.py)'
 compare: per-run bpb against the stored swarm results; statistical (refits differ by 1.5-2.8% TV)
@@ -15,12 +16,12 @@ cells:
   region: us-east5
   corpus: dclm_10k
   manifest: gs://marin-us-east5/metadata/olmix/dclm_10k/swarm_s42_K363.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: fineweb-cc-10k
   region: us-central1
   corpus: fineweb_cc_10k
   manifest: gs://marin-us-central1/metadata/olmix/fineweb_cc_10k/swarm_s42_K363.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
+  artifacts: ['fig:alt-baselines-natural']
 - cell: high-quality-10k
   region: us-east5
   corpus: high_quality_10k
@@ -30,19 +31,19 @@ cells:
   region: us-east5
   corpus: lpv11_10k
   manifest: gs://marin-us-east5/metadata/olmix/lpv11_10k/swarm_s42_K363.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:extractor-ablation', 'fig:filter-ablation']
 - cell: lpv11-fastpipe-v2-10k
   region: us-east5
   corpus: lpv11_fastpipe_v2_10k
   manifest: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/swarm_s42_K363.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
+  artifacts: ['fig:filter-ablation']
 - cell: nemotron-full-10k
   region: us-east5
   corpus: nemotron_full_10k
   manifest: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/swarm_s42_K363.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: resiliparse-10k
   region: us-east5
   corpus: resiliparse_10k
   manifest: gs://marin-us-east5/metadata/olmix/resiliparse_10k/swarm_s42_K363.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']

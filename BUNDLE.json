@@ -1,12 +1,13 @@
 {
-  "bundle_version": "2026-11-03.1",
-  "paper_revision": "Nov-3 revision: Overleaf export snapshot 2026-11-03T12:47-08:00 (56 files)",
+  "bundle_version": "2026-12-01.1",
+  "paper_revision": "Dec-1 revision: Overleaf commit bc3aa88 (snapshot 20261201T_bc3aa88, 72 files); ReScraper rows and sentences pinned to the Nov-3 export until they return to the paper",
   "source_aliases": {
     "nov3-export": "Overleaf export of the Nov-3 revision (snapshot 2026-11-03T12:47-08:00)",
     "small-rephraser": "small-rephraser repository (private origin)",
-    "marin": "Marin fork; as-run tag lpv11-8m-as-run = d3ebceb6bc (refs/marin/* in this repository)",
+    "marin": "Marin fork; as-run tag lpv11-8m-as-run = d3ebceb6bc and the rerun snapshot 54891ca34f (refs/marin/* in this repository)",
     "chatnoir-resiliparse": "extractor fork (as-run build 850891b)",
-    "downloads": "author's local working files (private backup)"
+    "downloads": "author's local working files (private backup)",
+    "dec1-export": "Overleaf source of the Dec-1 revision (commit bc3aa88, snapshot 20261201T_bc3aa88)"
   },
   "layer2": {
     "kind": "gcs",
@@ -14,15 +15,20 @@
     "rows": 91
   },
   "manifests": {
-    "references/MANIFEST.tsv": "6c70d51d288f76d5d900d51be67a8595ed947dd2ca3585f6b2baf600ff77ec14",
-    "sections/app_budget_aware/cache/MANIFEST.tsv": "d8833d3906ed59fe9f42a1e744bc40180c208786229e704da5938bec1f072e66",
+    "references/MANIFEST.tsv": "e4aba0040d0e08e80a579fb66d8afe3a5c0ff678c456cc9bf82a767ab55122fe",
+    "sections/app_ablations/cache/MANIFEST.tsv": "9418908ba11d02489b3f8677ec4b42602cfbd9078d733c57e4617397583f792c",
+    "sections/app_alt_baselines/cache/MANIFEST.tsv": "a43415ed68773eb1279238f4cc46c9106fc7a900da7998e11b3ffa8c0213d9b0",
+    "sections/app_budget_aware/cache/MANIFEST.tsv": "be0d4eb72dbd4def02efc2b2903402436e43b8487cf788f44cbbece2a935aacd",
     "sections/app_domain_cpt/cache/MANIFEST.tsv": "fd3c961923b9f5232df0be2854d9d401850f3d519feefa42ac1557b515821060",
-    "sections/app_filter_vs_extraction/cache/MANIFEST.tsv": "a3e9b54efa0bf6d127378dd78025f3cad937c70cbcb8192d124a9a6bfa0b1495",
-    "sections/sec1_intro/cache/MANIFEST.tsv": "91d9ab08ae2f7391cfb3e25b10e3eae7cbace4e4b3fc979747e8d3009fb1f616",
-    "sections/sec3_gc_llm/cache/MANIFEST.tsv": "c46685d0696d686cae409edcc2a2bb341f55d137eded1c78ba166ec210acf7ca",
-    "sections/sec4_gc_cascade/cache/MANIFEST.tsv": "ebf061bcfa5060e6021c433054aeb9f823a7c2ace6940b3027c5d2a6d6660bc5",
-    "sections/sec5_pretraining/cache/MANIFEST.tsv": "10097ffa19ec1ba8739edf136d4b3dfc12e2764f3c4c3e02d21e3b42bbb00f5f",
-    "sections/sec6_analyses/cache/MANIFEST.tsv": "e49a113c6362029270673bb9e7584dbe75d634661683de5c335e1736f7bb076c"
+    "sections/app_natural_mix/cache/MANIFEST.tsv": "608131e1c18371360c6641dd0aa43e26bd24001d05890205af794c8559a7b437",
+    "sections/sec1_intro/cache/MANIFEST.tsv": "efba4b5ee0c137e17ad817d8452bb4aac8a1a57023919de30a49e5eca45c14e8",
+    "sections/sec1_intro/cache/claims_dec1/MANIFEST.tsv": "c69a84959dc486e2c3eee70c7ef62b5aed8e8fb9dc9eff92e8c12582d27ad11c",
+    "sections/sec3_gc_llm/cache/MANIFEST.tsv": "583923d406e91480715c76eb180cc2645c59bf04654ab9763898f33716c988c4",
+    "sections/sec4_gc_cascade/cache/MANIFEST.tsv": "9752ce3dcbc9190bb066ec4c819d546b6ea48d7e9cd164aa3e5ad8a1cd816c71",
+    "sections/sec5_pretraining/cache/MANIFEST.tsv": "cde14d4f6aad1b40c7fa78c8cbf3166136d6ca43a6b5c66e0ef560813b51d0cd",
+    "sections/sec5_pretraining/cache/claims_dec1/MANIFEST.tsv": "13ea1aa8d4971b1d4f2a72d26b40c0d9ff67e265da2defe0fa666e4d53eb3d3f",
+    "sections/sec6_analyses/cache/MANIFEST.tsv": "7432748de5c9bbc2c24358107a3d86ec2258255a814891500c88d2bfd088dfd8",
+    "sections/sec6_analyses/cache/claims_dec1/MANIFEST.tsv": "b01147f17c46cdc2beee36162f07e9482c7a8cc4cd4bfa4c5cbe4848763a29f0"
   },
   "deferred_labels": []
 }

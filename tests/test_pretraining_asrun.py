@@ -8,6 +8,7 @@ import sys
 import pytest
 
 from generative_curation.pretraining.asrun import (
+    VENDORED,
     class_constants,
     compiled_pattern,
     constant,
@@ -68,6 +69,44 @@ def test_pool_sizes_of_the_paper_arms_come_from_the_as_run_plan():
     }
     assert tokens["lpv11_fastpipe_v2_upstreamrs" + arm] == 84_181_817_101
     assert tokens["lpv11_forkrs" + arm] == 94_404_061_562
+
+
+RERUN_ARMS = (
+    "dclm_repro",
+    "nemotron_repro_full",
+    "nemotron_repro_org",
+    "resiliparse_c075",
+    "gc_llm_c075",
+    "gc_cascade_c075",
+)
+
+
+def test_pool_sizes_of_the_rerun_arms_include_those_built_in_a_dict_comprehension():
+    tokens = pool_tokens(VENDORED / "rerun_20261201" / "curation_plan.py")
+    arm = "_10k_mix_olmixexact_lambda0p01"
+    assert {m: tokens[m + arm] for m in RERUN_ARMS} == {
+        "dclm_repro": 9_474_936_557,
+        "nemotron_repro_full": 95_246_536_426,
+        "nemotron_repro_org": 69_179_291_184,
+        "resiliparse_c075": 387_530_349_605,
+        "gc_llm_c075": 128_306_662_707,
+        "gc_cascade_c075": 103_539_122_178,
+    }
+
+
+def test_a_comprehension_entry_counts_only_when_its_loops_run_over_literals(tmp_path):
+    plan = tmp_path / "curation_plan.py"
+    plan.write_text(
+        '_D_OBS_DEFAULTS = {"a-1": 10, "b-1": 20}\n'
+        "GRIDS = load_grids()\n"
+        "METHODS = {\n"
+        '    "x": _method("x", "a-1"),\n'
+        '    **{f"{g}_mix_{arm}": _grid_mix_method(f"{g}_mix_{arm}", base, g)'
+        ' for g, base in (("p", "a-1"), ("q", "b-1")) for arm in ("o", "s")},\n'
+        '    **{f"{g}_mix": _grid_mix_method(f"{g}_mix", base, g) for g, base in GRIDS},\n'
+        "}\n"
+    )
+    assert pool_tokens(plan) == {"x": 10, "p_mix_o": 10, "p_mix_s": 10, "q_mix_o": 20, "q_mix_s": 20}
 
 
 def test_vendored_modules_cannot_reach_a_real_marin_checkout_and_leave_no_trace(tmp_path):

@@ -2,23 +2,41 @@
 family: grid-label
 tier: 2
 runner: iris
-artifacts: [fig:token-counts, fig:main-results, fig:single_spec, fig:headline-figure, fig:domain-comparison-1b, fig:domain-comparison-157, fig:fx-curves]
-summary: >-
-  Re-label each corpus with the WebOrganizer topic classifier (JAX gte port) and the quality scorer, cut at
-  0.2/0.4/0.6/0.8, and rebuild its grid store; the mixture arms train on these stores.
+marin: paper-asrun
+artifacts: ['fig:alt-baselines-natural', 'fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable', 'fig:extractor-ablation', 'fig:filter-ablation', 'fig:single_spec']
+summary: Re-label each corpus with the WebOrganizer topic classifier (JAX gte port) and the quality scorer, cut at 0.2/0.4/0.6/0.8, and rebuild its grid store; the mixture arms train on these stores.
 entry: experiments/baseline_collection/launch_grid.py label (grid_label.py at the tag, not HEAD's 512-token windows)
 compare: per-cell token totals against the 7 store artifacts in sections/sec6_analyses/cache/fig6/sources; statistical (the WebOrganizer HF revision is not pinned)
-blocker: >-
-  launch_grid writes the canonical datakit/store/<corpus>_10k_gridv1/ stores that train-grid reads; it has no output
-  root flag, so a re-label needs one (or a renamed GRID_CORPORA entry) before launch. About 900 v6e-4 hours in all.
+blocker: launch_grid writes the canonical datakit/store/<corpus>_10k_gridv1/ stores that train-grid reads; it has no output root flag, so a re-label needs one (or a renamed GRID_CORPORA entry) before launch. About 900 v6e-4 hours in all.
 command: [python, -m, experiments.baseline_collection.launch_grid, label, --dataset, '{dataset}', --stages, topic]
 resources: {cpu: 2, memory: 4GB, disk: 10GB, timeout: 0, preemptible: false}
 secrets: [HF_TOKEN, WANDB_API_KEY]
 cells:
-  - {cell: dclm, region: us-central2, dataset: dclm_10k}
-  - {cell: nemotron, region: us-central2, dataset: nemotron_full_10k}
-  - {cell: resiliparse, region: us-east5, dataset: resiliparse_10k}
-  - {cell: hq, region: us-central1, dataset: high_quality_10k}
-  - {cell: gcllm, region: us-east5, dataset: lpv11_10k}
-  - {cell: cascade, region: us-east5, dataset: lpv11_fastpipe_v2_10k}
-  - {cell: fineweb-cc, region: us-central1, dataset: fineweb_cc_10k}
+- cell: dclm
+  region: us-central2
+  dataset: dclm_10k
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
+- cell: nemotron
+  region: us-central2
+  dataset: nemotron_full_10k
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
+- cell: resiliparse
+  region: us-east5
+  dataset: resiliparse_10k
+  artifacts: ['fig:filter-ablation']
+- cell: hq
+  region: us-central1
+  dataset: high_quality_10k
+  artifacts: ['fig:single_spec']
+- cell: gcllm
+  region: us-east5
+  dataset: lpv11_10k
+  artifacts: ['fig:extractor-ablation', 'fig:filter-ablation']
+- cell: cascade
+  region: us-east5
+  dataset: lpv11_fastpipe_v2_10k
+  artifacts: ['fig:filter-ablation']
+- cell: fineweb-cc
+  region: us-central1
+  dataset: fineweb_cc_10k
+  artifacts: ['fig:alt-baselines-natural']

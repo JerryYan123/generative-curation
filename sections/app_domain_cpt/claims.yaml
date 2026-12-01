@@ -1,4 +1,5 @@
-# app_domain_cpt claims: App K. Schema and conventions in the root claims.yaml; entries in claims.py.
+# app_domain_cpt claims: App N (Dec-1 lettering; the appendix text is unchanged from Nov-3). Schema and conventions in
+# the root claims.yaml; entries in claims.py.
 claims:
   - id: C66
     text: >-

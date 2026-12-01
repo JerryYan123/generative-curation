@@ -1,5 +1,5 @@
-# sec3_gc_llm claims: §3, App B (distillation) and the AI-use statement. Schema and conventions in the root
-# claims.yaml; entries in claims.py. Count cells print the count a word asserts; predicate cells print 1 (see
+# sec3_gc_llm claims: §3, App B (distillation), App C (the GC-LLM harness) and the AI-use statement. Checked
+# against the Dec-1 paper (Overleaf bc3aa88). Schema and conventions in the root claims.yaml; entries in claims.py. Count cells print the count a word asserts; predicate cells print 1 (see
 # generative_curation.claims).
 claims:
   - id: C14
@@ -61,10 +61,11 @@ claims:
       overlapping one-SD intervals; 20B / 8B parameters; Kimi-K2.5 has the highest SA (0.993).
   - id: C16
     text: >-
-      First, we use Resiliparse to prove plain text to the model and the filtering spec decides whether the document
-      belongs in the corpus, (24k tokens input, 4k tokens for reasoning). … Extraction is performed without
+      First, we use Resiliparse to provide plain text to the model and the filtering spec decides whether the
+      document belongs in the corpus, (24k tokens input, 4k tokens for reasoning). … Extraction is performed without
       reasoning, in 18k-token chunks of input HTML. … In total, a kept document takes a minimum of two calls and an
-      average of 3.05.
+      average of 3.05. … (App C) If the page is deemed worth keeping it is passed to the extraction LLM as HTML in
+      chunks of 18k tokens.
     section: sec3_gc_llm
     kind: CF
     expect: values
@@ -73,6 +74,7 @@ claims:
       - {key: filter_input_k, text: "24", rule: half_even}
       - {key: filter_reasoning_k, text: "4", rule: half_even}
       - {key: chunk_k, text: "18", rule: half_even}
+      - {key: harness_chunk_k, text: "18", rule: half_even}
       - {key: min_calls, text: "2", rule: half_even}
       - key: mean_calls
         text: "3.05"

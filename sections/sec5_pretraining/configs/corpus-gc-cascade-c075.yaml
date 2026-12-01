@@ -1,0 +1,27 @@
+# GC-Cascade c075, from the cascade's kept files to the tokenized corpus, at the rerun pin.
+# Cells are the pipeline's steps; submit each after the previous one has finished.
+family: corpus-gc-cascade-c075
+tier: 2
+runner: iris
+marin: rerun-asrun-20261201
+artifacts: ['fig:alt-baselines-natural', 'fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable', 'fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:main-results', 'fig:main-results-uncheatable', 'fig:natural-mix', 'fig:single_spec', 'fig:token-counts', 'tab:alt-baseline-tokens']
+summary: 'GC-Cascade c075 = the Atlantic-CC 400M-1x pool: the fused GC-Cascade v2.1 kept files of the 10,364 DCLM 400M-1x WARCs, deduplicated on their own (exact, MinHash LSH 286/26/5-char, containment verification at 0.75 word-3-gram; rdedup rule c075), decontaminated (decon v4 full-val, per-crawl drop sets, pool df 1000, code df 100, the 8M pool''s reference lists) and tokenized (Llama 3).'
+entry: experiments/fast_curation/rdedup/launcher.py (init, run), experiments/fast_curation/decon_8m.py (mark, filter), experiments/fast_curation/tokenize_lpv11.py; the public atlantic-cc package reproduces the dedup step byte for byte (family atlantic-cc-dedup)
+compare: documents after dedup (82,354,319; 5,843,777 exact duplicates, 7,268,475 c075 removals), after decon (82,344,888) and train/.stats.json total_tokens (103,539,122,178) against the paper's corpus (gs://marin-us-central2/documents/atlantic_cc_dclm_pools/400m-1x/, tokenized/atlantic_cc_400m_1x_v1_10364warcs-eef2f94f0d); exact (deterministic CPU)
+command: ['*{cmd}']
+resources:
+  cpu: 4
+  memory: 16GB
+  disk: 20GB
+  extras: [cpu]
+  timeout: 0
+  max_retries: 3
+  preemptible: false
+env: {MARIN_PREFIX: '{bucket}'}
+secrets: [HF_TOKEN, WANDB_API_KEY]
+cells:
+- {cell: 1-dedup-init, region: us-central2, cpu: 8, memory: 16GB, cmd: 'python -m experiments.fast_curation.rdedup.launcher init --run-root {output}/rdedup --output-root {output}/400m-1x --spec lpv11_fastpipe_v2_1_fused --bucket {bucket} --kept gs://marin-us-central2/documents/fast_curation/lpv11_fastpipe_v2_1_fused-2a076ddfcb/kept/ --warc-hashes gs://marin-us-central2/documents/atlantic_cc_dclm_pools/manifests/400m-1x.warc_hashes.txt --expect-files 10364 --rules c075'}
+- {cell: 2-dedup-run, region: us-central2, cpu: 1, memory: 8GB, cmd: 'python -m experiments.fast_curation.rdedup.launcher run --run-root {output}/rdedup --region {region} --tag gencur400m1x --max-workers 6 --chunk 1 --check-interval 60 --worker-cpus 32 --worker-memory-gb 150'}
+- {cell: 3-decon-mark, region: us-central2, cpu: 8, memory: 32GB, disk: 50GB, cmd: 'python -m experiments.fast_curation.decon_8m mark --pool {output}/400m-1x --reference-pool gs://marin-us-central2/documents/baseline_lpv11_fastpipe_v2_1_fused_deduped/8582115warcs --max-workers 150'}
+- {cell: 4-decon-filter, region: us-central2, cpu: 8, memory: 32GB, disk: 50GB, cmd: 'python -m experiments.fast_curation.decon_8m filter --pool {output}/400m-1x --reference-pool gs://marin-us-central2/documents/baseline_lpv11_fastpipe_v2_1_fused_deduped/8582115warcs --eval-set full-val --pool-drop-min-df 1000 --code-drop-min-df 100 --max-workers 150'}
+- {cell: 5-tokenize, region: us-central2, cmd: 'python -m experiments.fast_curation.tokenize_lpv11 --input-glob ''{output}/400m-1x/deduped_c075_decon-full-val-pooldf1000-codedf100/data-*.jsonl.gz'' --cache-path {output}/tokenized/atlantic_cc_400m_1x_v1_10364warcs'}

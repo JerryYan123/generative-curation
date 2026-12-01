@@ -1,6 +1,7 @@
 family: classifier-rescore
 tier: 2
 runner: iris
+marin: paper-asrun
 artifacts: [fig:cascade, tab:arch-sweep, tab:config-sweep]
 summary: Re-score the 99,996-page sample with each of the 22 encoder checkpoints and the 5 FastText models (one job per model), then planner-matrix.
 entry: experiments/baseline_collection/score_{modernbert,pooled,fasttext}_useful.py

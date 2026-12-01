@@ -1,0 +1,200 @@
+# Grid labels and stores of the eight corpora at the rerun pin; every output goes under --output-base.
+# Per corpus, run 1-tokenize, 2-label (a launcher: it submits one TPU job per label chunk), 3-merge, 4-store,
+# 5-verify in order.
+family: grid-label-rerun
+tier: 2
+runner: iris
+marin: rerun-asrun-20261201
+artifacts: ['fig:alt-baselines-olmix', 'fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:main-results', 'fig:main-results-uncheatable', 'fig:natural-mix', 'fig:single_spec', 'fig:token-counts']
+summary: Label each corpus with the WebOrganizer topic classifier and the quality scorer (pooled_junkgate2, cut at 0.2/0.4/0.6/0.8), tokenize it per document, and build its 24x5 grid store; the mixture arms and swarms train on these stores.
+entry: experiments/baseline_collection/{grid_tokenize,launch_grid,grid_label,grid_store,verify_grid_store}.py
+compare: per-cell token totals against each store's .artifact.json (datakit/store/<corpus>_gridv1/); statistical (classifier inference on TPU)
+blocker: The input documents are the paper's, at the fixed paths of experiments/baseline_collection/grid_corpora.py (each cell runs in that corpus's input region). The as-run GC-LLM c075 labels reused GC-LLM's per-document labels through a laptop helper that was not kept; its 2-label cell relabels from scratch. The training families read the paper's stores at {bucket}/datakit/store/<corpus>_gridv1/, not these.
+command: ['*{cmd}']
+resources: {cpu: 4, memory: 16GB, disk: 20GB, timeout: 0, max_retries: 3, preemptible: false}
+secrets: [HF_TOKEN, WANDB_API_KEY]
+cells:
+- cell: dclm-1-tokenize
+  region: us-east1
+  cmd: python -m experiments.baseline_collection.grid_tokenize --dataset dclm_repro_10k --source native --compute-region {region} --output-base {output} --max-workers 128 --worker-ram 32g
+  artifacts: &id001 ['fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:main-results', 'fig:main-results-uncheatable', 'fig:token-counts']
+- cell: dclm-2-label
+  region: us-east1
+  cpu: 2
+  memory: 4GB
+  cmd: python -m experiments.baseline_collection.launch_grid label --dataset dclm_repro_10k --stages topic,quality --source native --quality-model {bucket}/datakit/quality_model/pooled_junkgate2 --tpu v6e-4 --region {region} --output-base {output}
+  artifacts: *id001
+- cell: dclm-3-merge
+  region: us-east1
+  cmd: python -m experiments.baseline_collection.grid_label merge --dataset dclm_repro_10k --source native --output-base {output}
+  artifacts: *id001
+- cell: dclm-4-store
+  region: us-east1
+  cmd: python -m experiments.baseline_collection.grid_store --dataset dclm_repro_10k --source native --compute-region {region} --output-base {output} --resume
+  artifacts: *id001
+- cell: dclm-5-verify
+  region: us-east1
+  memory: 24GB
+  cmd: python -m experiments.baseline_collection.verify_grid_store --dataset dclm_repro_10k --output-base {output} --token-read-parallelism 8
+  artifacts: *id001
+- cell: nemofull-1-tokenize
+  region: us-central1
+  cmd: python -m experiments.baseline_collection.grid_tokenize --dataset nemotron_repro_full_10k --source native --compute-region {region} --output-base {output} --max-workers 128 --worker-ram 32g
+  artifacts: &id002 ['fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:main-results', 'fig:main-results-uncheatable', 'fig:token-counts']
+- cell: nemofull-2-label
+  region: us-central1
+  cpu: 2
+  memory: 4GB
+  cmd: python -m experiments.baseline_collection.launch_grid label --dataset nemotron_repro_full_10k --stages topic,quality --source native --quality-model {bucket}/datakit/quality_model/pooled_junkgate2 --tpu v5p-8 --region {region} --output-base {output}
+  artifacts: *id002
+- cell: nemofull-3-merge
+  region: us-central1
+  cmd: python -m experiments.baseline_collection.grid_label merge --dataset nemotron_repro_full_10k --source native --output-base {output}
+  artifacts: *id002
+- cell: nemofull-4-store
+  region: us-central1
+  cmd: python -m experiments.baseline_collection.grid_store --dataset nemotron_repro_full_10k --source native --compute-region {region} --output-base {output} --resume
+  artifacts: *id002
+- cell: nemofull-5-verify
+  region: us-central1
+  memory: 24GB
+  cmd: python -m experiments.baseline_collection.verify_grid_store --dataset nemotron_repro_full_10k --output-base {output} --token-read-parallelism 8
+  artifacts: *id002
+- cell: nemoorg-1-tokenize
+  region: us-central1
+  cmd: python -m experiments.baseline_collection.grid_tokenize --dataset nemotron_repro_org_10k --source native --compute-region {region} --output-base {output} --max-workers 128 --worker-ram 32g
+  artifacts: &id003 ['fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:main-results', 'fig:main-results-uncheatable', 'fig:token-counts']
+- cell: nemoorg-2-label
+  region: us-central1
+  cpu: 2
+  memory: 4GB
+  cmd: python -m experiments.baseline_collection.launch_grid label --dataset nemotron_repro_org_10k --stages topic,quality --source native --quality-model {bucket}/datakit/quality_model/pooled_junkgate2 --tpu v5p-8 --region {region} --output-base {output}
+  artifacts: *id003
+- cell: nemoorg-3-merge
+  region: us-central1
+  cmd: python -m experiments.baseline_collection.grid_label merge --dataset nemotron_repro_org_10k --source native --output-base {output}
+  artifacts: *id003
+- cell: nemoorg-4-store
+  region: us-central1
+  cmd: python -m experiments.baseline_collection.grid_store --dataset nemotron_repro_org_10k --source native --compute-region {region} --output-base {output} --resume
+  artifacts: *id003
+- cell: nemoorg-5-verify
+  region: us-central1
+  memory: 24GB
+  cmd: python -m experiments.baseline_collection.verify_grid_store --dataset nemotron_repro_org_10k --output-base {output} --token-read-parallelism 8
+  artifacts: *id003
+- cell: fw-1-tokenize
+  region: us-central1
+  cmd: python -m experiments.baseline_collection.grid_tokenize --dataset fineweb_repro_10k --source native --compute-region {region} --output-base {output} --max-workers 128 --worker-ram 32g
+  artifacts: &id004 ['fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:natural-mix', 'fig:token-counts']
+- cell: fw-2-label
+  region: us-central1
+  cpu: 2
+  memory: 4GB
+  cmd: python -m experiments.baseline_collection.launch_grid label --dataset fineweb_repro_10k --stages topic,quality --source native --quality-model {bucket}/datakit/quality_model/pooled_junkgate2 --tpu v5p-8 --region {region} --output-base {output}
+  artifacts: *id004
+- cell: fw-3-merge
+  region: us-central1
+  cmd: python -m experiments.baseline_collection.grid_label merge --dataset fineweb_repro_10k --source native --output-base {output}
+  artifacts: *id004
+- cell: fw-4-store
+  region: us-central1
+  cmd: python -m experiments.baseline_collection.grid_store --dataset fineweb_repro_10k --source native --compute-region {region} --output-base {output} --resume
+  artifacts: *id004
+- cell: fw-5-verify
+  region: us-central1
+  memory: 24GB
+  cmd: python -m experiments.baseline_collection.verify_grid_store --dataset fineweb_repro_10k --output-base {output} --token-read-parallelism 8
+  artifacts: *id004
+- cell: fwedu-1-tokenize
+  region: us-central1
+  cmd: python -m experiments.baseline_collection.grid_tokenize --dataset fineweb_edu_repro_10k --source native --compute-region {region} --output-base {output} --max-workers 128 --worker-ram 32g
+  artifacts: &id005 ['fig:token-counts']
+- cell: fwedu-2-label
+  region: us-central1
+  cpu: 2
+  memory: 4GB
+  cmd: python -m experiments.baseline_collection.launch_grid label --dataset fineweb_edu_repro_10k --stages topic,quality --source native --quality-model {bucket}/datakit/quality_model/pooled_junkgate2 --tpu v5p-8 --region {region} --output-base {output}
+  artifacts: *id005
+- cell: fwedu-3-merge
+  region: us-central1
+  cmd: python -m experiments.baseline_collection.grid_label merge --dataset fineweb_edu_repro_10k --source native --output-base {output}
+  artifacts: *id005
+- cell: fwedu-4-store
+  region: us-central1
+  cmd: python -m experiments.baseline_collection.grid_store --dataset fineweb_edu_repro_10k --source native --compute-region {region} --output-base {output} --resume
+  artifacts: *id005
+- cell: fwedu-5-verify
+  region: us-central1
+  memory: 24GB
+  cmd: python -m experiments.baseline_collection.verify_grid_store --dataset fineweb_edu_repro_10k --output-base {output} --token-read-parallelism 8
+  artifacts: *id005
+- cell: rslp-1-tokenize
+  region: us-central2
+  cmd: python -m experiments.baseline_collection.grid_tokenize --dataset resiliparse_c075_10k --source native --compute-region {region} --output-base {output} --max-workers 128 --worker-ram 32g
+  artifacts: &id006 ['fig:alt-baselines-olmix', 'fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:main-results', 'fig:main-results-uncheatable', 'fig:token-counts']
+- cell: rslp-2-label
+  region: us-central2
+  cpu: 2
+  memory: 4GB
+  cmd: python -m experiments.baseline_collection.launch_grid label --dataset resiliparse_c075_10k --stages topic,quality --source native --quality-model {bucket}/datakit/quality_model/pooled_junkgate2 --tpu v4-8 --region {region} --output-base {output} --topic-prefill gs://marin-us-central2/datakit/topic_prefill/resiliparse_c075_10k_from_resiliparse_10k
+  artifacts: *id006
+- cell: rslp-3-merge
+  region: us-central2
+  cmd: python -m experiments.baseline_collection.grid_label merge --dataset resiliparse_c075_10k --source native --output-base {output}
+  artifacts: *id006
+- cell: rslp-4-store
+  region: us-central2
+  cmd: python -m experiments.baseline_collection.grid_store --dataset resiliparse_c075_10k --source native --compute-region {region} --output-base {output} --resume --reduce-shards 4096
+  artifacts: *id006
+- cell: rslp-5-verify
+  region: us-central2
+  memory: 24GB
+  cmd: python -m experiments.baseline_collection.verify_grid_store --dataset resiliparse_c075_10k --output-base {output} --token-read-parallelism 8
+  artifacts: *id006
+- cell: gcllm-1-tokenize
+  region: us-central1
+  cmd: python -m experiments.baseline_collection.grid_tokenize --dataset gc_llm_c075_10k --source native --compute-region {region} --output-base {output} --max-workers 128 --worker-ram 32g
+  artifacts: &id007 ['fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:main-results', 'fig:main-results-uncheatable', 'fig:natural-mix', 'fig:single_spec', 'fig:token-counts']
+- cell: gcllm-2-label
+  region: us-central1
+  cpu: 2
+  memory: 4GB
+  cmd: python -m experiments.baseline_collection.launch_grid label --dataset gc_llm_c075_10k --stages topic,quality --source native --quality-model {bucket}/datakit/quality_model/pooled_junkgate2 --tpu v5p-8 --region {region} --output-base {output}
+  artifacts: *id007
+- cell: gcllm-3-merge
+  region: us-central1
+  cmd: python -m experiments.baseline_collection.grid_label merge --dataset gc_llm_c075_10k --source native --output-base {output}
+  artifacts: *id007
+- cell: gcllm-4-store
+  region: us-central1
+  cmd: python -m experiments.baseline_collection.grid_store --dataset gc_llm_c075_10k --source native --compute-region {region} --output-base {output} --resume
+  artifacts: *id007
+- cell: gcllm-5-verify
+  region: us-central1
+  memory: 24GB
+  cmd: python -m experiments.baseline_collection.verify_grid_store --dataset gc_llm_c075_10k --output-base {output} --token-read-parallelism 8
+  artifacts: *id007
+- cell: cascade-1-tokenize
+  region: us-central1
+  cmd: python -m experiments.baseline_collection.grid_tokenize --dataset gc_cascade_c075_10k --source native --compute-region {region} --output-base {output} --max-workers 128 --worker-ram 32g
+  artifacts: &id008 ['fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:main-results', 'fig:main-results-uncheatable', 'fig:single_spec', 'fig:token-counts']
+- cell: cascade-2-label
+  region: us-central1
+  cpu: 2
+  memory: 4GB
+  cmd: python -m experiments.baseline_collection.launch_grid label --dataset gc_cascade_c075_10k --stages topic,quality --source native --quality-model {bucket}/datakit/quality_model/pooled_junkgate2 --tpu v5p-8 --region {region} --output-base {output}
+  artifacts: *id008
+- cell: cascade-3-merge
+  region: us-central1
+  cmd: python -m experiments.baseline_collection.grid_label merge --dataset gc_cascade_c075_10k --source native --output-base {output}
+  artifacts: *id008
+- cell: cascade-4-store
+  region: us-central1
+  cmd: python -m experiments.baseline_collection.grid_store --dataset gc_cascade_c075_10k --source native --compute-region {region} --output-base {output} --resume
+  artifacts: *id008
+- cell: cascade-5-verify
+  region: us-central1
+  memory: 24GB
+  cmd: python -m experiments.baseline_collection.verify_grid_store --dataset gc_cascade_c075_10k --output-base {output} --token-read-parallelism 8
+  artifacts: *id008

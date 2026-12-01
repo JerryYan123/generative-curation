@@ -1,0 +1,26 @@
+# GC-LLM c075 at the rerun pin. Rebuilding the GC-LLM extraction itself is family corpus-gc-llm (paper pin).
+# The atlantic-cc decon needs a doc_id field, which these records lack.
+# Cells are the pipeline's steps; submit each after the previous one has finished.
+family: corpus-gc-llm-c075
+tier: 2
+runner: iris
+marin: rerun-asrun-20261201
+artifacts: ['fig:alt-baselines-natural', 'fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable', 'fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:main-results', 'fig:main-results-uncheatable', 'fig:natural-mix', 'fig:single_spec', 'fig:token-counts']
+summary: 'GC-LLM c075: the GC-LLM extraction''s 286/26/5 MinHash components re-judged with the c075 containment verification (0.75 word-3-gram) and applied, then decon v4 (rows keyed by warc_record_id). GC-LLM c075 is a grid-only corpus: its documents go straight to grid-label-rerun, with no flat tokenized cache.'
+entry: experiments/fast_curation/reapply_verified_dedup.py, experiments/fast_curation/decon_8m.py
+compare: documents kept by c075 (83,456,746; 8,273,658 dropped) and after decon (83,439,514) against gs://marin-us-central1/documents/baseline_llm_pipeline_v1_1_deduped/10364warcs/deduped_c075_decon-full-val-pooldf1000-codedf100/; exact (deterministic CPU)
+blocker: 'reapply_verified_dedup writes dedup_c075/, survival_c075/ and deduped_c075/ in place under --tree and needs the tree''s normalize/ and fuzzy/ (the paper''s 286/26/5 dedup run): copy those two directories of gs://marin-us-central1/documents/baseline_llm_pipeline_v1_1_deduped/10364warcs/ to the cells'' --tree first (same region). The decon reference lists live in us-central2: mirror gs://marin-us-central2/documents/baseline_lpv11_fastpipe_v2_1_fused_deduped/8582115warcs/decon_v4/{bloom-full-val,dropsets-full-val,boilerplate/pool_totals,boilerplate/code_totals} to {output}/decon8m_reference/decon_v4/ before the decon cells (never read them across regions).'
+command: ['*{cmd}']
+resources:
+  cpu: 4
+  memory: 16GB
+  disk: 20GB
+  extras: [cpu]
+  timeout: 0
+  max_retries: 3
+  preemptible: false
+secrets: [HF_TOKEN, WANDB_API_KEY]
+cells:
+- {cell: 1-reapply-c075, region: us-central1, cpu: 2, memory: 14GB, cmd: 'python -m experiments.fast_curation.reapply_verified_dedup --tree {output}/baseline_llm_pipeline_v1_1_deduped/10364warcs --output tree --provenance extracted --cluster-output-shards 512'}
+- {cell: 2-decon-mark, region: us-central1, cpu: 2, memory: 14GB, cmd: 'python -m experiments.fast_curation.decon_8m mark --pool {output}/baseline_llm_pipeline_v1_1_deduped/10364warcs --reference-pool {output}/decon8m_reference --id-field warc_record_id --max-workers 200'}
+- {cell: 3-decon-filter, region: us-central1, cpu: 2, memory: 14GB, cmd: 'python -m experiments.fast_curation.decon_8m filter --pool {output}/baseline_llm_pipeline_v1_1_deduped/10364warcs --reference-pool {output}/decon8m_reference --id-field warc_record_id --eval-set full-val --pool-drop-min-df 1000 --code-drop-min-df 100 --max-workers 200'}

@@ -1,0 +1,1052 @@
+[
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.4430105686187744,
+"tokens": 143491072.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.569427251815796,
+"tokens": 143491072.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.554998517036438,
+"tokens": 143491072.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.6301814317703247,
+"tokens": 143491072.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.5698970556259155,
+"tokens": 143491072.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-1e+17-d512-L6-B8",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.4577187299728394,
+"tokens": 143491072.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.2988673448562622,
+"tokens": 430505984.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.3990834951400757,
+"tokens": 430505984.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.4092730283737183,
+"tokens": 430505984.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.4972726106643677,
+"tokens": 430505984.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.3308194875717163,
+"tokens": 430505984.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+17-d512-L6-B8",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.3021022081375122,
+"tokens": 430505984.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1976176500320435,
+"tokens": 1291485184.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.2791597843170166,
+"tokens": 1291485184.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.3139941692352295,
+"tokens": 1291485184.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.3896318674087524,
+"tokens": 1291485184.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1986913681030273,
+"tokens": 1291485184.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+17-d512-L6-B8",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1933348178863525,
+"tokens": 1291485184.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1498126983642578,
+"tokens": 2582970368.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.224547028541565,
+"tokens": 2582970368.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.2624603509902954,
+"tokens": 2582970368.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.3500964641571045,
+"tokens": 2582970368.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1566755771636963,
+"tokens": 2582970368.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+18-d512-L6-B16",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1497472524642944,
+"tokens": 2582970368.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.123887538909912,
+"tokens": 4304928768.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1923812627792358,
+"tokens": 4304928768.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.23338782787323,
+"tokens": 4304928768.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.3225640058517456,
+"tokens": 4304928768.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1297070980072021,
+"tokens": 4304928768.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d512-L6-B32",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1210649013519287,
+"tokens": 4304928768.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.0924056768417358,
+"tokens": 12914786304.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1452066898345947,
+"tokens": 12914786304.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.2157981395721436,
+"tokens": 12914786304.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.3368381261825562,
+"tokens": 12914786304.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.079579472541809,
+"tokens": 12914786304.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d512-L6-B64",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.0761786699295044,
+"tokens": 12914786304.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.08706533908844,
+"tokens": 25829572608.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1262880563735962,
+"tokens": 25829572608.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1995408535003662,
+"tokens": 25829572608.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.3314669132232666,
+"tokens": 25829572608.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.062394380569458,
+"tokens": 25829572608.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d512-L6-B128",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.059421181678772,
+"tokens": 25829572608.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.0879377126693726,
+"tokens": 43049287680.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1144968271255493,
+"tokens": 43049287680.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1721290349960327,
+"tokens": 43049287680.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.2617976665496826,
+"tokens": 43049287680.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.0452767610549927,
+"tokens": 43049287680.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d512-L6-B256",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.0453851222991943,
+"tokens": 43049287680.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.12348473072052,
+"tokens": 129146814464.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.0988301038742065,
+"tokens": 129146814464.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1694360971450806,
+"tokens": 129146814464.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.2661046981811523,
+"tokens": 129146814464.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.0245879888534546,
+"tokens": 129146814464.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d512-L6-B512",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.030103087425232,
+"tokens": 129146814464.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1629928350448608,
+"tokens": 258293628928.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1026877164840698,
+"tokens": 258293628928.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1791726350784302,
+"tokens": 258293628928.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.2808610200881958,
+"tokens": 258293628928.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.0191296339035034,
+"tokens": 258293628928.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d512-L6-B1024",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.0281823873519897,
+"tokens": 258293628928.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1962697505950928,
+"tokens": 430494973952.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1008554697036743,
+"tokens": 430494973952.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.1892716884613037,
+"tokens": 430494973952.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.302024483680725,
+"tokens": 430494973952.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.0187389850616455,
+"tokens": 430494973952.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d512-L6-B2048",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 512,
+"macro_bpb": 1.0289031267166138,
+"tokens": 430494973952.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.1528598070144653,
+"tokens": 498270208.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.273444414138794,
+"tokens": 498270208.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.2616599798202515,
+"tokens": 498270208.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.3504666090011597,
+"tokens": 498270208.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.2335792779922485,
+"tokens": 498270208.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+18-d1536-L16-B8",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.1615935564041138,
+"tokens": 498270208.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.0304237604141235,
+"tokens": 1494777856.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.1213204860687256,
+"tokens": 1494777856.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.128710389137268,
+"tokens": 1494777856.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.1955126523971558,
+"tokens": 1494777856.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.0548677444458008,
+"tokens": 1494777856.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+18-d1536-L16-B8",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.0274579524993896,
+"tokens": 1494777856.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.9722133874893188,
+"tokens": 2989555712.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.0501009225845337,
+"tokens": 2989555712.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.0667353868484497,
+"tokens": 2989555712.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.1459428071975708,
+"tokens": 2989555712.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.9975942969322205,
+"tokens": 2989555712.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d1536-L16-B16",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.9739241003990173,
+"tokens": 2989555712.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.9384239912033081,
+"tokens": 4982571008.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.0081837177276611,
+"tokens": 4982571008.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.0301589965820312,
+"tokens": 4982571008.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.0975093841552734,
+"tokens": 4982571008.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.9719145894050598,
+"tokens": 4982571008.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d1536-L16-B32",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.9339386224746704,
+"tokens": 4982571008.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.8889130353927612,
+"tokens": 14947975168.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.9377826452255249,
+"tokens": 14947975168.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.9667867422103882,
+"tokens": 14947975168.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.0374876260757446,
+"tokens": 14947975168.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.9083096385002136,
+"tokens": 14947975168.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d1536-L16-B64",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.8710439801216125,
+"tokens": 14947975168.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.881827712059021,
+"tokens": 29895950336.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.905056357383728,
+"tokens": 29895950336.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.9442700743675232,
+"tokens": 29895950336.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.0215179920196533,
+"tokens": 29895950336.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.8883134722709656,
+"tokens": 29895950336.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d1536-L16-B128",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.8398754000663757,
+"tokens": 29895950336.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.8974245190620422,
+"tokens": 49826234368.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.8885323405265808,
+"tokens": 49826234368.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.9387761950492859,
+"tokens": 49826234368.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.0225985050201416,
+"tokens": 49826234368.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.877079427242279,
+"tokens": 49826234368.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d1536-L16-B256",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.8244832754135132,
+"tokens": 49826234368.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 1.0431727170944214,
+"tokens": 979075072.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 1.146445631980896,
+"tokens": 979075072.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 1.137734055519104,
+"tokens": 979075072.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 1.2267438173294067,
+"tokens": 979075072.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 1.09586763381958,
+"tokens": 979075072.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+19-d2432-L24-B8",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 1.0518776178359985,
+"tokens": 979075072.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.9869536757469177,
+"tokens": 1631813632.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 1.0775063037872314,
+"tokens": 1631813632.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 1.0810596942901611,
+"tokens": 1631813632.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 1.1414357423782349,
+"tokens": 1631813632.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 1.0268315076828003,
+"tokens": 1631813632.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+19-d2432-L24-B8",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.9870434999465942,
+"tokens": 1631813632.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.898295521736145,
+"tokens": 4895408128.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.9674718976020813,
+"tokens": 4895408128.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.9816323518753052,
+"tokens": 4895408128.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 1.0467363595962524,
+"tokens": 4895408128.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.9575357437133789,
+"tokens": 4895408128.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+19-d2432-L24-B32",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.8950411677360535,
+"tokens": 4895408128.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.8582817316055298,
+"tokens": 9790816256.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.9214969277381897,
+"tokens": 9790816256.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.9356125593185425,
+"tokens": 9790816256.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.9888797402381897,
+"tokens": 9790816256.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.9220073819160461,
+"tokens": 9790816256.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-2e+20-d2432-L24-B64",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.8478636741638184,
+"tokens": 9790816256.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.8395813703536987,
+"tokens": 16318201856.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.8824721574783325,
+"tokens": 16318201856.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.9055829048156738,
+"tokens": 16318201856.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.9665237069129944,
+"tokens": 16318201856.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.8681565523147583,
+"tokens": 16318201856.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-3e+20-d2432-L24-B64",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.8176401853561401,
+"tokens": 16318201856.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.033977746963501,
+"tokens": 149480800256.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.8757159113883972,
+"tokens": 149480800256.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.9587971568107605,
+"tokens": 149480800256.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 1.0560551881790161,
+"tokens": 149480800256.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.8483394980430603,
+"tokens": 149480800256.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d1536-L16-B1024",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 1536,
+"macro_bpb": 0.803772509098053,
+"tokens": 149480800256.0
+},
+{
+"stem": "curation-dclm_repro_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256",
+"method": "dclm_repro_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.8633867502212524,
+"tokens": 48953819136.0
+},
+{
+"stem": "curation-resiliparse_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256",
+"method": "resiliparse_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.8356382250785828,
+"tokens": 48953819136.0
+},
+{
+"stem": "curation-nemotron_repro_full_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256",
+"method": "nemotron_repro_full_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.8878392577171326,
+"tokens": 48953819136.0
+},
+{
+"stem": "curation-nemotron_repro_org_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256",
+"method": "nemotron_repro_org_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.9561167359352112,
+"tokens": 48953819136.0
+},
+{
+"stem": "curation-gc_llm_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256",
+"method": "gc_llm_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.8314142227172852,
+"tokens": 48953819136.0
+},
+{
+"stem": "curation-gc_cascade_c075_10k_mix_olmixexact_lambda0p01-expFM_natural-9e+20-d2432-L24-B256",
+"method": "gc_cascade_c075_10k_mix_olmixexact_lambda0p01",
+"dim": 2432,
+"macro_bpb": 0.7739300727844238,
+"tokens": 48953819136.0
+}
+]

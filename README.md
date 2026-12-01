@@ -14,7 +14,7 @@ uv sync
 ```
 
 Python 3.12. Tier 1 TPU and Tier 2 jobs also need the pinned as-run Marin tree (SSH):
-`git submodule update --init --depth 1 --filter=blob:none third_party/marin`.
+`git submodule update --init --depth 1 --filter=blob:none third_party/marin third_party/marin-rerun`.
 
 ## Quickstart
 
@@ -34,12 +34,14 @@ Each line reports `PASS`, `RECORDED` (carried as data) or `DIFF`, with the check
 |---|---|---|
 | `sec1_intro` | Abstract, Section 1, conclusion | [sections/sec1_intro](sections/sec1_intro/README.md) |
 | `sec3_gc_llm` | Section 3, Appendices A-D | [sections/sec3_gc_llm](sections/sec3_gc_llm/README.md) |
-| `sec4_gc_cascade` | Section 4, Appendix E | [sections/sec4_gc_cascade](sections/sec4_gc_cascade/README.md) |
-| `sec5_pretraining` | Section 5, Appendices F-H and J | [sections/sec5_pretraining](sections/sec5_pretraining/README.md) |
+| `sec4_gc_cascade` | Section 4, Appendices E-F | [sections/sec4_gc_cascade](sections/sec4_gc_cascade/README.md) |
+| `sec5_pretraining` | Section 5, Appendices G, I, K and M | [sections/sec5_pretraining](sections/sec5_pretraining/README.md) |
 | `sec6_analyses` | Section 6 | [sections/sec6_analyses](sections/sec6_analyses/README.md) |
-| `app_filter_vs_extraction` | Appendix I | [sections/app_filter_vs_extraction](sections/app_filter_vs_extraction/README.md) |
-| `app_domain_cpt` | Appendix K | [sections/app_domain_cpt](sections/app_domain_cpt/README.md) |
-| `app_budget_aware` | Appendix L | [sections/app_budget_aware](sections/app_budget_aware/README.md) |
+| `app_natural_mix` | Appendix H (impact of data mixing) | [sections/app_natural_mix](sections/app_natural_mix/README.md) |
+| `app_ablations` | Appendix J (data curation ablations) | [sections/app_ablations](sections/app_ablations/README.md) |
+| `app_alt_baselines` | Appendix L (alternative baseline reproduction) | [sections/app_alt_baselines](sections/app_alt_baselines/README.md) |
+| `app_domain_cpt` | Appendix N | [sections/app_domain_cpt](sections/app_domain_cpt/README.md) |
+| `app_budget_aware` | Appendix O | [sections/app_budget_aware](sections/app_budget_aware/README.md) |
 
 ## Tiers
 

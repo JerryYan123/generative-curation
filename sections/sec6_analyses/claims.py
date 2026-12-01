@@ -34,8 +34,10 @@ SRS_GRID = CACHE / "tab3" / "srs_grid.json"
 RESCRAPER_SRS = CACHE / "tab3" / "rescraper_srs_gpu.json"
 FINDINGS = CACHE / "tab4" / "page_findings.json"
 FINDINGS_TABLE = CACHE / "tab4" / "table4_hallucination_with_rescraper.md"
-TOPICS = CACHE / "fig6" / "topic_share_tally.json"
-COVERAGE = CACHE / "claim41" / "coverage.json"
+TOPICS = CACHE / "fig6_rerun" / "topic_share_tally_rerun.json"  # fig:token-counts (Dec-1)
+# URL overlap of the rerun corpora (.cache/gc_rerun/url_overlap.py, Iris job of 2026-11-30): share of the reproduced
+# DCLM's and FineWeb-Edu's documents whose exact URL is among GC-Cascade's kept documents.
+URL_OVERLAP = CACHE / "claims_dec1" / "url_overlap" / "result.json"
 SPLITS = CACHE / "claim21" / "lpv11_12k_manifest.json"
 EXTRACTOR_SCORES = CACHE / "claim22" / "rouge5_regenerated.json"
 EXTRACTOR_BUILDS = CACHE / "claim22" / "rouge5.json"
@@ -173,7 +175,6 @@ def c39() -> dict[str, float]:
         "trafilatura_attr_pct": 100 * attr[TRAFILATURA],
         "trafilatura_math_pct": 100 * math[TRAFILATURA],
         "mineru_attr_pct": 100 * attr[MINERU],
-        "rescraper_attr_pct": 100 * attr[RESCRAPER],
         "gc_attr_over_90": sum(attr[s] > 0.90 for s in GC_EXTRACTORS),
         "gc_math_over_82": sum(math[s] > 0.82 for s in GC_EXTRACTORS),
     }
@@ -209,12 +210,14 @@ def c40() -> dict[str, float]:
 
 
 def c41() -> dict[str, float]:
-    coverage = json.loads(COVERAGE.read_text())["containment"]
+    overlap = json.loads(URL_OVERLAP.read_text())
     tally = json.loads(TOPICS.read_text())
     return {
         "topics": len(tally["topics"]),
-        "dclm_pct": coverage["dclm in llm_pipeline_v1_1"]["pct"],
-        "fineweb_edu_pct": coverage["fineweb_edu in llm_pipeline_v1_1"]["pct"],
+        "dclm_pct": 100 * overlap["gc_cascade_contains_dclm"]["exact_doc_share"],
+        "fineweb_edu_pct": 100 * overlap["gc_cascade_contains_fineweb_edu"]["exact_doc_share"],
+        "gc_llm_dclm_pct": 100 * overlap["gc_llm_contains_dclm"]["exact_doc_share"],
+        "gc_llm_fineweb_edu_pct": 100 * overlap["gc_llm_contains_fineweb_edu"]["exact_doc_share"],
     }
 
 

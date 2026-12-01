@@ -1,0 +1,36 @@
+# DCLM reproduction at the rerun pin. Each stage builds DCLM's pinned Python 3.10 environment at runtime
+# (experiments/dclm_repro/dclm_requirements.txt). The grid store (dclm_repro_10k) reads the export: grid-label-rerun.
+# Cells are the pipeline's steps; submit each after the previous one has finished.
+family: corpus-repro-dclm
+tier: 2
+runner: iris
+marin: rerun-asrun-20261201
+artifacts: ['fig:alt-baselines-natural', 'fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:main-results', 'fig:main-results-uncheatable', 'fig:natural-mix', 'fig:token-counts', 'tab:alt-baseline-tokens']
+summary: 'DCLM-Baseline reproduced with DCLM''s own code (commit 361714b: heuristics, BFF over the whole pool, OH-2.5+ELI5 fastText) on the public DCLM-Pool text of the 10,364 WARCs; then export and tokenize.'
+entry: experiments/dclm_repro/{heuristics,bff,quality,export}.py, experiments/fast_curation/tokenize_lpv11.py
+compare: pages after heuristics (85.6M), documents after the fastText filter (7,121,733) and total_tokens (9,474,936,557) against tokenized/dclm_400m_1x_repro-361714b; exact (deterministic CPU)
+blocker: 'The stage root is hard-coded (gs://marin-us-central2/tmp/ttl=30d/dclm_400m_1x_repro, experiments/dclm_repro/stage.py; no prefix flag): the heuristics, BFF and quality stages write there and the export and tokenize cells read from there. The paper''s intermediates under that 30-day prefix expire in December 2026; a re-run before then would write into them. The v4-8 hosts are used as CPU boxes (the TPU idles); BFF compiles DCLM''s Rust bff with cargo in the job. The tokenize glob is inferred from the stage layout.'
+command: ['*{cmd}']
+resources:
+  cpu: 4
+  memory: 16GB
+  disk: 20GB
+  extras: [cpu]
+  timeout: 0
+  max_retries: 20
+  preemptible: true
+env: {MARIN_PREFIX: '{bucket}'}
+secrets: [HF_TOKEN, WANDB_API_KEY]
+cells:
+- {cell: 1-heuristics-s0, region: us-central2, tpu: v4-8, cpu: 200, memory: 360GB, disk: 80GB, cmd: python -m experiments.dclm_repro.heuristics --shard 0 --num-shards 8 --workers 150}
+- {cell: 1-heuristics-s1, region: us-central2, tpu: v4-8, cpu: 200, memory: 360GB, disk: 80GB, cmd: python -m experiments.dclm_repro.heuristics --shard 1 --num-shards 8 --workers 150}
+- {cell: 1-heuristics-s2, region: us-central2, tpu: v4-8, cpu: 200, memory: 360GB, disk: 80GB, cmd: python -m experiments.dclm_repro.heuristics --shard 2 --num-shards 8 --workers 150}
+- {cell: 1-heuristics-s3, region: us-central2, tpu: v4-8, cpu: 200, memory: 360GB, disk: 80GB, cmd: python -m experiments.dclm_repro.heuristics --shard 3 --num-shards 8 --workers 150}
+- {cell: 1-heuristics-s4, region: us-central2, tpu: v4-8, cpu: 200, memory: 360GB, disk: 80GB, cmd: python -m experiments.dclm_repro.heuristics --shard 4 --num-shards 8 --workers 150}
+- {cell: 1-heuristics-s5, region: us-central2, tpu: v4-8, cpu: 200, memory: 360GB, disk: 80GB, cmd: python -m experiments.dclm_repro.heuristics --shard 5 --num-shards 8 --workers 150}
+- {cell: 1-heuristics-s6, region: us-central2, tpu: v4-8, cpu: 200, memory: 360GB, disk: 80GB, cmd: python -m experiments.dclm_repro.heuristics --shard 6 --num-shards 8 --workers 150}
+- {cell: 1-heuristics-s7, region: us-central2, tpu: v4-8, cpu: 200, memory: 360GB, disk: 80GB, cmd: python -m experiments.dclm_repro.heuristics --shard 7 --num-shards 8 --workers 150}
+- {cell: 2-bff, region: us-central2, tpu: v4-8, cpu: 200, memory: 360GB, disk: 90GB, cmd: python -m experiments.dclm_repro.bff --threads 120}
+- {cell: 3-quality, region: us-central2, tpu: v4-8, cpu: 200, memory: 360GB, disk: 80GB, cmd: python -m experiments.dclm_repro.quality --input bff --workers 90}
+- {cell: 4-export, region: us-central2, tpu: null, cpu: 4, memory: 8GB, cmd: 'python -m experiments.dclm_repro.export --output {output}/documents/dclm_400m_1x_repro'}
+- {cell: 5-tokenize, region: us-central2, tpu: null, cpu: 4, memory: 16GB, cmd: 'python -m experiments.fast_curation.tokenize_lpv11 --input-glob ''gs://marin-us-central2/tmp/ttl=30d/dclm_400m_1x_repro/quality/processed_data/**/*_processed.jsonl.gz'' --cache-path {output}/tokenized/dclm_400m_1x_repro'}

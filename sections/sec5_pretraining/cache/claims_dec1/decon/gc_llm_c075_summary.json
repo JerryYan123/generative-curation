@@ -1,0 +1,15 @@
+{
+ "decon/docs_in": 83456746,
+ "decon/docs_removed": 17232,
+ "decon/docs_kept": 83439514,
+ "decon/chars_removed": 632485330,
+ "decon/chars_kept": 480577122066,
+ "files": 3193,
+ "eval_set": "full-val",
+ "drop_sets": "per-crawl",
+ "feature_filter_version": 4,
+ "min_matched_features": 2,
+ "pool_drop_min_df": 1000,
+ "code_drop_min_df": 100,
+ "reference_pool": "gs://marin-us-central1/tmp/ttl=30d/decon8m_reference"
+}

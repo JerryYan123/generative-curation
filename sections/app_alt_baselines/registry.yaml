@@ -1,0 +1,150 @@
+# app_alt_baselines artifacts; schema and conventions in the root registry.yaml.
+# Pinned to the Dec-1 paper (Overleaf bc3aa88). The rerun's as-run code is vendored from Marin 54891ca34f into
+# src/generative_curation/natural_alt/vendored/rerun_20261201/ and run by generative_curation.natural_alt.rerun. The
+# natural figure also reads the natural-mix snapshots in sections/app_natural_mix/cache/natural_mix_rerun/.
+artifacts:
+  - id: tab:alt-baseline-tokens
+    kind: table
+    title: Llama 3 tokens of each released dataset filtered to the pool against its reproduction on the pool
+    section: app_alt_baselines
+    paper_file: appendix/alt_baselines.tex
+    entry: sections/app_alt_baselines/tables.py:alt_baseline_tokens
+    expect: values
+    outputs: []
+    inputs: [sections/app_alt_baselines/cache/nemotron/tokens_tenk.json]
+    vendored:
+      - &alt_driver
+        path: src/generative_curation/natural_alt/vendored/rerun_20261201/alt_baselines.py
+        sha256: "9f26d365d60be0175707663507f01015115580a430af24886db4b05eb16c4d10"
+        origin: "Marin 54891ca34f (rerun as-run snapshot) .cache/gc_rerun/alt_baselines.py (= the file of the 15:53:53Z run, last edited by that command); RELEASED, CURRENT and COUNTERPART pair each released arm with its reproduction (parsed)"
+      - &curation_plan
+        path: src/generative_curation/natural_alt/vendored/rerun_20261201/curation_plan.py
+        sha256: "73079684b547139c8971bdd0e4c3a131d2f8949fae567fdb55fc9fae3e6ca634"
+        origin: "Marin 54891ca34f (rerun as-run snapshot) experiments/scaling_law_sweeps/curation_plan.py (unchanged since 2026-11-28); _D_OBS_DEFAULTS and METHODS give each corpus's pool size (parsed, not imported)"
+    printed:
+      - {key: dclm.released, text: "7.3", rule: half_even}
+      - {key: dclm.reproduced, text: "9.5", rule: half_even}
+      - {key: dclm.kept, text: "77", rule: half_even}
+      - {key: nemotron_cc.released, text: "10.1", rule: half_even}
+      - {key: nemotron_cc.reproduced, text: "95.2", rule: half_even}
+      - {key: nemotron_cc.kept, text: "11", rule: half_even}
+      - {key: fineweb.released, text: "28.0", rule: half_even}
+      - {key: fineweb.reproduced, text: "44.8", rule: half_even}
+      - {key: fineweb.kept, text: "63", rule: half_even}
+      - {key: fineweb_edu.released, text: "2.3", rule: half_even}
+      - {key: fineweb_edu.reproduced, text: "3.9", rule: half_even}
+      - {key: fineweb_edu.kept, text: "60", rule: half_even}
+      - {key: atlantic_cc.released, text: "23.5", rule: half_even}
+      - {key: atlantic_cc.reproduced, text: "103.5", rule: half_even}
+      - {key: atlantic_cc.kept, text: "23", rule: half_even}
+      - {key: nemotron_cc.synthetic_released, text: "2.8", rule: half_even}
+      - {key: nemotron_cc.synthetic_reproduced, text: "26.1", rule: half_even}
+    tier1:
+      what: re-read each cache's train/.stats.json (the source of _D_OBS_DEFAULTS), and re-run nemotron_token_dist.py on the released Nemotron-CC slice (CPU job in us-central2)
+      compute: seconds of small GCS reads; about an hour of CPU over 24,390 shards
+    tier2:
+      what: rebuild the five released slices (filter each release to the pool's WARCs) and the five reproduced corpora, then tokenize; the deterministic CPU stages reproduce given identical inputs, Nemotron-CC's synthetic data and GC-Cascade's classifier scores are statistical
+      compute: the corpus builds of Section 5
+  - id: fig:alt-baselines-olmix
+    kind: figure
+    title: Olmix-51 BPB by model size, Olmix mixes, with the released DCLM-baseline and Nemotron-CC filtered to the pool
+    section: app_alt_baselines
+    paper_file: img/alt_baselines_olmix51_bpb_by_size.pdf
+    entry: sections/app_alt_baselines/figures.py:alt_baselines_olmix
+    expect: byte
+    render: {dpr: 1, creation_date: "D:20261130105504-04'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: alt_baselines_olmix51_bpb_by_size.pdf
+        md5: "df2af1fc496245f6e3b6f645daf9d3f7"
+        reference: references/img/alt_baselines_olmix51_bpb_by_size.pdf
+    inputs: [sections/app_alt_baselines/cache/olmix_records/alt_olmix51_records_asof_2026-11-30T155445Z.json]
+    vendored:
+      - &bpb
+        path: src/generative_curation/natural_alt/vendored/rerun_20261201/plot_olmixexact_bpb_by_size.py
+        sha256: "164b064d6264f51992247dc70adafa23520cc3b6acd91d2deee93fe586f62333"
+        origin: "Marin 54891ca34f (rerun as-run snapshot) experiments/scaling_law_sweeps/plot_olmixexact_bpb_by_size.py (unchanged since 2026-11-21); drew this figure from the command line and is imported whole by the other drivers"
+      - &uncheatable
+        path: src/generative_curation/natural_alt/vendored/rerun_20261201/plot_olmixexact_uncheatable_by_size.py
+        sha256: "f225e7d82e58b76581a3c30a070209d64d3507f1e2e57f93ca83089ae3918114"
+        origin: "Marin 54891ca34f (rerun as-run snapshot) experiments/scaling_law_sweeps/plot_olmixexact_uncheatable_by_size.py (unchanged since 2026-10-29); executed as a module, as the drivers import it"
+      - *curation_plan
+      - &paper_style
+        path: src/generative_curation/natural_alt/vendored/rerun_20261201/plot_loss_vs_tokens_by_size.py
+        sha256: "73028d2eb05befe0c53a50372b02353e372d1ff2b435a83f19ae5efe1c63f6e9"
+        origin: "Marin 54891ca34f (rerun as-run snapshot) experiments/scaling_law_sweeps/plot_loss_vs_tokens_by_size.py; PAPER_RCPARAMS (parsed)"
+      - &loader
+        path: src/generative_curation/natural_alt/vendored/rerun_20261201/plot_olmo_bpb_by_size_10k.py
+        sha256: "9272b4a4845763c2d11fd9f06a050a49e11c30b1d5184c6d3fd7c3828729d120"
+        origin: "Marin 54891ca34f (rerun as-run snapshot) experiments/scaling_law_sweeps/plot_olmo_bpb_by_size_10k.py; EXCLUDED_RUN_STEMS (parsed); its _load_records, run on GCS as of the render, produced the frozen records"
+    tier1:
+      what: rebuild the records with the as-run loader on the GCS objects created <= 2026-11-30T15:54:45Z (cache/olmix_records/alt_olmix51_gcs_listing.tsv lists each), or re-evaluate the 125 plotted checkpoints with olmo_bpb (TPU, exact on the same TPU type)
+      compute: seconds of small GCS reads; or about 16 min per checkpoint on a v4-8
+    tier2:
+      what: retrain the Olmix arms of the two released slices (DCLM-baseline, Nemotron-CC) with their swarms and fits; Resiliparse, GC-LLM and GC-Cascade are the c075 arms of fig:main-results; statistical
+      compute: about 7.5e21 FLOPs for the two arms' 25 cells, plus two 363-run swarms
+  - id: fig:alt-baselines-uncheatable
+    kind: figure
+    title: Uncheatable Eval BPB by model size for the Olmix mixes of fig:alt-baselines-olmix
+    section: app_alt_baselines
+    paper_file: img/alt_baselines_uncheatable_bpb_by_size.pdf
+    entry: sections/app_alt_baselines/figures.py:alt_baselines_uncheatable
+    expect: byte
+    render: {dpr: 1, creation_date: "D:20261130105514-04'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: alt_baselines_uncheatable_bpb_by_size.pdf
+        md5: "765fe00a604936e5c7621ab0e35f3d70"
+        reference: references/img/alt_baselines_uncheatable_bpb_by_size.pdf
+    inputs: [sections/app_alt_baselines/cache/olmo_bpb_10k_paper/uncheatable_gcs_records_rerun_released_baselines.json]
+    vendored:
+      - path: src/generative_curation/natural_alt/vendored/rerun_20261201/plot_fig11_rerun.py
+        sha256: "00152570c396e43c25a364dd890a8a8c4d23ff70c5af5e9d1f1a1d52500201ce"
+        origin: "Marin 54891ca34f (rerun as-run snapshot) .cache/gc_rerun/plot_fig11_rerun.py (unchanged since 2026-11-30T15:49Z); renders with plot_olmixexact_uncheatable_by_size's own main"
+      - *uncheatable
+      - *bpb
+      - *curation_plan
+      - *paper_style
+      - *loader
+    tier1:
+      what: rebuild the record file from each run's training completion record (data_curation_10k_natural_results/<stem>.json, eval macro bpb and tokens trained), as plot_fig11_rerun.py --refresh does, or re-evaluate Uncheatable Eval on the final checkpoints (TPU)
+      compute: seconds of small GCS reads; or minutes per checkpoint on TPU
+    tier2:
+      what: as fig:alt-baselines-olmix
+      compute: as fig:alt-baselines-olmix
+  - id: fig:alt-baselines-natural
+    kind: figure
+    title: Olmix-51 BPB by model size on natural mixes, with the released baselines and Atlantic-CC filtered to the pool
+    section: app_alt_baselines
+    paper_file: img/alt_baselines_natural_olmix51_bpb_by_size.pdf
+    entry: sections/app_alt_baselines/figures.py:alt_baselines_natural
+    expect: byte
+    render: {dpr: 1, creation_date: "D:20261130105400-04'00'", fonts: [DejaVu Sans]}
+    outputs:
+      - file: alt_baselines_natural_olmix51_bpb_by_size.pdf
+        md5: "21d9020c7e7e897d1a48eb6ba86b56c9"
+        reference: references/img/alt_baselines_natural_olmix51_bpb_by_size.pdf
+    inputs:
+      - sections/app_alt_baselines/cache/alt_baselines/released_natural_olmix51.csv
+      - sections/app_alt_baselines/cache/alt_baselines/released_mix_olmix51.csv
+      - sections/app_alt_baselines/cache/alt_baselines/released_mix_uncheatable.json
+      - sections/app_natural_mix/cache/natural_mix_rerun/natural_olmix51_points_rerun.csv
+      - sections/app_natural_mix/cache/natural_mix_rerun/mix_olmix51_points_rerun.csv
+      - sections/app_natural_mix/cache/natural_mix_rerun/mix_uncheatable_rerun.json
+    vendored:
+      - *alt_driver
+      - path: src/generative_curation/natural_alt/vendored/rerun_20261201/natural_mix_rerun.py
+        sha256: "53eb10116a6ef2a5e486fe54ed4483df16c2d1a26d6f06f826be8e7069fa2fb7"
+        origin: "Marin 54891ca34f (rerun as-run snapshot) .cache/gc_rerun/natural_mix_rerun.py (unchanged since 2026-11-30T14:53Z); alt_baselines.py loads it for its snapshot paths and plot script"
+      - path: src/generative_curation/natural_alt/vendored/rerun_20261201/plot_natural.py
+        sha256: "90dfe40fe9e3bd15d40059b35aecd3d88df17376ca70b2850bf98e0eb0598c99"
+        origin: "Marin 54891ca34f (rerun as-run snapshot) scratch/natural_mix_ablation/plot_natural.py (unchanged since 2026-11-15); its plot draws the figure, with ARMS and LINEWIDTH set by the driver"
+      - *bpb
+      - *uncheatable
+      - *curation_plan
+      - *paper_style
+      - *loader
+    tier1:
+      what: rebuild alt_baselines.py's snapshots with --refresh from the GCS objects that existed at 2026-11-30T15:51:28Z (natural-mix snapshots as fig:natural-mix), or re-evaluate the plotted checkpoints with olmo_bpb (TPU, exact on the same TPU type)
+      compute: seconds of small GCS reads; or about 16 min per checkpoint on a v4-8
+    tier2:
+      what: retrain the natural arms of the five released slices (DCLM-baseline, Nemotron-CC, FineWeb, FineWeb-Edu, Atlantic-CC), 25 cells each (the paper plots 24 for Atlantic-CC, whose 157M 2e20 cell never finished; the family plans all 25); the c075 arms are those of fig:natural-mix; statistical
+      compute: about 1.9e22 FLOPs

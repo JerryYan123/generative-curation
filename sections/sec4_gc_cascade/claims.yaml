@@ -1,5 +1,6 @@
-# sec4_gc_cascade claims: §4, App E, and the abstract and introduction numbers they support. Schema and
-# conventions in the root claims.yaml; entries in claims.py. Count cells print the count a word asserts;
+# sec4_gc_cascade claims: §4, App E, App F (compute cost), and the abstract, introduction and §6 numbers they
+# support. Checked against the Dec-1 paper (Overleaf bc3aa88). Schema and conventions in the root claims.yaml;
+# entries in claims.py. Count cells print the count a word asserts;
 # predicate cells print 1 (see generative_curation.claims).
 claims:
   - id: C03
@@ -41,7 +42,8 @@ claims:
   - id: C08
     text: >-
       Unfortunately, running even an 8B model on the entire Common Crawl would take an estimated 1.78 × 10^26 FLOPs
-      … Running Qwen3-8B even in just the single-spec setting would cost 1.78×10^26 FLOPs on the full Common Crawl.
+      with a single spec … Running Qwen3-8B even in just the single-spec setting would cost 1.78×10^26 FLOPs on the
+      full Common Crawl.
     section: sec4_gc_cascade
     kind: EX
     expect: values
@@ -67,8 +69,8 @@ claims:
       Parameter counts in the v6e-4 inference benchmarks: pooled transformer 25,890,048; Ettin-68M 68,408,320.
   - id: C10
     text: >-
-      Our cascade brings costs down to a reasonable 5.3 × 10^21 FLOPs, closer to pretraining GPT-2. … We distill
-      this into an efficient model cascade that completes it in 5.3×10^21 FLOPs
+      Our cascade brings the cost of a full pass down to at most 5.3 × 10^21 FLOPs, closer to pretraining GPT-2. …
+      We distill this into an efficient model cascade that completes it in at most 5.3×10^21 FLOPs
     section: sec4_gc_cascade
     kind: EX
     expect: values
@@ -82,7 +84,7 @@ claims:
   - id: C20
     text: >-
       Testing on 10,364 Web Archive (WARC) files from the Common Crawl … We run the two-spec system (§3) over the
-      10,364 WARC files of DCLM 400M-1x pool. This produces extraction/filtering decisions on ∼400 million pages,
+      10,364 WARC files of DCLM 400M-1x pool. This produces extraction/filtering decisions on ∼474 million pages,
       which we sample to train our models. We randomly select 200 WARC files, at least one from every crawl snapshot
       from 2013 to 2022, for evaluation.
     section: sec4_gc_cascade
@@ -92,14 +94,17 @@ claims:
     printed:
       - {key: intro_pool_warcs, text: "10,364", rule: half_even}
       - {key: pool_warcs, text: "10,364", rule: half_even}
-      - {key: pages_m, text: "400", rule: half_even}
+      - key: pages_m
+        text: "474"
+        recorded: "the page count of the GC-LLM labeling run is not in the frozen inputs"
       - {key: eval_warcs, text: "200", rule: half_even}
       - {key: eval_snapshots, text: "89", rule: half_even}
       - {key: first_year, text: "2013", rule: half_even}
       - {key: last_year, text: "2022", rule: half_even}
     evidence: >-
-      The DCLM 400M-1x WARC list (10,364 WARCs in 89 crawl snapshots, CC-MAIN-2013-20 to CC-MAIN-2022-49) × 38,560
-      extracted documents per WARC = 399.6M; the 200-WARC evaluation list covers 76 of the 89 snapshots.
+      The DCLM 400M-1x WARC list (10,364 WARCs in 89 crawl snapshots, CC-MAIN-2013-20 to CC-MAIN-2022-49); the
+      200-WARC evaluation list covers 76 of the 89 snapshots. The page count is carried as data: the cascade's
+      38,560 extracted documents per average WARC give 399.6M, not the 474M of the labeling run.
   - id: C23
     text: >-
       We selected five pretrained encoders and three transformers trained from scratch and trained on 1M documents
@@ -355,3 +360,101 @@ claims:
     evidence: >-
       Per-shard statistics of the 10M and 90M text training sets: documents summed, and document-weighted mean HTML
       characters over mean extracted-text characters (13.80 and 14.03).
+  - id: C75
+    text: >-
+      (App F) The first term covers the weight matrices: each token passes through the N = 7.6×10^9 parameters of
+      Qwen3-8B outside its input embedding. The second covers attention, which costs A = L(4 n_h d_h + 3 n_h) FLOPs
+      … with L = 36 layers of n_h = 32 heads of size d_h = 128. … We apply F to a large sample of the single-spec
+      system's requests on 3,000 WARCs and scale to all of them, which gives 6.72×10^22 FLOPs. Scaling by WARC count
+      to the 7,925,398 WARCs of Common Crawl gives 1.78×10^26.
+    section: sec4_gc_cascade
+    kind: CF
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c75
+    printed:
+      - {key: non_embedding_params, text: "7.6e9", rule: half_even}
+      - {key: layers, text: "36", rule: half_even}
+      - {key: heads, text: "32", rule: half_even}
+      - {key: head_dim, text: "128", rule: half_even}
+      - {key: sample_warcs, text: "3,000", rule: half_even}
+      - {key: sample_flops, text: "6.72e22", rule: half_even}
+      - {key: cc_warcs, text: "7,925,398", rule: half_even}
+      - {key: cc_flops, text: "1.78e26", rule: half_even}
+    evidence: >-
+      As-run flop_calculator.py: the qwen3-8b ModelArch (36 layers, hidden 4096, 32 heads of 128, 8 KV heads,
+      intermediate 12,288, vocab 151,936) gives c_non_attn / 2 = 7,568,097,280 parameters (lm_head included) and
+      c_attn = L(4 n_h d_h + 3 n_h); BASELINE_WARCS 3000 and BASELINE_TOTAL_FLOPS 6.72e22; data_curation_math
+      TOTAL_WARCS_CC 7,925,398; project_flops(1.0, "qwen3-8b", 7,925,398) = 1.7753e26.
+  - id: C76
+    text: >-
+      (App F) The 5.3×10^21 FLOPs count only the forward passes of the three classifiers. … p_ft = 0.58 is the share
+      of documents that pass FastText, and p_band = 0.35 is the share of those that the pooled transformer is
+      unsure about and sends to Ettin-68M. We measure both rates on 12,824 WARCs from our Common Crawl run, and the
+      documents' token lengths on a 100k-document sample. … Ettin-68M is the largest model and accounts for 98% of
+      E[F]. Multiplying by the 38,560 extracted documents in an average WARC and the 7,925,398 WARCs of Common Crawl
+      gives 5.3×10^21 FLOPs.
+    section: sec4_gc_cascade
+    kind: EX
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c76
+    printed:
+      - {key: total_flops, text: "5.3e21", rule: half_even}
+      - {key: p_fasttext, text: "0.58", rule: half_even}
+      - {key: p_band, text: "0.35", rule: half_even}
+      - key: rate_warcs
+        text: "12,824"
+        recorded: "the 52 fused catalog shards the stage rates were measured on; the shard list is not frozen"
+      - key: length_sample_docs_k
+        text: "100"
+        recorded: "the token-length sample (extractor_compare/high_quality_200warc, ModernBERT tokenizer) is not frozen"
+      - {key: ettin_share_pct, text: "98", rule: half_even}
+      - {key: docs_per_warc, text: "38,560", rule: half_even}
+      - {key: cc_warcs, text: "7,925,398", rule: half_even}
+      - {key: total_flops_again, text: "5.3e21", rule: half_even}
+    evidence: >-
+      The published stage costs (padded lengths) and rates of the deployed cascade (cascade_flops_c47.json, from
+      issue 2351's FLOP estimate): p_ft 0.5815, p_band 0.3456; Ettin-68M's term p_ft p_band c_ettin is 98.1% of the
+      1.7414e10 FLOPs per extracted document; × 38,560 × 7,925,398 = 5.3217e21.
+  - id: C77
+    text: >-
+      (App F) Second, fine-tuning Qwen3-8B on them took 60 hours on 8 TPU chips and 2.9×10^20 FLOPs. Third, the
+      fine-tuned model labels our pool with the two-spec system, which took 39.5 days … From a 40-WARC sample, we
+      estimate that labeling costs 8–10×10^13 FLOPs per page, or about 4×10^22 FLOPs for the pool's 474M pages.
+      Finally, training the two deployed classifiers took 513 TPU chip-hours and under 10^20 FLOPs. Labeling
+      dominates, so building the classifiers costs about 4×10^22 FLOPs. … Its 179 cycles ran in 3.8 days and made
+      228 commits. … It also needs labels for only about 90M pages … At 8–10×10^13 FLOPs per page, labeling them
+      and retraining the classifiers (under 10^20 FLOPs) costs about 8×10^21 FLOPs in total. … Building GC-Cascade
+      and running it once over Common Crawl costs about 5×10^22 FLOPs, over 3,000 times less than running GC-LLM
+      with a single spec. … (§6) Our classifiers need labels for only about 90M pages, which costs about 8×10^21
+      FLOPs.
+    section: sec4_gc_cascade
+    kind: AR
+    expect: values
+    entry: sections/sec4_gc_cascade/claims.py:c77
+    printed:
+      - {key: finetune_hours, text: "60", recorded: "the fine-tuning run's wall clock is not in the frozen inputs"}
+      - {key: finetune_chips, text: "8", recorded: "the fine-tuning run's slice is not in the frozen inputs"}
+      - {key: finetune_flops, text: "2.9e20", recorded: "the fine-tuning run's FLOP count is not in the frozen inputs"}
+      - {key: labeling_days, text: "39.5", recorded: "the labeling run's wall clock is not in the frozen inputs"}
+      - {key: label_sample_warcs, text: "40", recorded: "the 40-WARC FLOP sample is not in the frozen inputs"}
+      - {key: label_flops_low, text: "8e13", recorded: "the per-page labeling cost of the 40-WARC sample"}
+      - {key: label_flops_high, text: "10e13", recorded: "the per-page labeling cost of the 40-WARC sample"}
+      - {key: labeling_flops, text: "4e22", rule: half_even}
+      - {key: pool_pages_m, text: "474", recorded: "the page count of the GC-LLM labeling run is not in the frozen inputs"}
+      - {key: classifier_chip_hours, text: "513", recorded: "the classifier training runs' chip-hours are not frozen"}
+      - {key: classifier_flops_ceiling, text: "1e20", recorded: "the classifier training runs' FLOP count is not frozen"}
+      - {key: build_flops, text: "4e22", rule: half_even}
+      - {key: extractor_cycles, text: "179", rule: half_even}
+      - {key: extractor_days, text: "3.8", recorded: "the agent loop's wall clock is not in the frozen inputs"}
+      - {key: extractor_commits, text: "228", recorded: "the agent loop's commit log is not in the frozen inputs"}
+      - {key: respec_pages_tens_of_millions, text: "9", rule: half_even}
+      - {key: respec_flops, text: "8e21", rule: half_even}
+      - {key: total_flops, text: "5e22", rule: half_even}
+      - {key: single_spec_over_total_exceeds_3000, text: "1", rule: half_even}
+      - {key: limitations_respec_pages_tens_of_millions, text: "9", rule: half_even}
+      - {key: limitations_respec_flops, text: "8e21", rule: half_even}
+    evidence: >-
+      Arithmetic on the recorded costs: labeling = 474M pages × 9e13 (the middle of 8–10e13) = 4.27e22; rebuilding
+      for a new spec = 88,839,133 pages (the pooled transformer's 90M training set, survivor_stats) × 9e13 + 1e20 =
+      8.1e21; build plus one run = 2.9e20 + 4.27e22 + 1e20 + 5.32e21 = 4.84e22, and 1.7753e26 / 4.84e22 = 3,670.
+      Extractor cycles: the last build number of the agent loop (sec6 cache, as C22).

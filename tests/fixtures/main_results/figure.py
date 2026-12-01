@@ -1,10 +1,11 @@
 # Copyright The Marin Authors
 # SPDX-License-Identifier: Apache-2.0
 
-"""fig:main-results fixture: the as-run Olmix-51 BPB-by-size script, unmodified, on the 127 points it plotted.
+"""fig:main-results fixture: the as-run Olmix-51 BPB-by-size script, unmodified, on the 150 points it plotted.
 
-The script (Marin working tree of 2026-11-01 23:41 PST, whose defaults are the paper's flags) imports four
-Marin modules, of which only data reaches the figure, so stand-ins carry that data: the loader returns
+The script (Marin 54891ca34f, the c075 rerun's as-run snapshot) runs with the render command of 2026-11-28
+05:13Z and writes under that command's suffix; the output is renamed to the paper's file name. It imports
+three Marin modules, of which only data reaches the figure, so stand-ins carry that data: the loader returns
 ``records.json`` (what the as-run loader returned at render time), the method table carries each arm's
 pool size, and the style module carries the as-run rcParams.
 """
@@ -19,7 +20,24 @@ HERE = Path(__file__).parent
 SCRIPT = HERE / "vendored" / "plot_olmixexact_bpb_by_size.py"
 RECORDS = HERE / "records.json"
 SWEEPS = "experiments.scaling_law_sweeps"
-# PAPER_RCPARAMS of experiments/scaling_law_sweeps/plot_loss_vs_tokens_by_size.py at Marin lpv11-8m-as-run.
+DRAWN, PAPER = "olmixexact_olmix51_bpb_by_size_rerun_20261128_final", "olmixexact_olmix51_bpb_by_size_5arm"
+ARM = "_10k_mix_olmixexact_lambda0p01"
+ARMS = [
+    f"{a}{ARM}"
+    for a in (
+        "dclm_repro",
+        "resiliparse_c075",
+        "nemotron_repro_full",
+        "nemotron_repro_org",
+        "gc_llm_c075",
+        "gc_cascade_c075",
+    )
+]
+ARGV = [
+    "--methods", *ARMS, "--relabel", f"dclm_repro{ARM}=DCLM", f"nemotron_repro_org{ARM}=Nemotron-CC (org)",
+    "--recolor", f"nemotron_repro_org{ARM}=#fdae6b", "--suffix", "_rerun_20261128_final",
+]  # fmt: skip
+# PAPER_RCPARAMS of experiments/scaling_law_sweeps/plot_loss_vs_tokens_by_size.py (lpv11-8m-as-run = 54891ca34f).
 PAPER_RCPARAMS = {
     "font.family": "DejaVu Sans",
     "font.size": 22,
@@ -75,9 +93,6 @@ def render(out_dir: Path) -> None:
         f"{SWEEPS}.curation_plan": stub_module(
             f"{SWEEPS}.curation_plan", METHODS={m: Method(tokens) for m, tokens in pool_sizes.items()}
         ),
-        f"{SWEEPS}.plot_core_v2_by_size_10k": stub_module(
-            f"{SWEEPS}.plot_core_v2_by_size_10k", OLMIXEXACT_COMPARE_METHODS=frozenset(pool_sizes)
-        ),
         f"{SWEEPS}.plot_loss_vs_tokens_by_size": stub_module(
             f"{SWEEPS}.plot_loss_vs_tokens_by_size", PAPER_RCPARAMS=PAPER_RCPARAMS
         ),
@@ -85,4 +100,6 @@ def render(out_dir: Path) -> None:
             f"{SWEEPS}.plot_olmo_bpb_by_size_10k", _load_records=lambda _methods: list(records)
         ),
     }
-    run_script(SCRIPT, ["--output-dir", str(out_dir)], stubs=stubs)
+    run_script(SCRIPT, [*ARGV, "--output-dir", str(out_dir)], stubs=stubs)
+    for suffix in (".pdf", ".png"):
+        (out_dir / f"{DRAWN}{suffix}").replace(out_dir / f"{PAPER}{suffix}")

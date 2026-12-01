@@ -35,7 +35,6 @@ import matplotlib.ticker as mticker
 import numpy as np
 
 from experiments.scaling_law_sweeps.curation_plan import METHODS
-from experiments.scaling_law_sweeps.plot_core_v2_by_size_10k import OLMIXEXACT_COMPARE_METHODS
 from experiments.scaling_law_sweeps.plot_loss_vs_tokens_by_size import PAPER_RCPARAMS
 from experiments.scaling_law_sweeps.plot_olmo_bpb_by_size_10k import _load_records
 
@@ -67,6 +66,14 @@ METHOD_DISPLAY: dict[str, tuple[str, str]] = {
     # Paper pink for fineweb_cc; cyan for fineweb_edu (its paper orange is taken by nemotron here).
     "fineweb_cc_10k_mix_olmixexact_lambda0p01": ("FineWeb", "#e377c2"),
     "fineweb_edu_10k_mix_olmixexact_lambda0p01": ("FineWeb-Edu", "#17becf"),
+    # Paper rerun (#2351): faithful baseline repros on the same 10k WARCs and the GC corpora with
+    # the shipped dedup (c075). Same locked hues as the arms they replace.
+    "dclm_repro_10k_mix_olmixexact_lambda0p01": ("DCLM-baseline", "#1f77b4"),
+    "nemotron_repro_full_10k_mix_olmixexact_lambda0p01": ("Nemotron-CC", "#ff7f0e"),
+    "nemotron_repro_org_10k_mix_olmixexact_lambda0p01": ("Nemotron-CC (organic)", "#ff7f0e"),
+    "resiliparse_c075_10k_mix_olmixexact_lambda0p01": ("Resiliparse", "#9467bd"),
+    "gc_llm_c075_10k_mix_olmixexact_lambda0p01": ("GC LLM", "#74c476"),
+    "gc_cascade_c075_10k_mix_olmixexact_lambda0p01": ("GC Cascade", "#006d2c"),
 }
 
 
@@ -75,6 +82,8 @@ METHOD_DISPLAY: dict[str, tuple[str, str]] = {
 METHOD_LINEWIDTH = {
     "lpv11_10k_mix_olmixexact_lambda0p01": 4.2,
     "lpv11_fastpipe_v2_10k_mix_olmixexact_lambda0p01": 4.2,
+    "gc_llm_c075_10k_mix_olmixexact_lambda0p01": 4.2,
+    "gc_cascade_c075_10k_mix_olmixexact_lambda0p01": 4.2,
 }
 
 # Paper main-results figure (fig:main-results). Method order is legend order.
@@ -174,7 +183,7 @@ def main(argv: list[str] | None = None) -> None:
     )
     args = parser.parse_args(argv)
 
-    records = [r for r in _load_records(OLMIXEXACT_COMPARE_METHODS) if args.metric in r.bpb]
+    records = [r for r in _load_records(set(args.methods)) if args.metric in r.bpb]
     if not records:
         raise SystemExit("No bpb records loaded.")
 

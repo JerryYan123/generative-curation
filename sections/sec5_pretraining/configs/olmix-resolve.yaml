@@ -3,7 +3,8 @@
 family: olmix-resolve
 tier: 1
 runner: iris
-artifacts: ['fig:main-results', 'fig:single_spec', 'fig:domain-comparison-1b', 'fig:domain-comparison-157', 'fig:fx-curves']
+marin: paper-asrun
+artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable', 'fig:extractor-ablation', 'fig:filter-ablation', 'fig:single_spec']
 summary: Re-solve each arm's mixture from its stored fit (interaction matrix + log c) with the as-run ECOS solve, and compare with the stored solve and the vendored file the arm trained on.
 entry: experiments/data_mixing/olmix_fit.py:solve_with_natural_reinsertion (via @injob/olmix_resolve.py)
 compare: max |w - w_vendored| over the 118-120 cells; exact (0.0 measured for dclm_10k, spike)
@@ -15,84 +16,6 @@ resources:
   extras: [cpu, mixing]
   timeout: 3600
 cells:
-- cell: dclm-10k-R3e10-k20-mmlu-humanities-clp-lambda0p01
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/dclm_10k/fit_mmlu_humanities_clp_kl0p01/mix_R3e+10_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/dclm_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/dclm_10k_R3e10_k20_mmlu_humanities_clp_lambda0p01.json
-  corpus: dclm_10k
-  kl_reg: 0.01
-  requested_tokens: 30000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/dclm_10k/fit_mmlu_humanities_clp_kl0p01
-  mixture_file: mix_R3e+10_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: dclm-10k-R1e11-k20-mmlu-humanities-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/dclm_10k/fit_mmlu_humanities_clp_kl0p05/mix_R1e+11_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/dclm_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/dclm_10k_R1e11_k20_mmlu_humanities_clp_lambda0p05.json
-  corpus: dclm_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/dclm_10k/fit_mmlu_humanities_clp_kl0p05
-  mixture_file: mix_R1e+11_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: dclm-10k-R3e10-k20-mmlu-social-sciences-clp-lambda0p01
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/dclm_10k/fit_mmlu_social_sciences_clp_kl0p01/mix_R3e+10_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/dclm_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/dclm_10k_R3e10_k20_mmlu_social_sciences_clp_lambda0p01.json
-  corpus: dclm_10k
-  kl_reg: 0.01
-  requested_tokens: 30000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/dclm_10k/fit_mmlu_social_sciences_clp_kl0p01
-  mixture_file: mix_R3e+10_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: dclm-10k-R1e11-k20-mmlu-social-sciences-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/dclm_10k/fit_mmlu_social_sciences_clp_kl0p05/mix_R1e+11_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/dclm_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/dclm_10k_R1e11_k20_mmlu_social_sciences_clp_lambda0p05.json
-  corpus: dclm_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/dclm_10k/fit_mmlu_social_sciences_clp_kl0p05
-  mixture_file: mix_R1e+11_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: dclm-10k-R3e10-k20-mmlu-stem-clp-lambda0p01
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/dclm_10k/fit_mmlu_stem_clp_kl0p01/mix_R3e+10_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/dclm_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/dclm_10k_R3e10_k20_mmlu_stem_clp_lambda0p01.json
-  corpus: dclm_10k
-  kl_reg: 0.01
-  requested_tokens: 30000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/dclm_10k/fit_mmlu_stem_clp_kl0p01
-  mixture_file: mix_R3e+10_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: dclm-10k-R1e11-k20-mmlu-stem-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/dclm_10k/fit_mmlu_stem_clp_kl0p05/mix_R1e+11_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/dclm_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/dclm_10k_R1e11_k20_mmlu_stem_clp_lambda0p05.json
-  corpus: dclm_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/dclm_10k/fit_mmlu_stem_clp_kl0p05
-  mixture_file: mix_R1e+11_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
 - cell: dclm-10k-R3e10-k20-olmixexact-lambda0p01
   region: us-east5
   solve: gs://marin-us-east5/metadata/olmix/dclm_10k/fit_olmix_exact_kl0p01_all4/mix_R3e+10_k20.json
@@ -105,46 +28,7 @@ cells:
   swarm_runs: 363
   fit_dir: gs://marin-us-east5/metadata/olmix/dclm_10k/fit_olmix_exact_kl0p01_all4
   mixture_file: mix_R3e+10_k20.json
-  artifacts: ['fig:headline-figure', 'fig:main-results']
-- cell: fineweb-cc-10k-R1e11-k20-mmlu-humanities-clp-lambda0p05
-  region: us-central1
-  solve: gs://marin-us-central1/metadata/olmix/fineweb_cc_10k/fit_mmlu_humanities_clp_kl0p05/mix_R1e+11_k20.json
-  manifest: gs://marin-us-central1/metadata/olmix/fineweb_cc_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/fineweb_cc_10k_R1e11_k20_mmlu_humanities_clp_lambda0p05.json
-  corpus: fineweb_cc_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-central1/metadata/olmix/fineweb_cc_10k/fit_mmlu_humanities_clp_kl0p05
-  mixture_file: mix_R1e+11_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: fineweb-cc-10k-R1e11-k20-mmlu-social-sciences-clp-lambda0p05
-  region: us-central1
-  solve: gs://marin-us-central1/metadata/olmix/fineweb_cc_10k/fit_mmlu_social_sciences_clp_kl0p05/mix_R1e+11_k20.json
-  manifest: gs://marin-us-central1/metadata/olmix/fineweb_cc_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/fineweb_cc_10k_R1e11_k20_mmlu_social_sciences_clp_lambda0p05.json
-  corpus: fineweb_cc_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-central1/metadata/olmix/fineweb_cc_10k/fit_mmlu_social_sciences_clp_kl0p05
-  mixture_file: mix_R1e+11_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: fineweb-cc-10k-R1e11-k20-mmlu-stem-clp-lambda0p05
-  region: us-central1
-  solve: gs://marin-us-central1/metadata/olmix/fineweb_cc_10k/fit_mmlu_stem_clp_kl0p05/mix_R1e+11_k20.json
-  manifest: gs://marin-us-central1/metadata/olmix/fineweb_cc_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/fineweb_cc_10k_R1e11_k20_mmlu_stem_clp_lambda0p05.json
-  corpus: fineweb_cc_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-central1/metadata/olmix/fineweb_cc_10k/fit_mmlu_stem_clp_kl0p05
-  mixture_file: mix_R1e+11_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: high-quality-10k-R3e10-k20-olmixexact-lambda0p01
   region: us-east5
   solve: gs://marin-us-east5/metadata/olmix/high_quality_10k/fit_olmix_exact_kl0p01_all4/mix_R3e+10_k20.json
@@ -158,110 +42,6 @@ cells:
   fit_dir: gs://marin-us-east5/metadata/olmix/high_quality_10k/fit_olmix_exact_kl0p01_all4
   mixture_file: mix_R3e+10_k20.json
   artifacts: ['fig:single_spec']
-- cell: lpv11-10k-R3e10-k20-mmlu-humanities-clp-lambda0p01
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/lpv11_10k/fit_mmlu_humanities_clp_kl0p01/mix_R3e+10_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/lpv11_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/lpv11_10k_R3e10_k20_mmlu_humanities_clp_lambda0p01.json
-  corpus: lpv11_10k
-  kl_reg: 0.01
-  requested_tokens: 30000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/lpv11_10k/fit_mmlu_humanities_clp_kl0p01
-  mixture_file: mix_R3e+10_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: lpv11-10k-R1e11-k20-mmlu-humanities-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/lpv11_10k/fit_mmlu_humanities_clp_kl0p05/mix_R1e+11_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/lpv11_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/lpv11_10k_R1e11_k20_mmlu_humanities_clp_lambda0p05.json
-  corpus: lpv11_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/lpv11_10k/fit_mmlu_humanities_clp_kl0p05
-  mixture_file: mix_R1e+11_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: lpv11-10k-R1e11-k5-mmlu-humanities-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/lpv11_10k/fit_mmlu_humanities_clp_kl0p05/mix_R1e+11_k5.json
-  manifest: gs://marin-us-east5/metadata/olmix/lpv11_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/lpv11_10k_R1e11_k5_mmlu_humanities_clp_lambda0p05.json
-  corpus: lpv11_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 5.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/lpv11_10k/fit_mmlu_humanities_clp_kl0p05
-  mixture_file: mix_R1e+11_k5.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: lpv11-10k-R3e10-k20-mmlu-social-sciences-clp-lambda0p01
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/lpv11_10k/fit_mmlu_social_sciences_clp_kl0p01/mix_R3e+10_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/lpv11_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/lpv11_10k_R3e10_k20_mmlu_social_sciences_clp_lambda0p01.json
-  corpus: lpv11_10k
-  kl_reg: 0.01
-  requested_tokens: 30000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/lpv11_10k/fit_mmlu_social_sciences_clp_kl0p01
-  mixture_file: mix_R3e+10_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: lpv11-10k-R1e11-k20-mmlu-social-sciences-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/lpv11_10k/fit_mmlu_social_sciences_clp_kl0p05/mix_R1e+11_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/lpv11_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/lpv11_10k_R1e11_k20_mmlu_social_sciences_clp_lambda0p05.json
-  corpus: lpv11_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/lpv11_10k/fit_mmlu_social_sciences_clp_kl0p05
-  mixture_file: mix_R1e+11_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: lpv11-10k-R1e11-k5-mmlu-social-sciences-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/lpv11_10k/fit_mmlu_social_sciences_clp_kl0p05/mix_R1e+11_k5.json
-  manifest: gs://marin-us-east5/metadata/olmix/lpv11_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/lpv11_10k_R1e11_k5_mmlu_social_sciences_clp_lambda0p05.json
-  corpus: lpv11_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 5.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/lpv11_10k/fit_mmlu_social_sciences_clp_kl0p05
-  mixture_file: mix_R1e+11_k5.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: lpv11-10k-R1e11-k20-mmlu-stem-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/lpv11_10k/fit_mmlu_stem_clp_kl0p05/mix_R1e+11_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/lpv11_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/lpv11_10k_R1e11_k20_mmlu_stem_clp_lambda0p05.json
-  corpus: lpv11_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/lpv11_10k/fit_mmlu_stem_clp_kl0p05
-  mixture_file: mix_R1e+11_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: lpv11-10k-R1e11-k5-mmlu-stem-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/lpv11_10k/fit_mmlu_stem_clp_kl0p05/mix_R1e+11_k5.json
-  manifest: gs://marin-us-east5/metadata/olmix/lpv11_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/lpv11_10k_R1e11_k5_mmlu_stem_clp_lambda0p05.json
-  corpus: lpv11_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 5.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/lpv11_10k/fit_mmlu_stem_clp_kl0p05
-  mixture_file: mix_R1e+11_k5.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
 - cell: lpv11-10k-R3e10-k20-olmixexact-lambda0p01
   region: us-east5
   solve: gs://marin-us-east5/metadata/olmix/lpv11_10k/fit_olmix_exact_kl0p01/mix_R3e+10_k20.json
@@ -274,111 +54,7 @@ cells:
   swarm_runs: 363
   fit_dir: gs://marin-us-east5/metadata/olmix/lpv11_10k/fit_olmix_exact_kl0p01
   mixture_file: mix_R3e+10_k20.json
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
-- cell: lpv11-fastpipe-v2-10k-R3e10-k20-mmlu-humanities-clp-lambda0p01
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/fit_mmlu_humanities_clp_kl0p01/mix_R3e+10_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/lpv11_fastpipe_v2_10k_R3e10_k20_mmlu_humanities_clp_lambda0p01.json
-  corpus: lpv11_fastpipe_v2_10k
-  kl_reg: 0.01
-  requested_tokens: 30000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/fit_mmlu_humanities_clp_kl0p01
-  mixture_file: mix_R3e+10_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: lpv11-fastpipe-v2-10k-R1e11-k20-mmlu-humanities-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/fit_mmlu_humanities_clp_kl0p05/mix_R1e+11_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/lpv11_fastpipe_v2_10k_R1e11_k20_mmlu_humanities_clp_lambda0p05.json
-  corpus: lpv11_fastpipe_v2_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/fit_mmlu_humanities_clp_kl0p05
-  mixture_file: mix_R1e+11_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: lpv11-fastpipe-v2-10k-R1e11-k5-mmlu-humanities-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/fit_mmlu_humanities_clp_kl0p05/mix_R1e+11_k5.json
-  manifest: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/lpv11_fastpipe_v2_10k_R1e11_k5_mmlu_humanities_clp_lambda0p05.json
-  corpus: lpv11_fastpipe_v2_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 5.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/fit_mmlu_humanities_clp_kl0p05
-  mixture_file: mix_R1e+11_k5.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: lpv11-fastpipe-v2-10k-R1e11-k20-mmlu-social-sciences-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/fit_mmlu_social_sciences_clp_kl0p05/mix_R1e+11_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/lpv11_fastpipe_v2_10k_R1e11_k20_mmlu_social_sciences_clp_lambda0p05.json
-  corpus: lpv11_fastpipe_v2_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/fit_mmlu_social_sciences_clp_kl0p05
-  mixture_file: mix_R1e+11_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: lpv11-fastpipe-v2-10k-R1e11-k5-mmlu-social-sciences-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/fit_mmlu_social_sciences_clp_kl0p05/mix_R1e+11_k5.json
-  manifest: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/lpv11_fastpipe_v2_10k_R1e11_k5_mmlu_social_sciences_clp_lambda0p05.json
-  corpus: lpv11_fastpipe_v2_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 5.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/fit_mmlu_social_sciences_clp_kl0p05
-  mixture_file: mix_R1e+11_k5.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: lpv11-fastpipe-v2-10k-R3e10-k20-mmlu-stem-clp-lambda0p01
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/fit_mmlu_stem_clp_kl0p01/mix_R3e+10_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/lpv11_fastpipe_v2_10k_R3e10_k20_mmlu_stem_clp_lambda0p01.json
-  corpus: lpv11_fastpipe_v2_10k
-  kl_reg: 0.01
-  requested_tokens: 30000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/fit_mmlu_stem_clp_kl0p01
-  mixture_file: mix_R3e+10_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: lpv11-fastpipe-v2-10k-R1e11-k20-mmlu-stem-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/fit_mmlu_stem_clp_kl0p05/mix_R1e+11_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/lpv11_fastpipe_v2_10k_R1e11_k20_mmlu_stem_clp_lambda0p05.json
-  corpus: lpv11_fastpipe_v2_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/fit_mmlu_stem_clp_kl0p05
-  mixture_file: mix_R1e+11_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: lpv11-fastpipe-v2-10k-R1e11-k5-mmlu-stem-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/fit_mmlu_stem_clp_kl0p05/mix_R1e+11_k5.json
-  manifest: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/lpv11_fastpipe_v2_10k_R1e11_k5_mmlu_stem_clp_lambda0p05.json
-  corpus: lpv11_fastpipe_v2_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 5.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/fit_mmlu_stem_clp_kl0p05
-  mixture_file: mix_R1e+11_k5.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
+  artifacts: ['fig:extractor-ablation', 'fig:filter-ablation']
 - cell: lpv11-fastpipe-v2-10k-R3e10-k20-olmixexact-lambda0p01
   region: us-east5
   solve: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/fit_olmix_exact_kl0p01/mix_R3e+10_k20.json
@@ -391,85 +67,7 @@ cells:
   swarm_runs: 363
   fit_dir: gs://marin-us-east5/metadata/olmix/lpv11_fastpipe_v2_10k/fit_olmix_exact_kl0p01
   mixture_file: mix_R3e+10_k20.json
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results', 'fig:single_spec']
-- cell: nemotron-full-10k-R3e10-k20-mmlu-humanities-clp-lambda0p01
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/fit_mmlu_humanities_clp_kl0p01/mix_R3e+10_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/nemotron_full_10k_R3e10_k20_mmlu_humanities_clp_lambda0p01.json
-  corpus: nemotron_full_10k
-  kl_reg: 0.01
-  requested_tokens: 30000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/fit_mmlu_humanities_clp_kl0p01
-  mixture_file: mix_R3e+10_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: nemotron-full-10k-R1e11-k20-mmlu-humanities-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/fit_mmlu_humanities_clp_kl0p05/mix_R1e+11_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/nemotron_full_10k_R1e11_k20_mmlu_humanities_clp_lambda0p05.json
-  corpus: nemotron_full_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/fit_mmlu_humanities_clp_kl0p05
-  mixture_file: mix_R1e+11_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: nemotron-full-10k-R3e10-k20-mmlu-social-sciences-clp-lambda0p01
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/fit_mmlu_social_sciences_clp_kl0p01/mix_R3e+10_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/nemotron_full_10k_R3e10_k20_mmlu_social_sciences_clp_lambda0p01.json
-  corpus: nemotron_full_10k
-  kl_reg: 0.01
-  requested_tokens: 30000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/fit_mmlu_social_sciences_clp_kl0p01
-  mixture_file: mix_R3e+10_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: nemotron-full-10k-R1e11-k20-mmlu-social-sciences-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/fit_mmlu_social_sciences_clp_kl0p05/mix_R1e+11_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/nemotron_full_10k_R1e11_k20_mmlu_social_sciences_clp_lambda0p05.json
-  corpus: nemotron_full_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/fit_mmlu_social_sciences_clp_kl0p05
-  mixture_file: mix_R1e+11_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: nemotron-full-10k-R3e10-k20-mmlu-stem-clp-lambda0p01
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/fit_mmlu_stem_clp_kl0p01/mix_R3e+10_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/nemotron_full_10k_R3e10_k20_mmlu_stem_clp_lambda0p01.json
-  corpus: nemotron_full_10k
-  kl_reg: 0.01
-  requested_tokens: 30000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/fit_mmlu_stem_clp_kl0p01
-  mixture_file: mix_R3e+10_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: nemotron-full-10k-R1e11-k20-mmlu-stem-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/fit_mmlu_stem_clp_kl0p05/mix_R1e+11_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/nemotron_full_10k_R1e11_k20_mmlu_stem_clp_lambda0p05.json
-  corpus: nemotron_full_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/fit_mmlu_stem_clp_kl0p05
-  mixture_file: mix_R1e+11_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
+  artifacts: ['fig:filter-ablation']
 - cell: nemotron-full-10k-R3e10-k20-olmixexact-lambda0p01
   region: us-east5
   solve: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/fit_olmix_exact_kl0p01/mix_R3e+10_k20.json
@@ -482,46 +80,7 @@ cells:
   swarm_runs: 363
   fit_dir: gs://marin-us-east5/metadata/olmix/nemotron_full_10k/fit_olmix_exact_kl0p01
   mixture_file: mix_R3e+10_k20.json
-  artifacts: ['fig:headline-figure', 'fig:main-results']
-- cell: resiliparse-10k-R1e11-k20-mmlu-humanities-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/resiliparse_10k/fit_mmlu_humanities_clp_kl0p05/mix_R1e+11_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/resiliparse_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/resiliparse_10k_R1e11_k20_mmlu_humanities_clp_lambda0p05.json
-  corpus: resiliparse_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/resiliparse_10k/fit_mmlu_humanities_clp_kl0p05
-  mixture_file: mix_R1e+11_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: resiliparse-10k-R1e11-k20-mmlu-social-sciences-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/resiliparse_10k/fit_mmlu_social_sciences_clp_kl0p05/mix_R1e+11_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/resiliparse_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/resiliparse_10k_R1e11_k20_mmlu_social_sciences_clp_lambda0p05.json
-  corpus: resiliparse_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/resiliparse_10k/fit_mmlu_social_sciences_clp_kl0p05
-  mixture_file: mix_R1e+11_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
-- cell: resiliparse-10k-R1e11-k20-mmlu-stem-clp-lambda0p05
-  region: us-east5
-  solve: gs://marin-us-east5/metadata/olmix/resiliparse_10k/fit_mmlu_stem_clp_kl0p05/mix_R1e+11_k20.json
-  manifest: gs://marin-us-east5/metadata/olmix/resiliparse_10k/swarm_s42_K363.json
-  vendored: experiments/data_mixing/mixtures/resiliparse_10k_R1e11_k20_mmlu_stem_clp_lambda0p05.json
-  corpus: resiliparse_10k
-  kl_reg: 0.05
-  requested_tokens: 100000000000.0
-  repetition_factor: 20.0
-  swarm_runs: 363
-  fit_dir: gs://marin-us-east5/metadata/olmix/resiliparse_10k/fit_mmlu_stem_clp_kl0p05
-  mixture_file: mix_R1e+11_k20.json
-  artifacts: ['fig:domain-comparison-157', 'fig:domain-comparison-1b']
+  artifacts: ['fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable']
 - cell: resiliparse-10k-R3e10-k20-olmixexact-lambda0p01
   region: us-east5
   solve: gs://marin-us-east5/metadata/olmix/resiliparse_10k/fit_olmix_exact_kl0p01/mix_R3e+10_k20.json
@@ -534,4 +93,4 @@ cells:
   swarm_runs: 363
   fit_dir: gs://marin-us-east5/metadata/olmix/resiliparse_10k/fit_olmix_exact_kl0p01
   mixture_file: mix_R3e+10_k20.json
-  artifacts: ['fig:fx-curves', 'fig:headline-figure', 'fig:main-results']
+  artifacts: ['fig:filter-ablation']

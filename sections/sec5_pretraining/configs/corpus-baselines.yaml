@@ -2,24 +2,43 @@
 family: corpus-baselines
 tier: 2
 runner: iris
-artifacts: [fig:main-results, fig:main-results-uncheatable, fig:headline-figure, fig:domain-comparison-1b, fig:domain-comparison-157, tab:fx-design]
-summary: >-
-  Re-run the executor-era baseline pipelines over the 10,364 WARCs (DCLM filter, Nemotron-CC, FineWeb-Edu,
-  Resiliparse extraction), then corpus-dedup (Resiliparse), corpus-decon and corpus-tokenize. The raw WARC pool
-  raw/commoncrawl/dclm_400m_1x_10k-ee2365 is deleted, so the first step re-downloads it from Common Crawl.
+marin: paper-asrun
+artifacts: ['fig:alt-baselines-natural', 'fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable', 'fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:filter-ablation', 'fig:main-results', 'fig:main-results-uncheatable', 'fig:natural-mix', 'fig:token-counts', 'tab:alt-baseline-tokens']
+summary: Re-run the executor-era baseline pipelines over the 10,364 WARCs (DCLM filter, Nemotron-CC, FineWeb-Edu, Resiliparse extraction), then corpus-dedup (Resiliparse), corpus-decon and corpus-tokenize. The raw WARC pool raw/commoncrawl/dclm_400m_1x_10k-ee2365 is deleted, so the first step re-downloads it from Common Crawl. FineWeb (released) filtered to the pool is filter_fineweb_cc.py, which streams HuggingFaceFW/fineweb's parquet shards and keeps the rows whose source WARC is in the pool.
 entry: experiments/baseline_collection/pipeline_10k{,_dclm,_fineweb_edu,_resiliparse}.py, filter_fineweb_cc.py
 compare: filtered document counts and token totals against the paper's caches (DCLM 7.33B, Nemotron 10.1B, FineWeb-Edu 2.35B, FineWeb 28.0B, Resiliparse 340.0B tokens); exact (deterministic CPU)
-blocker: >-
-  These scripts import at the tag only after the executor shim, and still fail on fork library modules that the
-  2026-08-13 sync left stale (zephyr.Dataset / zephyr_worker_ctx in filter_*.py, extract_text_from_html,
-  bff_dedup's `from fray import ResourceConfig`). They ran before that sync; reproducing them needs either a port
-  of those modules on the branch or the pre-sync fork commit dcdf12d75e with an Iris client new enough for today's
-  controller.
-command: [python, '{script}', --prefix, '{output}']
-resources: {cpu: 4, memory: 16GB, disk: 20GB, extras: [cpu, dclm], timeout: 0}
+blocker: These scripts import at the tag only after the executor shim, and still fail on fork library modules that the 2026-08-13 sync left stale (zephyr.Dataset / zephyr_worker_ctx in filter_*.py, extract_text_from_html, bff_dedup's `from fray import ResourceConfig`). They ran before that sync; reproducing them needs either a port of those modules on the branch or the pre-sync fork commit dcdf12d75e with an Iris client new enough for today's controller.
+command: [python, '{script}', '*{args}']
+resources:
+  cpu: 4
+  memory: 16GB
+  disk: 20GB
+  extras: [cpu, dclm]
+  timeout: 0
 secrets: [HF_TOKEN, WANDB_API_KEY]
 cells:
-  - {cell: nemotron, region: us-central2, script: experiments/baseline_collection/pipeline_10k.py}
-  - {cell: dclm, region: us-central2, script: experiments/baseline_collection/pipeline_10k_dclm.py}
-  - {cell: fineweb-edu, region: us-central2, script: experiments/baseline_collection/pipeline_10k_fineweb_edu.py}
-  - {cell: resiliparse, region: us-central2, script: experiments/baseline_collection/pipeline_10k_resiliparse.py}
+- cell: nemotron
+  region: us-central2
+  script: experiments/baseline_collection/pipeline_10k.py
+  artifacts: ['fig:alt-baselines-natural', 'fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable', 'tab:alt-baseline-tokens']
+  args: --prefix {output}
+- cell: dclm
+  region: us-central2
+  script: experiments/baseline_collection/pipeline_10k_dclm.py
+  artifacts: ['fig:alt-baselines-natural', 'fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable', 'tab:alt-baseline-tokens']
+  args: --prefix {output}
+- cell: fineweb-edu
+  region: us-central2
+  script: experiments/baseline_collection/pipeline_10k_fineweb_edu.py
+  artifacts: ['fig:alt-baselines-natural', 'fig:domain-comparison-157', 'fig:domain-comparison-1b', 'tab:alt-baseline-tokens']
+  args: --prefix {output}
+- cell: resiliparse
+  region: us-central2
+  script: experiments/baseline_collection/pipeline_10k_resiliparse.py
+  artifacts: ['fig:alt-baselines-natural', 'fig:alt-baselines-olmix', 'fig:alt-baselines-uncheatable', 'fig:domain-comparison-157', 'fig:domain-comparison-1b', 'fig:filter-ablation', 'fig:main-results', 'fig:main-results-uncheatable', 'fig:natural-mix', 'fig:token-counts']
+  args: --prefix {output}
+- cell: fineweb
+  region: us-central2
+  script: experiments/baseline_collection/filter_fineweb_cc.py
+  args: --warc-manifest experiments/distill/dclm_400m_1x.txt --output-path {output}/fineweb_cc_10k
+  artifacts: ['fig:alt-baselines-natural', 'tab:alt-baseline-tokens']

@@ -3,9 +3,10 @@
 
 """Turn a family's cells into Iris job specs and print them as ``iris job run`` commands.
 
-Each cell becomes one job named ``gencur-<family>-<cell>``. The command runs from the site's ``workdir`` (the
-pinned Marin checkout), so the printed line is ``(cd third_party/marin && iris ... job run ... -- <command>)``.
-Secrets are forwarded by name (``-e HF_TOKEN "${HF_TOKEN}"``); no value is ever written.
+Each cell becomes one job named ``gencur-<family>-<cell>``. The command runs from the checkout of the family's
+Marin pin (``site.marin[family.marin].workdir``), so the printed line is
+``(cd third_party/marin && iris ... job run ... -- <command>)``. Secrets are forwarded by name
+(``-e HF_TOKEN "${HF_TOKEN}"``); no value is ever written.
 """
 
 import dataclasses
@@ -37,6 +38,7 @@ class JobSpec:
     name: str
     family: str
     tier: int
+    marin: str  # the site's Marin pin the job is submitted from
     region: str
     command: tuple[str, ...]
     resources: Resources
@@ -51,7 +53,8 @@ def job_specs(family: Family, site: Site, artifact: str | None = None) -> tuple[
     """
     if family.runner != Runner.IRIS:
         return ()
-    assert family.resources is not None
+    assert family.resources is not None and family.marin is not None
+    site.pin(family.marin)
     cells = [c for c in family.cells if artifact is None or artifact in c.get("artifacts", (artifact,))]
     specs = [_job_spec(family, site, cell) for cell in cells]
     names = [s.name for s in specs]
@@ -80,10 +83,10 @@ def _job_spec(family: Family, site: Site, cell: Mapping[str, Any]) -> JobSpec:
         env = tuple((k, v.format_map(context)) for k, v in family.env.items())
     except KeyError as missing:
         raise FamilyError(f"{family.path}: cell {cell['cell']!r} has no field {missing}") from missing
-    assert family.resources is not None
+    assert family.resources is not None and family.marin is not None
     overrides = {k: _resource(k, cell[k]) for k in CELL_RESOURCES if k in cell}
     resources = dataclasses.replace(family.resources, **overrides)
-    return JobSpec(name, family.name, family.tier, region, command, resources, env, family.secrets)
+    return JobSpec(name, family.name, family.tier, family.marin, region, command, resources, env, family.secrets)
 
 
 def _resource(key: str, value: Any) -> Any:
@@ -114,8 +117,9 @@ def _tokens(token: str, context: Mapping[str, Any]) -> list[str]:
 
 
 def render(spec: JobSpec, site: Site, repo_root: Path) -> str:
-    """The shell line that submits ``spec`` from the pinned checkout."""
-    workdir = repo_root.resolve() / site.workdir
+    """The shell line that submits ``spec`` from the checkout of its Marin pin."""
+    checkout = site.pin(spec.marin).workdir
+    workdir = repo_root.resolve() / checkout
     args = [*shlex.split(site.iris), "job", "run", "--no-wait", "--job-name", spec.name, "--region", spec.region]
     r = spec.resources
     if r.tpu:
@@ -134,7 +138,7 @@ def render(spec: JobSpec, site: Site, repo_root: Path) -> str:
     words += [shlex.join(["--exclude", e]) for e in site.excludes]
     words.append("--")
     words.append(" ".join(_command_word(t, workdir) for t in spec.command))
-    return f"(cd {shlex.quote(str(Path(site.workdir)))} && {' '.join(words)})"
+    return f"(cd {shlex.quote(str(Path(checkout)))} && {' '.join(words)})"
 
 
 def _command_word(token: str, workdir: Path) -> str:
@@ -154,6 +158,9 @@ def _gb(size: str) -> float:
 def describe(family: Family, specs: Sequence[JobSpec], site: Site, repo_root: Path) -> str:
     """A family's dry-run block: what it recomputes, its entry point, its blocker, then one line per job."""
     lines = [f"[{family.name}] tier {family.tier}, {family.runner}: {family.summary}"]
+    if family.marin:
+        pin = site.pin(family.marin)
+        lines.append(f"  marin: {family.marin} ({pin.workdir}, {pin.ref})")
     lines.append(f"  entry: {family.entry}")
     lines.append(f"  compare: {family.compare}")
     if family.blocker:
