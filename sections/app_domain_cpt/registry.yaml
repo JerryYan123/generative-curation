@@ -1,4 +1,6 @@
 # app_domain_cpt artifacts; schema and conventions in the root registry.yaml.
+# Checked against the final revision (Overleaf commit e91ca83), which places the table [htbp]; its cells are
+# unchanged since Nov-3.
 artifacts:
   - id: tab:domain_specific
     kind: table

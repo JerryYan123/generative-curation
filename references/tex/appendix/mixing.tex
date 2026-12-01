@@ -37,7 +37,7 @@ mixture $\mathbf{p}$ to score, and solve
 \end{equation*}
 where $N_j$ is the token count of cell $j$, $R$ the target training budget,
 and $k$ the maximum number of epochs any cell may be repeated. Cells that no
-swarm mixture sampled (29 of 120 for Generative Curation, 38 for the Cascade,
+swarm mixture sampled (23 of 120 for GC-LLM, 35 for GC-Cascade,
 holding $<1\%$ of tokens) have no identifiable coefficient and are held at
 their natural share. We solve once per corpus and reuse the mixture at every
 point on the compute ladder.

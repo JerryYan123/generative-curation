@@ -1,4 +1,4 @@
-# app_budget_aware claims: App O (Dec-1 lettering; only the Data paragraph's wording changed, with no numbers).
+# app_budget_aware claims: App O, checked against the final revision (Overleaf commit e91ca83).
 # Schema and conventions in the root claims.yaml; entries in claims.py.
 claims:
   - id: C68

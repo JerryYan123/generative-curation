@@ -1,7 +1,7 @@
 # sec5_pretraining artifacts; schema and conventions in the root registry.yaml.
-# Paper version: every output below is pinned to the Dec-1 paper (Overleaf commit bc3aa88, snapshot
-# 20261201T_bc3aa88); tab:adamh-formulas reads appendix/hyperparameters.tex, identical in the Nov-3
-# and Dec-1 sources. The five figures were drawn for the c075 rerun by the as-run scripts of Marin 54891ca34f,
+# Paper version: every output below is pinned to the final revision (Overleaf commit e91ca83); the figure files
+# are byte-identical to those of bc3aa88. tab:adamh-formulas reads appendix/hyperparameters.tex, whose table is
+# unchanged since Nov-3 (the final revision places it [htbp]). The five figures were drawn for the c075 rerun by the as-run scripts of Marin 54891ca34f,
 # vendored in src/generative_curation/pretraining/vendored/rerun_20261201/; the files they import that are
 # byte-identical at the lpv11-8m-as-run tag (d3ebceb6bc) are shared from vendored/d3ebceb6bc/, and the stand-ins
 # parse four Marin modules' constants from there.

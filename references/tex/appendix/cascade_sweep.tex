@@ -5,7 +5,7 @@ This appendix documents how we chose the classifiers in the cascade in Section~\
 
 \paragraph{Candidate architectures.} Our reference is ModernBERT-base~\citep{warner-etal-2025-smarter}, 149M parameters, which reaches 0.834 F1 at 1M training pages but processes only 21.5 documents per second per chip. We looked for architectures that keep its accuracy at higher throughput along three routes: \emph{smaller pretrained encoders} of the same family (the Ettin encoders at 17M, 32M and 68M parameters~\citep{weller2026seq}, and ModernBERT-base pruned to its bottom 8 of 22 layers), \emph{shorter sequences inside the model} (a funnel hybrid that runs four ModernBERT layers, mean-pools 8$\times$, and runs four more, warm-starting the first half; and a pooled transformer trained from scratch that pools every 64 tokens before its first attention layer), and \emph{small encoders trained from scratch} (2- and 4-layer ModernBERT configurations). Table~\ref{tab:arch-sweep} lists the eight candidates with their throughput and F1 after training on 1M HTML pages.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \small
 \begin{tabular}{llrrrr}
@@ -35,14 +35,7 @@ layers.}
 
 \paragraph{Pooled transformer.} The pooled transformer is the one architecture in the sweep that is not a ModernBERT variant. It tokenizes the page with the ModernBERT tokenizer and embeds each token in 256 dimensions. It then splits the sequence into 64-token windows and replaces each window with a single vector made by concatenating the window's element-wise mean, maximum, and minimum, so an 8,192-token page becomes 128 vectors. A 4-layer transformer with hidden width 512, 8 attention heads, and an MLP ratio of 4 runs over these 128 vectors; it averages the outputs, and a linear layer produces the keep/drop logits. Attention therefore costs $128^2$ rather than $8{,}192^2$ per layer, which is why the model's runtime barely changes between 1k and 8k tokens. Of its 25.9M parameters, 12.9M are the embedding table.
 
-\paragraph{FastText.} We follow the DCLM recipe~\citep{li2024datacomplm}: 5 epochs, learning rate 0.1, 100-dimensional embeddings, word bigrams and a softmax loss, with the minimum token count raised from 1 to 500 so that singleton markup tokens do not bloat the model. Training pages are sampled with 3.5 keep-labeled pages per drop-labeled page, stratified across the source WARC files.
-
-
-\paragraph{Training recipe.} All encoders are trained with AdamW at batch size 256 for one epoch over their training pages, with 200 warmup steps, gradient clipping at 1.0, and a maximum sequence length of 8,192 tokens, on TPU v6e. Pretrained encoders use a peak learning rate of $5\times10^{-5}$; models trained from scratch use $3\times10^{-4}$. The 10M and 90M runs use the same recipe over more pages. Ettin-68M is deployed on the first 2,048 tokens of a page; because the pooled transformer's cost is nearly flat in context (1.7\,ms per page at 1k tokens and 2.0\,ms at 8k, where ModernBERT-base takes 36 and 362\,ms), it always reads all 8,192.
-
-\paragraph{Configurations in Figure~\ref{fig:cascade}.} Table~\ref{tab:config-sweep} lists every configuration of the selected models in the figure: both input representations, the context length sweep for the ModernBERT family, and the data-size sweep for all three families. Three patterns are visible. Text input beats HTML input for every model at every scale, by 0.014--0.028 F1 for the transformers and 0.014 for FastText. Context length does not matter for Ettin-68M once the input is text (0.871 to 0.874 from 1k to 8k tokens), but throughput falls 6.7$\times$ across that range. Data size matters most for the pooled transformer, which gains 0.029 F1 from 1M to 90M text pages but nothing from 2.4$\times$ more parameters (a 62.7M variant with embedding 384, hidden 768 and 6 layers) or from three epochs over the same 10M pages.
-
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \small
 \begin{tabular}{llrrrr}
@@ -86,4 +79,11 @@ of training lines after subsampling, with the number of source WARC files in par
 per core because extracted text is about 14$\times$ shorter than the HTML.}
 \label{tab:config-sweep}
 \end{table}
+
+\paragraph{FastText.} We follow the DCLM recipe~\citep{li2024datacomplm}: 5 epochs, learning rate 0.1, 100-dimensional embeddings, word bigrams and a softmax loss, with the minimum token count raised from 1 to 500 so that singleton markup tokens do not bloat the model. Training pages are sampled with 3.5 keep-labeled pages per drop-labeled page, stratified across the source WARC files.
+
+
+\paragraph{Training recipe.} All encoders are trained with AdamW at batch size 256 for one epoch over their training pages, with 200 warmup steps, gradient clipping at 1.0, and a maximum sequence length of 8,192 tokens, on TPU v6e. Pretrained encoders use a peak learning rate of $5\times10^{-5}$; models trained from scratch use $3\times10^{-4}$. The 10M and 90M runs use the same recipe over more pages. Ettin-68M is deployed on the first 2,048 tokens of a page; because the pooled transformer's cost is nearly flat in context (1.7\,ms per page at 1k tokens and 2.0\,ms at 8k, where ModernBERT-base takes 36 and 362\,ms), it always reads all 8,192.
+
+\paragraph{Configurations in Figure~\ref{fig:cascade}.} Table~\ref{tab:config-sweep} lists every configuration of the selected models in the figure: both input representations, the context length sweep for the ModernBERT family, and the data-size sweep for all three families. Three patterns are visible. Text input beats HTML input for every model at every scale, by 0.014--0.028 F1 for the transformers and 0.014 for FastText. Context length does not matter for Ettin-68M once the input is text (0.871 to 0.874 from 1k to 8k tokens), but throughput falls 6.7$\times$ across that range. Data size matters most for the pooled transformer, which gains 0.029 F1 from 1M to 90M text pages but nothing from 2.4$\times$ more parameters (a 62.7M variant with embedding 384, hidden 768 and 6 layers) or from three epochs over the same 10M pages.
 

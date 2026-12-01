@@ -15,14 +15,14 @@ GC-LLM offers a single mechanism that covers each of these recommendations: by c
 
 \subsection{Results}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=0.5\linewidth]{img/warc_scaling__N100_d512__uncheatable_macro_loss_shaded_cropped.pdf}
   \caption{Uncheatable Eval macro loss for a 157M-parameter model trained on data curated from 100 WARC files with five curation strategies (unique tokens in the legend). Dashed vertical lines mark one epoch of each corpus, and shading marks the best strategy. HQ is best up to 1.6B tokens, MQ up to about 4.6B tokens, and LQ up to about 6.6B tokens, after which Resiliparse overtakes at the largest token budgets.}
   \label{fig:scaling_pool_results}
 \end{figure}
 
-\begin{figure*}[t]
+\begin{figure*}[htbp]
   \centering
   \includegraphics[width=\textwidth]{img/fig_quality_tier_winner_regions_compact.pdf}
   \caption{Predicted best spec as a function of parameter count and compute budget, from our modified version of the \citet{sedova2026scalinglawsmixturepretraining} scaling law (Appendix~\ref{appendix:budget_fit}). Pink (LQ), yellow (MQ), and green (HQ) regions mark where the fit prefers that spec in more than 95\% of 100 bootstrap resamples. Orange (LQ/MQ) and lime (MQ/HQ) mark regions where the resamples do not confidently separate the two adjacent specs. Dotted lines mark the transitions under the point-estimate fit. Points are configurations we trained, colored by the spec with the lowest observed loss. Along the Chinchilla-optimal line (orange), HQ remains the best of the three specs up to 10T parameters.}
@@ -68,7 +68,7 @@ The first factor is the saturation of \eqref{eq:deff-sat}. The second is our add
 \paragraph{Fitting.}
 We fit \eqref{eq:full-law} jointly across the three specs. The irreducible loss $E$, the parameter-scaling constants $(C, \beta)$, and the two repetition scales $(R_D, R_{\mathrm{decay}})$ are shared across specs, while the data-term parameters $(B, \delta, \alpha)$ are fit per spec, for a total of $5 + 3{\times}3 = 14$ free parameters. We minimize the Huber loss between predicted and observed log-loss over all $299$ runs, using basin-hopping with $100$ random restarts of an L-BFGS-B inner optimizer to escape poor local minima. We fit on all runs, including those past the loss minimum: the over-epoching upturn is exactly the signal that identifies $R_{\mathrm{decay}}$, so clipping it would remove the information the new term is meant to capture. Table~\ref{tab:scaling-fit-params} reports the fitted parameters. The fit attains an aggregate RMSE of $0.085$ in loss units, with per-spec $R^2 \ge 0.98$.
 
-\begin{table}[t]
+\begin{table}[htbp]
   \centering
   \small
   \begin{tabular}{lccc}

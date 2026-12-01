@@ -5,7 +5,7 @@
 
 We illustrate the complete GC-LLM Harness used in the main paper in Figure~\ref{fig:gc-llm-harness}.  First we use Resiliparse to extract the main text which is passed to the LLM alongside the filter spec, and the LLM makes a determination to keep or drop the page.  If the page is deemed worth keeping it is passed to the extraction LLM as HTML in chunks of 18k tokens.
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=0.8\linewidth]{img/GC-LLM-Harness.pdf}
   \caption{The GC-LLM harness. An LLM with the filter spec reads the Resiliparse text of each document and decides whether to keep it. Kept documents are extracted from HTML in chunks by an LLM with the extraction spec, and guards check extractions and trigger repairs (Table~\ref{tab:guardrails}).}
@@ -15,7 +15,7 @@ We illustrate the complete GC-LLM Harness used in the main paper in Figure~\ref{
 Extraction fails in a small number of recognizable ways, and we add a check for each.  Before extraction, we preprocess the HTML by removing \texttt{<script>} blocks, slicing to \texttt{<body>}, and stripping styles, comments, SVG, and layout attributes, and we place chunk boundaries after block-level closing tags, never inside a \texttt{<pre>}, \texttt{<code>}, table row, or math span.   We categorize the failure modes as stemming from either the processing (script removal or chunk boundaries) or the extraction itself (repetition or dropped content).  We invoke repair actions based on each.  Our guardrails are described in Table~\ref{tab:guardrails}.
 
 
-\begin{table*}[t]
+\begin{table*}[htbp]
 \centering
 \small
 \begin{tabular}{@{}p{0.17\linewidth}p{0.46\linewidth}p{0.31\linewidth}@{}}

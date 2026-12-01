@@ -1,6 +1,7 @@
-# app_alt_baselines claims: App L (alternative baseline reproduction), checked against the Dec-1 paper (Overleaf
-# bc3aa88). tab:alt-baseline-tokens' cells are checked by its registry entry. Schema and conventions in the root
-# claims.yaml; entries in claims.py. Count cells print the count a word asserts; predicate cells print 1.
+# app_alt_baselines claims: App L (alternative baseline reproduction), checked against the final revision
+# (Overleaf commit e91ca83). tab:alt-baseline-tokens' cells are checked by its registry entry. Schema and
+# conventions in the root claims.yaml; entries in claims.py. Count cells print the count a word asserts; predicate
+# cells print 1.
 claims:
   - id: C80
     text: >-

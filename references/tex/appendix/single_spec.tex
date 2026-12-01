@@ -21,12 +21,12 @@ extraction runs on 18k-token chunks, so pages of any length can be kept.
 \paragraph{Results.} Figure~\ref{fig:single_spec} shows Olmix eval bpb for Single-Spec
 (High Quality), GC-LLM, and GC-Cascade, using the same data-mixing procedure as
 Figure~\ref{fig:main-results}. At small and moderate token budgets, Single-Spec (High
-Quality) performs on par with GC-Cascade and reaches lower bpb than GC-LLM at every model scale.
-It yields 21.3B tokens, against 111.3B for GC-LLM and 91.7B for GC-Cascade. At the
+Quality) reaches slightly lower bpb than GC-Cascade (by up to 0.05 at 1B and 2.9B) and lower bpb than GC-LLM at the 1B and 2.9B scales.
+It yields 21.3B tokens, against 128.3B for GC-LLM and 103.5B for GC-Cascade.\footnote{Single-Spec (High Quality) predates the deduplication and decontamination of Section~\ref{sec:results} and uses an earlier version of both.} At the
 largest budgets, its bpb flattens or rises as training repeats its data, while GC-Cascade
 continues to improve.
 
-\begin{figure}[h]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{img/olmixexact_olmix51_bpb_by_size_singlespec.pdf}
   \caption{Olmix eval bpb on data mixes tuned for Olmix evals, for an example single-spec

@@ -1,17 +1,14 @@
 # sec6_analyses artifacts; schema and conventions in the root registry.yaml.
-# Checked against the Dec-1 paper (Overleaf bc3aa88), except each table's ReScraper row, which the Dec-1 paper
-# does not print: those cells (keys rescraper.*) are checked against the Nov-3 export.
+# Every artifact is checked against the final revision (Overleaf commit e91ca83), ReScraper rows included.
 artifacts:
   - id: tab:extraction-main
     kind: table
-    title: Extraction quality on WebMainBench and the devset (ReScraper row as in the Nov-3 export)
+    title: Extraction quality on WebMainBench and the devset
     section: sec6_analyses
     paper_file: sections/validation.tex
     entry: sections/sec6_analyses/tables.py:extraction_main
-    # Every cell except the ReScraper row is checked against the Dec-1 paper, references/tex/blocks/tab-extraction-main.tex
-    # (unchanged since Nov-3 apart from that row and the caption). The rescraper.* cells are checked against the
-    # Nov-3 export's row, sections/sec6_analyses/cache/reference/nov3/tab-extraction-main.tex; tests/test_sec6_tables_pinned.py
-    # ties every printed text to its block.
+    # Every cell, the ReScraper (0.6B) row included, is checked against the final revision's block,
+    # references/tex/blocks/tab-extraction-main.tex; tests/test_sec6_tables_pinned.py ties every printed text to its cell.
     expect: values
     outputs: []
     inputs: [sections/sec6_analyses/cache/tab2]
@@ -198,14 +195,13 @@ artifacts:
       compute: about 1,000 v6e-4 hours
   - id: tab:srs-grid
     kind: table
-    title: Self-repetition score of extracted and WRAP-rephrased text on 1k pages (ReScraper row as in the Nov-3 export)
+    title: Self-repetition score of extracted and WRAP-rephrased text on 1k pages
     section: sec6_analyses
     paper_file: sections/validation.tex
     entry: sections/sec6_analyses/tables.py:srs_grid
-    # Every cell except the ReScraper row is checked against the Dec-1 paper, references/tex/blocks/tab-srs-grid.tex
-    # (unchanged since Nov-3 apart from that row and the caption). The rescraper.* cells are checked against the
-    # Nov-3 export's row, sections/sec6_analyses/cache/reference/nov3/tab-srs-grid.tex; tests/test_sec6_tables_pinned.py
-    # ties every printed text to its block.
+    # Every cell is checked against the final revision's block, references/tex/blocks/tab-srs-grid.tex, which has no
+    # ReScraper row: its score (2.28 on the 906 pages it outputs) is printed in the text of Section 6, a claim.
+    # tests/test_sec6_tables_pinned.py ties every printed text to its cell.
     expect: values
     outputs: []
     inputs: [sections/sec6_analyses/cache/tab3]
@@ -232,7 +228,6 @@ artifacts:
       - {key: glm_5_3.wrap_easy, text: "5.55", rule: double, via: 3}
       - {key: glm_5_3.wrap_medium, text: "4.72", rule: double, via: 3}
       - {key: glm_5_3.wrap_hard, text: "4.75", rule: double, via: 3}
-      - {key: rescraper.spec, text: "2.28", rule: double, via: 3}
     tier1:
       what: per-document cross counts from the intersect-1k texts, every cell checked against its published score; exact. The WARC-cluster bootstrap SDs (srs_grid.srs_bootstrap) are not printed in the table
       command: python -m generative_curation.metrics.srs_counts --intersect1k INTERSECT1K_DIR --out srs_cross_counts.json
@@ -242,17 +237,18 @@ artifacts:
       compute: API and external GPU hours
   - id: tab:hallucination-1k
     kind: table
-    title: Share of 1,000 pages with hallucinations and spacing issues (ReScraper row as in the Nov-3 export)
+    title: Share of 1,000 pages with hallucinations and spacing issues
     section: sec6_analyses
     paper_file: sections/validation.tex
     entry: sections/sec6_analyses/tables.py:hallucination_1k
-    # Every cell except the ReScraper row is checked against the Dec-1 paper, references/tex/blocks/tab-hallucination-1k.tex
-    # (unchanged since Nov-3 apart from that row and the caption). The rescraper.* cells are checked against the
-    # Nov-3 export's row, sections/sec6_analyses/cache/reference/nov3/tab-hallucination-1k.tex; tests/test_sec6_tables_pinned.py
-    # ties every printed text to its block.
+    # Every cell, the ReScraper (0.6B) row included, is checked against the final revision's block,
+    # references/tex/blocks/tab-hallucination-1k.tex; tests/test_sec6_tables_pinned.py ties every printed text to its cell.
+    # The ReScraper row is a share of the 906 pages ReScraper outputs text for ("Of the 906 pages ReScraper extracts"):
+    # those whose text is non-empty in its own-output SRS cell (tab3/srs_cross_counts.json, the same H200 run the
+    # judge read). Every other row is a share of all 1,000 pages.
     expect: values
     outputs: []
-    inputs: [sections/sec6_analyses/cache/tab4]
+    inputs: [sections/sec6_analyses/cache/tab4, sections/sec6_analyses/cache/tab3/srs_cross_counts.json]
     vendored:
       - path: src/generative_curation/metrics/vendored/merge_full1k.py
         sha256: "67238789a73f2524156991487844e20f9b9878acd16bdae5bcbee2adf3bf7b86"
@@ -282,14 +278,14 @@ artifacts:
       - {key: glm_5_3.medium, text: "2.9", rule: half_even}
       - {key: glm_5_3.minor, text: "2.2", rule: half_even}
       - {key: glm_5_3.spacing, text: "1.9", rule: half_even}
-      - {key: rescraper.major, text: "2.4", rule: half_even}
-      - {key: rescraper.medium, text: "4.3", rule: half_even}
-      - {key: rescraper.minor, text: "3.7", rule: half_even}
-      - {key: rescraper.spacing, text: "5.2", rule: half_even}
+      - {key: rescraper.major, text: "2.6", rule: half_even}
+      - {key: rescraper.medium, text: "4.7", rule: half_even}
+      - {key: rescraper.minor, text: "4.1", rule: half_even}
+      - {key: rescraper.spacing, text: "5.7", rule: half_even}
     tier1:
       what: merge the raw judge runs (dev-100, rest-900 and retries per arm, plus the manual corrections) into per-page findings; exact
       command: python -m generative_curation.metrics.hallucination_merge --runs LPV11_HALLUCINATION_DIR --sample SAMPLE.jsonl.gz --out page_findings.json
       compute: seconds; 37 MB of judge results
     tier2:
       what: re-judge the 7 arms with gemini-3-flash-preview (judge prompt v11, trigram pre-filter); statistical, and the judge is a preview model
-      compute: about $82 of API calls for the six paper arms
+      compute: about $82 of API calls for the six arms other than ReScraper

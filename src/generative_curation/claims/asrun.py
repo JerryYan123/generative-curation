@@ -4,7 +4,7 @@
 """As-run Marin sources that claims read their constants from, and readers that parse them without running them.
 
 The files under ``vendored/<commit>/`` (the lpv11-8m-as-run tag) and ``vendored/rerun_20261201/`` (Marin
-``54891ca34f``, the as-run snapshot of the c075 rerun the Dec-1 paper reports) are byte copies, pinned with their
+``54891ca34f``, the as-run snapshot of the c075 rerun the final paper reports) are byte copies, pinned with their
 Marin paths in that directory's ``SHA256SUMS``. Most import JAX, Levanter, vLLM or cloud clients, so they are
 parsed, never imported: a keyword argument written as a literal in a call, a literal under a dict key, an
 ``argparse`` default, the positional arguments of a constructor call, or a dict keyed by module names (top-level

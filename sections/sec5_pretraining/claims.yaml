@@ -1,6 +1,6 @@
 # sec5_pretraining claims: §5, the abstract, introduction and conclusion numbers it supports, App G (mixing),
-# App I (AdamH), App M (single spec), App K's Figures 11 and 12, and App F's data-mixing cost. Checked against the Dec-1 paper (Overleaf
-# bc3aa88). Schema and conventions in the root claims.yaml; entries in claims.py.
+# App I (AdamH), App M (single spec), App K's Figures 11 and 12, and App F's data-mixing cost. Checked against the final
+# revision (Overleaf commit e91ca83). Schema and conventions in the root claims.yaml; entries in claims.py.
 # Count cells print the count a word asserts ("all", "every", "five"); predicate cells print 1 (see
 # generative_curation.claims). Keys an entry returns beyond the printed cells are context for the report.
 claims:
@@ -50,10 +50,11 @@ claims:
       and fig:main-results-uncheatable: 5.25% (Uncheatable, 998M) to 9.08% (Olmix, 2.9B).
   - id: C11
     text: >-
-      we find that 2.9B-parameter models trained on our GC-Cascade data achieve 7.6 to 36.3% lower bits per byte
-      (bpb) on the Olmix LM eval suite compared to a set of five common Common Crawl datasets … GC-Cascade gets
-      7.5–17% lower best observed bpb on Olmix Evals than baselines. … We find that models trained on our data
-      achieve between 7.6% and 36.3% lower bpb on Olmix compared to models trained on existing datasets.
+      Testing on 10,364 Web Archive (WARC) files from the Common Crawl, the DCLM 400M-1x pool, we find that
+      2.9B-parameter models trained on our GC-Cascade data achieve 7.6 to 36.3% lower bits per byte (bpb) on the
+      Olmix LM eval suite compared to a set of five common Common Crawl datasets … GC-Cascade gets 7.6–14.6% lower
+      best observed bpb on Olmix Evals than baselines at 2.9B. … We find that models trained on our data achieve
+      between 7.6% and 36.3% lower bpb on Olmix compared to models trained on existing datasets.
     section: sec5_pretraining
     kind: EX
     expect: values
@@ -62,8 +63,8 @@ claims:
       - {key: intro_low_pct, text: "7.6", rule: half_even}
       - {key: intro_high_pct, text: "36.3", rule: half_even}
       - {key: intro_datasets, text: "5", rule: half_even}
-      - {key: heading_low_pct, text: "7.5", rule: half_even}
-      - {key: heading_high_pct, text: "17", rule: half_even}
+      - {key: heading_low_pct, text: "7.6", rule: half_even}
+      - {key: heading_high_pct, text: "14.6", rule: half_even}
       - {key: conclusion_low_pct, text: "7.6", rule: half_even}
       - {key: conclusion_high_pct, text: "36.3", rule: half_even}
     evidence: >-
@@ -71,7 +72,7 @@ claims:
       mixtures (DCLM 7.58%, Resiliparse 7.65%, Nemotron-CC 9.18%, Nemotron-CC (org) 14.58%, FineWeb 36.34%), at
       2.9B and over all sizes alike. FineWeb is not plotted in fig:main-results; its runs come from the headline
       snapshot paper_numbers_rerun.py read. The results heading compares against the baselines of Figure 4
-      (DCLM, Nemotron-CC, Nemotron-CC (org), Resiliparse) at 2.9B: 7.58–14.58%.
+      (DCLM, Nemotron-CC, Nemotron-CC (org), Resiliparse) at 2.9B: 7.58–14.58%. The 10,364 WARCs are C20's.
   - id: C12
     text: Additionally, our method curates up to 13.5× more tokens than DCLM on the same fixed data pool.
     section: sec5_pretraining
@@ -84,15 +85,21 @@ claims:
       The larger of GC-LLM's 128,306,662,707 and GC-Cascade's 103,539,122,178 tokens over the DCLM reproduction's
       9,474,936,557 (rerun curation plan): 13.54 (GC-LLM); GC-Cascade 10.93.
   - id: C26
-    text: We train over 500 models of various parameter counts, data mixes, and token budgets.
+    text: >-
+      To isolate curation, we run every pipeline on the same pool of Common Crawl WARCs, re-weight each resulting
+      corpus with Olmix, and train over 500 models across three model sizes and twelve compute budgets.
     section: sec5_pretraining
     kind: DV
-    expect: recorded
+    expect: values
+    entry: sections/sec5_pretraining/claims.py:c26
     printed:
       - {key: models, text: "500", recorded: "the set of runs counted is not stated"}
+      - {key: sizes, text: "3", rule: half_even}
+      - {key: budgets, text: "12", rule: half_even}
     evidence: >-
-      Which runs count is not stated. The rerun alone trained 7 swarms of 363 proxies, the 150 runs of
-      fig:main-results, the natural-mix and MMLU-domain grids, and the released-baseline arms of App L.
+      Which runs count toward 500 is not stated. The rerun alone trained 7 swarms of 363 proxies, the 150 runs of
+      fig:main-results, the natural-mix and MMLU-domain grids, and the released-baseline arms of App L. The sizes and
+      budgets are those of fig:main-results (the Figure 4 script's PAPER_DIMS and its records' 12 run budgets, C31).
   - id: C27
     text: >-
       We include five baseline datasets. … Using this, the authors reduce FineWeb to the best 1.3T tokens. On our
@@ -112,8 +119,10 @@ claims:
       the rerun has no Olmix mixture for it.
   - id: C28
     text: >-
-      For both, we do exact-match deduplication, followed by MinHash-LSH connected-components fuzzy deduplication
-      with 286 permutations in 26 bands over 5-character n-grams, targeting a Jaccard similarity threshold of 0.75.
+      For both, we follow Marin's deduplication: exact-match deduplication, then MinHash-LSH with 286 permutations in
+      26 bands over 5-character n-grams (targeting a Jaccard similarity of 0.75) to find near-duplicate candidates.
+      We remove a candidate only if a longer document in its cluster contains at least 75% of its word 3-grams, so
+      pages linked only through a chain of partial matches survive.
     section: sec5_pretraining
     kind: CF
     expect: values
@@ -123,33 +132,49 @@ claims:
       - {key: bands, text: "26", rule: half_even}
       - {key: ngram_chars, text: "5", rule: half_even}
       - {key: jaccard, text: "0.75", rule: half_even}
+      - {key: containment_pct, text: "75", rule: half_even}
+      - {key: containment_word_ngram, text: "3", rule: half_even}
     evidence: >-
       The c075 rule that deduplicated the rerun's Resiliparse, GC-LLM and GC-Cascade corpora (Marin 54891ca34f):
       MinHash num_perms 286, num_bands 26, ngram_size 5 and approx_jaccard_threshold 0.75 in dedup_extracted.py and
       dedup_resiliparse_warc_scaling.py, and NUM_PERMS / NUM_BANDS / NGRAM_SIZE in Atlantic-CC's rdedup/docs.py. The
-      candidates are then verified (verified_dedup.C075_PARAMS: a document is removed only when a longer one in its
-      cluster holds at least 75% of its word 3-grams); the entry returns both as unprinted keys.
+      candidates are then verified with verified_dedup.C075_PARAMS (rule containment_ngram3_v2: ngram_size 3,
+      minimum_containment 0.75): a document is removed only when a longer survivor in its cluster holds at least 75%
+      of its word 3-grams.
   - id: C29
     text: >-
-      We decontaminate Resiliparse and Generative Curation against 21 benchmarks in DCLM's CORE eval. … We drop any
-      document that shares a 15-gram with an eval item. Following GPT-3, a 15-gram that appears in more than 10 docs
-      of the corpus is treated as ubiquitous text rather than leakage … This removes 0.01% of docs.
+      We decontaminate Resiliparse and Generative Curation against the nine Artificial Analysis Intelligence Index
+      benchmarks, 339 lm-eval-harness tasks, and the validation sets our training runs track (Paloma, Uncheatable
+      Eval, and LIMA). Following Marin's pipeline, we drop any document with a paragraph where at least half of the
+      13-grams (and at least two distinct ones) appear in an eval set. … Beyond the common 13-grams Marin's pipeline
+      finds in a sample of Atlantic-CC, we count a 13-gram as common if it appears in at least 1,000 Atlantic-CC
+      documents from three or more crawls, or in at least 100 StarCoderData files (for licenses, imports, and other
+      code scaffolding). This removes 0.01–0.06% of documents.
     section: sec5_pretraining
     kind: CF
     expect: values
     entry: sections/sec5_pretraining/claims.py:c29
     printed:
-      - {key: benchmarks, text: "21", rule: half_even}
-      - {key: ngram, text: "15", rule: half_even}
-      - {key: df_threshold, text: "10", rule: half_even}
-      - {key: removed_pct, text: "0.01", rule: half_even}
+      - {key: aa_benchmarks, text: "9", rule: half_even}
+      - {key: lmh_tasks, text: "339", rule: half_even}
+      - {key: overlap_threshold, text: "0.5", rule: half_even}
+      - {key: ngram, text: "13", rule: half_even}
+      - {key: min_matched_13grams, text: "2", rule: half_even}
+      - {key: pool_df_threshold, text: "1,000", rule: half_even}
+      - {key: pool_min_crawls, text: "3", rule: half_even}
+      - {key: code_df_threshold, text: "100", rule: half_even}
+      - {key: removed_pct_low, text: "0.01", rule: half_even}
+      - {key: removed_pct_high, text: "0.06", rule: half_even}
     evidence: >-
-      Decon v4 with eval set full-val, as run on the rerun's three corpora (their filter summary.json files):
-      339 configured lm-eval-harness tasks (plus 9 Artificial Analysis benchmarks, 16 Paloma and 7 Uncheatable
-      Eval subsets and LIMA; the eval-corpus manifests), word 13-grams with a paragraph overlap of 0.5 and at least
-      2 distinct matches (decon_8m.FILTER_NGRAM), boilerplate 13-grams in at least 1,000 pool documents or 100
-      StarCoderData files. Removed: GC-Cascade 9,431 of 82,354,319 (0.011%), GC-LLM 17,232 of 83,456,746 (0.021%),
-      Resiliparse 178,384 of 320,782,989 (0.056%); removed_pct is the largest.
+      Decon v4 with eval set full-val, as run on the rerun's three corpora (their filter summary.json files): 9
+      Artificial Analysis benchmarks and 339 configured lm-eval-harness tasks (the eval-corpus manifests, which add 16
+      Paloma and 7 Uncheatable Eval subsets and LIMA); word 13-grams with a paragraph overlap of 0.5 ("half") and at
+      least 2 distinct matches (decon_8m.FILTER_NGRAM, min_matched_features in every summary); drop sets per-crawl
+      (Marin's sample-based lists) plus 13-grams in at least 1,000 documents of the reference pool (the
+      8,582,115-WARC Atlantic-CC pool; GC-LLM's summary names a copy of its counts) across at least
+      decon_8m.POOL_DROP_MIN_CRAWLS = 3 crawls, or in at least 100 StarCoderData files
+      (pool_drop_min_df / code_drop_min_df in every summary). Removed: GC-Cascade 9,431 of 82,354,319 (0.011%),
+      GC-LLM 17,232 of 83,456,746 (0.021%), Resiliparse 178,384 of 320,782,989 (0.056%).
   - id: C30
     text: >-
       To perform mixing we partition each corpus into 120 cells crossing 24 WebOrganizer topics with five quality
@@ -242,23 +267,25 @@ claims:
       probes; 4 MMLU categories; the remaining 15 QA and reading-comprehension tasks).
   - id: C34
     text: >-
-      Across all compute budgets, GC-Cascade achieves the lowest BPB. GC-LLM similarly outperforms baseline
-      datasets, though it requires larger-scale budgets to outperform DCLM.
+      DCLM leads at smaller budgets, but at 1B and 2.9B, GC-Cascade reaches the lowest best observed bpb on both
+      evals. GC-LLM is slightly better than GC-Cascade at 157M, though both level out around 1.4 bpb on Olmix evals
+      at that size.
     section: sec5_pretraining
     kind: VI
     expect: values
     entry: sections/sec5_pretraining/claims.py:c34
     printed:
-      - {key: olmix_cells_cascade_lowest, text: "25", rule: half_even}
-      - {key: uncheatable_cells_cascade_lowest, text: "25", rule: half_even}
-      - {key: llm_best_below_baselines, text: "6", rule: half_even}
-      - {key: llm_behind_dclm_at_smallest_ahead_at_largest, text: "6", rule: half_even}
+      - {key: dclm_lowest_at_smallest_budget, text: "1", rule: half_even}
+      - {key: cascade_lowest_best_large_size_suites, text: "4", rule: half_even}
+      - {key: llm_below_cascade_157m_both_suites, text: "1", rule: half_even}
+      - {key: llm_best_olmix_157m, text: "1.4", rule: half_even}
+      - {key: cascade_best_olmix_157m, text: "1.4", rule: half_even}
     evidence: >-
-      (size, budget) cells of fig:main-results (25) and fig:main-results-uncheatable (25) in which GC-Cascade has
-      the lowest BPB of the six plotted arms: 7 and 15 (DCLM is lowest in 13 Olmix cells, GC-LLM in 5). GC-LLM's
-      best observed BPB is below DCLM, Nemotron-CC, Nemotron-CC (org) and Resiliparse at 5 of the 3 sizes × 2
-      suites (not at 2.9B on Olmix, 1.6% above DCLM); DCLM is lower than GC-LLM at the smallest shared budget and
-      higher at the largest at all 3 sizes of both suites.
+      The six arms of fig:main-results (Olmix-51) and fig:main-results-uncheatable. DCLM has the lowest BPB at the
+      smallest budget of all 3 sizes in both suites (it leads the first 4, 5 and 4 Olmix budgets at 157M, 998M and
+      2.9B). GC-Cascade has the lowest best observed BPB at 998M and 2.9B in both suites (2 sizes × 2 evals). At 157M
+      GC-LLM's best observed BPB is below GC-Cascade's in both suites (Olmix 1.4126 vs 1.4372, 1.7% lower;
+      Uncheatable 1.0187 vs 1.0282, 0.9% lower).
   - id: C35
     text: >-
       Smaller datasets like DCLM saturate after 15--45B tokens, since this fixed pool only affords DCLM 9.5B unique

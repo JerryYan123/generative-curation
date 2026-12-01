@@ -3,12 +3,12 @@
 
 """Claims of §5 (with the abstract, introduction and conclusion numbers it supports) and of App F, G, I, K and M.
 
-Each function returns the computed value of every printed cell of one claim in ``claims.yaml``. The Dec-1 paper
-reports the c075 rerun: the reproduced baselines and the c075-deduplicated corpora. The BPB comparisons read the
-inputs of the paper's figures as registered (the Olmix-51 records of ``fig:main-results`` and the completion
-records of ``fig:main-results-uncheatable``). FineWeb, which those figures leave out, comes from the point
-snapshots ``paper_numbers_rerun.py`` read for the headline numbers (frozen with ``fig:natural-mix``); they hold the
-same values for the plotted arms. The domain claims read the MMLU rollup of ``fig:domain-comparison-1b`` and
+Each function returns the computed value of every printed cell of one claim in ``claims.yaml``. The final paper
+(Overleaf commit e91ca83) reports the c075 rerun: the reproduced baselines and the c075-deduplicated corpora. The
+BPB comparisons read the inputs of the paper's figures as registered (the Olmix-51 records of ``fig:main-results``
+and the completion records of ``fig:main-results-uncheatable``). FineWeb, which those figures leave out, comes from
+the point snapshots ``paper_numbers_rerun.py`` read for the headline numbers (frozen with ``fig:natural-mix``); they
+hold the same values for the plotted arms. The domain claims read the MMLU rollup of ``fig:domain-comparison-1b`` and
 ``-157``, and the single-spec claim the records of ``fig:single_spec``. Pool sizes come from the rerun's curation
 plan, mixtures from the rerun's mixture files, and the deduplication and decontamination settings from the code
 and run summaries of the three c075 corpora.
@@ -34,6 +34,7 @@ from generative_curation.claims.bpb import (
     cells,
     lowest_by_cell,
     olmix_runs,
+    reduction_percent,
     snapshot_olmix_runs,
     snapshot_uncheatable_runs,
     uncheatable_runs,
@@ -86,6 +87,7 @@ BARS_MODULE = "gc_rerun_plot_mmlu_bars_rerun"
 BILLION, TRILLION = 1e9, 1e12
 GC_ARMS = (Arm.GC_LLM, Arm.GC_CASCADE)
 LARGE = (1536, 2432)  # the 1B and 2.9B models
+SMALL = 512  # the 157M model
 BASELINE_DATASETS = ("DCLM", "Nemotron-CC", "FineWeb", "FineWeb-Edu", "Resiliparse")  # §5.1.1
 # "Our datasets continue to improve well into the 100B token range": the best observed run trained on more.
 HUNDRED_BILLION = 100e9
@@ -103,6 +105,7 @@ OLMIX_FAMILIES = {
 MMLU_GROUPS = ("STEM", "HUMANITIES", "SOCIAL_SCIENCES", "OTHER")
 DECON_EVAL_SET = "full-val"
 DECON_OVERLAP = 0.5  # a paragraph is contaminated when at least half of its 13-grams are eval phrases
+DECON_DROP_SETS = "per-crawl"  # Marin's sample-based boilerplate lists (each crawl's and the global one)
 PERCENT = 100
 
 
@@ -193,6 +196,18 @@ def c12() -> dict[str, float]:
     return {"max_ratio_vs_dclm": max(_tokens(arm) for arm in GC_ARMS) / _tokens(Arm.DCLM)}
 
 
+def _grid() -> tuple[tuple[int, ...], list[float]]:
+    """fig:main-results' model sizes (the Figure 4 script's default ``--dims``) and the run budgets its records hold."""
+    dims = tuple(constant(FIGURE_4, "PAPER_DIMS"))
+    budgets = sorted({float(r.budget) for r in load_records(OLMIX_RECORDS) if r.hidden_dim in dims})
+    return dims, budgets
+
+
+def c26() -> dict[str, float]:
+    dims, budgets = _grid()
+    return {"sizes": len(dims), "budgets": len(budgets)}
+
+
 def c27() -> dict[str, float]:
     return {
         "baseline_datasets": len(BASELINE_DATASETS),
@@ -237,24 +252,32 @@ def c29() -> dict[str, float]:
     [pool_df] = {s["pool_drop_min_df"] for s in summaries.values()}
     [code_df] = {s["code_drop_min_df"] for s in summaries.values()}
     [eval_set] = {s["eval_set"] for s in summaries.values()}
-    if eval_set != DECON_EVAL_SET or overlap != {DECON_OVERLAP} or len(ngram) != 1:
-        raise ValueError(f"unexpected decon settings: eval set {eval_set}, overlap {overlap}, n-gram {ngram}")
+    [drop_sets] = {s["drop_sets"] for s in summaries.values()}
+    # GC-LLM's summary names a us-central1 copy of the reference counts; the other two name the pool itself.
+    pools = (re.search(r"/(\d+)warcs$", s["reference_pool"]) for s in summaries.values())
+    [reference_warcs] = {int(m[1]) for m in pools if m}
+    if eval_set != DECON_EVAL_SET or drop_sets != DECON_DROP_SETS or overlap != {DECON_OVERLAP} or len(ngram) != 1:
+        raise ValueError(f"unexpected decon settings: {eval_set}, {drop_sets} drop sets, overlap {overlap}, n {ngram}")
     [ngram] = ngram
     lmh = json.loads((DECON / "eval_corpus" / "lmh_manifest.json").read_text())
     aa = json.loads((DECON / "eval_corpus" / "aa_manifest.json").read_text())
     val = json.loads((DECON / "eval_corpus" / "val_manifest.json").read_text())
     removed = {arm: PERCENT * s["decon/docs_removed"] / s["decon/docs_in"] for arm, s in summaries.items()}
     return {
-        "benchmarks": len(lmh["configured_tasks"]),
-        "ngram": ngram,
-        "df_threshold": pool_df,
-        "removed_pct": max(removed.values()),
         "aa_benchmarks": len(aa["benchmarks"]),
+        "lmh_tasks": len(lmh["configured_tasks"]),
+        "overlap_threshold": DECON_OVERLAP,
+        "ngram": ngram,
+        "min_matched_13grams": min_matches,
+        "pool_df_threshold": pool_df,
+        "pool_min_crawls": constant(filter_config, "POOL_DROP_MIN_CRAWLS"),
+        "code_df_threshold": code_df,
+        "removed_pct_low": min(removed.values()),
+        "removed_pct_high": max(removed.values()),
+        "reference_pool_warcs": reference_warcs,
         "paloma_subsets": sum(name.startswith("paloma_") for name in val),
         "uncheatable_subsets": sum(name.startswith("uncheatable_") for name in val),
-        "min_matched_13grams": min_matches,
-        "overlap_threshold": DECON_OVERLAP,
-        "code_df_threshold": code_df,
+        "lima": float("lima" in val),
         "removed_pct_gc_cascade": removed[Arm.GC_CASCADE],
         "removed_pct_gc_llm": removed[Arm.GC_LLM],
         "removed_pct_resiliparse": removed[Arm.RESILIPARSE],
@@ -276,10 +299,8 @@ def c30() -> dict[str, float]:
 
 
 def c31() -> dict[str, float]:
-    small, medium, large = constant(FIGURE_4, "PAPER_DIMS")  # the Figure 4 script's default --dims
-    records = load_records(OLMIX_RECORDS)
-    params = {r.hidden_dim: r.total_params for r in records}
-    budgets = sorted({float(r.budget) for r in records if r.hidden_dim in (small, medium, large)})
+    (small, medium, large), budgets = _grid()
+    params = {r.hidden_dim: r.total_params for r in load_records(OLMIX_RECORDS)}
     return {
         "params_157m_m": params[small] / 1e6,
         "params_998m_m": params[medium] / 1e6,
@@ -326,28 +347,29 @@ def c33() -> dict[str, float]:
 
 
 def c34() -> dict[str, float]:
-    """The main-results paragraph: per-budget winners and GC-LLM against the baselines, on both suites."""
-    llm_best = 0
-    llm_scales_past_dclm = 0
+    """The main-results paragraph: who leads at small budgets, and the best observed BPB by size, on both suites."""
+    dclm_first = 0
+    cascade_large = 0
+    llm_small = 0
     for runs in _suites():
-        pair = cells(runs, (Arm.GC_LLM, Arm.DCLM))
+        figure = _figure_runs(runs)
+        lowest = lowest_by_cell(figure, FIGURE_ARMS)
         for dim in SIZES:
-            llm = best(runs, Arm.GC_LLM, dim).bpb
-            llm_best += all(llm < best(runs, base, dim).bpb for base in FIGURE_BASELINES)
-            shared = sorted(b for (d, b), arms in pair.items() if d == dim and len(arms) == 2)
-            small, large = pair[(dim, shared[0])], pair[(dim, shared[-1])]
-            llm_scales_past_dclm += small[Arm.DCLM] < small[Arm.GC_LLM] and large[Arm.GC_LLM] < large[Arm.DCLM]
-    olmix = lowest_by_cell(_figure_runs(_olmix()), FIGURE_ARMS)
-    uncheatable = lowest_by_cell(_figure_runs(_uncheatable()), FIGURE_ARMS)
+            smallest = min(budget for (d, budget) in lowest if d == dim)
+            dclm_first += lowest[(dim, smallest)] == Arm.DCLM
+        best_arm = {dim: min(FIGURE_ARMS, key=lambda arm, dim=dim: best(figure, arm, dim).bpb) for dim in SIZES}
+        cascade_large += sum(best_arm[dim] == Arm.GC_CASCADE for dim in LARGE)
+        llm_small += best(figure, Arm.GC_LLM, SMALL).bpb < best(figure, Arm.GC_CASCADE, SMALL).bpb
+    olmix = _figure_runs(_olmix())
     return {
-        "olmix_cells_cascade_lowest": sum(arm == Arm.GC_CASCADE for arm in olmix.values()),
-        "uncheatable_cells_cascade_lowest": sum(arm == Arm.GC_CASCADE for arm in uncheatable.values()),
-        "llm_best_below_baselines": llm_best,
-        "llm_behind_dclm_at_smallest_ahead_at_largest": llm_scales_past_dclm,
-        "olmix_cells": len(olmix),
-        "uncheatable_cells": len(uncheatable),
-        "olmix_cells_dclm_lowest": sum(arm == Arm.DCLM for arm in olmix.values()),
-        "olmix_cells_llm_lowest": sum(arm == Arm.GC_LLM for arm in olmix.values()),
+        "dclm_lowest_at_smallest_budget": float(dclm_first == len(SIZES) * len(_suites())),
+        "cascade_lowest_best_large_size_suites": cascade_large,
+        "llm_below_cascade_157m_both_suites": float(llm_small == len(_suites())),
+        "llm_best_olmix_157m": best(olmix, Arm.GC_LLM, SMALL).bpb,
+        "cascade_best_olmix_157m": best(olmix, Arm.GC_CASCADE, SMALL).bpb,
+        "llm_below_cascade_157m_olmix_pct": reduction_percent(
+            best(olmix, Arm.GC_CASCADE, SMALL).bpb, best(olmix, Arm.GC_LLM, SMALL).bpb
+        ),
     }
 
 

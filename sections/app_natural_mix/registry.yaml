@@ -1,5 +1,5 @@
 # app_natural_mix artifacts; schema and conventions in the root registry.yaml.
-# Pinned to the Dec-1 paper (Overleaf bc3aa88). The rerun's as-run code is vendored from Marin 54891ca34f into
+# Pinned to the final revision (Overleaf commit e91ca83). The rerun's as-run code is vendored from Marin 54891ca34f into
 # src/generative_curation/natural_alt/vendored/rerun_20261201/ and run by generative_curation.natural_alt.rerun.
 artifacts:
   - id: fig:natural-mix

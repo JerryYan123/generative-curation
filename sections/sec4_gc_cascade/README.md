@@ -16,7 +16,8 @@ the planner's cached series. Each artifact is checked byte for byte against the 
 - `planner/planner_series.json`: the planner's output over the 99,996-page evaluation sample (F1 and throughput of
   every configuration, the deployed cascade and the GC-LLM anchor). It feeds all three artifacts.
 - `fasttext_metrics/`: the five FastText training summaries (page and WARC-file counts of `tab:config-sweep`).
-- `reference/`: the two table blocks of the paper's `appendix/cascade_sweep.tex`, the byte references.
+- `reference/`: the two table blocks of `appendix/cascade_sweep.tex` in the final revision (Overleaf commit
+  e91ca83), the byte references.
 
 **Code.** Figure 3 is the as-paper plotting script, unmodified (`vendored/`), run by `figures.py`. The tables were
 typed by hand for the paper; `generative_curation.cascade.sweep` generates their rows, and `templates/` holds the

@@ -3,7 +3,7 @@
 
 """Section 6 figures: ``fig:token-counts`` (WebOrganizer topic composition and size of each corpus).
 
-The Dec-1 figure was drawn for the rerun corpora by ``.cache/gc_rerun/plot_fig6_rerun.py`` (Marin rerun snapshot
+The paper's figure was drawn for the rerun corpora by ``.cache/gc_rerun/plot_fig6_rerun.py`` (Marin rerun snapshot
 ``54891ca34f``) at 2026-11-30T15:09Z: it patches the paper script ``plot_topic_share_panel.py`` (corpora, labels,
 store regions, output paths) and draws with that script's own functions. Both run unmodified here, from a
 scratch tree laid out like the Marin checkout, with the script's relative output directory under it, so the

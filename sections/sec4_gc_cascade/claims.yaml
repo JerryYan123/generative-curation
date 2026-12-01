@@ -1,7 +1,7 @@
 # sec4_gc_cascade claims: §4, App E, App F (compute cost), and the abstract, introduction and §6 numbers they
-# support. Checked against the Dec-1 paper (Overleaf bc3aa88). Schema and conventions in the root claims.yaml;
-# entries in claims.py. Count cells print the count a word asserts;
-# predicate cells print 1 (see generative_curation.claims).
+# support. Checked against the final revision (Overleaf commit e91ca83). Schema and conventions in the root
+# claims.yaml; entries in claims.py. Count cells print the count a word asserts; predicate cells print 1 (see
+# generative_curation.claims).
 claims:
   - id: C03
     text: >-

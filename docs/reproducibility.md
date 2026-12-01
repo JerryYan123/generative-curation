@@ -48,10 +48,10 @@ what is checked, and the result line says so:
 
 `gencur verify` and `gencur claims` print one line per artifact or claim and one indented line per check, with the
 computed value, the printed text, the rule and the distance from the nearest rounding boundary. They exit 0 when
-everything is `PASS` or `RECORDED`, 1 on any `DIFF`, and 2 on a usage error. For bundle `2026-12-01.1`:
+everything is `PASS` or `RECORDED`, 1 on any `DIFF`, and 2 on a usage error. For bundle `2026-12-01.2`:
 
 - `gencur verify --offline`: 36 artifacts; 34 PASS, 2 RECORDED.
-- `gencur claims --offline`: 95 claims; 71 PASS, 9 RECORDED, 15 DIFF.
+- `gencur claims --offline`: 92 claims; 72 PASS, 8 RECORDED, 12 DIFF.
 
 To see what differs, run `gencur claims --section S` or `gencur verify --id ID`.
 
@@ -224,6 +224,10 @@ The cell names are those of `sections/*/configs/<family>.yaml`. The as-run code 
 
 On a TPU VM in the paper's region with access to its buckets, nothing else changes: the run reads the paper's
 caches and writes under the output root. `HF_TOKEN` must be set for the gated Llama 3 tokenizer.
+
+On a GPU host, `--extra gpu` installs the pinned `jax[cuda13]` wheels, which ship the CUDA runtime, cuDNN and NCCL as
+Python packages, so the only system requirement is an NVIDIA driver recent enough for CUDA 13 (580 or newer). The
+first sync downloads several GB; set `UV_CACHE_DIR` and `UV_LINK_MODE=hardlink` on a scratch disk to keep one copy.
 
 **Checked.** `train-natural-rerun dclm-nat-1e17-d512-b8` (157M parameters, 1e17 FLOPs) launched this way on a v4-8 in
 us-central2 reproduced the paper's run bit for bit: all 60 final evaluation metrics, including Paloma macro loss

@@ -7,7 +7,7 @@ distillation recipe and final specs of Appendices A-D, from the frozen cache and
 |---|---|---|---|
 | `tab:extraction-benchmark` | `gencur table tab:extraction-benchmark --check` | byte, plus each of its 68 printed values | `benchmarks.rescore article`, `custom` / `benchmark-rejudge` |
 | `fig:gc-llm-harness` | `gencur figure fig:gc-llm-harness --check` | copy (a Keynote diagram) | none / none |
-| `tab:guardrails` | `gencur table tab:guardrails --check` | copy (Appendix C, "GC-LLM Harness", with the figure block); every row is checked against the as-run guard set | none / `corpus-gc-llm` |
+| `tab:guardrails` | `gencur table tab:guardrails --check` | copy (Appendix B, "GC-LLM Harness", with the figure block); every row is checked against the as-run guard set | none / `corpus-gc-llm` |
 | `appendix:judge` | `gencur text appendix:judge --check` | byte; boxes generated from the judges' DSPy signatures | none / `benchmark-rejudge` |
 | `appendix:spec` | `gencur text appendix:spec --check` | byte; listings generated from the curator's prompt files | none / `corpus-gc-llm` |
 | `appendix:distillation` | `gencur text appendix:distillation --check` | copy | inputs in `cache/appB/` / `teacher-data`, `sft-distill` |

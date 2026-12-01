@@ -6,7 +6,7 @@
 Appendix A and D are generated: each prompt box is filled from the as-run source it reproduces, into the
 appendix's hand-written LaTeX (``templates/``), whose ``%%GENCUR:<key>%%`` lines mark where each box body goes.
 The judge boxes come from the vendored DSPy signatures; the spec boxes from the vendored curator's prompt files
-and single-spec rules, printed with four glyphs spelled in ASCII for pdflatex. Appendix B is shipped as printed.
+and single-spec rules, printed with four glyphs spelled in ASCII for pdflatex. Appendix C is shipped as printed.
 """
 
 import re
@@ -56,7 +56,7 @@ def specs(out_dir: Path) -> None:
 
 
 def distillation(out_dir: Path) -> None:
-    """Write Appendix B as printed."""
+    """Write Appendix C as printed."""
     shutil.copyfile(VENDORED / "distillation.tex", out_dir / "distillation.tex")
 
 

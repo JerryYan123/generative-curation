@@ -3,7 +3,7 @@
 
 """The §5 pretraining grid as the paper's BPB figures plot it, and the comparisons the text draws from it.
 
-A run is one (corpus, model size, compute budget) cell. The Dec-1 paper trains the reproduced baselines and the
+A run is one (corpus, model size, compute budget) cell. The final paper trains the reproduced baselines and the
 c075-deduplicated corpora of the rerun. Olmix-51 runs come from the as-run loader's records (the input of
 ``fig:main-results``) or from the rerun's point snapshots (``method,hidden_dim,budget,tokens,bpb,run_name`` rows);
 Uncheatable Eval runs from training completion records (``stem,method,dim,macro_bpb,tokens`` rows, the input of

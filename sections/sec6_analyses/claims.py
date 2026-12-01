@@ -7,10 +7,10 @@ ReScraper comparison of §2 and §6.
 Each function returns the computed value of every printed cell of one claim in ``claims.yaml``, from the caches
 of ``tab:extraction-main`` (per-page ROUGE-5 counts), ``tab:srs-grid`` (per-document cross counts and the
 bootstrap grid), ``tab:hallucination-1k`` (per-page findings) and ``fig:token-counts`` (the topic tally), the
-extractor scores of the lpv11 12k split, the URL-coverage counts and the ReScraper run outputs.
+extractor scores of the lpv11 12k split, the URL-coverage counts and the ReScraper run outputs. ReScraper's text
+pages are those with a cross count in its ``tab:srs-grid`` cell; its ``tab:hallucination-1k`` row counts over them.
 """
 
-import ast
 import functools
 import json
 import re
@@ -19,7 +19,6 @@ from pathlib import Path
 
 from generative_curation.metrics.extraction import PageScores, load_page_scores, system_recall, system_rouge
 from generative_curation.metrics.hallucination import Finding, load_findings, share_percent
-from generative_curation.metrics.rouge import mean_score, rouge_score
 from generative_curation.metrics.srs import documents, load_cells, srs
 
 HERE = Path(__file__).parent
@@ -28,13 +27,12 @@ DEVSET = CACHE / "tab2" / "devset_page_scores.json.gz"
 WEBMAINBENCH = CACHE / "tab2" / "webmainbench_page_scores.json.gz"
 ASSEMBLED = CACHE / "tab2" / "sep19_assembled" / "extraction_main_table.md"
 RESCRAPER_DEVSET_TABLE = CACHE / "tab2" / "rescraper" / "devset_table_all_rows_goldmd.md"
-RESCRAPER_WMB_LOG = CACHE / "tab2" / "rescraper" / "webmainbench_run_summary.txt"
 SRS_CELLS = CACHE / "tab3" / "srs_cross_counts.json"
 SRS_GRID = CACHE / "tab3" / "srs_grid.json"
 RESCRAPER_SRS = CACHE / "tab3" / "rescraper_srs_gpu.json"
 FINDINGS = CACHE / "tab4" / "page_findings.json"
 FINDINGS_TABLE = CACHE / "tab4" / "table4_hallucination_with_rescraper.md"
-TOPICS = CACHE / "fig6_rerun" / "topic_share_tally_rerun.json"  # fig:token-counts (Dec-1)
+TOPICS = CACHE / "fig6_rerun" / "topic_share_tally_rerun.json"  # fig:token-counts
 # URL overlap of the rerun corpora (.cache/gc_rerun/url_overlap.py, Iris job of 2026-11-30): share of the reproduced
 # DCLM's and FineWeb-Edu's documents whose exact URL is among GC-Cascade's kept documents.
 URL_OVERLAP = CACHE / "claims_dec1" / "url_overlap" / "result.json"
@@ -47,7 +45,8 @@ QWEN, GPT_OSS, GLM, FORK = "Qwen3-8B Distill", "GPT-OSS-120B", "GLM-5.3", "Resil
 TRAFILATURA, RESILIPARSE, MINERU = "Trafilatura", "Resiliparse", "MinerU-HTML"
 GC_EXTRACTORS = (QWEN, GPT_OSS, GLM, FORK)
 BASELINE_EXTRACTORS = (TRAFILATURA, RESILIPARSE, MINERU)
-DEVSET_SYSTEMS = (*BASELINE_EXTRACTORS, RESCRAPER, *GC_EXTRACTORS)
+EXISTING_EXTRACTORS = (*BASELINE_EXTRACTORS, RESCRAPER)  # Table 2's "Existing Extractors" group
+DEVSET_SYSTEMS = (*EXISTING_EXTRACTORS, *GC_EXTRACTORS)
 RECALLS = {"attr": "WHO", "code": "CODE", "math": "MATH", "table": "TABLE"}
 # WebMainBench F1 of the systems whose per-page runs were lost, from the frozen Sep-19 assembled table.
 ASSEMBLED_ROWS = {
@@ -61,6 +60,7 @@ WRAP_PROMPTS = ("WRAP Q/A", "WRAP easy", "WRAP medium", "WRAP hard")
 SPEC = "our spec"
 SRS_TRAFILATURA, SRS_RESILIPARSE, SRS_FORK = "trafilatura", "upstream resiliparse", "resiliparse fork 0177 (ours)"
 SRS_RESCRAPER = "ReScraper (H200) | own output"
+RESCRAPER_SRS_RUN = "ReScraper (H200)"  # its entry in the run's summary (RESCRAPER_SRS)
 # "Rephrasing often raises cross-doc repetition": a WRAP rewrite at under 1.5x its spec extraction (GPT-OSS-120B
 # Hard, 1.07x) is the one that barely raises it.
 OFTEN_RATIO = 1.5
@@ -71,7 +71,8 @@ HALLUCINATION_ARMS = {
     "glm": GLM,
     "rescraper": "ReScraper (0.6B)",
 }
-LLM_EXTRACTION_ARMS = ("qwen", "gpt_oss", "glm")
+LLM_EXTRACTION_ARMS = ("qwen", "gpt_oss", "glm")  # GC-LLM's extractors
+TABLE4_LLM_ARMS = ("rescraper", *LLM_EXTRACTION_ARMS)  # Table 4's "LLM-Based Extraction" group
 TEST_SPLIT = "test"
 BASELINE_BUILD, FINAL_BUILD = "cython_baseline", "rust_final"
 MAJOR_LIMIT_PCT = 2
@@ -106,16 +107,6 @@ def _wmb_f1() -> dict[str, float]:
     )
 
 
-def _with_output(scores: PageScores, system: str) -> list[int]:
-    """Indices of the pages where ``system`` produced text."""
-    return [i for i in range(len(scores.page_ids)) if i not in scores.systems[system].prediction_blank]
-
-
-def _subset_rouge(scores: PageScores, system: str, pages: list[int]):
-    counts = scores.counts(system)
-    return mean_score([rouge_score(counts[i]) for i in pages])
-
-
 def _srs_cells() -> dict[str, tuple]:
     return load_cells(SRS_CELLS).cells
 
@@ -133,6 +124,30 @@ def _rewrites() -> tuple[int, int]:
     text = FINDINGS_TABLE.read_text()
     major, rewritten = re.search(r"(\d+) of the (\d+) `<rewrite>` pages carry a major finding", text).groups()
     return int(rewritten), int(major)
+
+
+def _rescraper_text_pages() -> list[int]:
+    """Indices of the 1,000 judged pages where ReScraper produced text (a cross count in its SRS cell)."""
+    cells = load_cells(SRS_CELLS)
+    if cells.page_ids != load_findings(FINDINGS).page_ids:
+        raise ValueError("the SRS and hallucination caches judge different pages")
+    return [i for i, cross in enumerate(cells.cells[SRS_RESCRAPER]) if cross is not None]
+
+
+def _major_share(arm: str) -> float:
+    """An arm's Table 4 major share: ReScraper over its pages with text, every other arm over all pages."""
+    if arm == "rescraper":
+        return _rescraper_share(Finding.MAJOR)
+    return share_percent(_findings()[HALLUCINATION_ARMS[arm]], Finding.MAJOR)
+
+
+def _rescraper_share(kind: Finding) -> float:
+    """Percent of ReScraper's pages with text that carry at least one finding of ``kind`` (its Table 4 row)."""
+    per_page = _findings()[HALLUCINATION_ARMS["rescraper"]].counts[kind]
+    pages = _rescraper_text_pages()
+    if any(per_page[i] for i in set(range(len(per_page))) - set(pages)):
+        raise ValueError("a page without ReScraper text carries a finding")
+    return 100 * sum(per_page[i] > 0 for i in pages) / len(pages)
 
 
 def c13() -> dict[str, float]:
@@ -205,7 +220,7 @@ def c40() -> dict[str, float]:
         "mineru_webmainbench_rank": wmb_ranked.index(MINERU) + 1,
         "gc_beat_rule_based_on_wmb": sum(wmb[s] > max(wmb[TRAFILATURA], wmb[RESILIPARSE]) for s in GC_EXTRACTORS),
         "caption_devset_columns_led": led,
-        "caption_wmb_baselines_beaten": sum(best_gc > wmb[b] for b in BASELINE_EXTRACTORS),
+        "caption_wmb_baselines_beaten": sum(best_gc > wmb[b] for b in EXISTING_EXTRACTORS),
     }
 
 
@@ -252,8 +267,7 @@ def c43() -> dict[str, float]:
 
 
 def c44() -> dict[str, float]:
-    arms = _findings()
-    major = {a: share_percent(arms[HALLUCINATION_ARMS[a]], Finding.MAJOR) for a in LLM_EXTRACTION_ARMS}
+    major = {a: _major_share(a) for a in TABLE4_LLM_ARMS}
     return {
         "qwen_major_below_2pct": float(major["qwen"] < MAJOR_LIMIT_PCT),
         "glm_lowest_major_among_llms": float(min(major, key=major.get) == "glm"),
@@ -270,97 +284,56 @@ def _rescraper_model_b() -> float:
 
 
 def r2() -> dict[str, float]:
-    rewritten, _ = _rewrites()
-    output = documents(_srs_cells()[SRS_RESCRAPER])
-    return {"model_b": _rescraper_model_b(), "copied_majority": float(rewritten / output < 0.5)}
+    return {"table2_model_b": _rescraper_model_b(), "table4_model_b": _rescraper_model_b()}
 
 
 def r3() -> dict[str, float]:
     return {"attr_pct": 100 * system_recall(_devset(), RESCRAPER, RECALLS["attr"])}
 
 
-def r4() -> dict[str, float]:
-    devset = _devset()
-    pages = _with_output(devset, RESCRAPER)
-    scores = {s: _subset_rouge(devset, s, pages) for s in DEVSET_SYSTEMS}
-    precision_rank = sorted(scores, key=lambda s: scores[s].precision, reverse=True)
-    return {
-        "pages": len(pages),
-        "rescraper_precision": scores[RESCRAPER].precision,
-        "rescraper_precision_rank": precision_rank.index(RESCRAPER) + 1,
-        "glm_precision_first": float(precision_rank[0] == GLM),
-        "rescraper_recall": scores[RESCRAPER].recall,
-        "mineru_recall": scores[MINERU].recall,
-        "qwen_recall": scores[QWEN].recall,
-    }
-
-
-def _wmb_deleted() -> int:
-    """Pages ReScraper's model deleted on WebMainBench, summed over the run's four shard logs."""
-    return sum(ast.literal_eval(m)["tag<delete>"] for m in re.findall(r"DONE (\{.*\})", RESCRAPER_WMB_LOG.read_text()))
-
-
-def r5() -> dict[str, float]:
-    wmb = _webmainbench()
-    pages = _with_output(wmb, RESCRAPER)
-    rescraper, qwen = _subset_rouge(wmb, RESCRAPER, pages), _subset_rouge(wmb, QWEN, pages)
-    return {
-        "deleted_pct": 100 * _wmb_deleted() / len(wmb.page_ids),
-        "rescraper_precision": rescraper.precision,
-        "qwen_precision": qwen.precision,
-        "rescraper_recall": rescraper.recall,
-        "qwen_recall": qwen.recall,
-    }
-
-
-def r6() -> dict[str, float]:
-    devset, wmb = _devset(), _webmainbench()
-    dev_pages, wmb_pages = _with_output(devset, RESCRAPER), _with_output(wmb, RESCRAPER)
-    return {
-        "devset_empty": len(devset.page_ids) - len(dev_pages),
-        "devset_pages": len(devset.page_ids),
-        "devset_output_pages": len(dev_pages),
-        "devset_output_f1": _subset_rouge(devset, RESCRAPER, dev_pages).f1,
-        "devset_output_mineru_f1": _subset_rouge(devset, MINERU, dev_pages).f1,
-        "wmb_empty": len(wmb.page_ids) - len(wmb_pages),
-        "wmb_pages": len(wmb.page_ids),
-        "wmb_deleted": _wmb_deleted(),
-        "wmb_output_pages": len(wmb_pages),
-        "wmb_output_f1": _subset_rouge(wmb, RESCRAPER, wmb_pages).f1,
-        "wmb_output_qwen_f1": _subset_rouge(wmb, QWEN, wmb_pages).f1,
-    }
+def _run_note(pattern: str) -> int:
+    """A count from the merged Table 4 run notes."""
+    return int(re.search(pattern, FINDINGS_TABLE.read_text())[1])
 
 
 def r7() -> dict[str, float]:
-    paired = json.loads(RESCRAPER_SRS.read_text())
-    rewritten, major = _rewrites()
+    cell = _srs_cells()[SRS_RESCRAPER]
+    run = json.loads(RESCRAPER_SRS.read_text())[RESCRAPER_SRS_RUN]
+    with_text = documents(cell)
+    model_kept = _run_note(r"It keeps (\d+) of the 1,000 pages")
+    model_deleted = _run_note(r"deleted \d+ instead of (\d+)")
+    if run["own_n"] != with_text:
+        raise ValueError(f"the SRS summary covers {run['own_n']} ReScraper pages, the cross counts {with_text}")
     return {
-        "rescraper_srs": srs(_srs_cells()[SRS_RESCRAPER]),
-        "trafilatura_same_pages_srs": paired["Trafilatura"]["paired_srs"],
-        "pages": documents(_srs_cells()[SRS_RESCRAPER]),
-        "rewrites_with_major_pct": 100 * major / rewritten,
-        "caption_pages": documents(_srs_cells()[SRS_RESCRAPER]),
+        "pages_without_text": len(cell) - with_text,
+        "pages": len(cell),
+        "srs": srs(cell),
+        "srs_sd": run["own_sd"],
+        "pages_with_text": with_text,
+        "model_deleted": model_deleted,
+        "never_output": len(cell) - model_kept - model_deleted,
+        "emptied_after_output": model_kept - with_text,
     }
 
 
 def r8() -> dict[str, float]:
     rewritten, major = _rewrites()
-    output = documents(_srs_cells()[SRS_RESCRAPER])
     pages_with_major = sum(c > 0 for c in _findings()[HALLUCINATION_ARMS["rescraper"]].counts[Finding.MAJOR])
+    with_text = len(_rescraper_text_pages())
     return {
-        "rewrites_with_major": major,
+        "pages_with_text": with_text,
         "rewrites": rewritten,
-        "kept_with_major": pages_with_major - major,
-        "kept": output - rewritten,
-        "caption_pages": len(load_findings(FINDINGS).page_ids),
-        "caption_output_pages": output,
+        "rewrites_again": rewritten,
+        "rewrites_with_major": major,
+        "pages_with_major": pages_with_major,
+        "other_pages_with_major": pages_with_major - major,
+        "other_pages": with_text - rewritten,
     }
 
 
 def r9() -> dict[str, float]:
     devset, wmb = _devset(), _webmainbench()
     wmb_score, dev_score = system_rouge(wmb, RESCRAPER), system_rouge(devset, RESCRAPER)
-    arm = _findings()[HALLUCINATION_ARMS["rescraper"]]
     return {
         "wmb_f1": wmb_score.f1,
         "wmb_p": wmb_score.precision,
@@ -369,9 +342,8 @@ def r9() -> dict[str, float]:
         "dev_p": dev_score.precision,
         "dev_r": dev_score.recall,
         **{name: system_recall(devset, RESCRAPER, category) for name, category in RECALLS.items()},
-        "srs": srs(_srs_cells()[SRS_RESCRAPER]),
-        "major_pct": share_percent(arm, Finding.MAJOR),
-        "medium_pct": share_percent(arm, Finding.MEDIUM),
-        "minor_pct": share_percent(arm, Finding.MINOR),
-        "spacing_pct": share_percent(arm, Finding.WHITESPACE),
+        "major_pct": _rescraper_share(Finding.MAJOR),
+        "medium_pct": _rescraper_share(Finding.MEDIUM),
+        "minor_pct": _rescraper_share(Finding.MINOR),
+        "spacing_pct": _rescraper_share(Finding.WHITESPACE),
     }

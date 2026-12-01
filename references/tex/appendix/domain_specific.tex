@@ -9,7 +9,7 @@ In Section~\ref{sec:results} we used GC-LLM to control \emph{which} web content 
 
 \paragraph{Training.} We continue pretraining Qwen3 base models at 0.6B, 8B, and 14B. Each model trains for one epoch over the curated corpus, so Resiliparse runs take more optimizer steps (Resiliparse yields 2--4$\times$ more tokens than GC-LLM). For each (model, domain, curation method) cell we sweep learning rate and batch size, with weight decay and warmup tuned for the largest sweeps. At 8B and 14B we run a fresh sweep on code and transfer three configurations to math and medical rather than sweeping per domain. We hold the cosine schedule, maximum sequence length of 4096, and single epoch fixed for all runs, and report the test score of the cell with the highest validation accuracy.
 
-\begin{table*}[t]
+\begin{table*}[htbp]
 \centering
 \setlength\tabcolsep{5pt}
 \scriptsize

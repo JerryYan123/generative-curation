@@ -1,4 +1,6 @@
 # sec4_gc_cascade artifacts; schema and conventions in the root registry.yaml.
+# Every artifact is checked against the final revision (Overleaf commit e91ca83). The two sweep tables are
+# placed [htbp] there (templates/), and their rows are unchanged since Nov-3.
 artifacts:
   - id: fig:cascade
     kind: figure
@@ -36,7 +38,7 @@ artifacts:
     expect: byte
     outputs:
       - file: tab-arch-sweep.tex
-        md5: "0f970563505f40bc146d6b6b834759a5"
+        md5: "68d92fba04ff47f7f2c39c8d7cd3a258"
         reference: sections/sec4_gc_cascade/cache/reference/tab-arch-sweep.tex
     inputs: [sections/sec4_gc_cascade/cache/planner/planner_series.json]
     tier1:
@@ -55,7 +57,7 @@ artifacts:
     expect: byte
     outputs:
       - file: tab-config-sweep.tex
-        md5: "784c844990a26c03297e23015f01930e"
+        md5: "b3dfd0ce9d1548ddc6a8c56fa4e477a8"
         reference: sections/sec4_gc_cascade/cache/reference/tab-config-sweep.tex
     inputs:
       - sections/sec4_gc_cascade/cache/planner/planner_series.json

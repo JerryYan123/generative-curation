@@ -1,5 +1,5 @@
 # sec3_gc_llm artifacts; schema and conventions in the root registry.yaml.
-# Every artifact is checked against the Dec-1 paper (Overleaf bc3aa88).
+# Every artifact is checked against the final revision (Overleaf commit e91ca83).
 artifacts:
   - id: tab:extraction-benchmark
     kind: table
@@ -7,10 +7,12 @@ artifacts:
     section: sec3_gc_llm
     paper_file: sections/method.tex
     entry: sections/sec3_gc_llm/tables.py:extraction_benchmark
+    # The final revision narrows the wraptable (18 lines, 0.48 column width), moves it up 16pt and shortens the
+    # caption; templates/tab-extraction-benchmark.tex carries that wrapper, and the rows are unchanged.
     expect: byte
     outputs:
       - file: tab-extraction-benchmark.tex
-        md5: "fefa606f268ae805413fefe03f237f93"
+        md5: "89fd269a545f2f6351aebe2a3e197368"
         reference: references/tex/blocks/tab-extraction-benchmark.tex
     inputs:
       - sections/sec3_gc_llm/cache/tab1/article_extraction/truncation_safe_1ea77f0a/subset_metrics.csv
@@ -103,7 +105,7 @@ artifacts:
       compute: about 11,000 judge calls (about $200-300) plus vLLM/API extraction
   - id: fig:gc-llm-harness
     kind: figure
-    title: Appendix C, the GC-LLM harness (filter spec on Resiliparse text, chunked extraction, guards)
+    title: Appendix B, the GC-LLM harness (filter spec on Resiliparse text, chunked extraction, guards)
     section: sec3_gc_llm
     paper_file: img/GC-LLM-Harness.pdf
     entry: sections/sec3_gc_llm/figures.py:gc_llm_harness
@@ -123,21 +125,21 @@ artifacts:
       compute: none
   - id: tab:guardrails
     kind: table
-    title: Appendix C guardrails table (with the appendix text and the harness figure block), checked against the as-run guard set
+    title: Appendix B guardrails table (with the appendix text and the harness figure block), checked against the as-run guard set
     section: sec3_gc_llm
     paper_file: appendix/guardrails.tex
     entry: sections/sec3_gc_llm/tables.py:guardrails
-    # The Dec-1 appendix renames the section "GC-LLM Harness" and adds the fig:gc-llm-harness paragraph and figure;
-    # the table itself is unchanged since Nov-3.
+    # The appendix as printed in the final revision ("GC-LLM Harness", Appendix B): the harness paragraph and
+    # figure block, then the table, both floats placed [htbp]; the table rows are unchanged since Nov-3.
     expect: copy
     outputs:
       - file: guardrails.tex
-        md5: "4e98f671dcb3ba2194e213e07d432de5"
+        md5: "8e843be2cc9b373388b1048feac44226"
         reference: references/tex/appendix/guardrails.tex
     vendored:
       - path: sections/sec3_gc_llm/vendored/guardrails.tex
-        sha256: "f2853319deb57e4b6d2ed6fd9a8b4ce2e2962e4d4e0edc8ff394b6ed4fc01f76"
-        origin: "Overleaf bc3aa88 (Dec-1 paper) appendix/guardrails.tex"
+        sha256: "8182f742cfa8f5f6bda0e6a7eb8629a755d33b59dfa6465e0bcf3209a20a5c91"
+        origin: "Overleaf e91ca83 (final revision) appendix/guardrails.tex"
       - path: src/generative_curation/curator/vendored/extraction_specs.py
         sha256: "4a97e30b4bf451212135919bf03115d7152c17ca4b48ce99cb028a806050e6a8"
         origin: "marin@d3ebceb6bc (tag lpv11-8m-as-run) experiments/baseline_collection/extraction_specs.py"
@@ -296,7 +298,7 @@ artifacts:
       compute: the corpus builds (TPU fleet)
   - id: appendix:distillation
     kind: text
-    title: Appendix B distillation recipe, as printed
+    title: Appendix C distillation recipe, as printed
     section: sec3_gc_llm
     paper_file: appendix/distillation.tex
     entry: sections/sec3_gc_llm/text.py:distillation
@@ -308,7 +310,7 @@ artifacts:
     vendored:
       - path: sections/sec3_gc_llm/vendored/distillation.tex
         sha256: "469b9b08ea68a75e1382139688ec4d5ce8a94de5e6771a8a181045f47754a645"
-        origin: "Overleaf bc3aa88 (Dec-1 paper) appendix/distillation.tex, byte-identical to the Nov-3 export"
+        origin: "Overleaf e91ca83 (final revision) appendix/distillation.tex, byte-identical to the Nov-3 export"
     tier1:
       what: re-derive the recipe's inputs from the frozen cache (spec pool, spec-bench N-curve, SFT run metadata and cache ledgers in cache/appB); the numbers are claims
       compute: seconds on CPU

@@ -1,5 +1,5 @@
-# sec1_intro claims: Atlantic-CC's size in the abstract, introduction and conclusion. Checked against the Dec-1
-# paper (Overleaf bc3aa88). Schema and conventions in the root claims.yaml; entries in claims.py.
+# sec1_intro claims: Atlantic-CC's size in the abstract, introduction and conclusion. Checked against the final
+# revision (Overleaf commit e91ca83). Schema and conventions in the root claims.yaml; entries in claims.py.
 claims:
   - id: C06
     text: >-

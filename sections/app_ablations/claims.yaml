@@ -1,4 +1,5 @@
-# app_ablations claims: App J (data curation ablations), checked against the Dec-1 paper (Overleaf bc3aa88). The
+# app_ablations claims: App J (data curation ablations), checked against the final revision (Overleaf commit
+# e91ca83). The
 # ablation arms keep the earlier deduplication, as the figures do. Schema and conventions in the root
 # claims.yaml; entries in claims.py. Count cells print the count a word asserts; predicate cells print 1.
 claims:

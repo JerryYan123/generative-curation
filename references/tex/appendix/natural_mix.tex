@@ -5,7 +5,7 @@ In our main results we mix every dataset with Olmix (Appendix~\ref{appendix:mixi
 
 Figure~\ref{fig:natural-mix} shows the results.  Without mixing, DCLM edges out GC-Cascade (by 0.014 bpb, or 1.0\%, on average across 25 matched model size and compute budget pairs), while GC-Cascade keeps nearly 11$\times$ as many tokens (103.5B vs.\ 9.5B).  GC-Cascade beats Nemotron-CC (with and without its synthetic data), Resiliparse, FineWeb, and FineWeb-Edu at every matched budget.  GC-LLM beats FineWeb, FineWeb-Edu, and Nemotron-CC (org) at every matched budget but trails DCLM by 5.0\% on average.  Mixing helps every dataset on average, and it helps the broad corpora most: Olmix lowers bpb by 8.0\% for GC-Cascade, 9.2\% for GC-LLM, 9.0\% for Nemotron-CC, and 10.5\% for Resiliparse, compared to 4.8\% for DCLM and 4.9\% for FineWeb.  We attribute this to coverage (\S\ref{sec:method}): a corpus that keeps more kinds of content gives the mixer more to work with.
 
-\begin{figure*}[ht]
+\begin{figure*}[htbp]
   \centering
   \includegraphics[width=\textwidth]{img/natural_olmix51_bpb_by_size.pdf}
   \caption{Olmix eval bpb on natural data mixes, with no Olmix re-weighting.  All data from DCLM-400M-1x pool.  Dashed ticks mark where each dataset finishes its first epoch, so to the left of a tick that dataset has not seen any token twice.  Without mixing, GC-Cascade comes within 1\% of DCLM while keeping nearly 11$\times$ as many tokens, and beats Nemotron-CC, Resiliparse, FineWeb, and FineWeb-Edu at every model scale and token budget.}

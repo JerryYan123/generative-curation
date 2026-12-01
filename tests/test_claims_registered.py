@@ -30,7 +30,10 @@ def test_entry_computes_every_value_it_prints(claim):
 def test_claim_ids_are_the_paper_claims():
     ids = {c.id for c in CLAIMS.claims}
     assert {f"C{i:02d}" for i in range(1, 87)} <= ids
-    assert {f"R{i}" for i in range(1, 10)} <= ids
+    # ReScraper: R4-R6 quoted sentences the final revision dropped (precision/recall trade, WebMainBench deletions,
+    # the Table 2 footnote).
+    assert {f"R{i}" for i in (1, 2, 3, 7, 8, 9)} <= ids
+    assert not {"R4", "R5", "R6"} & ids
 
 
 @pytest.mark.parametrize(

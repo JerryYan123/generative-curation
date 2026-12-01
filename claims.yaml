@@ -12,6 +12,6 @@
 #
 # Statuses: PASS, RECORDED, DIFF.
 paper:
-  version: dec1
-  snapshot: "20261201T_bc3aa88"
+  version: final
+  snapshot: "20261201T_e91ca83"
 claims: []

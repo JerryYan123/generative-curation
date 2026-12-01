@@ -120,7 +120,7 @@ def test_lowest_count_compares_only_cells_the_arm_ran_against_a_rival():
 def test_the_figure_inputs_hold_the_points_the_figures_plot():
     olmix = [r for r in olmix_runs(SEC5 / "olmix51_records_asof_2026-11-28T051329Z.json") if r.arm in FIGURE_ARMS]
     unch = uncheatable_runs(SEC5 / "uncheatable_gcs_records_rerun_rerun_final.json")
-    assert len(olmix) == len([r for r in unch if r.arm in FIGURE_ARMS]) == 150  # 6 arms x 25 cells, Dec-1
+    assert len(olmix) == len([r for r in unch if r.arm in FIGURE_ARMS]) == 150  # 6 arms x 25 cells
     assert {r.budget for r in unch} == {r.budget for r in olmix}
 
 

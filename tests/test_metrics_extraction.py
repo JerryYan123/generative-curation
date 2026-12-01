@@ -23,7 +23,7 @@ from generative_curation.metrics.rouge import rouge_score
 CACHE = Path(__file__).parent.parent / "sections" / "sec6_analyses" / "cache" / "tab2"
 RESCRAPER = "ReScraper (Qwen3-0.6B)"
 
-# The body rows of the paper's tab:extraction-main (Nov-3 revision), cells as printed with their marks.
+# The body rows of the paper's tab:extraction-main (final revision), cells as printed with their marks.
 PAPER_ROWS = {
     "Trafilatura": r"0.609 & \underline{0.695} & 0.590 & 0.753 & \underline{0.847} & 0.735 & 0.398 & 0.793 & 0.440 "
     r"& 0.766",

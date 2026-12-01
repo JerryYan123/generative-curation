@@ -1,5 +1,5 @@
 # sec1_intro artifacts; schema and conventions in the root registry.yaml.
-# Every artifact is checked against the Dec-1 paper (Overleaf bc3aa88).
+# Every artifact is checked against the final revision (Overleaf commit e91ca83).
 artifacts:
   - id: fig:headline-figure
     kind: figure

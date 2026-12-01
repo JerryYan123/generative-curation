@@ -1,11 +1,11 @@
 # Copyright The Marin Authors
 # SPDX-License-Identifier: Apache-2.0
 
-"""Section 3 and Appendix C tables: ``tab:extraction-benchmark`` and ``tab:guardrails``.
+"""Section 3 and Appendix B tables: ``tab:extraction-benchmark`` and ``tab:guardrails``.
 
 ``tab:extraction-benchmark`` is the paper's table block: its hand-written wrapper and caption
 (``templates/tab-extraction-benchmark.tex``) around rows generated from the two frozen subset metric CSVs.
-``tab:guardrails`` is Appendix C as printed, shipped as is after checking that every row of the table names
+``tab:guardrails`` is Appendix B as printed, shipped as is after checking that every row of the table names
 a guard the as-run curator switches on in ``GUARDS_V1_1``, the guard set of ``llm_pipeline_v1_1``.
 """
 
@@ -85,7 +85,7 @@ def extraction_benchmark(out_dir: Path) -> dict[str, float]:
 
 
 def guardrails(out_dir: Path) -> None:
-    """Check the table against the as-run guard set, then write Appendix C as printed."""
+    """Check the table against the as-run guard set, then write Appendix B as printed."""
     table = VENDORED / "guardrails.tex"
     problems = guardrail_problems(table.read_text(encoding="utf-8"))
     if problems:

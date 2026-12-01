@@ -1,12 +1,12 @@
 # Copyright The Marin Authors
 # SPDX-License-Identifier: Apache-2.0
 
-"""Claims of §3 (model selection, scaffolding, spec selection), App B (distillation) and the AI-use statement.
+"""Claims of §3 (model selection, scaffolding, spec selection), App C (distillation) and the AI-use statement.
 
 Each function returns the computed value of every printed cell of one claim in ``claims.yaml``. Sources: the
 frozen subset metrics of ``tab:extraction-benchmark``, the custom benchmark's file listing, the as-run curator
 budgets, the devset table and the held-out two-spec decisions, the devset ROUGE-5 cache of
-``tab:extraction-main``, and the App B spec pool, spec-bench curve, SFT cache ledgers and W&B run configs.
+``tab:extraction-main``, and the App C spec pool, spec-bench curve, SFT cache ledgers and W&B run configs.
 """
 
 import collections

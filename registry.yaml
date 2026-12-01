@@ -15,6 +15,6 @@
 #   inputs   cache files or directories, each covered by a MANIFEST.tsv row
 #   vendored as-paper files shipped byte for byte, with their sha256 and origin
 paper:
-  version: dec1
-  snapshot: "20261201T_bc3aa88"
+  version: final
+  snapshot: "20261201T_e91ca83"
 artifacts: []

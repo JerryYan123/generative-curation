@@ -5,14 +5,18 @@
 
 Each entry computes its printed cells from cached per-page statistics (``generative_curation.metrics``), writes
 them at full precision to ``<label>.json``, and returns them for the registry's checks. Cells whose inputs are lost
-(twelve WebMainBench cells of ``tab:extraction-main``) are carried in the registry as recorded values.
+(nine WebMainBench cells of ``tab:extraction-main``) are carried in the registry as recorded values.
+
+ReScraper deletes 94 of the 1,000 pages. Its ``tab:hallucination-1k`` row is a share of the 906 pages it outputs
+text for, the pages whose text is non-empty in its own-output cell of the SRS cache (the same H200 run the judge
+read); every other row is a share of all 1,000 pages, a page without output counting as clean.
 """
 
 import json
 from pathlib import Path
 
 from generative_curation.metrics.extraction import load_page_scores, system_recall, system_rouge
-from generative_curation.metrics.hallucination import Finding, load_findings, share_percent
+from generative_curation.metrics.hallucination import ArmFindings, Finding, load_findings, share_percent
 from generative_curation.metrics.srs import load_cells, srs
 
 HERE = Path(__file__).parent
@@ -44,7 +48,6 @@ SRS_COLUMNS = {
     "wrap_hard": "WRAP hard",
 }
 SRS_GENERATORS = {"qwen3_8b": "qwen3-8b-sft", "gpt_oss_120b": "gpt-oss-120b", "glm_5_3": "glm-5.3"}
-SRS_RESCRAPER_CELL = "ReScraper (H200) | own output"
 
 HALLUCINATION_ROWS = {
     "trafilatura": "Trafilatura",
@@ -55,6 +58,8 @@ HALLUCINATION_ROWS = {
     "glm_5_3": "GLM-5.3",
     "rescraper": "ReScraper (0.6B)",
 }
+# Rows printed as a share of the pages the system outputs text for -> its own-output SRS cell (None = no text).
+HALLUCINATION_OUTPUT_PAGES = {"rescraper": "ReScraper (H200) | own output"}
 HALLUCINATION_COLUMNS = {
     "major": Finding.MAJOR,
     "medium": Finding.MEDIUM,
@@ -84,18 +89,35 @@ def srs_grid(out_dir: Path) -> dict[str, float]:
         for row, generator in SRS_GENERATORS.items()
         for column, cell in SRS_COLUMNS.items()
     }
-    values["rescraper.spec"] = srs(cells[SRS_RESCRAPER_CELL])
     return _written(out_dir / "tab-srs-grid.json", values)
 
 
 def hallucination_1k(out_dir: Path) -> dict[str, float]:
-    arms = load_findings(PAGE_FINDINGS).arms
+    judged, srs_cells = load_findings(PAGE_FINDINGS), load_cells(SRS_CELLS)
+    if judged.page_ids != srs_cells.page_ids:
+        raise ValueError(f"{PAGE_FINDINGS} and {SRS_CELLS} list different pages")
+    arms = {row: judged.arms[arm] for row, arm in HALLUCINATION_ROWS.items()}
+    for row, cell in HALLUCINATION_OUTPUT_PAGES.items():
+        arms[row] = output_pages(arms[row], srs_cells.cells[cell])
     values = {
-        f"{row}.{column}": share_percent(arms[arm], kind)
-        for row, arm in HALLUCINATION_ROWS.items()
+        f"{row}.{column}": share_percent(findings, kind)
+        for row, findings in arms.items()
         for column, kind in HALLUCINATION_COLUMNS.items()
     }
     return _written(out_dir / "tab-hallucination-1k.json", values)
+
+
+def output_pages(findings: ArmFindings, cross: tuple[int | None, ...]) -> ArmFindings:
+    """``findings`` restricted to the pages with output text (a non-None cross count in the arm's SRS cell)."""
+    kept = [count is not None for count in cross]
+    for kind, per_page in findings.counts.items():
+        if any(c > 0 and not keep for c, keep in zip(per_page, kept, strict=True)):
+            raise ValueError(f"{findings.source}: a {kind} finding on a page without output text")
+    counts = {
+        kind: tuple(c for c, keep in zip(per_page, kept, strict=True) if keep)
+        for kind, per_page in findings.counts.items()
+    }
+    return ArmFindings(source=findings.source, counts=counts)
 
 
 def _written(path: Path, values: dict[str, float]) -> dict[str, float]:

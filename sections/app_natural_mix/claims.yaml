@@ -1,4 +1,4 @@
-# app_natural_mix claims: App H (impact of data mixing), checked against the Dec-1 paper (Overleaf bc3aa88).
+# app_natural_mix claims: App H (impact of data mixing), checked against the final revision (Overleaf commit e91ca83).
 # Schema and conventions in the root claims.yaml; entries in claims.py. Count cells print the count a word asserts.
 claims:
   - id: C78

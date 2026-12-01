@@ -1,7 +1,7 @@
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.9\textwidth]{img/olmixexact_olmix51_bpb_by_size_5arm.pdf}
+  \includegraphics[width=1.0\textwidth]{img/olmixexact_olmix51_bpb_by_size_5arm.pdf}
   % \vspace{-20pt}
-  \caption{Olmix eval bpb on data mixes tuned for Olmix evals.  All data from DCLM-400M-1x pool.  Across almost all model scales and token budgets, our GC-Cascade achieves the lowest bpb of any curation strategy.  FineWeb is not pictured because it filters code data, which makes it dramatically worse on our evals. Additionally, methods that curate fewer tokens degrade when trained on more tokens (due to epoching), but GC-LLM, GC-Cascade, and Resiliparse push the data frontier. }
+  \caption{Olmix eval bpb on data mixes tuned for Olmix evals.  All data from DCLM-400M-1x pool.  At the 1B and 2.9B scales GC-Cascade reaches the lowest best observed bpb of any curation strategy, and at 157M GC-LLM does. DCLM is lowest at small budgets, but degrades quickly upon exhausting its unique tokens.  FineWeb is not pictured because it filters code data, which makes it dramatically worse on our evals. Methods that curate fewer tokens degrade when trained on more tokens (due to epoching), but GC-LLM, GC-Cascade, and Resiliparse push the data frontier. }
   \label{fig:main-results} 
 \end{figure*}

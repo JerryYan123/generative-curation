@@ -1,4 +1,6 @@
 # app_budget_aware artifacts; schema and conventions in the root registry.yaml.
+# Checked against the final revision (Overleaf commit e91ca83). It places the two figures and the fit table
+# [htbp]; their files, the table's cells and the three equation blocks are unchanged since Nov-3.
 artifacts:
   - id: fig:scaling_pool_results
     kind: figure

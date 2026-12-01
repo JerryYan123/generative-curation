@@ -1,5 +1,5 @@
 # app_ablations artifacts; schema and conventions in the root registry.yaml.
-# Checked against the Dec-1 paper (Overleaf bc3aa88), appendix/ablations.tex. Both figures stay on the old-dedup
+# Checked against the final revision (Overleaf commit e91ca83), appendix/ablations.tex. Both figures stay on the old-dedup
 # corpora (Resiliparse, GC-Cascade = lpv11_fastpipe_v2, GC-LLM = lpv11, and GC-LLM's documents re-extracted with the
 # Cascade Extractor = lpv11_forkrs); they were not redrawn for the c075 rerun. Their records are the 2026-11-03
 # GCS scan of the earlier filter-vs-extraction draft (cache/scripts/README.md).
