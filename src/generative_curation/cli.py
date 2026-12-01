@@ -9,6 +9,7 @@
     gencur claims [ID] [--section S] [--offline]
     gencur verify [--section S] [--id ID ...] [--offline] [--out DIR] [--report FILE]
     gencur recompute ID --tier 1|2 --dry-run [--family F] [--site FILE]
+    gencur launch FAMILY CELL --accelerator tpu|gpu|cpu --output-root DIR [--data-root DIR] [--setup] [--dry-run]
 
 ``--registry`` defaults to the nearest ``registry.yaml`` at or above the working directory; ``claims.yaml``
 sits next to it. Exit status: 0 when everything is PASS or RECORDED, 1 on any DIFF, 2 on usage errors.
@@ -23,6 +24,7 @@ from pathlib import Path
 from generative_curation import harness
 from generative_curation.bridge.families import DEFAULT_SITE, load_families, load_site
 from generative_curation.bridge.jobs import describe, job_specs
+from generative_curation.launch import local
 from generative_curation.registry import (
     CLAIMS_FILE,
     SECTIONS,
@@ -87,6 +89,26 @@ def _parser() -> argparse.ArgumentParser:
     recompute.add_argument("--family", help="only this recompute family (sections/*/configs/<family>.yaml)")
     recompute.add_argument("--site", type=Path, default=DEFAULT_SITE, help="regions, buckets, W&B entity, output root")
     recompute.set_defaults(run=_recompute)
+
+    launch = commands.add_parser("launch", help="run one recompute cell on this machine, without Iris")
+    launch.add_argument("family", help="a recompute family (sections/*/configs/<family>.yaml)")
+    launch.add_argument("cell", help="one of the family's cells")
+    launch.add_argument("--accelerator", type=local.Accelerator, choices=list(local.Accelerator), required=True)
+    launch.add_argument("--output-root", required=True, help="local directory or bucket URI for every output")
+    launch.add_argument("--data-root", help="replaces the cell region's bucket for inputs (same tokenized/ layout)")
+    launch.add_argument("--wandb-mode", help="replace the command's --wandb-mode (e.g. offline_no_sync)")
+    launch.add_argument("--gpu-type", default="auto", help="GPU variant name for the resource request")
+    launch.add_argument("--gpu-count", type=int, help="GPUs to use (default: every visible device)")
+    launch.add_argument("--tpu-type", help="the TPU slice of a TPU host, e.g. v5p-8 (the as-run child assumes v4-8)")
+    launch.add_argument("--train-cache", help="a Levanter cache replacing a natural cell's training data (smoke runs)")
+    launch.add_argument("--no-validation", action="store_true", help="drop the Paloma/Uncheatable/LIMA validation sets")
+    launch.add_argument("--tokenizer", help="a tokenizer with the method's vocabulary, e.g. a public mirror")
+    launch.add_argument("--allow-missing-secrets", action="store_true", help="run even if a family secret is unset")
+    launch.add_argument("--setup", action="store_true", help="sync the Marin checkout's environment first")
+    launch.add_argument("--log", type=Path, help="also write the command's output to this file")
+    launch.add_argument("--dry-run", action="store_true", help="print the commands instead of running them")
+    launch.add_argument("--site", type=Path, default=DEFAULT_SITE, help="Marin pins, buckets and W&B names")
+    launch.set_defaults(run=_launch)
     return parser
 
 
@@ -217,6 +239,33 @@ def _recompute(args: argparse.Namespace) -> int:
         return 0
     print("submitting is not wired in; run the printed commands from the repo root", file=sys.stderr)
     return 2
+
+
+def _launch(args: argparse.Namespace) -> int:
+    root = (args.registry or find_registry(Path.cwd())).parent
+    families = {f.name: f for f in load_families(root)}
+    if args.family not in families:
+        raise SystemExit(f"no recompute family {args.family!r}")
+    run = local.local_run(
+        families[args.family],
+        load_site(args.site),
+        root,
+        args.cell,
+        accelerator=args.accelerator,
+        output_root=args.output_root,
+        data_root=args.data_root,
+        wandb_mode=args.wandb_mode,
+        gpu_type=args.gpu_type,
+        gpu_count=args.gpu_count,
+        tpu_type=args.tpu_type,
+        train_cache=args.train_cache,
+        validation=not args.no_validation,
+        tokenizer=args.tokenizer,
+    )
+    print(local.describe(run))
+    if args.dry_run:
+        return 0
+    return local.execute(run, setup=args.setup, log=args.log, allow_missing_secrets=args.allow_missing_secrets)
 
 
 def _exit_status(results: Sequence[harness.Result]) -> int:

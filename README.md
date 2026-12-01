@@ -50,6 +50,8 @@ Each line reports `PASS`, `RECORDED` (carried as data) or `DIFF`, with the check
 - **Tier 2**, from scratch: corpora, training and judges, as Iris job specs (`gencur recompute ID --tier 2 --dry-run`).
 
 Levels, statuses, the commands per tier and their cost: [docs/reproducibility.md](docs/reproducibility.md).
+To run a recompute cell on your own TPU VM or GPU host instead of Iris: `gencur launch`
+([docs](docs/reproducibility.md#without-iris)).
 
 ## License
 

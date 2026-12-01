@@ -198,3 +198,48 @@ A family's `runner` is `iris` (it has cells), `external` (APIs, external GPUs or
 would write into the paper's own paths, a cell list that still needs expanding, an input that must first be staged
 in-region, or an approval. The dry run prints it above the jobs; resolve it before submitting any of them. The test
 suite checks that every family without a blocker writes only under its output root.
+
+## Without Iris
+
+`gencur launch` runs one cell of a recompute family on the current machine: a TPU VM, a GPU host or a CPU box. It
+runs the same command the family's Iris job would run, from the same pinned Marin checkout, after the same
+environment sync (`uv sync --frozen --all-packages --no-dev --extra tpu|gpu|cpu`), with every output under
+`--output-root`:
+
+```bash
+git submodule update --init --depth 1 --filter=blob:none third_party/marin-rerun
+uv run gencur launch train-natural-rerun dclm-nat-1e17-d512-b8 --accelerator tpu --tpu-type v4-8 \
+    --output-root gs://YOUR-BUCKET/gencur --wandb-mode offline_no_sync --setup --dry-run   # drop --dry-run to run
+```
+
+The cell names are those of `sections/*/configs/<family>.yaml`. The as-run code is not edited. A small
+`sitecustomize` (`src/generative_curation/launch/shim/`) adjusts only what does not hold off Iris:
+
+| Option | Effect |
+|---|---|
+| `--data-root DIR` | reads the cell's inputs from `DIR` instead of the region's bucket; `DIR` holds the same `tokenized/...` paths (training caches and the Paloma, Uncheatable Eval and LIMA validation caches) |
+| `--accelerator gpu\|cpu` | turns the training child's TPU request into a GPU or CPU one and skips the GCS region guards |
+| `--tpu-type` | the TPU slice, which the child reads from `TPU_TYPE` (it assumes `v4-8` otherwise) |
+| `--wandb-mode` | replaces the command's W&B mode, e.g. `offline_no_sync` without a W&B key |
+
+On a TPU VM in the paper's region with access to its buckets, nothing else changes: the run reads the paper's
+caches and writes under the output root. `HF_TOKEN` must be set for the gated Llama 3 tokenizer.
+
+**Checked.** `train-natural-rerun dclm-nat-1e17-d512-b8` (157M parameters, 1e17 FLOPs) launched this way on a v4-8 in
+us-central2 reproduced the paper's run bit for bit: all 60 final evaluation metrics, including Paloma macro loss
+4.44950008 and Uncheatable Eval macro loss 4.65091609, and the 143,491,072 tokens trained.
+
+**Hosts without the paper's caches.** Three opt-in options train a cell's model, optimizer and budget on other data,
+so such a run does not reproduce a paper number: `--train-cache DIR` replaces a natural cell's training component
+with a Levanter cache, `--no-validation` drops the validation sets, and `--tokenizer NAME` swaps in a tokenizer with
+the same vocabulary (`marin-community/marin-tokenizer` is a public copy of the Llama 3 tokenizer). Build a cache from
+text files with the Marin checkout's environment:
+
+```bash
+cd third_party/marin-rerun && uv sync --frozen --all-packages --no-dev --extra gpu
+.venv/bin/python ../../src/generative_curation/launch/build_cache.py --input '/data/raw/*.parquet' \
+    --cache-dir /data/marin/tokenized/my_corpus --tokenizer marin-community/marin-tokenizer
+cd ../.. && uv run gencur launch train-natural-rerun cascade-nat-1e17-d512-b8 --accelerator gpu \
+    --output-root /data/out --data-root /data/marin --train-cache /data/marin/tokenized/my_corpus --no-validation \
+    --tokenizer marin-community/marin-tokenizer --wandb-mode offline_no_sync --allow-missing-secrets
+```
