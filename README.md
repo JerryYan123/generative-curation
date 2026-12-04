@@ -4,7 +4,7 @@ Code and cached results that reproduce every figure, table and reported number o
 the paper's own files. Everything renders offline from a 26 MB cache with the code that drew the paper; the
 recomputes behind the cache, down to retraining, are documented per input.
 
-**Docs:** [reproducibility](docs/reproducibility.md) · [render environment](docs/render-env.md) · [data](docs/data.md) · [provenance](docs/provenance.md)
+**Paper:** [arXiv](https://arxiv.org/abs/2612.02061) · **Docs:** [reproducibility](docs/reproducibility.md) · [render environment](docs/render-env.md) · [data](docs/data.md) · [provenance](docs/provenance.md)
 
 ## Install
 
@@ -52,6 +52,20 @@ Each line reports `PASS`, `RECORDED` (carried as data) or `DIFF`, with the check
 Levels, statuses, the commands per tier and their cost: [docs/reproducibility.md](docs/reproducibility.md).
 To run a recompute cell on your own TPU VM or GPU host instead of Iris: `gencur launch`
 ([docs](docs/reproducibility.md#without-iris)).
+
+## Citation
+
+```bibtex
+@misc{ryan2026generative,
+  title         = {Generative Curation Yields Bigger and Better Data for Pretraining LLMs},
+  author        = {Ryan, Michael J. and Held, William and Kotha, Suhas and Choi, Yejin and Yang, Diyi and Liang, Percy},
+  year          = {2026},
+  eprint        = {2612.02061},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2612.02061}
+}
+```
 
 ## License
 
